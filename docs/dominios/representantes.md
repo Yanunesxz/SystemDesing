@@ -101,3 +101,21 @@ Representante trabalha na rua: o app segue a regra de PWA de [05-stack-e-projeto
 Catálogo (card de produto, busca, filtro por categoria, botão flutuante do carrinho) · Novo pedido (grade, desconto, condição, resumo) · Pedidos (lista com filtros e seleção em lote) · Triagem do representante (card com Aprovar/Recusar) · Clientes e ficha · Painel do gerente (indicadores, ranking, metas) · Integração (saúde do ERP) · Minha área (versão do app, instalar, avisos no celular).
 
 **Componentes do padrão:** menu no celular em **abas embaixo** (`.yn-shell--tabs`), `.yn-catalog` + `.yn-product`, `.yn-qty`, `.yn-grade`, `.yn-fab` (carrinho), `.yn-banner` "sem internet", `.yn-decision` (triagem com motivo), `.yn-ranking` e `.yn-meter` (metas). Tela de exemplo: [`ui/exemplos/menu-abas.html`](../../ui/exemplos/menu-abas.html).
+
+## Visão geral (o gestor no celular)
+
+Sugestão de partida para a tela [Visão geral](../02-visual.md#visão-geral-a-tela-do-gestor-no-celular). É ponto de partida: os blocos de cada sistema são propostos na fase 2 e aprovados pelo dono.
+
+O app do representante já é feito para o celular e continua abrindo no catálogo. A Visão geral é do gerente e do dono.
+
+| Aba | Bloco | Leva para |
+|---|---|---|
+| Hoje | Pedidos esperando aprovação, com Aprovar e Recusar (`.yn-decision`) | Triagem |
+| Hoje | Pedidos do dia: valor e quantidade, contra ontem | Pedidos de hoje |
+| Hoje | Pedidos com erro no envio ao ERP | Integração |
+| Hoje | Representantes sem pedido hoje | Equipe |
+| Mês | Faturamento contra a meta (`.yn-meter`, com o esperado para hoje) | Painel do gerente |
+| Mês | Ranking dos representantes (3 primeiros) | Painel do gerente |
+| Mês | Clientes da carteira que compraram | Clientes |
+
+Fica fora: catálogo, lançamento de pedido e tabela de preço.

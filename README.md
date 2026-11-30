@@ -12,6 +12,7 @@
 - cores em hexadecimal;
 - a estrutura de um sistema explicada peça por peça, com HTML pronto e o script do menu e do tema;
 - tema claro e escuro (obrigatório) e como ser responsivo, do celular ao monitor, pelo espaço disponível;
+- a tela Visão geral (o que o gestor vê no celular, obrigatória) e como deixar o sistema instalável na tela inicial do aparelho;
 - a aba Diagnóstico, com as 18 regras de conformidade e segurança e quais valem para cada tipo de sistema;
 - as regras de segurança: segredos, RLS, links públicos, dependências, CSP, pagamento, IA e o roteiro de incidente;
 - componentes;
@@ -65,14 +66,14 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem três m
 2. **O visual é importado, não copiado.** Os CSS vêm direto deste repositório, com versão fixa:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/tokens.css" integrity="sha384-CntIL5+VFHhMLSIPa6bBBjZThJtoXIy2PwHwZyfau9/yfXVkTLRTDMIflDZrdgu5" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/componentes.css" integrity="sha384-vYFiffANZ/l6ogxf+jSzVQEz+6O6TpScqr79TefOEQ56g7l3Kmp5Zq1eMwuePE7w" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/tokens.css" integrity="sha384-gy2NTKp9pPUvsLco8aBIMuE2nZglDd4DRL9pFz9wZAhYxeoyaKQ9xZ+x+JGNQ5zh" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/componentes.css" integrity="sha384-gJ6u27oWexGioqI6VjL1uFRGaMWgBLX7vpW9nPjyjPyWegSiwtuGlqUIsKPkyAIb" crossorigin="anonymous">
    ```
 
    O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 
    Mudou algo aqui? Cria uma versão nova e cada sistema troca o `@v...` (e o `integrity`) quando estiver pronto.
-3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.5.2`.
+3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.6.0`.
 
 ## Versionamento
 
@@ -83,7 +84,7 @@ Segue [SemVer](https://semver.org/lang/pt-BR/):
 - **MAJOR** (`1.0.0`): mudança que obriga a alterar sistemas existentes (ex.: renomear um token).
 
 Toda mudança entra no [CHANGELOG.md](CHANGELOG.md). Mudança de regra importante gera um registro em [decisoes/](decisoes/).
-Para publicar uma versão, crie a release no GitHub com a tag no formato `v0.5.0` (v minúsculo e os pontos), escolhida no botão **Tag**, não no título. É essa tag que o link do jsDelivr usa. Tag publicada **nunca** é apagada nem movida: os sistemas confiam no `integrity` dela. Errou? Publique a versão seguinte (`v0.5.3`). **Ordem:** primeiro o merge do PR na `main`, depois a release com target `main`. Release criada antes do merge aponta para a versão antiga, e os `integrity` não batem.
+Para publicar uma versão, crie a release no GitHub com a tag no formato `v0.5.0` (v minúsculo e os pontos), escolhida no botão **Tag**, não no título. É essa tag que o link do jsDelivr usa. Tag publicada **nunca** é apagada nem movida: os sistemas confiam no `integrity` dela. Errou? Publique a versão seguinte (`v0.6.1`). **Ordem:** primeiro o merge do PR na `main`, depois a release com target `main`. Release criada antes do merge aponta para a versão antiga, e os `integrity` não batem.
 
 ## ⚠️ Este repositório é público
 
@@ -91,4 +92,4 @@ Ele precisa ser público para o link do jsDelivr funcionar. Então **nunca** col
 
 ## Status
 
-`v0.5.2` — segurança (as tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use): `docs/06` cobre os furos que mais vazam dado (chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador, *prompt injection*) e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; e a regra 18 do Diagnóstico (segurança no navegador). Sobre a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.
+`v0.6.0` — **Visão geral**: todo sistema tem a tela do gestor no celular (`/visao-geral`, abas Hoje e período, de 3 a 6 blocos que levam à tela de trabalho), é instalável na tela inicial do aparelho, e a IA pergunta e propõe os blocos de cada sistema. Sobre a v0.5.2 — segurança (as tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use): `docs/06` cobre os furos que mais vazam dado (chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador, *prompt injection*) e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; e a regra 18 do Diagnóstico (segurança no navegador). E sobre a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.

@@ -279,7 +279,7 @@
         <ol><li><a href="#visao-geral">Yan Nunes</a></li><li><span aria-current="page">Design System</span></li></ol>
       </nav>
       <div class="sc-top-actions">
-        <span class="sc-version">v0.5.2</span>
+        <span class="sc-version">v0.6.0</span>
         <a class="sc-doc-link" href="https://github.com/Yanunesxz/SystemDesing/blob/main/PADRAO-YAN-NUNES.md" target="_blank" rel="noopener"><span>Documento para IA</span><i data-lucide="external-link"></i></a>
         <button class="yn-btn yn-btn--secondary yn-btn--icon" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro"><i data-lucide="moon"></i></button>
       </div>
@@ -315,7 +315,7 @@
       </section>
 
       <div class="sc-stats">
-        <div class="sc-stat"><strong>40</strong><span>grupos de componentes</span></div>
+        <div class="sc-stat"><strong>41</strong><span>grupos de componentes</span></div>
         <div class="sc-stat"><strong>01</strong><span>fonte: Manrope</span></div>
         <div class="sc-stat"><strong>02</strong><span>temas: claro e escuro</span></div>
         <div class="sc-stat"><strong>01</strong><span>cor por cliente</span></div>
@@ -1178,7 +1178,7 @@
               <p class="yn-muted">Aqui ele testa a <a href="ui/exemplos/loja-exemplo.html" target="_blank" rel="noopener">loja de exemplo</a>, que tem erros de propósito, como uma página que vende, usa rastreamento e pede dado pessoal.</p>
               <section data-diag-demo aria-label="Diagnóstico da loja de exemplo"></section>
               <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico"&gt;&lt;/section&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/diagnostico.js" integrity="sha384-z+sydA1gYihbIkr4I14pajgHr8ravx9fN/kbAZRciw+aA7zd6Z39y3Z8XzTgXI9M" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/diagnostico.js" integrity="sha384-MSiinwj0b4GL9oCgj3AwLyETF8VJ+6rI4kPMUhz/rAHRnn3bBHJvejDpS/ZP6IlF" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;script&gt;
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -1240,7 +1240,7 @@
             <h2 id="tel-title">Telas completas</h2>
             <p>As peças juntas, do jeito que aparecem num sistema de verdade.</p>
           </div>
-          <span class="sc-tag">08 grupos</span>
+          <span class="sc-tag">09 grupos</span>
         </div>
         <div class="sc-grid">
 
@@ -1565,6 +1565,21 @@
               <p class="yn-hint">Escolha "Sistema interno" ou "Loja pública" e clique em Rodar diagnóstico: no sistema interno, 8 das 18 regras não se aplicam. <a href="ui/exemplos/diagnostico.html" target="_blank" rel="noopener">Abrir a tela inteira</a></p>
             </div>
           </article>
+
+          <article class="sc-card sc-card--wide" data-nocode>
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">09</span><h3>Visão geral</h3><p>Obrigatória em todo sistema: o que o gestor vê no celular. Dá para instalar na tela inicial.</p></div>
+              <span class="sc-tag">Celular</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-phones">
+                <figure class="sc-phone-fig">
+                  <div class="sc-phone"><iframe src="ui/exemplos/visao-geral.html" title="Exemplo: Visão geral no celular" loading="lazy"></iframe></div>
+                  <figcaption><strong>Visão geral</strong> · aqui, a de um CRM. Abas Hoje e Mês, de 3 a 6 blocos em cada uma: primeiro o que pede decisão, e cada bloco leva à tela que trabalha o número. Os blocos mudam em cada sistema e são aprovados pelo dono.<br><a href="ui/exemplos/visao-geral.html" target="_blank" rel="noopener">Abrir a tela inteira<i data-lucide="external-link"></i></a></figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -1572,7 +1587,7 @@
 
       <footer class="sc-footer">
         <span class="sc-hint-row"><span class="sc-dot"></span>Um padrão. Todos os sistemas.</span>
-        <span>Yan Nunes Design System · v0.5.2 · 2026</span>
+        <span>Yan Nunes Design System · v0.6.0 · 2026</span>
         <a href="#visao-geral">Voltar ao topo ↑</a>
       </footer>
     </main>
@@ -2150,7 +2165,7 @@
       var onLight = ratio(hex, BG_LIGHT), onDark = ratio(hex, BG_DARK);
       var dark = onDark >= 3 ? hex : nudge(hex, BG_DARK, 3, WHITE);
       var darkText = textOn(dark);
-      css = "/* Tema do cliente — gerado na vitrine do SystemDesing (v0.5.2)\n" +
+      css = "/* Tema do cliente — gerado na vitrine do SystemDesing (v0.6.0)\n" +
             "   Carregue DEPOIS de tokens.css e componentes.css. */\n" +
             ":root {\n  --color-brand: " + hex + ";\n  --color-brand-contrast: " + text + ";\n}\n";
       if (dark !== hex || darkText !== text) {
