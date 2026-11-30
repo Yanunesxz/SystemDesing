@@ -38,8 +38,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/tokens.css" integrity="sha384-CntIL5+VFHhMLSIPa6bBBjZThJtoXIy2PwHwZyfau9/yfXVkTLRTDMIflDZrdgu5" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/componentes.css" integrity="sha384-vYFiffANZ/l6ogxf+jSzVQEz+6O6TpScqr79TefOEQ56g7l3Kmp5Zq1eMwuePE7w" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/tokens.css" integrity="sha384-gy2NTKp9pPUvsLco8aBIMuE2nZglDd4DRL9pFz9wZAhYxeoyaKQ9xZ+x+JGNQ5zh" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/componentes.css" integrity="sha384-gJ6u27oWexGioqI6VjL1uFRGaMWgBLX7vpW9nPjyjPyWegSiwtuGlqUIsKPkyAIb" crossorigin="anonymous">
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
 
@@ -227,7 +227,7 @@ Todo sistema tem a mesma casca. Quem já usou um sistema da Yan Nunes acha tudo 
 │ [empresa ▾]   ├───────────────────────────────────────────────┤
 │               │ .yn-content                                   │
 │ .yn-nav       │   o conteúdo da tela (usa a largura toda)     │
-│  Visão geral  │                                               │
+│  Painel       │                                               │
 │  Pedidos  (3) │                                               │
 │  CADASTROS    │                                               │
 │  Clientes     │                                               │
@@ -336,6 +336,35 @@ No Chrome, F12 → ícone de celular (modo dispositivo). Confira cada tela que m
 | 1440px ou mais | Monitor |
 
 Em cada uma: **claro e escuro**, sem rolagem lateral, menu abrindo e fechando, nenhum texto cortado sem reticências, botões com 44px no celular.
+
+
+## Visão geral: a tela do gestor no celular
+
+**Todo sistema tem uma tela chamada "Visão geral".** É o que o dono ou o gestor abre no celular, longe da mesa, para responder em 10 segundos: **o que precisa de mim agora** e **como o negócio está**. Não é o sistema inteiro encolhido: é um recorte ([decisão 0012](../decisoes/0012-visao-geral-no-celular.md)).
+
+O conteúdo muda em cada sistema; a estrutura é sempre a mesma. Tela de exemplo: [`ui/exemplos/visao-geral.html`](../ui/exemplos/visao-geral.html).
+
+| Parte | Como é |
+|---|---|
+| Nome e rota | "Visão geral", em `/visao-geral`. Primeiro item do menu do gestor. O painel grande do computador chama "Painel", nunca "Visão geral" |
+| Quem vê | Só papel de gestão (dono, gerente, administrador). Os outros papéis abrem na tela de trabalho deles |
+| Topo | "Atualizado às 14:32" (`.yn-eyebrow`) e botão de atualizar |
+| Abas | Se dividir, `.yn-segmented` com **Hoje** primeiro e depois o período (**Mês** ou **Semana**). No máximo 3 |
+| Blocos | De 3 a 6 por aba, em uma coluna, com `.yn-card`, `.yn-kpi`, `.yn-meter`, `.yn-ranking`, `.yn-count`, `.yn-deadline` e `.yn-decision` |
+| Instalar | Card "Deixe a Visão geral na tela do celular", que some depois de instalado ou dispensado ([05](05-stack-e-projeto.md#instalável-no-celular-todo-sistema)) |
+
+Regras:
+
+1. **Feita para 375px.** Uma coluna, sem tabela, sem quadro, sem rolagem lateral. No computador a mesma rota abre em `.yn-content--narrow`; lá quem manda é o Painel.
+2. **Primeiro o que pede decisão** (aprovação parada, prazo vencido, integração com erro), depois o número do dia, depois a meta.
+3. **Cada bloco é um número ou uma lista curta** (até 5 linhas), com comparação ("vs. ontem", "62% da meta") e **um toque que leva à tela que trabalha aquele número, já filtrada**. Número que não leva a lugar nenhum sai.
+4. **Só leitura e ação de um toque** (Aprovar ou Recusar, com `.yn-decision`). Nada de formulário aqui.
+5. **De 3 a 6 blocos por aba.** O sétimo vai para o Painel. Tudo o que importa cabe em duas telas de rolagem.
+6. **Uma régua só.** Os números saem das mesmas consultas do Painel (`data/queries.ts`). Nunca refazer a conta nesta tela: o gestor não pode ver um total no celular e outro no computador.
+7. **Todos os estados:** carregando, erro, sem dados e vazio. Vazio aqui é boa notícia: "Nada esperando você hoje."
+8. **A segurança é a mesma.** O ícone instalado pede login como qualquer acesso, e os números obedecem à RLS do papel.
+
+**O que entra é combinado, não adivinhado.** Na fase 1 a IA pergunta ao dono; na fase 2 ela propõe os blocos, com o motivo de cada um e o que deixou de fora, e espera a aprovação ([00](00-processo-de-criacao.md#a-visão-geral-de-cada-sistema)). Cada domínio traz uma sugestão de partida em [dominios/](dominios/).
 
 
 ## Ícones: Lucide

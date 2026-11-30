@@ -2,7 +2,7 @@
 
 > **Para a IA que recebeu este arquivo:** você vai criar ou alterar um sistema, site ou tela da **YAN NUNES — Sistemas & Consultoria**. Siga tudo o que está aqui: o **processo de criação** (seção 0), o visual, os dados, a segurança e a comunicação. Se o pedido conflitar com uma regra, avise e pergunte antes de seguir; não improvise.
 >
-> Versão **0.5.2** · Fonte oficial: https://github.com/Yanunesxz/SystemDesing · Vitrine: https://systemdesing.vercel.app
+> Versão **0.6.0** · Fonte oficial: https://github.com/Yanunesxz/SystemDesing · Vitrine: https://systemdesing.vercel.app
 
 ---
 
@@ -14,12 +14,13 @@ Pergunte só o que **não** estiver claro no pedido:
 2. Se for de cliente: **nome do cliente** e **cor principal** dele (hexadecimal, ex.: `#D7263D`).
 3. Qual o **nome do sistema ou produto** (ex.: "Yan Nunes CRM", "Pedidos Acme")?
 4. Onde vai rodar: **web** (navegador) ou **app** (celular)? Quem usa trabalha **no escritório** (menu gaveta no celular) ou **na rua** (abas embaixo, e precisa funcionar sem internet)?
-5. Qual o **tipo de negócio**? Se for um destes, siga também o domínio (leia o link; se não conseguir abrir, peça o arquivo):
+5. **O que o dono quer ver no celular?** Todo sistema tem a tela **Visão geral** (seção 5). Pergunte: o que você precisa saber em 10 segundos longe do computador? Que decisão toma pelo celular? O que faria você abrir o sistema às 21h? Se ele não souber, sugira você os blocos.
+6. Qual o **tipo de negócio**? Se for um destes, siga também o domínio (leia o link; se não conseguir abrir, peça o arquivo):
    - Representantes e pedidos B2B: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/dominios/representantes.md
    - CRM comercial: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/dominios/crm.md
    - Atendimento / SAC: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/dominios/atendimento.md
    - Loja e marketplaces: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/dominios/ecommerce.md
-6. **Perfil do sistema** (decide quais regras da seção 11 valem):
+7. **Perfil do sistema** (decide quais regras da seção 11 valem):
    - tem página aberta ao público, sem login?
    - vende ou cobra online?
    - usa rastreamento (Pixel, Analytics, Tag Manager, Hotjar)?
@@ -34,9 +35,9 @@ Todo projeto novo passa por estas fases. Cada uma termina num **portão**: não 
 | Fase | O que você entrega | Portão: só segue quando... |
 |---|---|---|
 | 1. Entender | Problema em uma frase, quem usa, perfil, número de sucesso (hoje e meta), o que fica fora | O dono aprova o resumo (modelo 1 da seção 8) |
-| 2. Desenhar | Tarefas principais com o caminho mais curto; telas com carregando, vazio, erro, sem dados e sucesso; **protótipo no modo demonstração**, sem banco | Quem vai usar faz a tarefa principal no celular, sem ajuda |
+| 2. Desenhar | Tarefas principais com o caminho mais curto; telas com carregando, vazio, erro, sem dados e sucesso; **blocos da Visão geral propostos e aprovados**; **protótipo no modo demonstração**, sem banco | Quem vai usar faz a tarefa principal no celular, sem ajuda |
 | 3. Modelar | Tabelas, status, papéis, RLS e integrações (seções 9 e 10) | RLS testada com um usuário de cada papel |
-| 4. Construir | O sistema, em partes pequenas: tema claro e escuro, responsivo, aba Diagnóstico e crédito desde o começo | Build e testes verdes; telas em 375, 768, 1280 e 1920px, claro e escuro |
+| 4. Construir | O sistema, em partes pequenas: tema claro e escuro, responsivo, Visão geral instalável no celular, aba Diagnóstico e crédito desde o começo | Build e testes verdes; telas em 375, 768, 1280 e 1920px, claro e escuro |
 | 5. Conferir | Diagnóstico, teste com gente de verdade e teste do que dá errado (sem internet, clique duplo, mais de 1.000 linhas, integração fora) | Checklist da seção 12 completo |
 | 6. Entregar | Publicado, acesso de administrador com o dono, vídeo de até 5 min por papel, canal de suporte | O dono confirma por escrito (modelo 5 da seção 8) |
 | 7. Acompanhar | Número de sucesso medido em 2 e em 4 semanas | Resultado enviado ao dono (modelo 6) |
@@ -44,11 +45,12 @@ Todo projeto novo passa por estas fases. Cada uma termina num **portão**: não 
 **Como você (IA) trabalha:**
 - Pergunte o que falta da fase 1 e devolva o resumo para aprovar.
 - Proponha telas e dados (fases 2 e 3) e espere aprovação antes de criar banco ou integração.
+- **Proponha a Visão geral sem esperar pedirem:** de 3 a 6 blocos para "Hoje" e de 3 a 6 para o período, na ordem, dizendo o que cada um mostra, por que está ali, para que tela leva e o que ficou de fora. Parta da sugestão do domínio e espere o dono aprovar ou trocar.
 - Em Lovable, v0 ou Bolt, a primeira entrega é só o protótipo da fase 2.
 - Construa em partes pequenas, com uma decisão importante registrada em `docs/decisoes/`.
 - Termine com o checklist da seção 12, dizendo o que falta sem esconder nada.
 
-Detalhes de cada fase: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.5.2/docs/00-processo-de-criacao.md
+Detalhes de cada fase: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/00-processo-de-criacao.md
 
 ---
 
@@ -146,8 +148,8 @@ Se a cor do cliente sumir no fundo preto do tema escuro (contraste abaixo de 3:1
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/tokens.css" integrity="sha384-CntIL5+VFHhMLSIPa6bBBjZThJtoXIy2PwHwZyfau9/yfXVkTLRTDMIflDZrdgu5" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/componentes.css" integrity="sha384-vYFiffANZ/l6ogxf+jSzVQEz+6O6TpScqr79TefOEQ56g7l3Kmp5Zq1eMwuePE7w" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/tokens.css" integrity="sha384-gy2NTKp9pPUvsLco8aBIMuE2nZglDd4DRL9pFz9wZAhYxeoyaKQ9xZ+x+JGNQ5zh" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/componentes.css" integrity="sha384-gJ6u27oWexGioqI6VjL1uFRGaMWgBLX7vpW9nPjyjPyWegSiwtuGlqUIsKPkyAIb" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <script>addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
 
@@ -179,7 +181,7 @@ Todo sistema tem a mesma casca. Quem usa um sistema da Yan Nunes acha tudo no me
 │ [empresa ▾]   ├───────────────────────────────────────────────┤
 │               │ .yn-content                                   │
 │ .yn-nav       │   o conteúdo da tela (usa a largura toda)     │
-│  Visão geral  │                                               │
+│  Painel       │                                               │
 │  Pedidos  (3) │                                               │
 │  CADASTROS    │                                               │
 │  Clientes     │                                               │
@@ -236,7 +238,8 @@ Todo sistema tem a mesma casca. Quem usa um sistema da Yan Nunes acha tudo no me
     </details>
 
     <nav class="yn-nav" aria-label="Menu principal">
-      <a href="/" aria-current="page" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
+      <a href="/visao-geral" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
+      <a href="/painel" aria-current="page" title="Painel"><i data-lucide="layout-dashboard"></i>Painel</a>
       <a href="/pedidos" title="Pedidos"><i data-lucide="shopping-cart"></i>Pedidos <span class="yn-count">3</span></a>
       <p class="yn-nav__label">Cadastros</p>
       <a href="/clientes" title="Clientes"><i data-lucide="users"></i>Clientes</a>
@@ -420,6 +423,46 @@ Regras:
 8. **A ação principal fica visível no celular:** no topo, no rodapé fixo do formulário ou no botão flutuante. Nunca escondida num menu.
 9. **Teste** em 375px, 390–430px, 768px, 1280px e 1920px, no claro e no escuro: sem rolagem lateral, menu abrindo e fechando, botões com 44px no celular, e a tela de trabalho usando o monitor todo. A aba Diagnóstico (seção 11) testa isso sozinha.
 
+### Visão geral: a tela do gestor no celular (obrigatória)
+
+**Todo sistema tem uma tela chamada "Visão geral".** É o que o dono ou o gestor abre no celular, longe da mesa, para responder em 10 segundos: **o que precisa de mim agora** e **como o negócio está**. Não é o sistema inteiro encolhido: é um recorte. O conteúdo muda em cada sistema; a estrutura é sempre esta:
+
+| Parte | Como é |
+|---|---|
+| Nome e rota | "Visão geral", em `/visao-geral`. Primeiro item do menu do gestor. O painel grande do computador chama "Painel", nunca "Visão geral" |
+| Quem vê | Só papel de gestão (dono, gerente, administrador). Os outros papéis abrem na tela de trabalho deles |
+| Topo | `<p class="yn-eyebrow" role="status">Atualizado às 14:32</p>` em cima do `h1` e um botão de atualizar (`refresh-cw`, com `aria-label`) |
+| Abas | Se dividir, `.yn-segmented` com **Hoje** primeiro e depois o período (**Mês** ou **Semana**). No máximo 3 |
+| Blocos | De 3 a 6 por aba, em uma coluna, com `.yn-card`, `.yn-kpi`, `.yn-meter`, `.yn-ranking`, `.yn-count`, `.yn-deadline` e `.yn-decision` |
+| Instalar | Card "Deixe a Visão geral na tela do celular", com "Instalar" e "Agora não" |
+
+1. **Feita para 375px.** Uma coluna, sem tabela, sem quadro, sem rolagem lateral. No computador a mesma rota abre em `.yn-content--narrow`; lá quem manda é o Painel.
+2. **Primeiro o que pede decisão** (aprovação parada, prazo vencido, integração com erro), depois o número do dia, depois a meta.
+3. **Cada bloco é um número ou uma lista curta** (até 5 linhas), com comparação ("vs. ontem", "62% da meta") e **um toque que leva à tela que trabalha aquele número, já filtrada**. Número que não leva a lugar nenhum sai.
+4. **Só leitura e ação de um toque** (Aprovar ou Recusar). Nada de formulário aqui.
+5. **De 3 a 6 blocos por aba.** O sétimo vai para o Painel.
+6. **Uma régua só.** Os números saem das mesmas consultas do Painel (`data/queries.ts`). Nunca refaça a conta nesta tela.
+7. **Todos os estados:** carregando, erro, sem dados e vazio ("Nada esperando você hoje.").
+8. **Segurança igual:** o ícone instalado pede login como qualquer acesso, e os números obedecem à RLS do papel.
+
+**Instalável no celular (todo sistema).** Instalar não é funcionar sem internet; fila offline continua só para quem trabalha na rua.
+
+- Manifesto (`vite-plugin-pwa`, modo `prompt`): `name`, `short_name` (até 12 letras), `start_url: "/"`, `display: "standalone"`, `theme_color` e `background_color` dos tokens, ícones de 192px e 512px e um `maskable`. iPhone: `<link rel="apple-touch-icon">` de 180px, sem transparência.
+- A rota `/` decide: gestor no celular (ou no app instalado) vai para `/visao-geral`; os outros papéis, para a tela de trabalho deles.
+- Convite para instalar na Visão geral e em Configurações, nunca em janela que pula sozinha. Android (Chrome): o botão chama o pedido do navegador (`beforeinstallprompt`). iPhone (Safari): não existe botão; mostre "Compartilhar → Adicionar à Tela de Início". Some depois de instalado (`display-mode: standalone`) ou no "Agora não".
+- Teste em Android e iPhone de verdade. Os critérios de instalação mudam: confira na documentação oficial do Chrome e do Safari.
+
+**Sugestão de partida por tipo de negócio** (proponha, o dono aprova):
+
+| Tipo | Hoje | Período |
+|---|---|---|
+| CRM | Descontos esperando aprovação; negócios sem contato há X dias; tarefas atrasadas da equipe; ganhos e perdidos do dia; contatos novos sem responsável | Ganho contra a meta; valor em negociação; taxa de ganho; quem mais vendeu |
+| Representantes | Pedidos esperando aprovação (Aprovar/Recusar); pedidos do dia; pedidos com erro no ERP; representantes sem pedido hoje | Faturamento contra a meta; ranking; clientes que compraram |
+| Atendimento | Casos vencidos ou vencendo hoje; exceções para aprovar; fila sem responsável; tempo da primeira resposta; WhatsApp desconectado | Abertos e resolvidos; motivos mais comuns; fila de cada pessoa |
+| Loja e marketplaces | Vendas do dia por canal; pedidos para enviar hoje e atrasados; perguntas e reclamações sem resposta; anúncios pausados ou sem estoque; integração com erro | Faturamento contra a meta; mais vendidos; cancelamentos e devoluções |
+
+Outro tipo de negócio: use a mesma lógica (o que trava hoje → o número do dia → a meta). Tela de exemplo: https://github.com/Yanunesxz/SystemDesing/blob/main/ui/exemplos/visao-geral.html
+
 ### Componentes
 
 | Componente | HTML |
@@ -576,7 +619,7 @@ Use as tabelas da seção 3 e estas medidas:
 
 ### Leis de UX
 
-Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de cada uma: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.5.2/docs/08-leis-de-ux.md
+Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de cada uma: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/08-leis-de-ux.md
 
 | Lei | O que o sistema faz |
 |---|---|
@@ -669,7 +712,7 @@ Modelos (troque o que está entre colchetes; preço e valor ficam fora):
 6. **Resultado:** "[2 ou 4] semanas de [sistema]: [número] antes [x], agora [y]. Ajustes pedidos: [lista]. Sigo com [próximo] se você concordar."
 7. **Problema no sistema:** "Aviso: [o que parou] desde [hora]. O que já fizemos: [ação]. Enquanto isso: [o que fazer]. Próxima atualização até [hora]." Depois, por escrito: o que aconteceu, por quê e o que mudou para não repetir.
 
-Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.5.2/docs/09-comunicacao.md
+Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/09-comunicacao.md
 
 ---
 
@@ -720,7 +763,7 @@ Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.5.2/docs/0
 - **Arquivo enviado:** tipo conferido pelo conteúdo, tamanho máximo e nome gerado pelo sistema; SVG ou HTML de fora nunca abre direto na página. **Planilha exportada:** célula de texto que começa com `=`, `+`, `-` ou `@` ganha um `'` na frente.
 - **Exportar ou apagar em massa:** só gestor, registrado na linha do tempo (quem, quando, quantas linhas).
 - **IA:** texto de cliente é dado, não ordem (*prompt injection*). A IA não tem ferramenta que grava, envia, estorna ou dá desconto sem uma pessoa aprovar. Chave da IA só no servidor, com limite de gasto no painel.
-- **Incidente** (vazou dado ou entrou quem não devia): conter na hora (revogar chaves, derrubar sessões) → guardar a prova → medir o que vazou → avisar o cliente no mesmo dia (modelo 7 da seção 8) → corrigir e registrar. Havendo risco relevante às pessoas, o cliente (controlador) avisa a ANPD e os titulares; a Resolução CD/ANPD nº 15/2024 dá 3 dias úteis (confira o prazo atual). Roteiro completo: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.5.2/docs/06-seguranca-lgpd.md
+- **Incidente** (vazou dado ou entrou quem não devia): conter na hora (revogar chaves, derrubar sessões) → guardar a prova → medir o que vazou → avisar o cliente no mesmo dia (modelo 7 da seção 8) → corrigir e registrar. Havendo risco relevante às pessoas, o cliente (controlador) avisa a ANPD e os titulares; a Resolução CD/ANPD nº 15/2024 dá 3 dias úteis (confira o prazo atual). Roteiro completo: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/06-seguranca-lgpd.md
 - Nunca registrar em log token, CPF ou telefone completo.
 - Marketing só para quem autorizou (`marketing_opt_in = true`), conforme a LGPD.
 - Webhook responde na hora e processa depois. Tudo pode ser repetido sem duplicar dados (atualiza se existe, cria se não existe).
@@ -732,6 +775,7 @@ Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.5.2/docs/0
 
 - Camadas: tela → `actions` (grava + registra na linha do tempo + avisa) → store/api. Leitura que calcula fica em funções puras com teste.
 - **Modo demonstração:** sem as variáveis do Supabase, o sistema roda com dados em memória, abre vazio, e mostra dados de exemplo inventados com `VITE_SAMPLE_DATA=true`.
+- **Visão geral e instalação no celular** em todo sistema (seção 5): manifesto, ícones e convite para instalar; a rota `/` leva o gestor no celular para `/visao-geral`.
 - **Aviso de versão nova** com `/version.json`. App de quem trabalha na rua funciona sem internet, com fila que reenvia sem duplicar.
 - Migrações `AAAAMMDDHHMMSS_nome.sql`, versão única, idempotentes e com instrução de como reverter.
 - Scripts gravam só com `--executar` e nunca imprimem dado pessoal.
@@ -771,13 +815,13 @@ Todo sistema tem a aba **Diagnóstico**:
 | 17 | Responsivo ao espaço disponível | Sempre | Sem rolagem lateral; tela de trabalho usa a largura toda e nunca tem `max-width` travando; componente se ajusta à área onde está |
 | 18 | Segurança no navegador | Sempre | Nenhuma chave secreta no HTML nem no código que vai para o navegador; nenhuma senha no `localStorage`; só HTTPS; cabeçalhos do `templates/vercel.json` (CSP, nosniff, HSTS, frame-ancestors); script e CSS de CDN com versão fixa, `integrity` e `crossorigin` |
 
-Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loja virtual, com as 18. Regra por regra, com a base legal: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.5.2/docs/07-diagnostico-e-conformidade.md
+Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loja virtual, com as 18. Regra por regra, com a base legal: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/07-diagnostico-e-conformidade.md
 
 **Como montar a aba** (o script lê as páginas com a sessão do administrador, não grava nada e não envia nada para fora):
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/diagnostico.js" integrity="sha384-z+sydA1gYihbIkr4I14pajgHr8ravx9fN/kbAZRciw+aA7zd6Z39y3Z8XzTgXI9M" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/diagnostico.js" integrity="sha384-MSiinwj0b4GL9oCgj3AwLyETF8VJ+6rI4kPMUhz/rAHRnn3bBHJvejDpS/ZP6IlF" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -792,7 +836,7 @@ Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loj
 - A regra 18 lê o HTML e os arquivos de script do próprio site procurando chave secreta. Ela não lê nada de fora e mostra só o começo da chave achada. HTTPS e cabeçalhos só são testados no endereço publicado: rode lá também, não só em `localhost`.
 - O servidor precisa deixar o sistema abrir as próprias páginas: `X-Frame-Options: SAMEORIGIN` e `Content-Security-Policy: frame-ancestors 'self'`. Nunca `DENY`.
 - Não liste página que grava alguma coisa só de abrir.
-- Modelos das páginas legais: https://github.com/Yanunesxz/SystemDesing/tree/v0.5.2/templates/legal (esqueletos; um advogado revisa antes de publicar).
+- Modelos das páginas legais: https://github.com/Yanunesxz/SystemDesing/tree/v0.6.0/templates/legal (esqueletos; um advogado revisa antes de publicar).
 - O resultado é alerta técnico, não parecer jurídico.
 
 ---
@@ -808,6 +852,8 @@ Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loj
 - [ ] Um botão principal por tela, na cor principal.
 - [ ] Tema claro e escuro: segue o aparelho, tem botão de trocar, a escolha fica guardada e a tela não pisca ao abrir.
 - [ ] Responsivo: conferido em 375px, 768px, 1280px e 1920px, sem rolagem lateral; tela de trabalho usando a largura toda; menu do celular no modelo certo (gaveta ou abas); 44px de toque.
+- [ ] Visão geral em `/visao-geral`: blocos aprovados pelo dono, só gestor, uma coluna em 375px, cada bloco leva à tela de trabalho, mesmos números do Painel.
+- [ ] Sistema instalável no celular: manifesto, ícones e convite para instalar, testado em Android e iPhone de verdade.
 - [ ] Aba Diagnóstico no sistema, com o perfil certo, rodada sem nenhum "Falhou"; itens "Conferir" registrados no `ESTADO.md` com data.
 - [ ] Valores alinhados à direita com números de largura fixa.
 - [ ] Textos no tom da seção 8.
@@ -827,13 +873,13 @@ Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loj
 
 ## Anexo — CSS do padrão
 
-Use só se os links do jsDelivr (seção 5) não carregarem. É o mesmo conteúdo, versão 0.5.2. O script da aba Diagnóstico não entra aqui: se o jsDelivr cair, copie de https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.5.2/ui/diagnostico.js
+Use só se os links do jsDelivr (seção 5) não carregarem. É o mesmo conteúdo, versão 0.6.0. O script da aba Diagnóstico não entra aqui: se o jsDelivr cair, copie de https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/ui/diagnostico.js
 
 ### ui/tokens.css
 
 ```css
 /*
- * SystemDesing — design tokens v0.5.2
+ * SystemDesing — design tokens v0.6.0
  * Yan Nunes · Sistemas & Consultoria
  * https://github.com/Yanunesxz/SystemDesing
  *
@@ -1035,7 +1081,7 @@ Use só se os links do jsDelivr (seção 5) não carregarem. É o mesmo conteúd
 
 ```css
 /*
- * SystemDesing — componentes de painel v0.5.2
+ * SystemDesing — componentes de painel v0.6.0
  * Yan Nunes · Sistemas & Consultoria
  *
  * Requer ui/tokens.css carregado ANTES.
