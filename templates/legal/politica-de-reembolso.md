@@ -1,7 +1,7 @@
 # Trocas, devoluções e reembolso — NOME DA LOJA
 
 <!--
-  Modelo do padrão Yan Nunes (docs/07-diagnostico-e-conformidade.md, regra 4). Só para quem vende online.
+  Modelo do padrão CPDTech (docs/07-diagnostico-e-conformidade.md, regra 4). Só para quem vende online.
   É um esqueleto: troque cada TODO pela realidade desta loja e peça para um advogado revisar antes de publicar.
   Publique em /reembolso, com link no rodapé (.yn-legal) e no checkout. Confira os prazos no texto atual do CDC.
 -->

@@ -1,6 +1,6 @@
-# 0012 — Visão geral: todo sistema tem a tela do gestor no celular
+# 0013 — Visão geral: todo sistema tem a tela do gestor no celular
 
-- **Data:** 2026-11-30
+- **Data:** 2026-12-09
 - **Status:** aceita
 
 ## Contexto
@@ -31,7 +31,7 @@ O app de quem trabalha na rua (representante) já nasce no celular. Faltava o eq
 ## Consequências
 
 - Sistema novo já nasce com a Visão geral e instalável. A fase 1 ganha três perguntas e a fase 2 ganha a proposta dos blocos.
-- Sistema existente adota ao atualizar para a v0.6: criar `/visao-geral`, o manifesto e os ícones, e renomear o painel inicial para "Painel" se ele se chamava "Visão geral". Não muda dado nem componente: por isso é MINOR.
+- Sistema existente adota ao atualizar para a v0.7: criar `/visao-geral`, o manifesto e os ícones, e renomear o painel inicial para "Painel" se ele se chamava "Visão geral". Não muda dado nem componente: por isso é MINOR.
 - Não entrou componente novo: a tela usa os `yn-*` que já existem. O CSS do padrão não mudou além do número da versão.
 - O Diagnóstico **não** testa a Visão geral nem o manifesto nesta versão; fica no checklist de entrega. `TODO(definir)`: virar regra automática do Diagnóstico (existe `/visao-geral`? o manifesto tem nome e ícones?).
 - No iPhone a instalação é manual (Compartilhar → Adicionar à Tela de Início). Os critérios de instalação mudam entre navegadores: conferir na documentação oficial.

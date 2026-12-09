@@ -19,7 +19,7 @@ E o próprio padrão tinha um furo: todo sistema carrega `tokens.css`, `componen
 ## Decisão
 
 1. `docs/06` ganha as regras que faltavam: variável `VITE_`, o que vem de fora é texto, filtro do Supabase sem juntar texto, links públicos com token, CSP, dependências e CDN com `integrity`, envio e exportação de arquivo, pagamento, *prompt injection*, ambientes e o roteiro de incidente.
-2. **Todo arquivo de CDN entra com versão fixa, `integrity` e `crossorigin="anonymous"`**, a começar pelos arquivos do padrão. O hash de cada versão fica no `PADRAO-YAN-NUNES.md`, e o workflow `.github/workflows/conferir.yml` reprova o PR deste repositório quando o hash não bate com o arquivo. Tag publicada nunca é movida.
+2. **Todo arquivo de CDN entra com versão fixa, `integrity` e `crossorigin="anonymous"`**, a começar pelos arquivos do padrão. O hash de cada versão fica no `PADRAO-CPDTECH.md`, e o workflow `.github/workflows/conferir.yml` reprova o PR deste repositório quando o hash não bate com o arquivo. Tag publicada nunca é movida.
 3. `templates/vercel.json` ganha uma CSP completa para a stack padrão. Para ela funcionar sem liberar script na página, o script do tema em React sai do HTML e vai para `public/tema.js`.
 4. `templates/ci.yml` roda `npm audit` (falha alta ou crítica), gitleaks e uma trava contra chave secreta com prefixo `VITE_`. Entra o `templates/dependabot.yml`.
 5. A aba Diagnóstico ganha a **regra 18, Segurança no navegador**, que vale para todo sistema: chave secreta no HTML e nos scripts do próprio site, senha no `localStorage`, HTTPS, formulário para `http://`, cabeçalhos de segurança e arquivo de CDN sem versão fixa ou sem `integrity`.

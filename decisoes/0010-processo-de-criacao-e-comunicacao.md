@@ -16,7 +16,7 @@ A comunicação com o cliente também mudava de projeto para projeto: decisão c
 - A comunicação segue [docs/09](../docs/09-comunicacao.md):
   - com o cliente, cada assunto no canal certo, toda decisão por escrito, resumo semanal e os 7 modelos de mensagem;
   - dentro do sistema, aviso só do que pede ação, do canal mais leve ao mais forte, com link direto e sem nada sensível no texto.
-- O `PADRAO-YAN-NUNES.md` leva o resumo das três coisas (seções 0, 7 e 8), para a IA seguir sem abrir o repositório. Projeto do zero começa pelo [`templates/PROMPT-NOVO-PROJETO.md`](../templates/PROMPT-NOVO-PROJETO.md).
+- O `PADRAO-CPDTECH.md` leva o resumo das três coisas (seções 0, 7 e 8), para a IA seguir sem abrir o repositório. Projeto do zero começa pelo [`templates/PROMPT-NOVO-PROJETO.md`](../templates/PROMPT-NOVO-PROJETO.md).
 
 ## Alternativas consideradas
 

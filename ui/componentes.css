@@ -1,6 +1,6 @@
 /*
- * SystemDesing — componentes de painel v0.6.0
- * Yan Nunes · Sistemas & Consultoria
+ * SystemDesing — componentes de painel v0.7.0
+ * CPDTech · Sistemas & Consultoria
  *
  * Requer ui/tokens.css carregado ANTES.
  * Todas as classes começam com "yn-". Exemplos de uso na vitrine (index.html)
@@ -2609,7 +2609,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
 
 .yn-sidebar__head .yn-sidebar__brand { padding: 0; }
 
-/* Assinatura no menu: "YAN NUNES" (Yan em Bold, Nunes em Regular) + nome do produto */
+/* Assinatura no menu: "CPDTECH" (CPD em Bold, Tech em Regular) + nome do produto */
 .yn-sidebar__brand {
   display: flex;
   flex-wrap: wrap;
@@ -2627,7 +2627,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   font-weight: var(--weight-regular);
 }
 
-/* Produto: YAN NUNES · CRM, YAN NUNES · SALES... */
+/* Produto: CPDTECH · CRM, CPDTECH · SALES... */
 .yn-sidebar__product {
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
@@ -2989,7 +2989,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
 /* ---------- Crédito "Criado por" ---------- */
 /* Obrigatório no rodapé de todo sistema entregue: uma linha pequena, como marca d'água.
    Sempre neutro, nunca na cor do cliente.
-   <footer class="yn-credit">Criado por <a href="..." rel="noopener" target="_blank">Yan Nunes</a></footer> */
+   <footer class="yn-credit">Criado por <a href="..." rel="noopener" target="_blank">CPDTech</a></footer> */
 .yn-credit {
   display: flex;
   flex-wrap: wrap;
@@ -3021,7 +3021,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   height: 12px;
 }
 
-/* Marcação antiga (v0.1): <span class="yn-credit__name"><strong>Yan</strong> Nunes</span> */
+/* Marcação antiga (v0.1): <span class="yn-credit__name"><strong>CPD</strong>Tech</span> */
 .yn-credit__name strong {
   font-weight: inherit;
 }

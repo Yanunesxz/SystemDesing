@@ -3,11 +3,11 @@
 Todas as mudanças relevantes do padrão ficam registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
-## [0.6.0] - 2026-11-30
+## [0.7.0] - 2026-12-09
 
 ### Adicionado
 
-- **Visão geral: a tela do gestor no celular, obrigatória em todo sistema** ([decisão 0012](decisoes/0012-visao-geral-no-celular.md)). Em [docs/02](docs/02-visual.md#visão-geral-a-tela-do-gestor-no-celular):
+- **Visão geral: a tela do gestor no celular, obrigatória em todo sistema** ([decisão 0013](decisoes/0013-visao-geral-no-celular.md)). Em [docs/02](docs/02-visual.md#visão-geral-a-tela-do-gestor-no-celular):
   - fica em `/visao-geral`, só para papel de gestão, primeiro item do menu;
   - uma coluna em 375px, de 3 a 6 blocos por aba, primeiro o que pede decisão;
   - se dividir, abas "Hoje" e o período ("Mês" ou "Semana");
@@ -21,9 +21,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 ### Mudado
 
 - O painel grande do computador chama **"Painel"** nos exemplos e no desenho da estrutura (antes "Visão geral"), para o nome significar uma coisa só. `menu-gaveta.html` e `diagnostico.html` ganharam os dois itens no menu.
-- `PADRAO-YAN-NUNES.md`: pergunta nova na seção 0 (o que o dono quer ver no celular), Visão geral e instalação na seção 5, linha na seção 10 e dois itens no checklist (seção 12).
+- `PADRAO-CPDTECH.md`: pergunta nova na seção 0 (o que o dono quer ver no celular), Visão geral e instalação na seção 5, linha na seção 10 e dois itens no checklist (seção 12).
 - `templates/CLAUDE.md` (linha "Visão geral"), `templates/PROMPT-NOVO-PROJETO.md` e `checklists/novo-sistema.md`.
-- Links do jsDelivr na v0.6.0, com os `integrity` novos (o CSS só mudou o número da versão). Ao atualizar, troque a linha inteira.
+- Links do jsDelivr na v0.7.0, com os `integrity` novos (o CSS só mudou o número da versão). Ao atualizar, troque a linha inteira.
+
+## [0.6.0] - 2026-12-09
+
+### Mudado
+
+- **A marca do padrão passa a ser CPDTech** ([decisão 0012](decisoes/0012-marca-cpdtech.md)): "Padrão CPDTech", "CPDTECH — Sistemas & Consultoria", assinatura do menu `CPD<span class="yn-light">Tech</span>`, crédito "Criado por CPDTech" com link para https://cpdtech.com.br e produtos "CPD + nome".
+- `PADRAO-YAN-NUNES.md` passa a se chamar `PADRAO-CPDTECH.md`.
+- Cabeçalho de `ui/tokens.css`, `ui/componentes.css` e textos de `ui/diagnostico.js` com o nome novo: os `integrity` mudaram. As classes `yn-*` continuam as mesmas.
 
 ## [0.5.2] - 2026-11-11
 
@@ -58,17 +66,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   - mostra só o tipo e o começo da chave achada, para o relatório poder ir para o chat.
 - `templates/dependabot.yml`.
 - `vercel.json` na raiz: a vitrine passa a ter os mesmos cabeçalhos de segurança que o padrão exige dos sistemas.
-- `.github/workflows/conferir.yml` neste repositório: reprova o PR se um `integrity` não bater com o arquivo, se um link do jsDelivr apontar para outra versão ou se o Anexo e o `@theme` do `PADRAO-YAN-NUNES.md` estiverem diferentes dos arquivos de `ui/`.
+- `.github/workflows/conferir.yml` neste repositório: reprova o PR se um `integrity` não bater com o arquivo, se um link do jsDelivr apontar para outra versão ou se o Anexo e o `@theme` do `PADRAO-CPDTECH.md` estiverem diferentes dos arquivos de `ui/`.
 
 ### Mudado
 
-- **Links do jsDelivr com `integrity` e `crossorigin="anonymous"`** no README, `docs/02`, `docs/07`, na vitrine e no `PADRAO-YAN-NUNES.md` (seções 5 e 11). Ao atualizar, troque a linha inteira, não só o número da versão.
+- **Links do jsDelivr com `integrity` e `crossorigin="anonymous"`** no README, `docs/02`, `docs/07`, na vitrine e no `PADRAO-CPDTECH.md` (seções 5 e 11). Ao atualizar, troque a linha inteira, não só o número da versão.
 - `templates/vercel.json`: `Content-Security-Policy` completa para a stack padrão (antes só `frame-ancestors`).
 - **React: o script do tema sai do `index.html` e vai para `public/tema.js`**, chamado no `<head>` com `<script src="/tema.js"></script>`, para a CSP não precisar liberar script dentro da página.
 - `templates/ci.yml`: `npm audit --omit=dev --audit-level=high`, gitleaks no histórico e trava contra chave secreta com prefixo `VITE_`.
 - `templates/.env.example` separa o que vai para o navegador (`VITE_`) do que fica só no servidor; `templates/.gitignore` ignora certificado digital (`.pfx`, `.p12`), chaves e dumps.
 - Telas de exemplo carregam o Lucide com `integrity`. A loja de exemplo ganhou dois erros de propósito para a regra 18 (Lucide sem `integrity` e formulário para `http://`).
-- `PADRAO-YAN-NUNES.md`: seção 10 com as regras novas de segurança, seção 11 com a regra 18 e checklist (seção 12) com os itens de segurança. `checklists/novo-sistema.md` também.
+- `PADRAO-CPDTECH.md`: seção 10 com as regras novas de segurança, seção 11 com a regra 18 e checklist (seção 12) com os itens de segurança. `checklists/novo-sistema.md` também.
 - README: tag publicada nunca é apagada nem movida.
 
 ## [0.4.1] - 2026-10-29
@@ -110,7 +118,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Mudado
 
-- `PADRAO-YAN-NUNES.md`:
+- `PADRAO-CPDTECH.md`:
   - seção 0 ganha o processo de criação;
   - seção 7 ganha as leis de UX;
   - seção 8 vira "Textos e comunicação", com avisos, notificações e os modelos de mensagem;
@@ -205,4 +213,4 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Stack e estrutura de projeto, segurança e LGPD.
 - Templates para novos sistemas (`CLAUDE.md`, `README.md`, `tema-cliente.css`, `.env.example`, `.gitignore`, `.editorconfig`).
 - Registro de decisões (0001 a 0003) e checklist de novo sistema.
-- `PADRAO-YAN-NUNES.md`: documento único e autocontido para anexar em qualquer IA ao criar um sistema (regras, cores em hexadecimal, HTML da estrutura, componentes, adaptação para shadcn/ui e apps, checklist de entrega e os CSS completos no anexo).
+- `PADRAO-CPDTECH.md`: documento único e autocontido para anexar em qualquer IA ao criar um sistema (regras, cores em hexadecimal, HTML da estrutura, componentes, adaptação para shadcn/ui e apps, checklist de entrega e os CSS completos no anexo).
