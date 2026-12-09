@@ -1,19 +1,19 @@
 # 01 — Marca
 
-Quem é a Yan Nunes, como ela se apresenta e como a marca aparece nos sistemas.
+Quem é a CPDTech, como ela se apresenta e como a marca aparece nos sistemas.
 
 ## Identidade
 
 | | |
 |---|---|
-| **Nome** | YAN NUNES |
+| **Nome** | CPDTECH |
 | **Assinatura** | Sistemas & Consultoria |
-| **Nome da empresa** | `TODO(definir)`: foram exploradas opções como YNX e Nunex. Até decidir, a marca é YAN NUNES. |
+| **Nome da empresa** | `TODO(definir)`: foram exploradas opções como YNX e Nunex. Até decidir, a marca é CPDTECH. |
 | **Visão** | Começa como marca pessoal e cresce para uma empresa de tecnologia, com equipe de desenvolvedores, clientes recorrentes e produtos próprios. |
 
 ## Posicionamento
 
-> **A Yan Nunes entende a operação da empresa e transforma problemas em soluções tecnológicas.**
+> **A CPDTech entende a operação da empresa e transforma problemas em soluções tecnológicas.**
 
 Não vende "um sistema pronto": entende o problema e cria ou adapta a solução. Atua de forma ampla, sem nicho único:
 
@@ -39,22 +39,21 @@ A marca deve parecer **tecnológica, séria e atual**. Pessoal e autoral, mas **
 ## Arquitetura de marca
 
 ```
-YAN NUNES — Sistemas & Consultoria      ← marca-mãe
-├── Yan Nunes CRM
-├── Yan Nunes Sales                     ← sistema para representantes de vendas
-├── Yan Nunes Production
-└── Yan Nunes Systems                   ← sistemas sob medida
+CPDTECH — Sistemas & Consultoria      ← marca-mãe
+├── CPD CRM
+├── CPD Sales                     ← sistema para representantes de vendas
+├── CPD Production
+└── CPDTech Systems                   ← sistemas sob medida
 ```
 
-- Nome do produto = **YAN NUNES** + nome curto em inglês, uma palavra.
-- Na interface, o produto aparece ao lado da assinatura: `YAN NUNES · CRM` (classe `.yn-sidebar__product`).
-- Quando o nome da empresa for decidido, ele substitui "Yan Nunes" nos produtos. A estrutura continua a mesma.
+- Nome do produto = **CPD** + nome curto em inglês, uma palavra (CPD CRM, CPD Sales). Por extenso, a empresa é sempre **CPDTech**.
+- Na interface, o produto aparece ao lado da assinatura: `CPDTECH · CRM` (classe `.yn-sidebar__product`).
 
 ## Símbolo e logo
 
 **Situação atual:** existe só uma imagem 3D (prata metálico com brilho, em fundo preto). Funciona como capa e post, mas **não** como logo de sistema.
 
-**O conceito:** monograma geométrico **Y + N**, com construção que passa ideia de conexão, integração e tecnologia. A referência são marcas com um símbolo que se reconhece sozinho (Nike, Playboy, Pringles).
+**O conceito:** o símbolo da CPDTech (o mesmo de cpdtech.com.br), com construção que passa ideia de conexão, integração e tecnologia. A referência são marcas com um símbolo que se reconhece sozinho (Nike, Playboy, Pringles).
 
 **Versões obrigatórias** `TODO(definir)`: o vetor ainda não existe.
 
@@ -69,26 +68,26 @@ YAN NUNES — Sistemas & Consultoria      ← marca-mãe
 **Regras do vetor:**
 
 - SVG, cor sólida, sem degradê, brilho ou sombra.
-- Área de respiro em volta do símbolo = altura da haste do N.
+- Área de respiro em volta do símbolo = altura das letras do nome.
 - Tamanho mínimo: 16px (versão simplificada); 24px (versão completa do símbolo).
-- Texto do logo em Manrope: "YAN" em Bold, "NUNES" em Regular; "SISTEMAS & CONSULTORIA" em Medium, maiúsculas, espaçamento largo, com uma linha fina de cada lado.
+- Texto do logo em Manrope: "CPD" em Bold, "TECH" em Regular; "SISTEMAS & CONSULTORIA" em Medium, maiúsculas, espaçamento largo, com uma linha fina de cada lado.
 
 ## Crédito "Criado por"
 
 Todo sistema entregue a um cliente leva, no fim da página, uma linha pequena:
 
 ```
-Criado por Yan Nunes
+Criado por CPDTech
 ```
 
 - Componente `.yn-credit` (ver [02-visual.md](02-visual.md#crédito-criado-por)).
 - Sempre neutro (cinza): **nunca** na cor do cliente.
 - Como marca d'água: uma linha de 12px, sem moldura, sem linhas dos lados e sem maiúsculas. Não compete com o sistema.
 - Quando o símbolo em vetor existir, ele entra pequeno antes do nome.
-- O link aponta para o site da Yan Nunes, com o texto "Yan Nunes" (sem palavras de propaganda no link). `TODO(definir)`: URL do site.
+- O link aponta para o site da CPDTech, com o texto "CPDTech" (sem palavras de propaganda no link): https://cpdtech.com.br.
 - **Coloque no contrato** que o crédito faz parte da entrega. Cliente que quiser tirar paga a versão sem marca (white label).
 
-## Voz da marca Yan Nunes
+## Voz da marca CPDTech
 
 Vale para site, Instagram, propostas, e-mails e textos dentro dos sistemas.
 
@@ -111,4 +110,4 @@ Vale para site, Instagram, propostas, e-mails e textos dentro dos sistemas.
 
 ## Público
 
-`TODO(definir)`: perfil do cliente ideal. Por exemplo: porte da empresa, setor, quem decide a compra e qual dor faz ela procurar a Yan Nunes.
+`TODO(definir)`: perfil do cliente ideal. Por exemplo: porte da empresa, setor, quem decide a compra e qual dor faz ela procurar a CPDTech.

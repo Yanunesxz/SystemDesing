@@ -113,7 +113,7 @@ No Mercado Livre o status vem de dois lugares: o **pedido** (`/orders`) diz se p
 
 ## Mensagens para o cliente da loja
 
-O tom segue a [voz da marca](../01-marca.md#voz-da-marca-yan-nunes), adaptado ao consumidor final: "você", frases curtas, resolve primeiro e explica depois, no máximo 1 emoji e nenhum em mensagem de problema. Prazo de transportadora é "previsão", nunca promessa.
+O tom segue a [voz da marca](../01-marca.md#voz-da-marca-cpdtech), adaptado ao consumidor final: "você", frases curtas, resolve primeiro e explica depois, no máximo 1 emoji e nenhum em mensagem de problema. Prazo de transportadora é "previsão", nunca promessa.
 
 ### Variáveis padrão
 

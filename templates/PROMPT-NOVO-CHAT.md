@@ -9,23 +9,23 @@
 
 ## Onde você está
 
-Você vai trabalhar no **NOME-DO-SISTEMA**, da Yan Nunes — Sistemas & Consultoria.
+Você vai trabalhar no **NOME-DO-SISTEMA**, da CPDTech — Sistemas & Consultoria.
 - O que é: UMA FRASE (ex.: central de atendimento por WhatsApp para uma marca de cosméticos).
 - Para quem: QUEM USA (ex.: 5 atendentes e 1 coordenadora).
-- Stack: React + Vite + TypeScript + Tailwind 4 + Supabase (padrão Yan Nunes).
+- Stack: React + Vite + TypeScript + Tailwind 4 + Supabase (padrão CPDTech).
 - Repositório: OWNER/REPO. Produção: URL.
 
 ## Quem vence quando os documentos discordam
 
 1. Para **regras do negócio**: o documento do cliente em `docs/` vence.
-2. Para **visual, dados e segurança**: `PADRAO-YAN-NUNES.md` vence.
+2. Para **visual, dados e segurança**: `PADRAO-CPDTECH.md` vence.
 3. Para **o estado do projeto**: vale o **código**. Nenhum documento (nem este) vence o que está no Git.
 
 ## Leia antes de qualquer coisa
 
 1. `CLAUDE.md` (regras vigentes deste sistema).
 2. `ESTADO.md` (o que está pronto, o que falta, o que está quebrado).
-3. `PADRAO-YAN-NUNES.md` (padrão visual e técnico).
+3. `PADRAO-CPDTECH.md` (padrão visual e técnico).
 4. As decisões em `docs/decisoes/` que tocam o que você vai mexer.
 
 Siga o processo de criação (seção 0 do padrão) a partir da fase que está no `ESTADO.md`. Projeto que ainda não existe começa pelo `PROMPT-NOVO-PROJETO.md` do SystemDesing, não por este.

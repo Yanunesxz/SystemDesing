@@ -1,6 +1,6 @@
 /*
- * SystemDesing — design tokens v0.5.2
- * Yan Nunes · Sistemas & Consultoria
+ * SystemDesing — design tokens v0.6.0
+ * CPDTech · Sistemas & Consultoria
  * https://github.com/Yanunesxz/SystemDesing
  *
  * TRÊS PARTES
@@ -9,7 +9,7 @@
  *  1. BASE (fixa em todo sistema): fonte Manrope, neutros, cores de status,
  *     espaçamento e bordas. Não muda por cliente.
  *  2. TEMA (muda por cliente): só --color-brand e --color-brand-contrast.
- *     Sem cliente, vale o tema Yan Nunes (preto no claro, branco no escuro).
+ *     Sem cliente, vale o tema CPDTech (preto no claro, branco no escuro).
  *     Para um cliente, carregue DEPOIS deste arquivo um tema-cliente.css
  *     (modelo em templates/tema-cliente.css, gerador na vitrine: index.html).
  *
@@ -126,7 +126,7 @@
   --touch-min: 44px;
 }
 
-/* ---------- 2. TEMA PADRÃO: Yan Nunes ---------- */
+/* ---------- 2. TEMA PADRÃO: CPDTech ---------- */
 :where(:root) {
   --color-brand: var(--yn-black);
   --color-brand-contrast: var(--yn-white);

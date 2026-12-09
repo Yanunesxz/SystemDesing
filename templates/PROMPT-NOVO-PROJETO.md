@@ -2,13 +2,13 @@
 
 <!--
   Cole na primeira mensagem de uma conversa nova (Claude, ChatGPT, Lovable, v0, Cursor),
-  com o PADRAO-YAN-NUNES.md anexado como arquivo.
+  com o PADRAO-CPDTECH.md anexado como arquivo.
   Troque o que está em MAIÚSCULAS. O que você não souber, deixe "não sei": a IA pergunta.
   Para continuar um projeto que já existe, use o PROMPT-NOVO-CHAT.md.
   Nada de senha, token ou dado de cliente aqui.
 -->
 
-Vamos criar um projeto novo no **padrão Yan Nunes**. O padrão completo está no `PADRAO-YAN-NUNES.md` anexo (se não veio, leia https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/PADRAO-YAN-NUNES.md).
+Vamos criar um projeto novo no **padrão CPDTech**. O padrão completo está no `PADRAO-CPDTECH.md` anexo (se não veio, leia https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/PADRAO-CPDTECH.md).
 
 **Siga o processo de criação da seção 0, fase por fase, e não pule portão.** Seção 0 do padrão, detalhes em https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/00-processo-de-criacao.md
 
@@ -16,7 +16,7 @@ Vamos criar um projeto novo no **padrão Yan Nunes**. O padrão completo está n
 
 - **Problema:** PROBLEMA EM UMA FRASE (ex.: o representante perde 40 min por dia digitando pedido no WhatsApp)
 - **Quem usa:** PAPÉIS, QUANTAS PESSOAS, ONDE TRABALHAM (escritório ou rua)
-- **Produto Yan Nunes ou de cliente:** QUAL (se de cliente, a cor principal em #RRGGBB)
+- **Produto CPDTech ou de cliente:** QUAL (se de cliente, a cor principal em #RRGGBB)
 - **Tipo de negócio:** REPRESENTANTES / CRM / ATENDIMENTO / LOJA / OUTRO
 - **Perfil:**
   - tem página aberta ao público? SIM/NÃO
