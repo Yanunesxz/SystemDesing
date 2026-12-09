@@ -1,7 +1,7 @@
 # Política de cookies — NOME DO SITE
 
 <!--
-  Modelo do padrão CPDTech (docs/07-diagnostico-e-conformidade.md, regra 3).
+  Modelo do padrão Yan Nunes (docs/07-diagnostico-e-conformidade.md, regra 3).
   Só para página pública que usa rastreamento. Troque cada TODO e peça para um advogado revisar antes de publicar.
   Publique em /cookies. No rodapé, um link "Preferências de cookies" reabre o aviso (.yn-consent).
 -->

@@ -1,4 +1,4 @@
-# SystemDesing — o padrão CPDTech
+# SystemDesing — o padrão Yan Nunes
 
 **CPDTECH — Sistemas & Consultoria.** Este repositório é a fonte única da verdade para tudo que a CPDTech cria: produtos próprios (CRM, Sales, Production), sistemas sob medida para clientes, automações, integrações, site e conteúdo.
 
@@ -6,7 +6,7 @@
 
 ## 👉 Vai criar um sistema? Mande este arquivo para a IA
 
-**[`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md)** é o documento único para anexar no ChatGPT, Claude, Lovable, v0, Cursor ou qualquer outra IA junto com o pedido. Ele tem tudo que ela precisa, sem depender de abrir o resto do repositório:
+**[`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md)** é o documento único para anexar no ChatGPT, Claude, Lovable, v0, Cursor ou qualquer outra IA junto com o pedido. Ele tem tudo que ela precisa, sem depender de abrir o resto do repositório:
 
 - fonte e pesos;
 - cores em hexadecimal;
@@ -23,7 +23,7 @@
 
 O resto do repositório é o detalhe e o histórico de cada regra.
 
-**Projeto novo do zero?** Mande o `PADRAO-CPDTECH.md` junto com o [`templates/PROMPT-NOVO-PROJETO.md`](templates/PROMPT-NOVO-PROJETO.md) preenchido. A IA segue as fases do processo e não pula para o código.
+**Projeto novo do zero?** Mande o `PADRAO-YAN-NUNES.md` junto com o [`templates/PROMPT-NOVO-PROJETO.md`](templates/PROMPT-NOVO-PROJETO.md) preenchido. A IA segue as fases do processo e não pula para o código.
 
 Ele junta três coisas que costumam ser confundidas:
 
@@ -37,7 +37,7 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 
 | Arquivo / pasta | Para que serve |
 |---|---|
-| [PADRAO-CPDTECH.md](PADRAO-CPDTECH.md) | **O documento para mandar à IA** (resumo autocontido de tudo) |
+| [PADRAO-YAN-NUNES.md](PADRAO-YAN-NUNES.md) | **O documento para mandar à IA** (resumo autocontido de tudo) |
 | [docs/00-processo-de-criacao.md](docs/00-processo-de-criacao.md) | As 7 fases de todo projeto (entender, desenhar, modelar, construir, conferir, entregar, acompanhar), cada uma com o portão para seguir |
 | [docs/01-marca.md](docs/01-marca.md) | Posicionamento, atributos, produtos, regras do símbolo, crédito "Criado por", voz |
 | [docs/02-visual.md](docs/02-visual.md) + [ui/](ui/) | Manrope, paleta, tema claro e escuro, tema do cliente, estrutura de um sistema, responsivo, componentes, ponte do Tailwind 4 |
@@ -61,15 +61,15 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 
 Documento que ninguém lê não é padrão, é enfeite. Por isso existem três mecanismos concretos:
 
-1. **A IA lê as regras.** Em conversa (ChatGPT, Claude, Lovable), anexe [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md). Em repositório de código, copie esse arquivo para a raiz junto com [`templates/CLAUDE.md`](templates/CLAUDE.md), que manda o Claude Code ler o padrão (para outras IAs, copie também como `AGENTS.md`). Vale também para dev novo: é a primeira coisa que ele lê.
+1. **A IA lê as regras.** Em conversa (ChatGPT, Claude, Lovable), anexe [`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md). Em repositório de código, copie esse arquivo para a raiz junto com [`templates/CLAUDE.md`](templates/CLAUDE.md), que manda o Claude Code ler o padrão (para outras IAs, copie também como `AGENTS.md`). Vale também para dev novo: é a primeira coisa que ele lê.
 2. **O visual é importado, não copiado.** Os CSS vêm direto deste repositório, com versão fixa:
 
    ```html
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/tokens.css" integrity="sha384-KCie2v7KJcPdtPUo+QCu2rAPyP7uNnDFRZbo3BzinXxkbfTUfBvIfs7lt2OBBThg" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/componentes.css" integrity="sha384-e+b73/EVquznR/fBtrFSRP9CAuTb9fPZVhmwEkz7DljQnpP70IGHgRjd7Ut9vZXP" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/componentes.css" integrity="sha384-CEZaNsUFj58ZwRb9VEJwj87Gd4shHfQ47by1Kqpjur5c6piOKs1m/BLfahtqmU4G" crossorigin="anonymous">
    ```
 
-   O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
+   O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 
    Mudou algo aqui? Cria uma versão nova e cada sistema troca o `@v...` (e o `integrity`) quando estiver pronto.
 3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.6.0`.
