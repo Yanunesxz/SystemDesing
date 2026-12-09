@@ -25,5 +25,5 @@ Todo sistema do padrão tem modo claro e modo escuro, sem exceção:
 ## Consequências
 
 - Componente novo `.yn-segmented` e classes `.yn-only-light` / `.yn-only-dark` (ícone do botão de tema sem script).
-- O bloco do `<head>` no `PADRAO-YAN-NUNES.md` ganha o script do tema.
+- O bloco do `<head>` no `PADRAO-CPDTECH.md` ganha o script do tema.
 - Sistemas existentes precisam do botão de tema e do script no próximo ajuste visual.

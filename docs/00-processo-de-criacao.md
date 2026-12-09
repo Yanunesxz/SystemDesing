@@ -1,6 +1,6 @@
 # 00 — Processo de criação
 
-Todo projeto novo da Yan Nunes segue estas fases, nesta ordem: sistema, site, loja, automação ou integração. Cada fase termina num **portão**, e só se passa para a próxima com o portão fechado. Vale para quem cria e para a IA que ajuda a criar.
+Todo projeto novo da CPDTech segue estas fases, nesta ordem: sistema, site, loja, automação ou integração. Cada fase termina num **portão**, e só se passa para a próxima com o portão fechado. Vale para quem cria e para a IA que ajuda a criar.
 
 O resto do padrão diz **como** cada coisa é feita: visual, dados, segurança, diagnóstico. Este documento diz **em que ordem** e **quando está pronto para seguir**.
 
@@ -26,7 +26,7 @@ Responda por escrito:
   - quantas pessoas e com que papel;
   - onde trabalham: escritório (menu gaveta) ou rua (abas embaixo);
   - em que aparelho, e se a internet é ruim.
-- **Produto Yan Nunes ou de cliente?** Se for de cliente, qual a cor dele.
+- **Produto CPDTech ou de cliente?** Se for de cliente, qual a cor dele.
 - **Tipo de negócio:** siga também o domínio, se existir ([dominios/](dominios/)).
 - **Perfil do Diagnóstico:**
   - tem página pública?
@@ -82,12 +82,12 @@ Responda por escrito:
   - usuário sem permissão tentando entrar.
 - Página pública: textos legais revisados por advogado.
 
-**Portão:** checklist de entrega do `PADRAO-YAN-NUNES.md` completo.
+**Portão:** checklist de entrega do `PADRAO-CPDTECH.md` completo.
 
 ## 6. Entregar
 
 - Publicado pela `main`, no domínio certo, com as variáveis no painel da hospedagem.
-- **Acesso do administrador** entregue ao dono, com senha provisória que ele troca no primeiro acesso. O dono do sistema é o cliente, não a Yan Nunes.
+- **Acesso do administrador** entregue ao dono, com senha provisória que ele troca no primeiro acesso. O dono do sistema é o cliente, não a CPDTech.
 - **Treinamento:** um vídeo de até 5 minutos por papel e uma página com "como fazer as 3 tarefas principais".
 - **Suporte:** quem chamar, em que horário, e como desligar rápido se der problema.
 - Versão `1.0.0` no `CHANGELOG.md` do sistema e `Padrão: SystemDesing vX.Y.Z` no `README.md`.

@@ -2,7 +2,7 @@
 
 ## Stack padrão
 
-> Decisão completa em [decisoes/0004-stack-web-typescript.md](../decisoes/0004-stack-web-typescript.md). É a stack que os sistemas da Yan Nunes já usam.
+> Decisão completa em [decisoes/0004-stack-web-typescript.md](../decisoes/0004-stack-web-typescript.md). É a stack que os sistemas da CPDTech já usam.
 
 | Camada | Padrão | Observação |
 |---|---|---|
@@ -34,8 +34,8 @@ Minúsculo, com hífen. Produto próprio começa com `yn-`; sistema de cliente c
 
 | Exemplo | O que é |
 |---|---|
-| `yn-crm` | Produto Yan Nunes CRM |
-| `yn-sales` | Produto Yan Nunes Sales (representantes) |
+| `yn-crm` | Produto CPD CRM |
+| `yn-sales` | Produto CPD Sales (representantes) |
 | `cliente-acme-sac` | Sistema sob medida para um cliente (`cliente-nome-o-que-faz`) |
 | `n8n-fluxos` | Exportação (JSON) dos fluxos do n8n |
 
@@ -44,7 +44,7 @@ Minúsculo, com hífen. Produto próprio começa com `yn-`; sistema de cliente c
 ```
 cliente-acme-sac/
 ├── CLAUDE.md               ← copiado de templates/ (importa o padrão)
-├── PADRAO-YAN-NUNES.md     ← copiado do SystemDesing
+├── PADRAO-CPDTECH.md     ← copiado do SystemDesing
 ├── ESTADO.md               ← onde o projeto está (templates/ESTADO.md)
 ├── README.md
 ├── .env.example            ← nomes das variáveis, SEM valores
@@ -170,7 +170,7 @@ Sistemas são feitos com IA. Ela precisa saber, em toda sessão nova, as regras,
 
 | Arquivo | O que tem | Regra |
 |---|---|---|
-| `CLAUDE.md` | Só as regras **vigentes** do sistema + `@PADRAO-YAN-NUNES.md` | Curto. Regra que mudou é substituída, não empilhada |
+| `CLAUDE.md` | Só as regras **vigentes** do sistema + `@PADRAO-CPDTECH.md` | Curto. Regra que mudou é substituída, não empilhada |
 | `docs/decisoes/NNNN-*.md` | Uma decisão por arquivo: data, quem pediu, contexto, decisão, consequências | Decisão substituída aponta para a nova |
 | `ESTADO.md` | Onde o projeto está, o que falta, o que está quebrado | **Atualizado em todo PR**, com a data no topo |
 | `PROMPT-NOVO-CHAT.md` | Texto para começar uma sessão nova | Modelo em [`templates/`](../templates/PROMPT-NOVO-CHAT.md) |

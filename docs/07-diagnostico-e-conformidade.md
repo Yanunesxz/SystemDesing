@@ -1,6 +1,6 @@
 # 07 — Diagnóstico e conformidade
 
-Todo sistema da Yan Nunes tem a aba **Diagnóstico**. Ela testa 18 regras de lei, acessibilidade, responsivo e segurança nas páginas do próprio sistema e diz o que está certo, o que falhou e o que precisa ser conferido por uma pessoa.
+Todo sistema da CPDTech tem a aba **Diagnóstico**. Ela testa 18 regras de lei, acessibilidade, responsivo e segurança nas páginas do próprio sistema e diz o que está certo, o que falhou e o que precisa ser conferido por uma pessoa.
 
 **Cada sistema segue só o que faz sentido para ele.** Quatro perguntas (o perfil) decidem quais regras valem. Um CRM interno não precisa de aviso de cookies nem de política de reembolso; uma loja virtual precisa de tudo. A regra que não vale aparece como **Não se aplica**, com o motivo.
 
@@ -167,7 +167,7 @@ Lista para conferir (registre onde está cada item no `ESTADO.md` do sistema):
   - quadro ou tabela que rola de lado com espaço sobrando, ou dentro de `.yn-content--narrow`.
 
   Toque de 44px: conferir no celular.
-- **Base:** padrão Yan Nunes; WCAG 2.2, critério 1.4.10.
+- **Base:** padrão CPDTech; WCAG 2.2, critério 1.4.10.
 
 ### 18. Segurança no navegador
 O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a base de clientes. Regras completas em [06-seguranca-lgpd.md](06-seguranca-lgpd.md).
@@ -199,7 +199,7 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/diagnostico.js" integrity="sha384-z+sydA1gYihbIkr4I14pajgHr8ravx9fN/kbAZRciw+aA7zd6Z39y3Z8XzTgXI9M" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/diagnostico.js" integrity="sha384-C8E7PrrcIPCxuuSglHpU5+V2nt/nwg1Rjw34yfsSp94uAVF2/xBGXdFMyy01g28n" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -209,7 +209,7 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 </script>
 ```
 
-O `integrity` muda a cada versão: copie a linha da seção 11 do [`PADRAO-YAN-NUNES.md`](../PADRAO-YAN-NUNES.md) da versão que o sistema segue.
+O `integrity` muda a cada versão: copie a linha da seção 11 do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md) da versão que o sistema segue.
 
 React (o mesmo script, carregado no `index.html` com o `integrity` ou copiado para `src/lib/diagnostico.js` e importado):
 

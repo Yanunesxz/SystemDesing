@@ -57,7 +57,7 @@ Tokens ficam em variável de ambiente ou no banco — **nunca** no código (ver 
 
 ## 6. Integração com ERP
 
-O ERP é dono de estoque, faturamento e nota fiscal. O sistema da Yan Nunes **não substitui o ERP**: conversa com ele por um contrato claro.
+O ERP é dono de estoque, faturamento e nota fiscal. O sistema da CPDTech **não substitui o ERP**: conversa com ele por um contrato claro.
 
 **Quando o ERP não manda webhook, ele consulta o sistema (polling):**
 

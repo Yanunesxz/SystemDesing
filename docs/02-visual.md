@@ -3,7 +3,7 @@
 Toda tela (sistema, CRM, painel, site, e-mail) usa os mesmos **design tokens** (variáveis com nome fixo para cor, fonte, espaçamento, borda e sombra) e os mesmos **componentes**.
 
 Para ver tudo funcionando, abra **https://systemdesing.vercel.app** (ou o [`index.html`](../index.html) da raiz no navegador): é a vitrine do design system, com cada componente funcionando, o código para copiar e o gerador de tema do cliente.
-O resumo destas regras para mandar a uma IA está em [`PADRAO-YAN-NUNES.md`](../PADRAO-YAN-NUNES.md).
+O resumo destas regras para mandar a uma IA está em [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md).
 
 ## A regra
 
@@ -14,10 +14,10 @@ Quem define os valores é [`ui/tokens.css`](../ui/tokens.css). Quem define os co
 
 | Camada | O que tem | Quem decide |
 |---|---|---|
-| **Base Yan Nunes** | Fonte Manrope, pesos, cinzas, cores de status, espaçamento, bordas, componentes, crédito no rodapé | Yan Nunes. Igual em todo sistema. |
+| **Base CPDTech** | Fonte Manrope, pesos, cinzas, cores de status, espaçamento, bordas, componentes, crédito no rodapé | CPDTech. Igual em todo sistema. |
 | **Tema do cliente** | **Só** a cor principal (`--color-brand`) e a cor do texto em cima dela (`--color-brand-contrast`) | O cliente |
 
-Sem cliente (sistemas e produtos da própria Yan Nunes), vale o **tema Yan Nunes**: botão preto no tema claro e branco no tema escuro.
+Sem cliente (sistemas e produtos da própria CPDTech), vale o **tema CPDTech**: botão preto no tema claro e branco no tema escuro.
 
 Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e impede que cada projeto vire uma identidade diferente para manter. A cor do cliente aparece em: botão principal, item ativo do menu e destaques de seleção. **Nunca** em texto corrido, status ou no crédito.
 
@@ -38,8 +38,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/tokens.css" integrity="sha384-CntIL5+VFHhMLSIPa6bBBjZThJtoXIy2PwHwZyfau9/yfXVkTLRTDMIflDZrdgu5" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/componentes.css" integrity="sha384-vYFiffANZ/l6ogxf+jSzVQEz+6O6TpScqr79TefOEQ56g7l3Kmp5Zq1eMwuePE7w" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/tokens.css" integrity="sha384-KCie2v7KJcPdtPUo+QCu2rAPyP7uNnDFRZbo3BzinXxkbfTUfBvIfs7lt2OBBThg" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/componentes.css" integrity="sha384-e+b73/EVquznR/fBtrFSRP9CAuTb9fPZVhmwEkz7DljQnpP70IGHgRjd7Ut9vZXP" crossorigin="anonymous">
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
 
@@ -127,11 +127,11 @@ botaoTema.addEventListener("click", () => definirTema(temaEscuroAgora() ? "light
 
 ## Tipografia: Manrope em tudo
 
-A mesma família na marca, no site e dentro dos sistemas. É isso que faz a interface parecer Yan Nunes mesmo com a cor do cliente.
+A mesma família na marca, no site e dentro dos sistemas. É isso que faz a interface parecer CPDTech mesmo com a cor do cliente.
 
 | Peso | Uso | Token |
 |---|---|---|
-| **Bold 700** | Logo ("YAN"), títulos, números de destaque (KPI) | `--weight-bold` |
+| **Bold 700** | Logo ("CPD"), títulos, números de destaque (KPI) | `--weight-bold` |
 | **SemiBold 600** | Subtítulos, ênfase no meio do texto | `--weight-semibold` |
 | **Medium 500** | Menus, botões, rótulos, navegação, cabeçalho de tabela, etiquetas | `--weight-medium` |
 | **Regular 400** | Texto, descrições, tabelas, campos | `--weight-regular` |
@@ -217,7 +217,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 
 ## Estrutura de um sistema
 
-Todo sistema tem a mesma casca. Quem já usou um sistema da Yan Nunes acha tudo no mesmo lugar no próximo.
+Todo sistema tem a mesma casca. Quem já usou um sistema da CPDTech acha tudo no mesmo lugar no próximo.
 
 ```
 ┌───────────────┬───────────────────────────────────────────────┐
@@ -232,7 +232,7 @@ Todo sistema tem a mesma casca. Quem já usou um sistema da Yan Nunes acha tudo 
 │  CADASTROS    │                                               │
 │  Clientes     │                                               │
 │               ├───────────────────────────────────────────────┤
-│ [JR] Juliana  │ .yn-credit   Criado por Yan Nunes             │
+│ [JR] Juliana  │ .yn-credit   Criado por CPDTech             │
 └───────────────┴───────────────────────────────────────────────┘
 ```
 
@@ -249,7 +249,7 @@ Todo sistema tem a mesma casca. Quem já usou um sistema da Yan Nunes acha tudo 
 | Faixa no topo | `.yn-banner` | Modo demonstração, sem internet, versão nova, integração parada | Só quando acontece |
 | Barra do topo | `.yn-topbar` | Botão do menu (`.yn-nav-toggle`, só no celular), título (`.yn-eyebrow` + `h1`), a ação principal e o botão de tema | Sempre |
 | Conteúdo | `.yn-content` | A tela em si, em grade com 24px entre blocos. Usa toda a largura que sobra ao lado do menu; tela de formulário ou de leitura usa `.yn-content--narrow` (960px) | Sempre |
-| Crédito | `.yn-credit` | "Criado por Yan Nunes", uma linha pequena | Sistema de cliente |
+| Crédito | `.yn-credit` | "Criado por CPDTech", uma linha pequena | Sistema de cliente |
 | Abas embaixo | `.yn-tabbar` | Menu do celular no modelo abas | Modelo abas |
 
 ### Menu no celular: dois modelos
@@ -351,7 +351,7 @@ Em cada uma: **claro e escuro**, sem rolagem lateral, menu abrindo e fechando, n
 Obrigatório no fim de todo sistema entregue a cliente (regras de marca em [01-marca.md](01-marca.md#crédito-criado-por)):
 
 ```html
-<footer class="yn-credit">Criado por <a href="TODO-site-yan-nunes" rel="noopener" target="_blank">Yan Nunes</a></footer>
+<footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
 ```
 
 Uma linha só, como marca d'água: texto de 12px, cinza, sem moldura, sem linhas dos lados e sem maiúsculas. O nome fica sublinhado ao passar o mouse. Quando o símbolo em vetor existir, ele entra antes do nome: `<img class="yn-credit__mark" src="simbolo-yn.svg" alt="">`.

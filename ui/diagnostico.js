@@ -1,6 +1,6 @@
 /*
- * SystemDesing — Diagnóstico v0.5.2
- * Yan Nunes · Sistemas & Consultoria
+ * SystemDesing — Diagnóstico v0.6.0
+ * CPDTech · Sistemas & Consultoria
  * https://github.com/Yanunesxz/SystemDesing
  *
  * Testa as 18 regras de conformidade do padrão (docs/07-diagnostico-e-conformidade.md)
@@ -9,8 +9,8 @@
  *
  * Uso:
  *   <div id="diagnostico"></div>
- *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.5.2/ui/diagnostico.js"
- *           integrity="(o hash da versão, na seção 11 do PADRAO-YAN-NUNES.md)" crossorigin="anonymous"></script>
+ *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/diagnostico.js"
+ *           integrity="(o hash da versão, na seção 11 do PADRAO-CPDTECH.md)" crossorigin="anonymous"></script>
  *   <script>
  *     YNDiagnostico.montar(document.getElementById("diagnostico"), {
  *       perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -28,7 +28,7 @@
 (function (global) {
   "use strict";
 
-  var VERSAO = "0.5.2";
+  var VERSAO = "0.6.0";
 
   /* ---------- Ícones (Lucide 1.49, ISC) ---------- */
   var ICONES = {
@@ -929,7 +929,7 @@
       id: 17, titulo: "Responsivo ao espaço disponível", grupo: "Responsivo",
       vale: function () { return sim(); },
       resolver: "Nada de rolagem lateral na página. Tela de trabalho (lista, quadro, tabela, mensagens) usa a largura toda (.yn-content) e nunca tem a largura travada: tire max-width fixo, var(--content-max), container, mx-auto e max-w-* dela e do que está em volta. Formulário e texto usam .yn-content--narrow. Componente que mora em painel estreito fica dentro de .yn-container para se ajustar ao espaço dele.",
-      base: "Padrão Yan Nunes, docs/02-visual.md (Responsivo); WCAG 2.2, critério 1.4.10 (refluxo).",
+      base: "Padrão CPDTech, docs/02-visual.md (Responsivo); WCAG 2.2, critério 1.4.10 (refluxo).",
       risco: "Tela que corta no celular ou desperdiça metade do monitor: retrabalho e reclamação de quem usa.",
       testar: function (c) {
         var a = [], s = "ok";
@@ -958,7 +958,7 @@
       id: 18, titulo: "Segurança no navegador", grupo: "Segurança",
       vale: function () { return sim(); },
       resolver: "Chave secreta (service_role ou sb_secret_ do Supabase, IA, gateway, Mercado Livre, Meta) fica só no servidor: revogue a que apareceu no painel da plataforma, gere outra e só então tire do código. Nada de senha no localStorage. Sistema publicado só em HTTPS. Cabeçalhos do templates/vercel.json (CSP, nosniff, HSTS, frame-ancestors). Script e CSS de CDN com versão fixa, integrity e crossorigin=\"anonymous\".",
-      base: "LGPD, art. 46 (medidas de segurança) e art. 48 (comunicação de incidente); Padrão Yan Nunes, docs/06-seguranca-lgpd.md.",
+      base: "LGPD, art. 46 (medidas de segurança) e art. 48 (comunicação de incidente); Padrão CPDTech, docs/06-seguranca-lgpd.md.",
       risco: "LGPD art. 46: chave exposta ou script de terceiros sem controle abre a base de clientes para qualquer pessoa, e o vazamento obriga a avisar a ANPD e os titulares.",
       testar: function (c) {
         var seg = c.seguranca, a = [], s = ["ok"];
@@ -1115,7 +1115,7 @@
 
   function relatorio(r) {
     var l = [];
-    l.push("Diagnóstico — Padrão Yan Nunes v" + r.versao);
+    l.push("Diagnóstico — Padrão CPDTech v" + r.versao);
     l.push((r.sistema || "Sistema") + " · " + r.data.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }));
     l.push("Perfil: página pública " + sn(r.perfil.publico) + " · vende online " + sn(r.perfil.vende) + " · rastreamento " + sn(r.perfil.rastreamento) + " · dados pessoais " + sn(r.perfil.dadosPessoais));
     l.push("Páginas: " + r.paginas.join(", ") + " · larguras: " + r.larguras.join(", ") + "px");

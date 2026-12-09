@@ -99,7 +99,7 @@ Código de outra pessoa roda com o mesmo poder do seu: lê a sessão de quem est
   - ferramenta nova segue a regra de `decisoes/` ([05](05-stack-e-projeto.md)).
 - **Script ou CSS de CDN: versão fixa + `integrity` + `crossorigin="anonymous"`.** Se o arquivo mudar no CDN, o navegador recusa em vez de rodar código de outro.
   - Nunca `@latest` nem sem versão.
-  - O hash dos arquivos do padrão está no [`PADRAO-YAN-NUNES.md`](../PADRAO-YAN-NUNES.md) (seções 5 e 11). Para outro arquivo, gere:
+  - O hash dos arquivos do padrão está no [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md) (seções 5 e 11). Para outro arquivo, gere:
     ```bash
     curl -s URL_DO_ARQUIVO | openssl dgst -sha384 -binary | openssl base64 -A
     ```
@@ -171,7 +171,7 @@ Siga nesta ordem. O plano de incidente da regra 15 do [07](07-diagnostico-e-conf
 2. **Guardar a prova.** Salve os logs e o que foi visto antes de corrigir ou apagar.
 3. **Medir.** Quais dados, de quantas pessoas, desde quando, se tem dado sensível ou financeiro.
 4. **Avisar.**
-   - A Yan Nunes é operadora: avisa o cliente (o controlador) no mesmo dia, com o modelo 7 de [09-comunicacao.md](09-comunicacao.md).
+   - A CPDTech é operadora: avisa o cliente (o controlador) no mesmo dia, com o modelo 7 de [09-comunicacao.md](09-comunicacao.md).
    - Se houver risco ou dano relevante às pessoas, o controlador comunica a ANPD e os titulares. A Resolução CD/ANPD nº 15/2024 dá **3 dias úteis**; confira o prazo e o formulário atuais no site da ANPD.
 5. **Corrigir e registrar.** A causa, o que mudou e o teste que impede de repetir vão para o `ESTADO.md` do sistema, e para `docs/decisoes/` se mudou alguma regra. O que vale para todos os sistemas volta para este repositório, de forma genérica.
 
