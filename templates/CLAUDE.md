@@ -2,8 +2,8 @@
 
 <!--
   Como usar em cada sistema novo:
-  1. Copie PADRAO-CPDTECH.md (da raiz do SystemDesing) para a raiz deste sistema.
-  2. Copie este arquivo como CLAUDE.md. A linha "@PADRAO-CPDTECH.md" faz o Claude Code ler o padrão inteiro.
+  1. Copie PADRAO-YAN-NUNES.md (da raiz do SystemDesing) para a raiz deste sistema.
+  2. Copie este arquivo como CLAUDE.md. A linha "@PADRAO-YAN-NUNES.md" faz o Claude Code ler o padrão inteiro.
   3. Outras IAs de código (Cursor, Copilot, Codex...) leem AGENTS.md: copie este arquivo também com esse nome.
   4. Copie também ESTADO.md e PROMPT-NOVO-CHAT.md de templates/.
 
@@ -11,9 +11,9 @@
   O histórico (o que foi decidido, quando, por quem e por quê) vai em docs/decisoes/, um arquivo por decisão.
 -->
 
-Este sistema segue o padrão CPDTech. Leia e siga:
+Este sistema segue o padrão Yan Nunes. Leia e siga:
 
-@PADRAO-CPDTECH.md
+@PADRAO-YAN-NUNES.md
 
 Antes de começar qualquer tarefa, leia `ESTADO.md`. Para o estado do projeto, vale o código: confira `git status` e `git log`.
 

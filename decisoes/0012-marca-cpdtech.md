@@ -1,4 +1,4 @@
-# 0012 — A marca do padrão passa a ser CPDTech
+# 0012 — No código, a marca é CPDTech; o padrão continua "Padrão Yan Nunes"
 
 - **Data:** 2026-12-09
 - **Status:** aceita
@@ -9,7 +9,9 @@ O padrão nasceu como "Padrão Yan Nunes" e todo sistema levava o nome Yan Nunes
 
 ## Decisão
 
-Onde estava a marca Yan Nunes passa a estar CPDTech: "Padrão CPDTech", "CPDTECH — Sistemas & Consultoria", assinatura do menu `CPD<span class="yn-light">Tech</span>`, crédito "Criado por CPDTech" com link para https://cpdtech.com.br e produtos "CPD + nome" (CPD CRM, CPD Sales). O documento para as IAs passa a se chamar `PADRAO-CPDTECH.md`.
+- **No código e na tela, a marca é sempre CPDTech:** "CPDTECH — Sistemas & Consultoria", assinatura do menu `CPD<span class="yn-light">Tech</span>`, crédito "Criado por CPDTech" e produtos "CPD + nome" (CPD CRM, CPD Sales).
+- **O nome CPDTech é sempre um link para https://cpdtech.com.br**, no crédito do rodapé e na assinatura do menu (`<a href="https://cpdtech.com.br" rel="noopener" target="_blank">`).
+- **O padrão continua se chamando "Padrão Yan Nunes"**, e o documento para as IAs continua `PADRAO-YAN-NUNES.md` (pedido do Yan: o padrão leva o nome dele; o que vai para o sistema leva CPDTech).
 
 ## Alternativas consideradas
 
@@ -20,4 +22,4 @@ Onde estava a marca Yan Nunes passa a estar CPDTech: "Padrão CPDTech", "CPDTECH
 
 - Versão 0.6.0: os comentários de `ui/tokens.css` e `ui/componentes.css` e os textos de `ui/diagnostico.js` mudaram, então os `integrity` mudaram.
 - Nome de conta não muda: o repositório continua em `Yanunesxz/SystemDesing` e os links do jsDelivr seguem esse caminho.
-- Os links antigos para `PADRAO-YAN-NUNES.md` presos a uma tag (`/v0.5.2/...`) continuam valendo; na `main` o arquivo é `PADRAO-CPDTECH.md`.
+- O documento `PADRAO-YAN-NUNES.md` não muda de nome: os links antigos continuam valendo.

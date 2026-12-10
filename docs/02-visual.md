@@ -3,7 +3,7 @@
 Toda tela (sistema, CRM, painel, site, e-mail) usa os mesmos **design tokens** (variáveis com nome fixo para cor, fonte, espaçamento, borda e sombra) e os mesmos **componentes**.
 
 Para ver tudo funcionando, abra **https://systemdesing.vercel.app** (ou o [`index.html`](../index.html) da raiz no navegador): é a vitrine do design system, com cada componente funcionando, o código para copiar e o gerador de tema do cliente.
-O resumo destas regras para mandar a uma IA está em [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md).
+O resumo destas regras para mandar a uma IA está em [`PADRAO-YAN-NUNES.md`](../PADRAO-YAN-NUNES.md).
 
 ## A regra
 
@@ -39,7 +39,7 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/tokens.css" integrity="sha384-8TWyVp/ZP9FX7wjXj5eag19N3WvhMZa7I7Lus9Fuca+T8lN6nShjg/uwm1L6WQfl" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/componentes.css" integrity="sha384-cnVBKG44s61dS8XLokpdWWU/Ut5wtHJRnfLxiS/D2bNXF72Y4jHf/P2rMNtEFUv2" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/componentes.css" integrity="sha384-MndPbXphTSRx777HfglaiHb12EeDnGn+YCsAAlrIt5oFzSDTIGXYGw+dYkQy5TDe" crossorigin="anonymous">
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
 
@@ -384,6 +384,12 @@ Obrigatório no fim de todo sistema entregue a cliente (regras de marca em [01-m
 ```
 
 Uma linha só, como marca d'água: texto de 12px, cinza, sem moldura, sem linhas dos lados e sem maiúsculas. O nome fica sublinhado ao passar o mouse. Quando o símbolo em vetor existir, ele entra antes do nome: `<img class="yn-credit__mark" src="simbolo-yn.svg" alt="">`.
+
+Em produto CPDTech, a assinatura do menu também leva ao site (sem sublinhado até passar o mouse, `.yn-sidebar__brand a`):
+
+```html
+<div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">CRM</span></div>
+```
 
 ## Regras de interface
 

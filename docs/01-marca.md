@@ -85,6 +85,8 @@ Criado por CPDTech
 - Como marca d'água: uma linha de 12px, sem moldura, sem linhas dos lados e sem maiúsculas. Não compete com o sistema.
 - Quando o símbolo em vetor existir, ele entra pequeno antes do nome.
 - O link aponta para o site da CPDTech, com o texto "CPDTech" (sem palavras de propaganda no link): https://cpdtech.com.br.
+- Em produto CPDTech, a assinatura do menu também é link para o site: `<a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a>`.
+- No código e na tela a marca é sempre **CPDTech**. O padrão continua se chamando "Padrão Yan Nunes" (`PADRAO-YAN-NUNES.md`).
 - **Coloque no contrato** que o crédito faz parte da entrega. Cliente que quiser tirar paga a versão sem marca (white label).
 
 ## Voz da marca CPDTech

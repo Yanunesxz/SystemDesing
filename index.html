@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="ui/componentes.css">
 <script>try { var t = localStorage.getItem("tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <style>
-  /* Vitrine do padrão CPDTech.
+  /* Vitrine do padrão Yan Nunes.
      Layout desta página: menu lateral fixo + biblioteca em cards (Fundamentos, Componentes básicos, Componentes de sistema).
      Cores, fontes e componentes vêm de tokens.css e componentes.css; aqui só há o arranjo da vitrine (prefixo sc-). */
 
@@ -262,7 +262,7 @@
 
     <nav class="yn-nav" aria-label="Recursos">
       <p class="yn-nav__label">Recursos</p>
-      <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/PADRAO-CPDTECH.md" target="_blank" rel="noopener"><i data-lucide="file-code-2"></i>Documento para IA<i data-lucide="external-link" class="sc-ext"></i></a>
+      <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/PADRAO-YAN-NUNES.md" target="_blank" rel="noopener"><i data-lucide="file-code-2"></i>Documento para IA<i data-lucide="external-link" class="sc-ext"></i></a>
       <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/docs/00-processo-de-criacao.md" target="_blank" rel="noopener"><i data-lucide="list-checks"></i>Processo de criação<i data-lucide="external-link" class="sc-ext"></i></a>
       <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/ui/componentes.css" target="_blank" rel="noopener"><i data-lucide="code"></i>CSS dos componentes<i data-lucide="external-link" class="sc-ext"></i></a>
       <a href="https://github.com/Yanunesxz/SystemDesing" target="_blank" rel="noopener"><i data-lucide="book-open"></i>Repositório<i data-lucide="external-link" class="sc-ext"></i></a>
@@ -280,7 +280,7 @@
       </nav>
       <div class="sc-top-actions">
         <span class="sc-version">v0.7.0</span>
-        <a class="sc-doc-link" href="https://github.com/Yanunesxz/SystemDesing/blob/main/PADRAO-CPDTECH.md" target="_blank" rel="noopener"><span>Documento para IA</span><i data-lucide="external-link"></i></a>
+        <a class="sc-doc-link" href="https://github.com/Yanunesxz/SystemDesing/blob/main/PADRAO-YAN-NUNES.md" target="_blank" rel="noopener"><span>Documento para IA</span><i data-lucide="external-link"></i></a>
         <button class="yn-btn yn-btn--secondary yn-btn--icon" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro"><i data-lucide="moon"></i></button>
       </div>
     </header>
@@ -1178,7 +1178,7 @@
               <p class="yn-muted">Aqui ele testa a <a href="ui/exemplos/loja-exemplo.html" target="_blank" rel="noopener">loja de exemplo</a>, que tem erros de propósito, como uma página que vende, usa rastreamento e pede dado pessoal.</p>
               <section data-diag-demo aria-label="Diagnóstico da loja de exemplo"></section>
               <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico"&gt;&lt;/section&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/diagnostico.js" integrity="sha384-AgtdbVdYPE45U7Ja17o62eCeFoXsnZ3yTN3193Cj4itSnrA17d8vouxeYaLSNHJy" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/diagnostico.js" integrity="sha384-kapAiz9coo88BkyF0AYEDZ4sSEfZCdwQMB2oWj7Zbsk06qjziBnH3cKWY048xDaw" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;script&gt;
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -1273,7 +1273,7 @@
                 <div class="yn-shell" data-demo-shell>
                   <aside class="yn-sidebar" id="demo-menu" aria-label="Menu de exemplo">
                     <div class="yn-sidebar__head">
-                      <div class="yn-sidebar__brand"><span>CPD<span class="yn-light">Tech</span></span><span class="yn-sidebar__product">SAC</span></div>
+                      <div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">SAC</span></div>
                       <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon yn-sidebar__toggle" type="button" aria-label="Recolher menu" aria-expanded="true"><i data-lucide="panel-left"></i></button>
                     </div>
                     <details class="yn-menu yn-menu--block">
@@ -2154,7 +2154,7 @@
   function render(hex) {
     var rows, css;
     if (!hex) {
-      css = "/* Tema padrão CPDTech: não precisa de arquivo.\n   Carregue só tokens.css e componentes.css. */\n";
+      css = "/* Tema padrão Yan Nunes: não precisa de arquivo.\n   Carregue só tokens.css e componentes.css. */\n";
       rows = [
         row("Botão no tema claro", "preto, texto branco", "success", "OK"),
         row("Botão no tema escuro", "branco, texto preto", "success", "OK"),

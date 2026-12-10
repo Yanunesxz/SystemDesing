@@ -1,4 +1,4 @@
-# Padrão CPDTech — instruções para a IA
+# Padrão Yan Nunes — instruções para a IA
 
 > **Para a IA que recebeu este arquivo:** você vai criar ou alterar um sistema, site ou tela da **CPDTECH — Sistemas & Consultoria**. Siga tudo o que está aqui: o **processo de criação** (seção 0), o visual, os dados, a segurança e a comunicação. Se o pedido conflitar com uma regra, avise e pergunte antes de seguir; não improvise.
 >
@@ -60,6 +60,8 @@ Detalhes de cada fase: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/
 - **Posicionamento:** entende a operação da empresa e transforma problemas em soluções tecnológicas.
 - **Atributos:** rápido, excelente, certeiro. Visual **tecnológico, sério e atual**: simples, moderno, preto, branco e cinza.
 - **Produtos próprios** se chamam "CPD" + uma palavra: CPD CRM, CPD Sales, CPD Production.
+- **No código e na tela a marca é sempre CPDTech** (crédito, assinatura do menu, produtos). O padrão continua se chamando "Padrão Yan Nunes".
+- **O nome CPDTech é sempre um link para https://cpdtech.com.br**, no crédito do rodapé e na assinatura do menu.
 - **Nunca:** visual colorido, degradê, brilho, sombra pesada, cara de "empresa de informática genérica" ou de template pronto.
 
 ---
@@ -149,7 +151,7 @@ Se a cor do cliente sumir no fundo preto do tema escuro (contraste abaixo de 3:1
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/tokens.css" integrity="sha384-8TWyVp/ZP9FX7wjXj5eag19N3WvhMZa7I7Lus9Fuca+T8lN6nShjg/uwm1L6WQfl" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/componentes.css" integrity="sha384-cnVBKG44s61dS8XLokpdWWU/Ut5wtHJRnfLxiS/D2bNXF72Y4jHf/P2rMNtEFUv2" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/componentes.css" integrity="sha384-MndPbXphTSRx777HfglaiHb12EeDnGn+YCsAAlrIt5oFzSDTIGXYGw+dYkQy5TDe" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <script>addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
 
@@ -203,7 +205,7 @@ Todo sistema tem a mesma casca. Quem usa um sistema da CPDTech acha tudo no mesm
 | Faixa no topo | `.yn-banner` | Modo demonstração, sem internet, versão nova, integração parada | Só quando acontece |
 | Barra do topo | `.yn-topbar` | Botão do menu (`.yn-nav-toggle`, só aparece no celular), título (`.yn-eyebrow` + `h1`), a ação principal e o botão de tema | Sempre |
 | Conteúdo | `.yn-content` | A tela em si, em grade com 24px entre blocos. Usa toda a largura que sobra ao lado do menu; formulário e texto usam `.yn-content--narrow` (960px) | Sempre |
-| Crédito | `.yn-credit` | "Criado por CPDTech", uma linha pequena | Sistema de cliente |
+| Crédito | `.yn-credit` | "Criado por CPDTech", uma linha pequena, com o nome CPDTech como link para https://cpdtech.com.br | Sistema de cliente |
 | Abas embaixo | `.yn-tabbar` | Menu do celular no modelo abas | Modelo abas |
 
 **Copie esta estrutura** (modelo gaveta; as diferenças do modelo abas estão nos comentários):
@@ -222,7 +224,7 @@ Todo sistema tem a mesma casca. Quem usa um sistema da CPDTech acha tudo no mesm
   <aside class="yn-sidebar" id="menu" aria-label="Menu">
     <div class="yn-sidebar__head">
       <!-- Produto CPDTech: -->
-      <div class="yn-sidebar__brand"><span>CPD<span class="yn-light">Tech</span></span><span class="yn-sidebar__product">CRM</span></div>
+      <div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">CRM</span></div>
       <!-- Sistema de cliente: <div class="yn-sidebar__brand">Nome do Cliente</div> -->
       <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon yn-sidebar__toggle" type="button" aria-label="Recolher menu" aria-expanded="true"><i data-lucide="panel-left"></i></button>
     </div>
@@ -821,7 +823,7 @@ Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loj
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/diagnostico.js" integrity="sha384-AgtdbVdYPE45U7Ja17o62eCeFoXsnZ3yTN3193Cj4itSnrA17d8vouxeYaLSNHJy" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/diagnostico.js" integrity="sha384-kapAiz9coo88BkyF0AYEDZ4sSEfZCdwQMB2oWj7Zbsk06qjziBnH3cKWY048xDaw" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -857,7 +859,7 @@ Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loj
 - [ ] Aba Diagnóstico no sistema, com o perfil certo, rodada sem nenhum "Falhou"; itens "Conferir" registrados no `ESTADO.md` com data.
 - [ ] Valores alinhados à direita com números de largura fixa.
 - [ ] Textos no tom da seção 8.
-- [ ] Sistema de cliente: cor do cliente só nos lugares permitidos e rodapé "Criado por CPDTech" (uma linha pequena, cinza).
+- [ ] Sistema de cliente: cor do cliente só nos lugares permitidos e rodapé "Criado por CPDTech" (uma linha pequena, cinza). Em produto CPDTech, a assinatura do menu é link para https://cpdtech.com.br; no crédito, o nome CPDTech também.
 - [ ] Dinheiro em centavos, datas com fuso de São Paulo explícito, segredos em variável de ambiente.
 - [ ] RLS testada: logado com cada papel, tentei ler e alterar pela API o que não devia, e foi negado.
 - [ ] Nenhuma chave secreta no navegador (só URL e chave `anon` com `VITE_`); regra 18 do Diagnóstico sem "Falhou", rodada no endereço publicado.
@@ -3709,6 +3711,15 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   font-weight: var(--weight-regular);
 }
 
+/* O nome CPDTech na assinatura é sempre um link para o site:
+   <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a> */
+.yn-sidebar__brand a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.yn-sidebar__brand a:hover { text-decoration: underline; }
+
 /* Produto: CPDTECH · CRM, CPDTECH · SALES... */
 .yn-sidebar__product {
   font-size: var(--text-xs);
@@ -4071,7 +4082,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
 /* ---------- Crédito "Criado por" ---------- */
 /* Obrigatório no rodapé de todo sistema entregue: uma linha pequena, como marca d'água.
    Sempre neutro, nunca na cor do cliente.
-   <footer class="yn-credit">Criado por <a href="..." rel="noopener" target="_blank">CPDTech</a></footer> */
+   <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer> */
 .yn-credit {
   display: flex;
   flex-wrap: wrap;

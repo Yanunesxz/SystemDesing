@@ -27,12 +27,12 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 
 - [ ] Nome no padrão de [05-stack-e-projeto.md](../docs/05-stack-e-projeto.md) (`yn-...` ou `cliente-...`).
 - [ ] Repositório **privado** (se tiver qualquer dado ou regra do negócio).
-- [ ] Copiei `PADRAO-CPDTECH.md` para a raiz do sistema.
+- [ ] Copiei `PADRAO-YAN-NUNES.md` para a raiz do sistema.
 - [ ] Copiei de `templates/` também `ESTADO.md`, `PROMPT-NOVO-CHAT.md`, `vercel.json`, `ci.yml` (em `.github/workflows/`) e `dependabot.yml` (em `.github/`).
 - [ ] 2FA ligado em todas as contas do sistema (GitHub, Vercel, Supabase, Meta, gateway, domínio).
 - [ ] Copiei de `templates/`: `CLAUDE.md` (também como `AGENTS.md`), `README.md`, `.env.example`, `.gitignore`, `.editorconfig` (e `tema-cliente.css` se for de cliente).
 - [ ] Preenchi a seção "Sobre este sistema" do `CLAUDE.md` e a versão do padrão no `README.md`.
-- [ ] Sem repositório (criando direto no ChatGPT, Lovable, v0)? Anexei `PADRAO-CPDTECH.md` na primeira mensagem.
+- [ ] Sem repositório (criando direto no ChatGPT, Lovable, v0)? Anexei `PADRAO-YAN-NUNES.md` na primeira mensagem.
 
 ## Durante o desenvolvimento (fases 3 e 4)
 
@@ -48,7 +48,8 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Textos e mensagens seguindo a voz de [01-marca.md](../docs/01-marca.md).
 - [ ] Avisos e notificações seguindo [09-comunicacao.md](../docs/09-comunicacao.md#dentro-do-sistema): só o que pede ação, com link direto, nada sensível no texto, cada pessoa escolhe o que recebe.
 - [ ] Resumo da semana mandado ao cliente (modelo 3), com o que preciso dele e até quando.
-- [ ] Crédito "Criado por CPDTech" no rodapé (sistema de cliente).
+- [ ] Crédito "Criado por CPDTech" no rodapé (sistema de cliente), com o nome CPDTech como link para https://cpdtech.com.br.
+- [ ] Produto CPDTech: a assinatura do menu (`CPD<span class="yn-light">Tech</span>`) é link para https://cpdtech.com.br.
 - [ ] Testes nas funções puras (preço, status, fila, prazo, conversão).
 - [ ] Texto que vem de fora (cliente, WhatsApp, marketplace) nunca vira HTML: nada de `dangerouslySetInnerHTML`/`innerHTML`; validação no servidor com Zod; filtro nunca montado juntando texto ([06](../docs/06-seguranca-lgpd.md#o-que-vem-de-fora-é-texto-nunca-código)).
 - [ ] Link público (acompanhar pedido, proposta) com token aleatório, nunca com o número do pedido.

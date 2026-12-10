@@ -99,7 +99,7 @@ Código de outra pessoa roda com o mesmo poder do seu: lê a sessão de quem est
   - ferramenta nova segue a regra de `decisoes/` ([05](05-stack-e-projeto.md)).
 - **Script ou CSS de CDN: versão fixa + `integrity` + `crossorigin="anonymous"`.** Se o arquivo mudar no CDN, o navegador recusa em vez de rodar código de outro.
   - Nunca `@latest` nem sem versão.
-  - O hash dos arquivos do padrão está no [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md) (seções 5 e 11). Para outro arquivo, gere:
+  - O hash dos arquivos do padrão está no [`PADRAO-YAN-NUNES.md`](../PADRAO-YAN-NUNES.md) (seções 5 e 11). Para outro arquivo, gere:
     ```bash
     curl -s URL_DO_ARQUIVO | openssl dgst -sha384 -binary | openssl base64 -A
     ```
