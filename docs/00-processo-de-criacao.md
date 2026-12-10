@@ -82,7 +82,7 @@ Responda por escrito:
   - usuário sem permissão tentando entrar.
 - Página pública: textos legais revisados por advogado.
 
-**Portão:** checklist de entrega do `PADRAO-CPDTECH.md` completo.
+**Portão:** checklist de entrega do `PADRAO-YAN-NUNES.md` completo.
 
 ## 6. Entregar
 

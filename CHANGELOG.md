@@ -7,8 +7,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Mudado
 
-- **A marca do padrão passa a ser CPDTech** ([decisão 0012](decisoes/0012-marca-cpdtech.md)): "Padrão CPDTech", "CPDTECH — Sistemas & Consultoria", assinatura do menu `CPD<span class="yn-light">Tech</span>`, crédito "Criado por CPDTech" com link para https://cpdtech.com.br e produtos "CPD + nome".
-- `PADRAO-YAN-NUNES.md` passa a se chamar `PADRAO-CPDTECH.md`.
+- **No código, a marca passa a ser CPDTech** ([decisão 0012](decisoes/0012-marca-cpdtech.md)): "CPDTECH — Sistemas & Consultoria", assinatura do menu `CPD<span class="yn-light">Tech</span>`, crédito "Criado por CPDTech" e produtos "CPD + nome". O padrão continua se chamando "Padrão Yan Nunes", no arquivo `PADRAO-YAN-NUNES.md`.
+- **O nome CPDTech é sempre um link para https://cpdtech.com.br**, no crédito e na assinatura do menu (`.yn-sidebar__brand a`, sem sublinhado até passar o mouse).
 - Cabeçalho de `ui/tokens.css`, `ui/componentes.css` e textos de `ui/diagnostico.js` com o nome novo: os `integrity` mudaram. As classes `yn-*` continuam as mesmas.
 
 ## [0.5.2] - 2026-11-11
@@ -44,17 +44,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   - mostra só o tipo e o começo da chave achada, para o relatório poder ir para o chat.
 - `templates/dependabot.yml`.
 - `vercel.json` na raiz: a vitrine passa a ter os mesmos cabeçalhos de segurança que o padrão exige dos sistemas.
-- `.github/workflows/conferir.yml` neste repositório: reprova o PR se um `integrity` não bater com o arquivo, se um link do jsDelivr apontar para outra versão ou se o Anexo e o `@theme` do `PADRAO-CPDTECH.md` estiverem diferentes dos arquivos de `ui/`.
+- `.github/workflows/conferir.yml` neste repositório: reprova o PR se um `integrity` não bater com o arquivo, se um link do jsDelivr apontar para outra versão ou se o Anexo e o `@theme` do `PADRAO-YAN-NUNES.md` estiverem diferentes dos arquivos de `ui/`.
 
 ### Mudado
 
-- **Links do jsDelivr com `integrity` e `crossorigin="anonymous"`** no README, `docs/02`, `docs/07`, na vitrine e no `PADRAO-CPDTECH.md` (seções 5 e 11). Ao atualizar, troque a linha inteira, não só o número da versão.
+- **Links do jsDelivr com `integrity` e `crossorigin="anonymous"`** no README, `docs/02`, `docs/07`, na vitrine e no `PADRAO-YAN-NUNES.md` (seções 5 e 11). Ao atualizar, troque a linha inteira, não só o número da versão.
 - `templates/vercel.json`: `Content-Security-Policy` completa para a stack padrão (antes só `frame-ancestors`).
 - **React: o script do tema sai do `index.html` e vai para `public/tema.js`**, chamado no `<head>` com `<script src="/tema.js"></script>`, para a CSP não precisar liberar script dentro da página.
 - `templates/ci.yml`: `npm audit --omit=dev --audit-level=high`, gitleaks no histórico e trava contra chave secreta com prefixo `VITE_`.
 - `templates/.env.example` separa o que vai para o navegador (`VITE_`) do que fica só no servidor; `templates/.gitignore` ignora certificado digital (`.pfx`, `.p12`), chaves e dumps.
 - Telas de exemplo carregam o Lucide com `integrity`. A loja de exemplo ganhou dois erros de propósito para a regra 18 (Lucide sem `integrity` e formulário para `http://`).
-- `PADRAO-CPDTECH.md`: seção 10 com as regras novas de segurança, seção 11 com a regra 18 e checklist (seção 12) com os itens de segurança. `checklists/novo-sistema.md` também.
+- `PADRAO-YAN-NUNES.md`: seção 10 com as regras novas de segurança, seção 11 com a regra 18 e checklist (seção 12) com os itens de segurança. `checklists/novo-sistema.md` também.
 - README: tag publicada nunca é apagada nem movida.
 
 ## [0.4.1] - 2026-10-29
@@ -96,7 +96,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Mudado
 
-- `PADRAO-CPDTECH.md`:
+- `PADRAO-YAN-NUNES.md`:
   - seção 0 ganha o processo de criação;
   - seção 7 ganha as leis de UX;
   - seção 8 vira "Textos e comunicação", com avisos, notificações e os modelos de mensagem;
@@ -191,4 +191,4 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Stack e estrutura de projeto, segurança e LGPD.
 - Templates para novos sistemas (`CLAUDE.md`, `README.md`, `tema-cliente.css`, `.env.example`, `.gitignore`, `.editorconfig`).
 - Registro de decisões (0001 a 0003) e checklist de novo sistema.
-- `PADRAO-CPDTECH.md`: documento único e autocontido para anexar em qualquer IA ao criar um sistema (regras, cores em hexadecimal, HTML da estrutura, componentes, adaptação para shadcn/ui e apps, checklist de entrega e os CSS completos no anexo).
+- `PADRAO-YAN-NUNES.md`: documento único e autocontido para anexar em qualquer IA ao criar um sistema (regras, cores em hexadecimal, HTML da estrutura, componentes, adaptação para shadcn/ui e apps, checklist de entrega e os CSS completos no anexo).

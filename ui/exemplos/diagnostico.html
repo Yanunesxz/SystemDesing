@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Exemplo: aba Diagnóstico · Padrão CPDTech</title>
+<title>Exemplo: aba Diagnóstico · Padrão Yan Nunes</title>
 <!--
-  Tela de exemplo do padrão CPDTech: a aba Diagnóstico, obrigatória em todo sistema.
+  Tela de exemplo do padrão Yan Nunes: a aba Diagnóstico, obrigatória em todo sistema.
   Fica em /diagnostico, no grupo "Sistema" do menu, e só o administrador vê.
   O ui/diagnostico.js abre as páginas listadas escondidas, em cada largura, e testa as 18 regras
   de docs/07-diagnostico-e-conformidade.md. Aqui dá para trocar entre dois perfis e ver que
@@ -26,7 +26,7 @@
 <div class="yn-shell">
   <aside class="yn-sidebar" id="menu" aria-label="Menu">
     <div class="yn-sidebar__head">
-      <div class="yn-sidebar__brand"><span>CPD<span class="yn-light">Tech</span></span><span class="yn-sidebar__product">CRM</span></div>
+      <div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">CRM</span></div>
       <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon yn-sidebar__toggle" type="button" aria-label="Recolher menu" aria-expanded="true"><i data-lucide="panel-left"></i></button>
     </div>
     <nav class="yn-nav" aria-label="Menu principal">
@@ -101,7 +101,7 @@
     });
     usar("interno");
 
-    /* Casca: gaveta, recolher e tema (o mesmo script do PADRAO-CPDTECH.md) */
+    /* Casca: gaveta, recolher e tema (o mesmo script do PADRAO-YAN-NUNES.md) */
     var raiz = document.documentElement, casca = document.querySelector(".yn-shell");
     var abrirMenu = document.querySelector(".yn-nav-toggle"), recolher = document.querySelector(".yn-sidebar__toggle");
     function definirGaveta(aberta) {
