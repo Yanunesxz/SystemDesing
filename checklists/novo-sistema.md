@@ -11,6 +11,7 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Sei se é produto CPDTech ou sistema de cliente (cliente = tema com a cor dele + crédito no rodapé).
 - [ ] Sei se quem usa trabalha no escritório (menu gaveta) ou na rua (abas embaixo).
 - [ ] Respondi o perfil do sistema (página pública? vende online? rastreamento? dado pessoal?) e sei quais das 18 regras de [07](../docs/07-diagnostico-e-conformidade.md) valem.
+- [ ] Perguntei ao dono o que ele precisa ver no celular (as 3 perguntas da [Visão geral](../docs/00-processo-de-criacao.md#a-visão-geral-de-cada-sistema)).
 - [ ] Defini de 1 a 3 números de sucesso, com o valor de hoje, e o que fica fora da primeira versão.
 - [ ] O dono aprovou o resumo do entendimento por escrito (modelo 1 de [09-comunicacao.md](../docs/09-comunicacao.md)).
 
@@ -18,6 +19,7 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 
 - [ ] Listei as tarefas principais (3 a 7) e o caminho mais curto de cada uma, contando os toques.
 - [ ] Cada tela tem uma ação principal e todos os estados: carregando, vazia, com erro, sem dados e sucesso.
+- [ ] Propus os blocos da Visão geral (3 a 6 por aba, com motivo e destino) e o dono aprovou.
 - [ ] Conferi as telas com as 8 perguntas de [08-leis-de-ux.md](../docs/08-leis-de-ux.md#como-conferir-uma-tela).
 - [ ] Quem vai usar fez a tarefa principal no protótipo (modo demonstração), no celular, sem ajuda.
 
@@ -40,6 +42,8 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Telas com `ui/tokens.css` + `ui/componentes.css`, Manrope e a estrutura de [02-visual.md](../docs/02-visual.md#estrutura-de-um-sistema).
 - [ ] Tema claro e escuro: segue o aparelho, botão de trocar no topo, escolha guardada, sem piscar ao abrir.
 - [ ] Responsivo: conferido em 375px, 768px, 1280px e 1920px, sem rolagem lateral, tela de trabalho usando a largura toda, 44px de toque no celular.
+- [ ] [Visão geral](../docs/02-visual.md#visão-geral-a-tela-do-gestor-no-celular) em `/visao-geral`: só gestor, uma coluna em 375px, cada bloco leva à tela de trabalho, mesmos números do Painel.
+- [ ] Sistema [instalável](../docs/05-stack-e-projeto.md#instalável-no-celular-todo-sistema): manifesto, ícones, convite para instalar, testado em Android e iPhone de verdade.
 - [ ] Aba Diagnóstico em `/diagnostico` (só administrador), com o perfil certo e as páginas principais.
 - [ ] Textos e mensagens seguindo a voz de [01-marca.md](../docs/01-marca.md).
 - [ ] Avisos e notificações seguindo [09-comunicacao.md](../docs/09-comunicacao.md#dentro-do-sistema): só o que pede ação, com link direto, nada sensível no texto, cada pessoa escolhe o que recebe.

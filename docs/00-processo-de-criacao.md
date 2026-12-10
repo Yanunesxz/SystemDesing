@@ -34,6 +34,7 @@ Responda por escrito:
   - usa rastreamento?
   - guarda dado pessoal?
 - **Dono de cada dado** (estoque, cliente, preço) e com que sistemas conversa.
+- **O que o dono quer ver no celular** (a [Visão geral](#a-visão-geral-de-cada-sistema)): as três perguntas abaixo.
 - **Como vamos saber que deu certo:** 1 a 3 números medidos antes e depois. Ex.: minutos para lançar um pedido, pedidos com erro por semana, tempo da primeira resposta no SAC.
 - **O que fica fora da primeira versão.** Escrever o que *não* vai ser feito evita a discussão no fim.
 
@@ -47,8 +48,29 @@ Responda por escrito:
   - qual a ação principal (uma só);
   - como fica carregando, vazia, com erro, sem dados e depois de dar certo;
   - qual o texto de cada botão e aviso.
+- Proponha os blocos da **Visão geral** (ver abaixo) e espere a aprovação.
 - Confira as telas com as [leis de UX](08-leis-de-ux.md).
 - Monte primeiro no **modo demonstração**, com dados de exemplo e sem banco ([05](05-stack-e-projeto.md#modo-demonstração)). Mostre no celular de quem vai usar.
+
+### A Visão geral de cada sistema
+
+Todo sistema tem a tela **Visão geral**: o que o gestor vê no celular ([02](02-visual.md#visão-geral-a-tela-do-gestor-no-celular)). O que entra nela muda de sistema para sistema, então é perguntado e aprovado, nunca adivinhado.
+
+**Na fase 1, pergunte ao dono:**
+
+1. Longe do computador, o que você precisa saber em 10 segundos?
+2. Que decisão você toma pelo celular? (aprovar, cobrar alguém, ligar para um cliente)
+3. O que faria você abrir o sistema às 21h? (o que não pode esperar até amanhã)
+
+**Na fase 2, proponha** (a IA faz isso sozinha, partindo da sugestão do domínio):
+
+- de 3 a 6 blocos para "Hoje" e de 3 a 6 para o período, na ordem em que aparecem;
+- para cada bloco: o que mostra, por que está ali e para que tela leva;
+- o que ficou de fora e por quê.
+
+Ex.: num CRM, "Descontos esperando aprovação (3) → leva à fila de aprovação. Está em primeiro porque trava venda hoje. Ficou de fora: funil completo, que não cabe no celular e não pede decisão."
+
+O dono aprova ou troca. O combinado vai para a linha "Visão geral" do `CLAUDE.md` do sistema.
 
 **Portão:** a pessoa que vai usar faz a tarefa principal sozinha. Se travou, o desenho muda agora, que é barato.
 

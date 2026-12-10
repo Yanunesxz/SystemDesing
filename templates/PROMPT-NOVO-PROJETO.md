@@ -24,6 +24,7 @@ Vamos criar um projeto novo no **padrão Yan Nunes**. O padrão completo está n
   - usa rastreamento? SIM/NÃO
   - guarda dado pessoal? SIM/NÃO
 - **Conversa com:** ERP, WhatsApp, MERCADO LIVRE, SHOPEE... OU NENHUM
+- **O que eu quero ver no celular (Visão geral):** O QUE PRECISO SABER EM 10 SEGUNDOS E QUE DECISÃO TOMO LONGE DA MESA, OU "não sei"
 - **Como vamos saber que deu certo:** NÚMERO HOJE E META (ex.: lançar pedido em 2 min, hoje leva 8)
 - **Fica fora da primeira versão:** LISTA
 
@@ -35,12 +36,13 @@ Vamos criar um projeto novo no **padrão Yan Nunes**. O padrão completo está n
 2. **Fase 2:**
    - liste as tarefas principais e o caminho mais curto de cada uma;
    - desenhe as telas com todos os estados (carregando, vazio, erro, sem dados, sucesso);
+   - proponha os blocos da tela **Visão geral** (o que eu vejo no celular): de 3 a 6 para "Hoje" e de 3 a 6 para o período, com o motivo de cada um, para onde leva e o que ficou de fora. Se eu não disse o que quero ver, pergunte e sugira o que você colocaria;
    - confira com as leis de UX (seção 7);
    - entregue o **protótipo no modo demonstração**, com dados de exemplo e sem banco.
 3. **Fase 3:** proponha as tabelas, os status, os papéis e a RLS antes de criar qualquer coisa no banco.
 4. **Fase 4:**
    - construa só depois que eu aprovar as fases 2 e 3, em partes pequenas;
-   - desde o começo: tema claro e escuro, responsivo pelo espaço, aba Diagnóstico e crédito no rodapé.
+   - desde o começo: tema claro e escuro, responsivo pelo espaço, Visão geral instalável no celular, aba Diagnóstico e crédito no rodapé.
 5. **Fase 5:** rode o checklist de entrega (seção 12) e me diga o que falta, sem esconder nada.
 
 Aponte erro e risco no meu pedido, mesmo que seja duro. Português do Brasil, direto.

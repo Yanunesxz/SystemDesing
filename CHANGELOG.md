@@ -3,6 +3,28 @@
 Todas as mudanças relevantes do padrão ficam registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.7.0] - 2026-12-09
+
+### Adicionado
+
+- **Visão geral: a tela do gestor no celular, obrigatória em todo sistema** ([decisão 0013](decisoes/0013-visao-geral-no-celular.md)). Em [docs/02](docs/02-visual.md#visão-geral-a-tela-do-gestor-no-celular):
+  - fica em `/visao-geral`, só para papel de gestão, primeiro item do menu;
+  - uma coluna em 375px, de 3 a 6 blocos por aba, primeiro o que pede decisão;
+  - se dividir, abas "Hoje" e o período ("Mês" ou "Semana");
+  - cada bloco leva à tela que trabalha o número; só leitura e ação de um toque;
+  - os números saem das mesmas consultas do Painel (uma régua só).
+- **Todo sistema é instalável no celular** ([docs/05](docs/05-stack-e-projeto.md#instalável-no-celular-todo-sistema)): manifesto, ícones, convite para instalar (botão no Android, caminho no iPhone) e a rota `/` levando o gestor para a Visão geral. Funcionar sem internet continua só para quem trabalha na rua.
+- **Processo:** a fase 1 pergunta ao dono o que ele precisa ver no celular (3 perguntas) e a fase 2 propõe os blocos da Visão geral, com motivo e destino, para aprovar ([docs/00](docs/00-processo-de-criacao.md#a-visão-geral-de-cada-sistema)).
+- **Sugestão de blocos por domínio:** CRM, representantes, atendimento e loja/marketplaces ganharam a seção "Visão geral (o gestor no celular)".
+- Tela de exemplo [`ui/exemplos/visao-geral.html`](ui/exemplos/visao-geral.html) e card 09 em "Telas completas" na vitrine.
+
+### Mudado
+
+- O painel grande do computador chama **"Painel"** nos exemplos e no desenho da estrutura (antes "Visão geral"), para o nome significar uma coisa só. `menu-gaveta.html` e `diagnostico.html` ganharam os dois itens no menu.
+- `PADRAO-YAN-NUNES.md`: pergunta nova na seção 0 (o que o dono quer ver no celular), Visão geral e instalação na seção 5, linha na seção 10 e dois itens no checklist (seção 12).
+- `templates/CLAUDE.md` (linha "Visão geral"), `templates/PROMPT-NOVO-PROJETO.md` e `checklists/novo-sistema.md`.
+- Links do jsDelivr na v0.7.0, com os `integrity` novos (o CSS só mudou o número da versão). Ao atualizar, troque a linha inteira.
+
 ## [0.6.0] - 2026-12-09
 
 ### Mudado
