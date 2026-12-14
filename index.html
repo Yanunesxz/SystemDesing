@@ -222,6 +222,60 @@
   .sc-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-6); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-text-muted); }
   .sc-footer a { color: inherit; }
 
+
+  /* Movimento: antes e depois, lado a lado */
+  .sc-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .sc-ba__pane { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+  .sc-ba__label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+  .sc-ba__stage { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: var(--space-3); min-width: 0; min-height: 168px; }
+  .sc-ba__stage--menu { display: flex; flex-direction: row-reverse; align-items: flex-start; justify-content: space-between; min-height: 232px; }
+  .sc-ba__stage--lista { align-content: start; }
+  @media (max-width: 640px) { .sc-ba { grid-template-columns: minmax(0, 1fr); } }
+
+  .sc-oculto { display: none !important; }
+  .sc-mov-nota[data-tone="danger"] { color: var(--color-danger); }
+  .sc-mov-nota[data-tone="success"] { color: var(--color-success); }
+  .sc-mov-pedido { display: grid; gap: var(--space-1); box-sizing: border-box; width: min(100%, 260px); }
+  .sc-mov-pedido__nome { font-size: var(--text-base); font-weight: var(--weight-semibold); }
+  .sc-mov-seco { display: inline-grid; }
+  .sc-mov-lista { box-sizing: border-box; width: 100%; height: 232px; margin: 0; padding: 0 var(--space-3); overflow-y: auto; list-style: none; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+  .sc-mov-lista--seca { overscroll-behavior: none; }
+  .sc-mov-lista li { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .sc-mov-lista li:last-child { border-bottom: 0; }
+  .sc-mov-lista li span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sc-mov-produto { width: min(100%, 220px); }
+  .sc-mov-produto .yn-product__media { aspect-ratio: 4 / 3; }
+  .sc-mov-clareia[data-fase="wait"] { opacity: 0; }
+  .sc-mov-clareia[data-fase="in"] { animation: sc-clareia 0.6s linear; }
+  @keyframes sc-clareia { from { opacity: 0; } }
+  .sc-mov-tela { position: relative; display: grid; place-items: center; width: 100%; min-height: 232px; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+  .sc-mov-tela__grade { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: var(--space-3); }
+  .sc-mov-bloco { display: grid; align-content: space-between; min-width: 0; padding: var(--space-2); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+  .sc-mov-bloco b { font-size: var(--text-lg); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sc-mov-bloco span { font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap; }
+  .sc-mov-tela__fundo { position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / 0.45); animation: yn-fade var(--duration-normal) ease-out; }
+  .sc-mov-tela__janela { position: relative; z-index: 2; display: grid; gap: var(--space-3); box-sizing: border-box; width: min(calc(100% - 32px), 264px); padding: var(--space-4); box-shadow: var(--shadow-md); animation: yn-rise var(--duration-normal) var(--ease-out); }
+  .sc-mov-tela__fundo[hidden], .sc-mov-tela__janela[hidden] { display: none; }
+  [data-mov-tela="antes"] .sc-mov-tela__janela { animation: none; }
+  .sc-mov-lento[open] > .yn-menu__list { animation: sc-lento 0.7s ease-in-out; }
+  @keyframes sc-lento { from { opacity: 0; transform: translateY(-12px) scale(0.96); } }
+  .sc-mov-opcoes { position: static; width: min(100%, 232px); }
+  .sc-mov-login { display: grid; gap: var(--space-4); box-sizing: border-box; width: min(100%, 304px); }
+  .sc-mov-mini { padding: 0; background: none; border: 0; font: inherit; font-size: var(--text-xs); text-decoration: underline; color: var(--color-text-muted); cursor: pointer; }
+  .sc-mov-carrinho { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+  /* Fundamentos: tokens de movimento */
+  .sc-mov-tokens { display: grid; }
+  .sc-mov-token { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
+  .sc-mov-token strong { display: block; font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .sc-mov-token span { display: block; font-size: var(--text-xs); color: var(--color-text-muted); }
+  .sc-mov-token code { white-space: nowrap; color: var(--color-text-muted); }
+  .sc-mov-trilho { position: relative; height: 12px; }
+  .sc-mov-trilho::before { content: ""; position: absolute; inset: 5px 0 auto; height: 2px; background: var(--color-border); border-radius: 1px; }
+  .sc-mov-trilho i { position: absolute; top: 0; left: 0; width: 12px; height: 12px; background: var(--color-text); border-radius: 50%; transition: left var(--d) var(--e); }
+  .sc-mov-tokens[data-go] .sc-mov-trilho i { left: calc(100% - 12px); }
+  @media (max-width: 640px) { .sc-mov-token { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sc-mov-token code { display: none; } }
+
   @media (max-width: 900px) {
     .sc-hero { grid-template-columns: minmax(0, 1fr); padding: var(--space-8) var(--space-6); }
     .sc-hero__art { justify-items: start; }
@@ -240,7 +294,7 @@
   <aside class="yn-sidebar" id="menu" aria-label="Menu">
     <div class="sc-brand">
       <div class="sc-brand__name">CPD<span>Tech</span></div>
-      <div class="sc-brand__ds"><span class="yn-eyebrow">Design system</span><span class="sc-version-chip">0.4</span></div>
+      <div class="sc-brand__ds"><span class="yn-eyebrow">Design system</span><span class="sc-version-chip">0.7</span></div>
     </div>
 
     <div class="sc-side-search">
@@ -254,10 +308,11 @@
     <nav class="yn-nav" aria-label="Biblioteca">
       <a href="#visao-geral" aria-current="page"><i data-lucide="layout-grid"></i>Visão geral</a>
       <p class="yn-nav__label">Biblioteca</p>
-      <a href="#fundamentos"><i data-lucide="layers"></i>Fundamentos<span class="yn-count">07</span></a>
+      <a href="#fundamentos"><i data-lucide="layers"></i>Fundamentos<span class="yn-count">08</span></a>
       <a href="#basicos"><i data-lucide="boxes"></i>Componentes básicos<span class="yn-count">10</span></a>
       <a href="#sistema"><i data-lucide="chart-column"></i>Componentes de sistema<span class="yn-count">15</span></a>
       <a href="#telas"><i data-lucide="app-window"></i>Telas completas<span class="yn-count">08</span></a>
+      <a href="#movimento"><i data-lucide="activity"></i>Movimento<span class="yn-count">10</span></a>
     </nav>
 
     <nav class="yn-nav" aria-label="Recursos">
@@ -279,7 +334,7 @@
         <ol><li><a href="#visao-geral">CPDTech</a></li><li><span aria-current="page">Design System</span></li></ol>
       </nav>
       <div class="sc-top-actions">
-        <span class="sc-version">v0.6.0</span>
+        <span class="sc-version">v0.7.0</span>
         <a class="sc-doc-link" href="https://github.com/Yanunesxz/SystemDesing/blob/main/PADRAO-YAN-NUNES.md" target="_blank" rel="noopener"><span>Documento para IA</span><i data-lucide="external-link"></i></a>
         <button class="yn-btn yn-btn--secondary yn-btn--icon" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro"><i data-lucide="moon"></i></button>
       </div>
@@ -288,7 +343,7 @@
     <main class="yn-content" id="visao-geral">
       <section class="sc-hero" aria-labelledby="hero-title">
         <div>
-          <div class="sc-hero__eyebrow"><span class="sc-dot"></span><span class="yn-eyebrow">CPDTech Design System</span><span class="sc-sep"></span><span class="yn-eyebrow">Versão 0.4</span></div>
+          <div class="sc-hero__eyebrow"><span class="sc-dot"></span><span class="yn-eyebrow">CPDTech Design System</span><span class="sc-sep"></span><span class="yn-eyebrow">Versão 0.7</span></div>
           <h1 id="hero-title">Um padrão.<br>Todos os sistemas.</h1>
           <p>A mesma fonte, as mesmas cores e os mesmos componentes em tudo que a CPDTech entrega: CRM, vendas, produção e sistemas sob medida.</p>
           <div class="sc-hero__actions">
@@ -315,7 +370,7 @@
       </section>
 
       <div class="sc-stats">
-        <div class="sc-stat"><strong>40</strong><span>grupos de componentes</span></div>
+        <div class="sc-stat"><strong>51</strong><span>grupos de componentes</span></div>
         <div class="sc-stat"><strong>01</strong><span>fonte: Manrope</span></div>
         <div class="sc-stat"><strong>02</strong><span>temas: claro e escuro</span></div>
         <div class="sc-stat"><strong>01</strong><span>cor por cliente</span></div>
@@ -323,11 +378,12 @@
 
       <div class="sc-filters">
         <div class="sc-filter-group" role="group" aria-label="Filtrar biblioteca">
-          <button class="sc-filter" type="button" data-filter="todos" aria-pressed="true">Todos <b>40</b></button>
+          <button class="sc-filter" type="button" data-filter="todos" aria-pressed="true">Todos <b>51</b></button>
           <button class="sc-filter" type="button" data-filter="fundamentos" aria-pressed="false">Fundamentos</button>
           <button class="sc-filter" type="button" data-filter="basicos" aria-pressed="false">Básicos</button>
           <button class="sc-filter" type="button" data-filter="sistema" aria-pressed="false">Sistema</button>
           <button class="sc-filter" type="button" data-filter="telas" aria-pressed="false">Telas</button>
+          <button class="sc-filter" type="button" data-filter="movimento" aria-pressed="false">Movimento</button>
         </div>
         <div class="yn-input-wrap sc-search">
           <i data-lucide="search"></i>
@@ -343,7 +399,7 @@
             <h2 id="fund-title">Fundamentos</h2>
             <p>A base de tudo. Cada escolha tem um motivo.</p>
           </div>
-          <span class="sc-tag">07 grupos</span>
+          <span class="sc-tag">08 grupos</span>
         </div>
         <div class="sc-grid">
 
@@ -521,6 +577,31 @@
                 <li class="sc-law"><b>20</b><div><strong>Efeito gradiente de meta</strong><span>Mostrar quanto falta</span></div></li>
               </ol>
               <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>O que cada lei diz, um exemplo e as 8 perguntas para conferir uma tela: <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/docs/08-leis-de-ux.md" target="_blank" rel="noopener">docs/08-leis-de-ux.md</a>.</span></p>
+            </div>
+          </article>
+          <article class="sc-card sc-card--wide" data-nocode id="movimento-tokens">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">08</span><h3>Movimento com motivo.</h3><p>Nada se mexe à toa: o movimento confirma, orienta ou não existe.</p></div>
+              <span class="sc-tag">5 tokens</span>
+            </div>
+            <div class="sc-demo">
+              <ol class="sc-laws">
+                <li class="sc-law"><b>01</b><div><strong>Nada passa de 400 ms</strong><span>Acima disso a pessoa acha que travou. O clique responde na hora.</span></div></li>
+                <li class="sc-law"><b>02</b><div><strong>Uso frequente não anima</strong><span>Menu, busca, abas e filtro abrem na hora. Quanto mais se usa, menos se mexe.</span></div></li>
+                <li class="sc-law"><b>03</b><div><strong>Quem pede menos movimento é atendido</strong><span>O padrão segue o aparelho e aceita <code>data-motion="off"</code>.</span></div></li>
+              </ol>
+              <div class="sc-mov-tokens" data-mov-tokens>
+                <div class="sc-mov-token"><div><strong>Rápido · 120 ms</strong><span>Cor, borda, toque do botão</span></div><div class="sc-mov-trilho" style="--d: var(--duration-fast); --e: var(--ease-out)"><i></i></div><code>--duration-fast</code></div>
+                <div class="sc-mov-token"><div><strong>Normal · 200 ms</strong><span>Janela, aviso, troca de ícone</span></div><div class="sc-mov-trilho" style="--d: var(--duration-normal); --e: var(--ease-out)"><i></i></div><code>--duration-normal</code></div>
+                <div class="sc-mov-token"><div><strong>Lento · 400 ms</strong><span>O teto: cartão que cresce, imagem que se revela</span></div><div class="sc-mov-trilho" style="--d: var(--duration-slow); --e: var(--ease-out)"><i></i></div><code>--duration-slow</code></div>
+                <div class="sc-mov-token"><div><strong>Curva padrão</strong><span>Sai rápido e pousa devagar</span></div><div class="sc-mov-trilho" style="--d: var(--duration-slow); --e: var(--ease-out)"><i></i></div><code>--ease-out</code></div>
+                <div class="sc-mov-token"><div><strong>Mola</strong><span>Passa um pouco do ponto e volta: pulso e elástico</span></div><div class="sc-mov-trilho" style="--d: var(--duration-slow); --e: var(--ease-spring)"><i></i></div><code>--ease-spring</code></div>
+              </div>
+              <div class="sc-between">
+                <button class="yn-btn yn-btn--secondary" type="button" data-mov-curvas>Ver as curvas</button>
+                <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" id="mov-off"> Desligar o movimento nesta página</label>
+              </div>
+              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Os dez detalhes, com o antes e o depois de cada um, estão em <a href="#movimento">Movimento</a>.</span></p>
             </div>
           </article>
         </div>
@@ -1178,7 +1259,7 @@
               <p class="yn-muted">Aqui ele testa a <a href="ui/exemplos/loja-exemplo.html" target="_blank" rel="noopener">loja de exemplo</a>, que tem erros de propósito, como uma página que vende, usa rastreamento e pede dado pessoal.</p>
               <section data-diag-demo aria-label="Diagnóstico da loja de exemplo"></section>
               <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico"&gt;&lt;/section&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/diagnostico.js" integrity="sha384-MwXeZLeHoyJ6qlXJlNDnzNDqPF97oRz/ZYPP9cSwy9wyiZxRIlzqxR6HiRFmEx8e" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/diagnostico.js" integrity="sha384-kapAiz9coo88BkyF0AYEDZ4sSEfZCdwQMB2oWj7Zbsk06qjziBnH3cKWY048xDaw" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;script&gt;
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -1568,11 +1649,445 @@
         </div>
       </section>
 
+      <!-- 05 MOVIMENTO -->
+      <section class="sc-section" id="movimento" data-section="movimento" aria-labelledby="mov-title">
+        <div class="sc-section-head">
+          <div>
+            <p class="yn-eyebrow">05 / Biblioteca</p>
+            <h2 id="mov-title">Movimento</h2>
+            <p>Dez detalhes que fazem a tela parecer lisa. Em cada um, o antes e o depois.</p>
+          </div>
+          <span class="sc-tag">10 detalhes</span>
+        </div>
+        <div class="sc-grid">
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">01</span><h3>Pulsar pra confirmar</h3><p>A pessoa sente que deu certo, sem precisar ler.</p></div>
+              <span class="sc-tag">data-state="done"</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Só troca o texto</p>
+                  <div class="sc-ba__stage"><button class="yn-btn yn-btn--primary" type="button" data-mov="salvar-antes">Salvar pedido</button></div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Pulsa e confirma</p>
+                  <div class="sc-ba__stage"><button class="yn-btn yn-btn--primary" type="button" data-mov="salvar-depois">Salvar pedido</button></div>
+                </div>
+              </div>
+              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="salvar">Testar os dois</button><span class="yn-hint">Um pulso só, na cor de sucesso. Depois o botão volta ao normal.</span></div>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <button class="yn-btn yn-btn--primary" type="button" id="salvar">Salvar pedido</button>
+
+              <script>
+                // "Salvando" aparece na hora; quando o servidor confirma, o botão pulsa "Salvo"
+                salvar.addEventListener("click", () => YNMovimento.salvar(salvar, () => api.salvarPedido(pedido)));
+              </script>
+
+              <!-- React: o estado manda -->
+              <button className="yn-btn yn-btn--primary" data-state={salvo ? "done" : undefined}>{salvo ? "Salvo" : "Salvar pedido"}</button>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">02</span><h3>Expandir o cartão</h3><p>O próprio card cresce até virar o detalhe. O olho não se perde.</p></div>
+              <span class="sc-tag">data-yn-expand</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Troca de tela</p>
+                  <div class="sc-ba__stage">
+                    <article class="yn-card yn-card--action sc-mov-pedido" role="button" tabindex="0" data-mov="abrir-seco">
+                      <p class="yn-eyebrow">Pedido #4821</p>
+                      <p class="sc-mov-pedido__nome">Mercado São Jorge</p>
+                      <p class="yn-muted">12 itens · R$ 3.480,00</p>
+                    </article>
+                  </div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>O cartão cresce</p>
+                  <div class="sc-ba__stage">
+                    <article class="yn-card yn-card--action sc-mov-pedido" role="button" tabindex="0" data-yn-expand="mov-detalhe">
+                      <p class="yn-eyebrow">Pedido #4821</p>
+                      <p class="sc-mov-pedido__nome">Mercado São Jorge</p>
+                      <p class="yn-muted">12 itens · R$ 3.480,00</p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+              <p class="yn-hint">Clique em cada card. No segundo, Esc e Fechar encolhem o detalhe de volta para o lugar.</p>
+
+              <dialog class="yn-modal" id="mov-detalhe-seco" data-motion="off" aria-labelledby="mov-detalhe-seco-titulo">
+                <div class="yn-dialog__header">
+                  <h2 id="mov-detalhe-seco-titulo">Pedido #4821</h2>
+                  <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-close><i data-lucide="x"></i></button>
+                </div>
+                <dl class="yn-dl yn-dl--rows">
+                  <div><dt>Cliente</dt><dd>Mercado São Jorge</dd></div>
+                  <div><dt>Itens</dt><dd>12</dd></div>
+                  <div><dt>Total</dt><dd>R$ 3.480,00</dd></div>
+                  <div><dt>Entrega</dt><dd>até 02/10</dd></div>
+                </dl>
+                <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" data-close>Fechar</button></div>
+              </dialog>
+
+              <dialog class="yn-modal" id="mov-detalhe" aria-labelledby="mov-detalhe-titulo">
+                <div class="yn-dialog__header">
+                  <h2 id="mov-detalhe-titulo">Pedido #4821</h2>
+                  <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-yn-collapse><i data-lucide="x"></i></button>
+                </div>
+                <dl class="yn-dl yn-dl--rows">
+                  <div><dt>Cliente</dt><dd>Mercado São Jorge</dd></div>
+                  <div><dt>Itens</dt><dd>12</dd></div>
+                  <div><dt>Total</dt><dd>R$ 3.480,00</dd></div>
+                  <div><dt>Entrega</dt><dd>até 02/10</dd></div>
+                </dl>
+                <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" data-yn-collapse>Fechar</button></div>
+              </dialog>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="pedido-4821">
+                <p class="yn-eyebrow">Pedido #4821</p>
+                <p>Mercado São Jorge</p>
+              </article>
+
+              <dialog class="yn-modal" id="pedido-4821" aria-labelledby="pedido-4821-titulo">
+                <div class="yn-dialog__header">
+                  <h2 id="pedido-4821-titulo">Pedido #4821</h2>
+                  <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-yn-collapse><i data-lucide="x"></i></button>
+                </div>
+                ...
+              </dialog>
+
+              <!-- Sem atributo: YNMovimento.expandir(card, dialog) e YNMovimento.recolher(dialog) -->
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">03</span><h3>Ícone com desfoque</h3><p>Um ícone vira o outro. Troca seca parece defeito.</p></div>
+              <span class="sc-tag">.yn-swap</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Troca seca</p>
+                  <div class="sc-ba__stage">
+                    <button class="yn-btn yn-btn--secondary" type="button" data-mov="copiar-antes"><span class="sc-mov-seco"><i data-lucide="copy"></i><i data-lucide="check" class="sc-oculto"></i></span>Copiar rastreio</button>
+                    <code>BR123456789BR</code>
+                  </div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Com desfoque</p>
+                  <div class="sc-ba__stage">
+                    <button class="yn-btn yn-btn--secondary" type="button" data-yn-copy="BR123456789BR" data-mov="copiar-depois"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span>Copiar rastreio</button>
+                    <code>BR123456789BR</code>
+                  </div>
+                </div>
+              </div>
+              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="copiar">Testar os dois</button><span class="yn-hint">Serve para copiar, favoritar, tocar e pausar: todo ícone que muda de estado.</span></div>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Copia o texto e troca o ícone sozinho -->
+              <button class="yn-btn yn-btn--secondary" type="button" data-yn-copy="BR123456789BR">
+                <span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span>Copiar rastreio
+              </button>
+
+              <!-- Liga e desliga: o aria-pressed do botão já troca o ícone -->
+              <button class="yn-btn yn-btn--secondary yn-btn--icon" type="button" aria-label="Favoritar" aria-pressed="false">
+                <span class="yn-swap"><i data-lucide="star"></i><i data-lucide="check"></i></span>
+              </button>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">04</span><h3>Efeito elástico</h3><p>No fim da lista, ela estica um pouco e volta. Travar seco parece que quebrou.</p></div>
+              <span class="sc-tag">.yn-elastic</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Trava seco</p>
+                  <ul class="sc-mov-lista sc-mov-lista--seca" tabindex="0" aria-label="Pedidos, lista que trava"></ul>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Estica e volta</p>
+                  <ul class="sc-mov-lista yn-elastic" tabindex="0" aria-label="Pedidos, lista elástica"></ul>
+                </div>
+              </div>
+              <p class="yn-hint">Role cada lista até o fim e continue rolando. No celular o aparelho já faz isso sozinho; o padrão só não atrapalha.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <ul class="yn-elastic" style="max-height: 320px">
+                <li>Pedido #4821 · Mercado São Jorge</li>
+                <li>Pedido #4820 · Distribuidora Paraná</li>
+                ...
+              </ul>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">05</span><h3>Revelar com máscara</h3><p>A imagem abre de um lado para o outro, como cortina. Não fica só clareando.</p></div>
+              <span class="sc-tag">.yn-reveal</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Só aparece</p>
+                  <div class="sc-ba__stage">
+                    <article class="yn-product sc-mov-produto">
+                      <div class="yn-product__media"><img class="sc-mov-clareia" data-mov-foto alt="Foto de exemplo: paisagem em tons de cinza"></div>
+                      <div class="yn-product__body"><p class="yn-product__name">Nova coleção</p><p class="yn-product__meta">Verão 2027</p></div>
+                    </article>
+                  </div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Abre de lado</p>
+                  <div class="sc-ba__stage">
+                    <article class="yn-product sc-mov-produto">
+                      <div class="yn-product__media"><img class="yn-reveal" data-mov-foto alt="Foto de exemplo: paisagem em tons de cinza"></div>
+                      <div class="yn-product__body"><p class="yn-product__name">Nova coleção</p><p class="yn-product__meta">Verão 2027</p></div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="foto">Carregar de novo</button><span class="yn-hint">Só na primeira vez: imagem que já estava carregada aparece direto.</span></div>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <div class="yn-product__media"><img class="yn-reveal" src="/produtos/10482.jpg" alt="Camiseta básica preta" loading="lazy"></div>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">06</span><h3>Escurecer o fundo</h3><p>Abriu uma janela na frente, o resto recua. Se tudo chama, nada chama.</p></div>
+              <span class="sc-tag">::backdrop</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Tudo disputa</p>
+                  <div class="sc-mov-tela" data-mov-tela="antes">
+                    <div class="sc-mov-tela__grade" aria-hidden="true"></div>
+                    <div class="sc-mov-tela__janela yn-card" hidden>
+                      <p class="sc-mov-pedido__nome">Excluir o pedido #4821?</p>
+                      <p class="yn-muted">Isso não pode ser desfeito.</p>
+                      <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-fechar>Cancelar</button><button class="yn-btn yn-btn--danger yn-btn--sm" type="button" data-mov-fechar>Excluir</button></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>O fundo recua</p>
+                  <div class="sc-mov-tela" data-mov-tela="depois">
+                    <div class="sc-mov-tela__grade" aria-hidden="true"></div>
+                    <div class="sc-mov-tela__fundo" hidden></div>
+                    <div class="sc-mov-tela__janela yn-card" hidden>
+                      <p class="sc-mov-pedido__nome">Excluir o pedido #4821?</p>
+                      <p class="yn-muted">Isso não pode ser desfeito.</p>
+                      <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-fechar>Cancelar</button><button class="yn-btn yn-btn--danger yn-btn--sm" type="button" data-mov-fechar>Excluir</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="fundo">Testar os dois</button><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-demo="modal">Abrir a janela de verdade</button><span class="yn-hint">Janela, painel lateral e folha de baixo escurecem. Menu e dica não.</span></div>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- O <dialog> aberto com showModal() já escurece o fundo e trava o que está atrás -->
+              <dialog class="yn-modal" id="excluir" aria-labelledby="excluir-titulo">
+                <div class="yn-dialog__header"><h2 id="excluir-titulo">Excluir o pedido #4821?</h2></div>
+                <p class="yn-muted">Isso não pode ser desfeito.</p>
+                <div class="yn-dialog__footer">
+                  <button class="yn-btn yn-btn--secondary" type="button">Cancelar</button>
+                  <button class="yn-btn yn-btn--danger" type="button">Excluir pedido</button>
+                </div>
+              </dialog>
+
+              <script>excluir.showModal();</script>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">07</span><h3>Uso frequente</h3><p>O que a pessoa usa toda hora abre na hora. Quanto mais usa, menos se mexe.</p></div>
+              <span class="sc-tag">sem animação</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Anima sempre</p>
+                  <div class="sc-ba__stage sc-ba__stage--menu">
+                    <details class="yn-menu sc-mov-lento" data-mov-menu="uso">
+                      <summary class="yn-btn yn-btn--secondary">Ações<i data-lucide="chevron-down"></i></summary>
+                      <div class="yn-menu__list"><button type="button">Novo pedido</button><button type="button">Abrir recente</button><button type="button">Buscar</button><button type="button">Ajustes</button></div>
+                    </details>
+                    <p class="yn-hint sc-mov-nota" data-tone="danger">espera toda vez</p>
+                  </div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Abre na hora</p>
+                  <div class="sc-ba__stage sc-ba__stage--menu">
+                    <details class="yn-menu" data-mov-menu="uso">
+                      <summary class="yn-btn yn-btn--secondary">Ações<i data-lucide="chevron-down"></i></summary>
+                      <div class="yn-menu__list"><button type="button">Novo pedido</button><button type="button">Abrir recente</button><button type="button">Buscar</button><button type="button">Ajustes</button></div>
+                    </details>
+                    <p class="yn-hint sc-mov-nota" data-tone="success">abre na hora</p>
+                  </div>
+                </div>
+              </div>
+              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="uso">Testar os dois</button><span class="yn-hint">Menu, busca com lista, abas e filtro não animam. Tela usada o dia inteiro pode desligar o resto com <code>data-motion="off"</code>.</span></div>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- O menu do padrão já abre sem animação: não acrescente uma -->
+              <details class="yn-menu">
+                <summary class="yn-btn yn-btn--secondary">Ações</summary>
+                <div class="yn-menu__list"><button type="button">Novo pedido</button><button type="button">Abrir recente</button></div>
+              </details>
+
+              <!-- Tela usada o dia inteiro (quadro de produção, fila do SAC): tudo abre na hora -->
+              <main class="yn-content" data-motion="off">...</main>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">08</span><h3>Lei de Fitts</h3><p>O botão importante é grande e fica perto de onde a pessoa já está.</p></div>
+              <span class="sc-tag">.yn-btn--block</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Pequeno e longe</p>
+                  <div class="sc-ba__stage">
+                    <div class="yn-card sc-mov-login">
+                      <div class="sc-between"><p class="sc-mov-pedido__nome">Bem-vindo de volta</p><button class="sc-mov-mini" type="button" data-mov-alvo>entrar</button></div>
+                      <div class="yn-field"><label class="yn-label" for="mov-email-a">E-mail</label><input class="yn-input" id="mov-email-a" type="email" value="carlos@exemplo.com.br" autocomplete="off"></div>
+                      <div class="yn-field"><label class="yn-label" for="mov-senha-a">Senha</label><input class="yn-input" id="mov-senha-a" type="password" value="representante" autocomplete="off"></div>
+                    </div>
+                    <p class="yn-hint yn-num" data-mov-medida></p>
+                  </div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Grande e perto</p>
+                  <div class="sc-ba__stage">
+                    <div class="yn-card sc-mov-login">
+                      <p class="sc-mov-pedido__nome">Bem-vindo de volta</p>
+                      <div class="yn-field"><label class="yn-label" for="mov-email-d">E-mail</label><input class="yn-input" id="mov-email-d" type="email" value="carlos@exemplo.com.br" autocomplete="off"></div>
+                      <div class="yn-field"><label class="yn-label" for="mov-senha-d">Senha</label><input class="yn-input" id="mov-senha-d" type="password" value="representante" autocomplete="off"></div>
+                      <button class="yn-btn yn-btn--primary yn-btn--block" type="button" data-mov-alvo>Entrar</button>
+                    </div>
+                    <p class="yn-hint yn-num" data-mov-medida></p>
+                  </div>
+                </div>
+              </div>
+              <p class="yn-hint">Formulário curto (login, pagamento): o botão principal ocupa a largura toda, logo abaixo do último campo. No celular, fica no alcance do polegar.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <div class="yn-field"><label class="yn-label" for="senha">Senha</label><input class="yn-input" id="senha" type="password"></div>
+              <button class="yn-btn yn-btn--primary yn-btn--block" type="submit">Entrar</button>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">09</span><h3>Lei de Hick</h3><p>Quanto mais opção, mais a pessoa demora. Fica só o que importa.</p></div>
+              <span class="sc-tag">menu enxuto</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Opção demais</p>
+                  <div class="sc-ba__stage sc-ba__stage--lista">
+                    <div class="yn-menu__list sc-mov-opcoes">
+                      <button type="button">Editar</button><button type="button">Duplicar</button><button type="button">Imprimir</button><button type="button">Exportar PDF</button><button type="button">Exportar planilha</button><button type="button">Enviar por e-mail</button><button type="button">Enviar no WhatsApp</button><button type="button">Mover de etapa</button><button type="button">Arquivar</button><button type="button" class="yn-menu__item--danger">Excluir</button>
+                    </div>
+                    <p class="yn-hint yn-num">10 opções</p>
+                  </div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Só o essencial</p>
+                  <div class="sc-ba__stage sc-ba__stage--lista">
+                    <div class="yn-menu__list sc-mov-opcoes">
+                      <button type="button"><i data-lucide="pencil"></i>Editar</button><button type="button"><i data-lucide="send"></i>Enviar no WhatsApp</button><button type="button"><i data-lucide="file-text"></i>Imprimir</button><button type="button"><i data-lucide="more-horizontal"></i>Mais opções</button>
+                    </div>
+                    <p class="yn-hint yn-num">3 opções + Mais</p>
+                  </div>
+                </div>
+              </div>
+              <p class="yn-hint">As ações mais usadas ficam à vista, com ícone. O que quase ninguém usa vai para trás de "Mais opções" ou sai.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <details class="yn-menu">
+                <summary class="yn-btn yn-btn--secondary">Ações</summary>
+                <div class="yn-menu__list">
+                  <button type="button"><i data-lucide="pencil"></i>Editar</button>
+                  <button type="button"><i data-lucide="send"></i>Enviar no WhatsApp</button>
+                  <button type="button"><i data-lucide="file-text"></i>Imprimir</button>
+                  <button type="button"><i data-lucide="more-horizontal"></i>Mais opções</button>
+                </div>
+              </details>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><span class="sc-num">10</span><h3>Limite de 400 ms</h3><p>Clicou, a tela responde em menos de meio segundo. Passou disso, parece que travou.</p></div>
+              <span class="sc-tag">YNMovimento.naHora</span>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-ba">
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Espera o servidor</p>
+                  <div class="sc-ba__stage">
+                    <div class="sc-row">
+                      <button class="yn-btn yn-btn--secondary" type="button" data-mov="carrinho-antes"><i data-lucide="plus"></i>Adicionar</button>
+                      <span class="sc-mov-carrinho"><i data-lucide="shopping-cart"></i><span class="yn-count" data-mov-total>3</span></span>
+                    </div>
+                    <p class="yn-hint yn-num sc-mov-nota" data-mov-tempo>aguardando o clique</p>
+                  </div>
+                </div>
+                <div class="sc-ba__pane">
+                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Responde na hora</p>
+                  <div class="sc-ba__stage">
+                    <div class="sc-row">
+                      <button class="yn-btn yn-btn--secondary" type="button" data-mov="carrinho-depois"><i data-lucide="plus"></i>Adicionar</button>
+                      <span class="sc-mov-carrinho"><i data-lucide="shopping-cart"></i><span class="yn-count" data-mov-total>3</span></span>
+                    </div>
+                    <p class="yn-hint yn-num sc-mov-nota" data-mov-tempo>aguardando o clique</p>
+                  </div>
+                </div>
+              </div>
+              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="carrinho">Testar os dois</button><span class="yn-hint">Nos dois o servidor leva 1,2 s. No segundo, a tela mostra o resultado antes e desfaz se o servidor recusar.</span></div>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <script>
+                // O contador sobe na hora; se o servidor recusar, volta e avisa
+                YNMovimento.naHora({
+                  aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
+                  enviar: () => api.adicionarAoCarrinho(produto),
+                  desfazer: () => { total.textContent = --itens; avisar("Não deu para adicionar. Tente de novo."); }
+                });
+
+                // Em desenvolvimento: avisa no console todo clique que passou de 400 ms
+                YNMovimento.vigiar();
+              </script>
+            </textarea>
+          </article>
+
+        </div>
+      </section>
+
       <p class="sc-noresults" id="no-results" hidden>Nenhum componente com esse nome. Tente "tabela", "botão" ou "status".</p>
 
       <footer class="sc-footer">
         <span class="sc-hint-row"><span class="sc-dot"></span>Um padrão. Todos os sistemas.</span>
-        <span>CPDTech Design System · v0.6.0 · 2026</span>
+        <span>CPDTech Design System · v0.7.0 · 2026</span>
         <a href="#visao-geral">Voltar ao topo ↑</a>
       </footer>
     </main>
@@ -1582,13 +2097,14 @@
 <div class="yn-toast-region" id="toasts" aria-live="polite"></div>
 
 <script src="ui/diagnostico.js"></script>
+<script src="ui/movimento.js"></script>
 <script>
 (function () {
   "use strict";
 
   /* Ícones Lucide v1.49.0 usados nesta página (ISC). Num sistema, use o script oficial:
      https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js + lucide.createIcons() */
-  var ICONS = {"app-window":"<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M10 4v4\"/><path d=\"M2 8h20\"/><path d=\"M6 4v4\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","arrow-right-left":"<path d=\"m16 3 4 4-4 4\"/><path d=\"M20 7H4\"/><path d=\"m8 21-4-4 4-4\"/><path d=\"M4 17h16\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"/>","boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","building-2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","calendar":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","check-check":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","chevrons-up-down":"<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>","circle-alert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","clock-alert":"<path d=\"M12 6v6l4 2\"/><path d=\"M20 12v5\"/><path d=\"M20 21h.01\"/><path d=\"M21.25 8.2A10 10 0 1 0 16 21.16\"/>","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","code":"<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>","columns-3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ellipsis-vertical":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>","external-link":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","factory":"<path d=\"M12 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\"/><path d=\"M8 16h.01\"/>","file-code-2":"<path d=\"M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m5 16-3 3 3 3\"/><path d=\"m9 22 3-3-3-3\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","filter":"<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","list":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","message-circle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","more-horizontal":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","panel-left":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","plug":"<path d=\"M12 22v-5\"/><path d=\"M15 8V2\"/><path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\"/><path d=\"M9 8V2\"/>","plug-zap":"<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/><path d=\"m2 22 3-3\"/><path d=\"M7.5 13.5 10 11\"/><path d=\"M10.5 16.5 13 14\"/><path d=\"m18 3-4 4h6l-4 4\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","shirt":"<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z\"/>","shopping-cart":"<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/><path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","table":"<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>","trash-2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","wifi-off":"<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+  var ICONS = {"activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","app-window":"<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M10 4v4\"/><path d=\"M2 8h20\"/><path d=\"M6 4v4\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","arrow-right-left":"<path d=\"m16 3 4 4-4 4\"/><path d=\"M20 7H4\"/><path d=\"m8 21-4-4 4-4\"/><path d=\"M4 17h16\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"/>","boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","building-2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","calendar":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","check-check":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","chevrons-up-down":"<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>","circle-alert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","clock-alert":"<path d=\"M12 6v6l4 2\"/><path d=\"M20 12v5\"/><path d=\"M20 21h.01\"/><path d=\"M21.25 8.2A10 10 0 1 0 16 21.16\"/>","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","code":"<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>","columns-3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ellipsis-vertical":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>","external-link":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","factory":"<path d=\"M12 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\"/><path d=\"M8 16h.01\"/>","file-code-2":"<path d=\"M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m5 16-3 3 3 3\"/><path d=\"m9 22 3-3-3-3\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","filter":"<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","list":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","message-circle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","more-horizontal":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","panel-left":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","plug":"<path d=\"M12 22v-5\"/><path d=\"M15 8V2\"/><path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\"/><path d=\"M9 8V2\"/>","plug-zap":"<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/><path d=\"m2 22 3-3\"/><path d=\"M7.5 13.5 10 11\"/><path d=\"M10.5 16.5 13 14\"/><path d=\"m18 3-4 4h6l-4 4\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","shirt":"<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z\"/>","shopping-cart":"<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/><path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","table":"<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>","trash-2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","wifi-off":"<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
 
   var SVG_NS = "http://www.w3.org/2000/svg";
   function createIcons(root) {
@@ -1647,7 +2163,9 @@
     foot.appendChild(live);
     if (card.hasAttribute("data-nocode")) return;
 
-    var source = dedent(card.querySelector(".sc-demo").innerHTML);
+    /* Card com <textarea data-code>: o código mostrado é o de usar, não o do exemplo "antes e depois" */
+    var custom = card.querySelector("textarea[data-code]");
+    var source = dedent(custom ? custom.value : card.querySelector(".sc-demo").innerHTML);
     var id = "codigo-" + (++codeId);
     var btn = document.createElement("button");
     btn.className = "yn-btn yn-btn--ghost yn-btn--icon yn-tooltip";
@@ -1800,7 +2318,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setCurrent(en.target.dataset.navHash); });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    [[".sc-hero", "#visao-geral"], ["#fundamentos", "#fundamentos"], ["#basicos", "#basicos"], ["#sistema", "#sistema"], ["#telas", "#telas"]].forEach(function (t) {
+    [[".sc-hero", "#visao-geral"], ["#fundamentos", "#fundamentos"], ["#basicos", "#basicos"], ["#sistema", "#sistema"], ["#telas", "#telas"], ["#movimento", "#movimento"]].forEach(function (t) {
       var el = document.querySelector(t[0]);
       el.dataset.navHash = t[1];
       io.observe(el);
@@ -1867,7 +2385,9 @@
   document.querySelectorAll("dialog").forEach(function (d) {
     d.addEventListener("click", function (e) {
       if (e.target.closest("[data-close]")) d.close();
-      else if (e.target === d && !d.querySelector("form")) d.close(); /* janela com campo não fecha ao clicar fora */
+      else if (e.target === d && !d.querySelector("form")) { /* janela com campo não fecha ao clicar fora */
+        if (d.hasAttribute("data-expanded")) YNMovimento.recolher(d); else d.close();
+      }
     });
   });
 
@@ -2150,7 +2670,7 @@
       var onLight = ratio(hex, BG_LIGHT), onDark = ratio(hex, BG_DARK);
       var dark = onDark >= 3 ? hex : nudge(hex, BG_DARK, 3, WHITE);
       var darkText = textOn(dark);
-      css = "/* Tema do cliente — gerado na vitrine do SystemDesing (v0.6.0)\n" +
+      css = "/* Tema do cliente — gerado na vitrine do SystemDesing (v0.7.0)\n" +
             "   Carregue DEPOIS de tokens.css e componentes.css. */\n" +
             ":root {\n  --color-brand: " + hex + ";\n  --color-brand-contrast: " + text + ";\n}\n";
       if (dark !== hex || darkText !== text) {
@@ -2202,6 +2722,159 @@
     var btn = e.currentTarget;
     copyText(snippet.textContent, function () { btn.lastChild.textContent = "Copiado"; }, function () { selectNode(snippet); btn.lastChild.textContent = "Selecionado: Ctrl+C"; });
     setTimeout(function () { btn.lastChild.textContent = "Copiar CSS"; }, 2000);
+  });
+
+  /* ---------- Movimento: antes e depois ---------- */
+  function espera(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function mov(nome) { return document.querySelector('[data-mov="' + nome + '"]'); }
+
+  /* Fundamentos: curvas e o interruptor de movimento */
+  var movTokens = document.querySelector("[data-mov-tokens]");
+  document.querySelector("[data-mov-curvas]").addEventListener("click", function () { movTokens.toggleAttribute("data-go"); });
+  document.getElementById("mov-off").addEventListener("change", function (e) {
+    if (e.target.checked) root.dataset.motion = "off"; else delete root.dataset.motion;
+  });
+
+  /* 01 Pulsar pra confirmar */
+  var salvarAntes = mov("salvar-antes"), salvarDepois = mov("salvar-depois");
+  salvarAntes.addEventListener("click", function () {
+    var b = salvarAntes;
+    if (b.dataset.ocupado) return;
+    b.dataset.ocupado = ""; b.disabled = true; b.setAttribute("aria-busy", "true"); b.textContent = "Salvando";
+    espera(500).then(function () { b.removeAttribute("aria-busy"); b.disabled = false; b.textContent = "Salvo"; return espera(1600); })
+      .then(function () { b.textContent = "Salvar pedido"; delete b.dataset.ocupado; });
+  });
+  salvarDepois.addEventListener("click", function () {
+    if (salvarDepois.disabled) return;
+    YNMovimento.salvar(salvarDepois, function () { return espera(500); });
+  });
+
+  /* 02 Expandir o cartão: o "antes" abre a janela seca */
+  var abrirSeco = mov("abrir-seco"), detalheSeco = document.getElementById("mov-detalhe-seco");
+  abrirSeco.addEventListener("click", function () { detalheSeco.showModal(); });
+  abrirSeco.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); detalheSeco.showModal(); } });
+
+  /* 03 Ícone com desfoque: o "antes" troca seco */
+  var copiarAntes = mov("copiar-antes");
+  copiarAntes.addEventListener("click", function () {
+    var ic = copiarAntes.querySelectorAll(".sc-mov-seco > *");
+    ic[0].classList.add("sc-oculto"); ic[1].classList.remove("sc-oculto"); copiarAntes.lastChild.nodeValue = "Copiado";
+    clearTimeout(copiarAntes._volta);
+    copiarAntes._volta = setTimeout(function () {
+      ic[0].classList.remove("sc-oculto"); ic[1].classList.add("sc-oculto"); copiarAntes.lastChild.nodeValue = "Copiar rastreio";
+    }, 1600);
+  });
+
+  /* 04 Efeito elástico: as duas listas têm os mesmos pedidos */
+  var PEDIDOS = [
+    ["MS", "Mercado São Jorge", "R$ 3.480,00"], ["DP", "Distribuidora Paraná", "R$ 12.940,00"], ["AB", "Atacado Bom Preço", "R$ 1.270,50"],
+    ["RS", "Rede Supernova", "R$ 8.615,00"], ["CL", "Casa & Lar Comércio", "R$ 642,90"], ["SR", "Mercearia Santa Rita", "R$ 2.108,00"],
+    ["BV", "Supermercado Bela Vista", "R$ 5.330,40"], ["EC", "Empório Central", "R$ 990,00"], ["PA", "Padaria Aurora", "R$ 415,75"]
+  ];
+  document.querySelectorAll(".sc-mov-lista").forEach(function (ul) {
+    PEDIDOS.forEach(function (p) {
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="yn-avatar"></span><span></span><span class="yn-num"></span>';
+      li.children[0].textContent = p[0]; li.children[1].textContent = p[1]; li.children[2].textContent = p[2];
+      ul.appendChild(li);
+    });
+  });
+
+  /* 05 Revelar com máscara: uma "foto" desenhada aqui, para a vitrine funcionar sem internet */
+  var FOTO = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#E5E5E5"/>' +
+    '<circle cx="304" cy="84" r="34" fill="#A3A3A3"/><path d="M0 300 132 120l92 124 56-70 120 126z" fill="#5C5C5C"/>' +
+    '<path d="M0 300 132 120l68 92-64 88z" fill="#202020"/></svg>');
+  var fotos = document.querySelectorAll("[data-mov-foto]"), fotoVez = 0;
+  fotos.forEach(function (img) {
+    img.addEventListener("load", function () { if (img.dataset.fase === "wait") img.dataset.fase = "in"; });
+    img.src = FOTO;
+  });
+  function recarregarFotos() {
+    fotoVez++;
+    fotos.forEach(function (img) {
+      img.removeAttribute("src"); img.removeAttribute("data-reveal");
+      if (img.classList.contains("sc-mov-clareia")) img.dataset.fase = "wait";
+    });
+    setTimeout(function () { fotos.forEach(function (img) { img.src = FOTO + "#" + fotoVez; }); }, 350);
+  }
+
+  /* 06 Escurecer o fundo: uma tela cheia de números disputando atenção */
+  var BLOCOS = [["Pedidos", "128"], ["Notas", "96"], ["Atrasos", "7"], ["Clientes", "342"], ["Estoque", "1.204"], ["Trocas", "3"]];
+  var telas = document.querySelectorAll("[data-mov-tela]");
+  telas.forEach(function (tela) {
+    var grade = tela.querySelector(".sc-mov-tela__grade");
+    BLOCOS.forEach(function (b) {
+      var d = document.createElement("div"); d.className = "sc-mov-bloco";
+      d.innerHTML = "<span></span><b></b>"; d.children[0].textContent = b[0]; d.children[1].textContent = b[1];
+      grade.appendChild(d);
+    });
+    tela.addEventListener("click", function (e) { if (e.target.closest("[data-mov-fechar]")) abrirJanelas(false); });
+  });
+  function abrirJanelas(on) {
+    telas.forEach(function (tela) {
+      tela.querySelectorAll(".sc-mov-tela__janela, .sc-mov-tela__fundo").forEach(function (el) { el.hidden = !on; });
+    });
+  }
+
+  /* 08 Lei de Fitts: mede o alvo de verdade */
+  function medirAlvos() {
+    document.querySelectorAll("[data-mov-alvo]").forEach(function (alvo) {
+      var r = alvo.getBoundingClientRect(), out = alvo.closest(".sc-ba__stage").querySelector("[data-mov-medida]");
+      if (r.width) out.textContent = "Alvo de " + Math.round(r.width) + " × " + Math.round(r.height) + " px";
+    });
+  }
+  medirAlvos();
+  addEventListener("resize", medirAlvos);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirAlvos);
+
+  /* 10 Limite de 400 ms: nos dois o "servidor" leva 1,2 s */
+  function mostrarTempo(nota, t0, bom) {
+    requestAnimationFrame(function () {
+      var ms = Math.max(1, Math.round(performance.now() - t0));
+      nota.textContent = "A tela respondeu em " + ms.toLocaleString("pt-BR") + " ms";
+      nota.dataset.tone = bom ? "success" : "danger";
+    });
+  }
+  function carrinho(botao) {
+    var palco = botao.closest(".sc-ba__stage");
+    return { total: palco.querySelector("[data-mov-total]"), nota: palco.querySelector("[data-mov-tempo]") };
+  }
+  var carrinhoAntes = mov("carrinho-antes"), carrinhoDepois = mov("carrinho-depois");
+  carrinhoAntes.addEventListener("click", function () {
+    var c = carrinho(carrinhoAntes), t0 = performance.now();
+    if (carrinhoAntes.disabled) return;
+    carrinhoAntes.disabled = true;
+    c.nota.textContent = "esperando o servidor"; delete c.nota.dataset.tone;
+    espera(1200).then(function () {
+      c.total.textContent = +c.total.textContent + 1;
+      carrinhoAntes.disabled = false;
+      mostrarTempo(c.nota, t0, false);
+    });
+  });
+  carrinhoDepois.addEventListener("click", function () {
+    var c = carrinho(carrinhoDepois), t0 = performance.now();
+    YNMovimento.naHora({
+      aplicar: function () { c.total.textContent = +c.total.textContent + 1; YNMovimento.pulsar(c.total); mostrarTempo(c.nota, t0, true); },
+      enviar: function () { return espera(1200); },
+      desfazer: function () { c.total.textContent = +c.total.textContent - 1; toast("Não deu para adicionar. Tente de novo."); }
+    });
+  });
+
+  /* "Testar os dois": dispara o antes e o depois juntos, para comparar */
+  var TESTES = {
+    salvar: function () { salvarAntes.click(); salvarDepois.click(); },
+    copiar: function () { copiarAntes.click(); mov("copiar-depois").click(); },
+    foto: recarregarFotos,
+    fundo: function () { abrirJanelas(document.querySelector(".sc-mov-tela__janela").hidden); },
+    uso: function () {
+      var menus = document.querySelectorAll('[data-mov-menu="uso"]'), abrir = !menus[0].open;
+      menus.forEach(function (m) { m.open = abrir; });
+    },
+    carrinho: function () { carrinhoAntes.click(); carrinhoDepois.click(); }
+  };
+  document.querySelectorAll("[data-mov-testar]").forEach(function (b) {
+    b.addEventListener("click", function () { TESTES[b.dataset.movTestar](); });
   });
 
   /* ---------- Início ---------- */

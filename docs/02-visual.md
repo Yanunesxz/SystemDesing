@@ -38,12 +38,13 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/tokens.css" integrity="sha384-KCie2v7KJcPdtPUo+QCu2rAPyP7uNnDFRZbo3BzinXxkbfTUfBvIfs7lt2OBBThg" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/componentes.css" integrity="sha384-CEZaNsUFj58ZwRb9VEJwj87Gd4shHfQ47by1Kqpjur5c6piOKs1m/BLfahtqmU4G" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/tokens.css" integrity="sha384-y315008WfVuA6w3VC+Bw8rxSNa99m7E4uEyvegl/jir3nnNww/K5CA9OvoTAQDJq" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/componentes.css" integrity="sha384-4tfVe6P1nkmj3kiYovN7Cy2dbzIfRaakOFJXrvoPOSkUX6wsyuLtIYpt8VZtHqlj" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/movimento.js" integrity="sha384-Mv1gIMKzbxulE4LyHT3EPl2IvWfCSxQzN1VLfrR8TD5O4WBG1ve/cAG+mp9wWEjy" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
 
-O `<script>` de uma linha aplica o tema que a pessoa escolheu antes de a tela aparecer (ver [Tema claro e escuro](#tema-claro-e-escuro-obrigatório)).
+O `<script>` de uma linha aplica o tema que a pessoa escolheu antes de a tela aparecer (ver [Tema claro e escuro](#tema-claro-e-escuro-obrigatório)). O `movimento.js` liga os detalhes de movimento que o CSS sozinho não faz (ver [Movimento](#movimento)).
 
 ### Tailwind 4 (stack padrão)
 
@@ -51,7 +52,8 @@ Copie o bloco `@theme` de [`ui/tailwind.css`](../ui/tailwind.css) para o CSS pri
 
 - **apaga a paleta do Tailwind**: `bg-blue-500`, `text-slate-900` e afins deixam de existir, então nenhuma cor fora do padrão entra no sistema, nem por engano da IA;
 - cria as classes de cor do padrão, que seguem tema claro, escuro e cor do cliente sozinhas;
-- define Manrope e os raios do padrão.
+- define Manrope e os raios do padrão;
+- aponta `ease-out` e `ease-spring` para as curvas do padrão (`ease-in` e `ease-in-out` deixam de existir) e faz `transition` sozinho durar 120 ms (ver [Movimento](#movimento)).
 
 | Classe | Token | Uso |
 |---|---|---|
@@ -185,7 +187,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 
 | Grupo | Componente | Classe |
 |---|---|---|
-| Básicos | Botões | `.yn-btn` + `--primary` (um por tela), `--secondary`, `--ghost`, `--danger`, `--icon`, `--sm` (pequeno, dentro de card e quadro); carregando com `aria-busy="true"` |
+| Básicos | Botões | `.yn-btn` + `--primary` (um por tela), `--secondary`, `--ghost`, `--danger`, `--icon`, `--sm` (pequeno, dentro de card e quadro), `--block` (largura toda, em formulário curto); carregando com `aria-busy="true"`; confirmado com `data-state="done"` (pulsa uma vez) |
 | | Campos | `.yn-field`, `.yn-label`, `.yn-input` (também em `textarea` e `select`), `.yn-hint`, `.yn-error` + `aria-invalid="true"`, `.yn-input-wrap` (campo com ícone) |
 | | Busca com lista | `.yn-combobox` > `input[role="combobox"]` + `.yn-listbox[role="listbox"]` com `[role="option"]`, `.yn-listbox__meta`, `.yn-listbox__empty` |
 | | Seleção | `.yn-check` (caixa e opção única), `.yn-fieldset`, `.yn-switch` (chave), `.yn-range`, `.yn-segmented` (2 a 4 opções: tema, lista ou quadro) |
@@ -196,7 +198,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | | Avisos e sobreposições | `.yn-alert[data-tone]`, `.yn-banner[data-tone]` (faixa no topo), `.yn-toast-region` + `.yn-toast`, `.yn-modal`, `.yn-drawer` e `.yn-sheet` (com `<dialog>`), `.yn-progress`, `.yn-spinner`, `.yn-skeleton` |
 | Sistema | Layout de painel | `.yn-shell` (`--tabs`, `data-nav`, `data-sidebar`) > `.yn-sidebar` + `.yn-scrim` + `.yn-main` > `.yn-topbar` + `.yn-content`; `.yn-nav-toggle`, `.yn-tabbar` |
 | | Menu lateral | `.yn-sidebar__head`, `.yn-sidebar__brand` + `.yn-sidebar__product`, `.yn-sidebar__toggle`, `.yn-context`, `.yn-nav__label`, `.yn-sidebar__user` |
-| | Card e indicador | `.yn-card`, `.yn-kpi`, `.yn-kpi__value` (`--empty` para "Sem dados"), `.yn-kpi__delta--up/--down` |
+| | Card e indicador | `.yn-card`, `.yn-card--action` (card que se abre), `.yn-kpi`, `.yn-kpi__value` (`--empty` para "Sem dados"), `.yn-kpi__delta--up/--down` |
 | | Tabela | `.yn-table-wrap` > `.yn-table` (`--stack` vira cards no celular), números com `.yn-num` |
 | | Ficha de dados | `.yn-dl` (`--rows` um por linha); `dd` vazio mostra "—" |
 | | Etapas e histórico | `.yn-steps` > `.yn-step[data-state]`; `.yn-timeline` > `.yn-timeline__item[data-tone]` |
@@ -213,6 +215,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | | Diagnóstico | `.yn-audit` (desenhado por [`ui/diagnostico.js`](../ui/diagnostico.js); ver [07](07-diagnostico-e-conformidade.md)) |
 | | Página pública | `.yn-legal` (rodapé com links legais e dados da empresa), `.yn-consent` (aviso de cookies) |
 | | Áreas | `.yn-content` (largura toda), `.yn-content--narrow` (formulário e texto), `.yn-container` (área que responde ao próprio espaço) |
+| | Movimento | `.yn-pop` (pulso), `.yn-swap` (troca de ícone com desfoque), `.yn-elastic` (lista que estica no fim), `.yn-reveal` (imagem que se revela), `data-yn-expand` / `data-yn-collapse` (card que cresce até o detalhe), `data-yn-copy` (copiar), `data-motion="off"` (desliga); ver [Movimento](#movimento) |
 | | Crédito | `.yn-credit` |
 
 ## Estrutura de um sistema
@@ -338,6 +341,97 @@ No Chrome, F12 → ícone de celular (modo dispositivo). Confira cada tela que m
 Em cada uma: **claro e escuro**, sem rolagem lateral, menu abrindo e fechando, nenhum texto cortado sem reticências, botões com 44px no celular.
 
 
+## Movimento
+
+O movimento serve para três coisas: **confirmar** que deu certo, **guiar o olho** quando a tela muda e **mostrar o que está na frente**. Fora isso, ele não existe. O motivo está em [decisoes/0013](../decisoes/0013-movimento-com-regra.md).
+
+### As três regras
+
+1. **Nada passa de 400 ms.** Acima disso a pessoa acha que travou (limiar de Doherty, lei 6 de [08](08-leis-de-ux.md)). O clique responde na hora: o botão afunda, vira "Salvando" ou a tela já mostra o resultado.
+2. **Uso frequente não anima.** Menu de ações, busca com lista, abas, filtro e troca de tema abrem na hora. Quanto mais a pessoa usa, menos aquilo se mexe. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
+3. **Quem pede menos movimento é atendido.** O padrão segue o "reduzir movimento" do aparelho e aceita `<html data-motion="off">` como preferência guardada da pessoa. Nos dois casos tudo abre na hora; só o "carregando" continua girando.
+
+### Tokens
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--duration-fast` | 120 ms | Cor, borda, toque do botão |
+| `--duration-normal` | 200 ms | Janela, aviso, troca de ícone |
+| `--duration-slow` | 400 ms | O teto: cartão que cresce, imagem que se revela, pulso |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | A curva padrão: sai rápido e pousa devagar |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Passa um pouco do ponto e volta: pulso |
+
+Nunca escreva duração ou curva na mão. No Tailwind: `duration-120`, `duration-200`, `duration-400`, `ease-out` e `ease-spring`.
+
+### Os dez detalhes
+
+Cada um tem o antes e o depois funcionando na [vitrine](https://systemdesing.vercel.app/#movimento).
+
+| # | Detalhe | Por quê | Como |
+|---|---|---|---|
+| 1 | Pulsar pra confirmar | A pessoa sente que deu certo, sem precisar ler | `.yn-btn[data-state="done"]`: fica verde, ganha o ✓ e pulsa uma vez. `YNMovimento.salvar(botao, tarefa)` faz o caminho inteiro |
+| 2 | Expandir o cartão | O card vira o detalhe e o olho não se perde | `.yn-card--action` com `data-yn-expand="id-do-dialog"`; dentro do detalhe, `data-yn-collapse` (e Esc) encolhe de volta |
+| 3 | Ícone com desfoque | Um ícone vira o outro; troca seca parece defeito | `.yn-swap` com dois ícones. Liga com `data-on`, `aria-pressed="true"` ou `data-state="done"` no botão; `data-yn-copy="texto"` copia e troca |
+| 4 | Efeito elástico | Lista que trava seco no fim parece quebrada | `.yn-elastic` na lista com rolagem. No celular o aparelho já faz; o padrão só não atrapalha |
+| 5 | Revelar com máscara | A imagem abre como cortina, não fica só clareando | `.yn-reveal` no `<img>`. Imagem que já estava carregada aparece direto |
+| 6 | Escurecer o fundo | Se tudo chama, nada chama | `.yn-modal`, `.yn-drawer` e `.yn-sheet` abertos com `showModal()` escurecem o resto. Menu e dica não escurecem |
+| 7 | Uso frequente | O que se usa toda hora abre na hora | `.yn-menu`, `.yn-combobox` e `.yn-tabs` não animam: não acrescente animação neles. `data-motion="off"` desliga o resto |
+| 8 | Lei de Fitts | Botão importante é grande e fica perto | `.yn-btn--block` logo abaixo do último campo, em formulário curto (login, pagamento); 44px de toque |
+| 9 | Lei de Hick | Quanto mais opção, mais a pessoa demora | No menu ficam as ações mais usadas, com ícone; o resto vai para "Mais opções" ou sai |
+| 10 | Limite de 400 ms | Passou disso, parece que travou | O botão afunda ao toque; `YNMovimento.naHora(...)` mostra o resultado antes de o servidor confirmar; `YNMovimento.vigiar()` acusa o que demorou |
+
+### O script `ui/movimento.js`
+
+O CSS dá a cara. O que depende de clique, rolagem ou carga de imagem vem de [`ui/movimento.js`](../ui/movimento.js), sem dependência, carregado no `<head>` com `defer` (linha em [Como carregar no sistema](#como-carregar-no-sistema)).
+
+**Funciona sozinho**, também em conteúdo criado depois (React, lista paginada):
+
+| Na tela | O que acontece |
+|---|---|
+| `data-yn-expand="id"` num card ou botão | O card cresce até virar o `<dialog id="id">` |
+| `data-yn-collapse` num botão dentro do detalhe | O detalhe encolhe de volta para o card (Esc também) |
+| `data-yn-copy="texto"` ou `data-yn-copy-from="id"` | Copia, troca o ícone do `.yn-swap` e diz "Copiado" por um instante |
+| `.yn-elastic` | No fim da rolagem, a lista estica um pouco e volta |
+| `.yn-reveal` | A imagem abre de um lado para o outro quando termina de carregar |
+
+**O resto é chamada:**
+
+| Função | Para quê |
+|---|---|
+| `YNMovimento.salvar(botao, tarefa, textos)` | "Salvando" na hora, botão travado contra clique duplo e, quando a tarefa termina, o pulso com "Salvo". Se der erro, o botão volta e o erro segue para quem chamou |
+| `YNMovimento.confirmar(botao, "Salvo")` | Só o pulso de confirmação |
+| `YNMovimento.pulsar(elemento)` | Pulso simples: contador do carrinho, etiqueta que mudou de status |
+| `YNMovimento.trocar(elemento, true)` | Liga ou desliga um `.yn-swap` |
+| `YNMovimento.expandir(card, dialog)` e `.recolher(dialog)` | O mesmo do atributo, quando quem abre é o código |
+| `YNMovimento.naHora({ aplicar, enviar, desfazer })` | Mostra o resultado na tela, envia e desfaz se o servidor recusar |
+| `YNMovimento.vigiar()` | Avisa no console a interação que levou mais de 400 ms para mudar a tela |
+
+```js
+// Salvar: resposta na hora e confirmação no fim
+salvar.addEventListener("click", () => YNMovimento.salvar(salvar, () => api.salvarPedido(pedido)));
+
+// Carrinho: o contador sobe antes de o servidor responder
+YNMovimento.naHora({
+  aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
+  enviar: () => api.adicionarAoCarrinho(produto),
+  desfazer: () => { total.textContent = --itens; avisar("Não deu para adicionar. Tente de novo."); }
+});
+```
+
+- **Sem o script**, a imagem só aparece e a lista rola normal. O card que cresce e o copiar dependem dele.
+- **React:** o que é estado fica no estado (`data-state={salvo ? "done" : undefined}`, `aria-pressed`, `data-on`). Os atributos `data-yn-*` e as classes funcionam sem mais nada. `salvar` e `confirmar` mexem no texto do botão: são para tela sem framework.
+- **Navegador sem transição de visão** (os mais antigos) só abre o detalhe, sem o card crescer. Nada quebra.
+- **CSP:** o `script-src` de [`templates/vercel.json`](../templates/vercel.json) já libera o endereço do padrão.
+
+### O que não fazer
+
+- Animação que se repete sozinha para chamar atenção (piscar, pular, balançar).
+- Animar a entrada de cada linha de tabela ou de cada item de lista.
+- Segurar o clique para a animação aparecer: a animação nunca atrasa a tela.
+- Transição de página inteira.
+- `naHora` em pagamento, emissão de nota, envio de mensagem ou qualquer coisa que não dá para desfazer: nesses, o botão trava e espera o servidor.
+
+
 ## Ícones: Lucide
 
 - Biblioteca única: **[Lucide](https://lucide.dev)** (gratuita, mesmo traço em todos os ícones). Nunca emoji, Font Awesome ou ícone de outra família.
@@ -378,3 +472,4 @@ Em produto CPDTech, a assinatura do menu também leva ao site (sem sublinhado at
 12. **Botão só com ícone tem `aria-label`** (o `title` sozinho não basta).
 13. **Área de toque de 44px** no celular (`pointer: coarse`) para botão, campo e item de lista. O `componentes.css` já aumenta sozinho.
 14. **Sem itálico** em lugar nenhum (nem para "mensagem apagada"): use o texto secundário.
+15. **Movimento com motivo:** nada passa de 400 ms, o que se usa toda hora abre sem animação e nada pisca sozinho (ver [Movimento](#movimento)).

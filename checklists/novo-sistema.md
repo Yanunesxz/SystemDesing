@@ -37,7 +37,7 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Dados no formato de [03-dados.md](../docs/03-dados.md) (centavos, fuso explícito, telefone, nomes em inglês, status, código humano, trava otimista) e do domínio em [dominios/](../docs/dominios/), se houver.
 - [ ] Ponte do Tailwind 4 colada no CSS principal; nenhuma cor crua.
 - [ ] Integrações seguindo [04-integracoes.md](../docs/04-integracoes.md) (webhook rápido, idempotência, retry).
-- [ ] Telas com `ui/tokens.css` + `ui/componentes.css`, Manrope e a estrutura de [02-visual.md](../docs/02-visual.md#estrutura-de-um-sistema).
+- [ ] Telas com `ui/tokens.css` + `ui/componentes.css` + `ui/movimento.js`, Manrope e a estrutura de [02-visual.md](../docs/02-visual.md#estrutura-de-um-sistema).
 - [ ] Tema claro e escuro: segue o aparelho, botão de trocar no topo, escolha guardada, sem piscar ao abrir.
 - [ ] Responsivo: conferido em 375px, 768px, 1280px e 1920px, sem rolagem lateral, tela de trabalho usando a largura toda, 44px de toque no celular.
 - [ ] Aba Diagnóstico em `/diagnostico` (só administrador), com o perfil certo e as páginas principais.

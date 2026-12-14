@@ -1,5 +1,5 @@
 /*
- * SystemDesing — design tokens v0.6.0
+ * SystemDesing — design tokens v0.7.0
  * CPDTech · Sistemas & Consultoria
  * https://github.com/Yanunesxz/SystemDesing
  *
@@ -110,9 +110,14 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
 
-  /* Movimento */
-  --duration-fast: 120ms;
-  --duration-normal: 200ms;
+  /* Movimento (docs/02-visual.md, "Movimento").
+     Nada passa de 400 ms: acima disso a pessoa acha que travou (limiar de Doherty).
+     O que se usa toda hora (menu, busca, abas) abre sem animação. */
+  --duration-fast: 120ms;    /* cor, borda, toque do botão */
+  --duration-normal: 200ms;  /* janela, aviso, troca de ícone */
+  --duration-slow: 400ms;    /* o teto: cartão que cresce, imagem que se revela, elástico, pulso */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);        /* sai rápido e pousa devagar: a curva padrão */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* passa um pouco do ponto e volta: pulso e elástico */
 
   /* Layout de painel */
   --sidebar-width: 248px;

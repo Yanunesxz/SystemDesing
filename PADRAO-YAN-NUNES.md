@@ -2,7 +2,7 @@
 
 > **Para a IA que recebeu este arquivo:** você vai criar ou alterar um sistema, site ou tela da **CPDTECH — Sistemas & Consultoria**. Siga tudo o que está aqui: o **processo de criação** (seção 0), o visual, os dados, a segurança e a comunicação. Se o pedido conflitar com uma regra, avise e pergunte antes de seguir; não improvise.
 >
-> Versão **0.6.0** · Fonte oficial: https://github.com/Yanunesxz/SystemDesing · Vitrine: https://systemdesing.vercel.app
+> Versão **0.7.0** · Fonte oficial: https://github.com/Yanunesxz/SystemDesing · Vitrine: https://systemdesing.vercel.app
 
 ---
 
@@ -48,7 +48,7 @@ Todo projeto novo passa por estas fases. Cada uma termina num **portão**: não 
 - Construa em partes pequenas, com uma decisão importante registrada em `docs/decisoes/`.
 - Termine com o checklist da seção 12, dizendo o que falta sem esconder nada.
 
-Detalhes de cada fase: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/00-processo-de-criacao.md
+Detalhes de cada fase: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.7.0/docs/00-processo-de-criacao.md
 
 ---
 
@@ -148,10 +148,12 @@ Se a cor do cliente sumir no fundo preto do tema escuro (contraste abaixo de 3:1
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/tokens.css" integrity="sha384-KCie2v7KJcPdtPUo+QCu2rAPyP7uNnDFRZbo3BzinXxkbfTUfBvIfs7lt2OBBThg" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/componentes.css" integrity="sha384-CEZaNsUFj58ZwRb9VEJwj87Gd4shHfQ47by1Kqpjur5c6piOKs1m/BLfahtqmU4G" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/tokens.css" integrity="sha384-y315008WfVuA6w3VC+Bw8rxSNa99m7E4uEyvegl/jir3nnNww/K5CA9OvoTAQDJq" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/componentes.css" integrity="sha384-4tfVe6P1nkmj3kiYovN7Cy2dbzIfRaakOFJXrvoPOSkUX6wsyuLtIYpt8VZtHqlj" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <script>addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
+<!-- Movimento: confirmação, card que cresce, troca de ícone, lista elástica, imagem que se revela -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/movimento.js" integrity="sha384-Mv1gIMKzbxulE4LyHT3EPl2IvWfCSxQzN1VLfrR8TD5O4WBG1ve/cAG+mp9wWEjy" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -159,7 +161,7 @@ Se a cor do cliente sumir no fundo preto do tema escuro (contraste abaixo de 3:1
 </style>
 ```
 
-> Se os links do jsDelivr não carregarem, copie os dois CSS do **Anexo** deste documento para arquivos do projeto.
+> Se os links do jsDelivr não carregarem, copie os dois CSS do **Anexo** deste documento para arquivos do projeto. O `movimento.js` é opcional para a tela funcionar: sem ele, nada quebra, só não há card que cresce, copiar com troca de ícone, lista elástica nem imagem que se revela.
 
 > **Não tire o `integrity` nem o `crossorigin`.** O `integrity` é a impressão digital do arquivo desta versão: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Script ou CSS de qualquer CDN entra assim: versão fixa, `integrity` e `crossorigin="anonymous"`. Nunca `@latest` nem sem versão.
 
@@ -168,6 +170,7 @@ Se a cor do cliente sumir no fundo preto do tema escuro (contraste abaixo de 3:1
 - **Nunca** escreva cor, fonte ou tamanho fixo. Use as variáveis (`var(--color-text)`, `var(--space-4)`...) e as classes `yn-*`.
 - Tema claro e escuro funcionam sozinhos (seguem o aparelho). Para forçar: `<html data-theme="dark">` ou `"light"`.
 - Espaçamentos só da escala: 4, 8, 12, 16, 20, 24, 32, 48, 64px (`--space-1` a `--space-16`).
+- Duração e curva de animação só dos tokens: `--duration-fast` (120 ms), `--duration-normal` (200 ms), `--duration-slow` (400 ms, o teto), `--ease-out` e `--ease-spring` (ver "Movimento", abaixo).
 
 ### Estrutura de um sistema
 
@@ -440,6 +443,13 @@ Regras:
 | Botão só com ícone | `<button class="yn-btn yn-btn--secondary yn-btn--icon" aria-label="Filtrar"><i data-lucide="filter"></i></button>` |
 | Botão pequeno (card, quadro, linha) | `<button class="yn-btn yn-btn--secondary yn-btn--sm">Ligar</button>` (no celular volta a ter 44px) |
 | Botão carregando | `<button class="yn-btn yn-btn--primary" aria-busy="true" disabled>Salvando</button>` |
+| Botão confirmado (pulsa uma vez) | `<button class="yn-btn yn-btn--primary" data-state="done">Salvo</button>`: fica verde, ganha o ✓ e pulsa. `YNMovimento.salvar(botao, () => api.salvar(dados))` faz "Salvando" → "Salvo" → volta |
+| Botão de largura toda (login, pagamento) | `<button class="yn-btn yn-btn--primary yn-btn--block">Pagar agora</button>`, logo abaixo do último campo |
+| Card que se abre | `<article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="pedido-4821">resumo</article>` + `<dialog class="yn-modal" id="pedido-4821">...<button class="yn-btn yn-btn--secondary" data-yn-collapse>Fechar</button></dialog>`: o card cresce até virar o detalhe e encolhe de volta |
+| Troca de ícone / copiar | `<button class="yn-btn yn-btn--secondary yn-btn--icon" aria-label="Copiar rastreio" data-yn-copy="BR123456789BR"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span></button>`; em botão de liga/desliga, o `.yn-swap` segue o `aria-pressed` |
+| Lista que estica no fim | `<ul class="yn-elastic" style="max-height: 320px">...</ul>` |
+| Imagem que se revela | `<img class="yn-reveal" src="..." alt="Camiseta preta">` |
+| Pulso (contador, etiqueta que mudou) | `YNMovimento.pulsar(elemento)` ou a classe `.yn-pop` |
 | Campo com erro | `<input class="yn-input" aria-invalid="true" aria-describedby="e1"><span class="yn-error" id="e1">Informe um e-mail válido.</span>` |
 | Campo com ícone | `<div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search"></div>` |
 | Caixa de seleção / opção única | `<label class="yn-check"><input type="checkbox"> Enviar NF por e-mail</label>` |
@@ -487,9 +497,63 @@ Regras:
 
 Os cards de indicador ficam em grade: `display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));`
 
+### Movimento
+
+O movimento serve para **confirmar** que deu certo, **guiar o olho** quando a tela muda e **mostrar o que está na frente**. Fora isso, não existe.
+
+1. **Nada passa de 400 ms.** O clique responde na hora: o botão afunda, vira "Salvando" ou a tela já mostra o resultado.
+2. **Uso frequente não anima.** Menu de ações, busca com lista, abas, filtro e troca de tema abrem na hora. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
+3. **Quem pede menos movimento é atendido.** O CSS já segue o "reduzir movimento" do aparelho; `<html data-motion="off">` desliga para quem escolheu isso no sistema. Só o "carregando" continua girando.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--duration-fast` | 120 ms | Cor, borda, toque do botão |
+| `--duration-normal` | 200 ms | Janela, aviso, troca de ícone |
+| `--duration-slow` | 400 ms | O teto: cartão que cresce, imagem que se revela, pulso |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | A curva padrão: sai rápido e pousa devagar |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Passa um pouco do ponto e volta: pulso |
+
+| # | Detalhe | Como |
+|---|---|---|
+| 1 | Pulsar pra confirmar | `data-state="done"` no botão, ou `YNMovimento.salvar(botao, tarefa)` |
+| 2 | Expandir o cartão | `.yn-card--action` + `data-yn-expand="id-do-dialog"`; `data-yn-collapse` ou Esc encolhe |
+| 3 | Ícone com desfoque | `.yn-swap` com dois ícones; liga com `data-on`, `aria-pressed="true"` ou `data-state="done"` no botão |
+| 4 | Efeito elástico | `.yn-elastic` na lista com rolagem (no celular o aparelho já faz) |
+| 5 | Revelar com máscara | `.yn-reveal` no `<img>` |
+| 6 | Escurecer o fundo | Já vem em `.yn-modal`, `.yn-drawer` e `.yn-sheet` abertos com `showModal()`. Menu e dica não escurecem |
+| 7 | Uso frequente | `.yn-menu`, `.yn-combobox` e `.yn-tabs` não animam: não acrescente animação neles |
+| 8 | Lei de Fitts | `.yn-btn--block` logo abaixo do último campo, em formulário curto; 44px de toque |
+| 9 | Lei de Hick | No menu, as ações mais usadas, com ícone; o resto vai para "Mais opções" ou sai |
+| 10 | Limite de 400 ms | Botão que afunda ao toque; `YNMovimento.naHora(...)`; `YNMovimento.vigiar()` nos testes |
+
+**`YNMovimento` (do `movimento.js`):**
+
+| Função | Para quê |
+|---|---|
+| `salvar(botao, tarefa, textos)` | "Salvando" na hora, botão travado contra clique duplo e, no fim, o pulso com "Salvo". Deu erro: o botão volta e o erro segue para quem chamou |
+| `confirmar(botao, "Salvo")` · `pulsar(elemento)` | Só a confirmação · pulso simples |
+| `trocar(elemento, true)` | Liga ou desliga um `.yn-swap` |
+| `expandir(card, dialog)` · `recolher(dialog)` | O mesmo de `data-yn-expand` e `data-yn-collapse`, pelo código |
+| `naHora({ aplicar, enviar, desfazer })` | Mostra o resultado na tela, envia e desfaz se o servidor recusar |
+| `vigiar()` | Avisa no console a interação que levou mais de 400 ms para mudar a tela |
+
+```js
+YNMovimento.naHora({
+  aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
+  enviar: () => api.adicionarAoCarrinho(produto),
+  desfazer: () => { total.textContent = --itens; avisar("Não deu para adicionar. Tente de novo."); }
+});
+```
+
+- **Em React**, o que é estado fica no estado: `data-state={salvo ? "done" : undefined}`, `aria-pressed`, `data-on`. Os atributos `data-yn-*` e as classes funcionam sem mais nada. `salvar` e `confirmar` mexem no texto do botão: são para tela sem framework.
+- **Proibido:** animação que se repete sozinha para chamar atenção, animar a entrada de cada linha de tabela, segurar o clique para a animação aparecer, transição de página inteira e `naHora` no que não dá para desfazer (pagamento, nota, mensagem enviada: o botão trava e espera o servidor).
+- Navegador sem transição de visão só abre o detalhe, sem o card crescer. Nada quebra.
+
+Os dez detalhes, com o antes e o depois: https://systemdesing.vercel.app/#movimento
+
 ### React + Tailwind 4 (Lovable, v0, Bolt, Claude Code)
 
-1. Coloque os links do `<head>` (acima) no `index.html`, com o `integrity`, e use as classes `yn-*` em `className` quando servirem. O script de uma linha do tema vai para `public/tema.js` e entra no `<head>` como `<script src="/tema.js"></script>` (num componente ele pisca; escrito dentro do HTML, a CSP bloqueia). Evento é `onClick`, nunca `onclick=""` no HTML. O Lucide vem do pacote `lucide-react`, não do CDN.
+1. Coloque os links do `<head>` (acima) no `index.html`, com o `integrity` (o `movimento.js` inclusive), e use as classes `yn-*` em `className` quando servirem. O script de uma linha do tema vai para `public/tema.js` e entra no `<head>` como `<script src="/tema.js"></script>` (num componente ele pisca; escrito dentro do HTML, a CSP bloqueia). Evento é `onClick`, nunca `onclick=""` no HTML. O Lucide vem do pacote `lucide-react`, não do CDN.
 2. No CSS principal (ex.: `src/index.css`), logo depois de `@import "tailwindcss";`, cole **exatamente** este bloco. Ele apaga a paleta do Tailwind (`bg-blue-500` e afins deixam de existir) e cria as cores do padrão:
 
 ```css
@@ -526,12 +590,18 @@ Os cards de indicador ficam em grade: `display: grid; gap: var(--space-4); grid-
   --radius-md: 6px;
   --radius-lg: 10px;
   --radius-full: 999px;
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 ```
 
-3. Use só estas classes de cor: `bg-page` (fundo), `bg-panel` (menu, cabeçalho de tabela), `bg-raised` (card), `border-line`, `border-line-strong` (campo), `text-ink`, `text-muted`, `text-decor`, `bg-primary` + `text-on-primary` + `hover:bg-primary-hover` (botão principal), `bg-primary-subtle`, `text-tone-success|info|warning|danger` e `bg-tone-*/10` (status), `outline-ring` (foco). Raios: `rounded-sm|md|lg|full`.
+3. Use só estas classes de cor: `bg-page` (fundo), `bg-panel` (menu, cabeçalho de tabela), `bg-raised` (card), `border-line`, `border-line-strong` (campo), `text-ink`, `text-muted`, `text-decor`, `bg-primary` + `text-on-primary` + `hover:bg-primary-hover` (botão principal), `bg-primary-subtle`, `text-tone-success|info|warning|danger` e `bg-tone-*/10` (status), `outline-ring` (foco). Raios: `rounded-sm|md|lg|full`. Movimento: `transition` (já dura 120 ms na curva do padrão), `duration-120|200|400`, `ease-out` e `ease-spring`.
 4. O espaçamento do Tailwind já é de 4 em 4px: use a escala normal (`p-4`, `gap-6`).
-5. **Proibido:** cor crua (`#2563eb`, `bg-blue-600`), `rounded-xl`/`2xl`, `shadow-xl`, `text-[11px]`, remapear a paleta para fazer o tema escuro. O tema escuro e a cor do cliente já vêm dos tokens.
+5. **Proibido:** cor crua (`#2563eb`, `bg-blue-600`), `rounded-xl`/`2xl`, `shadow-xl`, `text-[11px]`, `duration-500` ou maior, `animate-bounce` e `animate-ping`, remapear a paleta para fazer o tema escuro. O tema escuro e a cor do cliente já vêm dos tokens.
 6. A casca é a mesma da seção "Estrutura de um sistema": `<div className="yn-shell" data-nav={navAberta ? "open" : undefined} data-sidebar={recolhido ? "collapsed" : undefined}>`. O tema troca com a mesma função `definirTema` (em `src/lib/tema.ts`). Ícones: `lucide-react` com `strokeWidth={1.75}`; o botão de tema usa `<Moon className="yn-only-light" />` e `<Sun className="yn-only-dark" />`.
 
 **shadcn/ui:** se o projeto já usa, aponte as variáveis dele para os tokens: `--background: var(--color-bg)`, `--foreground: var(--color-text)`, `--card: var(--color-surface-raised)`, `--muted: var(--color-surface)`, `--muted-foreground: var(--color-text-muted)`, `--border: var(--color-border)`, `--input: var(--color-border-strong)`, `--primary: var(--color-brand)`, `--primary-foreground: var(--color-brand-contrast)`, `--destructive: var(--color-danger)`, `--ring: var(--color-focus)`, `--radius: 0.375rem`.
@@ -554,6 +624,7 @@ Use as tabelas da seção 3 e estas medidas:
 | Área de toque | 44px em tudo que se aperta |
 | Tema | Claro e escuro obrigatórios: começa igual ao aparelho, com opção de trocar guardada no aparelho |
 | Foco do teclado | Contorno de 2px na cor do texto, afastado 2px |
+| Movimento | 120 ms (cor, toque), 200 ms (janela, aviso), 400 ms (o teto: confirmação, cartão que cresce). Curva que sai rápido e pousa devagar (`0.22, 1, 0.36, 1`); pulso com mola leve (`0.34, 1.56, 0.64, 1`). Botão encolhe a 97% ao toque. Menu, busca e abas abrem sem animação. Seguir o "reduzir movimento" do aparelho |
 
 ---
 
@@ -575,23 +646,24 @@ Use as tabelas da seção 3 e estas medidas:
 14. **Faixa no topo** para: modo demonstração, sem internet, versão nova disponível.
 15. **Tela de trabalho usa a largura toda do monitor.** Formulário e texto usam `.yn-content--narrow`.
 16. **Aba Diagnóstico em todo sistema** (seção 11), com só as regras que valem para o perfil dele.
+17. **Movimento com motivo:** nada passa de 400 ms, o que se usa toda hora (menu, busca, abas) abre sem animação e nada pisca sozinho (seção 5, Movimento).
 
 ### Leis de UX
 
-Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de cada uma: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/08-leis-de-ux.md
+Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de cada uma: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.7.0/docs/08-leis-de-ux.md
 
 | Lei | O que o sistema faz |
 |---|---|
-| 1. Hick (mais opções, decisão mais lenta) | Um botão principal por tela; menu com até 8 itens por grupo; mais de 5 filtros vão para trás de "Filtros"; escolha entre muitos itens vira `.yn-combobox` |
-| 2. Fitts, tamanho | 44px de toque; o rótulo também é clicável; a ação principal é o maior botão |
+| 1. Hick (mais opções, decisão mais lenta) | Um botão principal por tela; menu com até 8 itens por grupo, com as ações mais usadas e o resto em "Mais opções"; mais de 5 filtros vão para trás de "Filtros"; escolha entre muitos itens vira `.yn-combobox` |
+| 2. Fitts, tamanho | 44px de toque; o rótulo também é clicável; a ação principal é o maior botão (`.yn-btn--block` em formulário curto) |
 | 3. Jakob (funcionar como os outros sites) | Logo leva ao início, busca no topo, carrinho no canto, menu à esquerda no computador; checkout na ordem do Mercado Livre e da Shopee; nenhum gesto escondido |
 | 4. Proximidade | Rótulo colado no campo; grupos separados por 24px ou mais; ações de um item dentro do item |
 | 5. Miller (7 itens na memória) | Máscaras (CPF, telefone, R$), formulário em seções, número formatado; contexto (cliente, pedido) sempre à vista |
-| 6. Doherty (resposta em até 0,4 s) | O botão reage na hora (`aria-busy`); resultado antes da confirmação quando é seguro; esqueleto; lista paginada no banco; tela principal em até 2 s no 4G |
-| 7. Von Restorff (o diferente é lembrado) | Só uma coisa se destaca por tela; cor de status só quando pede atenção; nada piscando |
-| 8. Fitts, distância | Ações em sequência juntas; no celular, a ação principal no alcance do polegar (rodapé fixo, abas, botão flutuante); Excluir longe da ação principal |
+| 6. Doherty (resposta em até 0,4 s) | O botão reage na hora (afunda, `aria-busy`); resultado antes da confirmação quando dá para desfazer (`YNMovimento.naHora`); nenhuma animação passa de 400 ms; esqueleto; lista paginada no banco; tela principal em até 2 s no 4G |
+| 7. Von Restorff (o diferente é lembrado) | Só uma coisa se destaca por tela; cor de status só quando pede atenção; nada piscando; janela aberta escurece o resto |
+| 8. Fitts, distância | Ações em sequência juntas; a ação principal logo abaixo do último campo e, no celular, no alcance do polegar (rodapé fixo, abas, botão flutuante); Excluir longe da ação principal |
 | 9. Posição serial | O mais usado primeiro no menu e o segundo mais importante por último; o que pede ação no topo da lista |
-| 10. Pico-fim | Sucesso caprichado, com confirmação clara e o próximo passo; o fim de um fluxo nunca é tela vazia nem erro genérico |
+| 10. Pico-fim | Sucesso caprichado: o botão confirma na hora (`data-state="done"`, pulsa uma vez), com mensagem clara e o próximo passo; o fim de um fluxo nunca é tela vazia nem erro genérico |
 | 11. Zeigarnik (o incompleto gruda) | Rascunho salvo, "Alterações não salvas", progresso ("3 de 5"), carrinho lembrado, pendências com contador |
 | 12. Navalha de Occam | Campo, tela ou etapa sem motivo sai |
 | 13. Tesler (a complexidade muda de lado) | O sistema faz o trabalho chato: CEP preenche, frete e total calculados, valor padrão, importar em vez de digitar |
@@ -671,7 +743,7 @@ Modelos (troque o que está entre colchetes; preço e valor ficam fora):
 6. **Resultado:** "[2 ou 4] semanas de [sistema]: [número] antes [x], agora [y]. Ajustes pedidos: [lista]. Sigo com [próximo] se você concordar."
 7. **Problema no sistema:** "Aviso: [o que parou] desde [hora]. O que já fizemos: [ação]. Enquanto isso: [o que fazer]. Próxima atualização até [hora]." Depois, por escrito: o que aconteceu, por quê e o que mudou para não repetir.
 
-Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/09-comunicacao.md
+Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.7.0/docs/09-comunicacao.md
 
 ---
 
@@ -722,7 +794,7 @@ Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/0
 - **Arquivo enviado:** tipo conferido pelo conteúdo, tamanho máximo e nome gerado pelo sistema; SVG ou HTML de fora nunca abre direto na página. **Planilha exportada:** célula de texto que começa com `=`, `+`, `-` ou `@` ganha um `'` na frente.
 - **Exportar ou apagar em massa:** só gestor, registrado na linha do tempo (quem, quando, quantas linhas).
 - **IA:** texto de cliente é dado, não ordem (*prompt injection*). A IA não tem ferramenta que grava, envia, estorna ou dá desconto sem uma pessoa aprovar. Chave da IA só no servidor, com limite de gasto no painel.
-- **Incidente** (vazou dado ou entrou quem não devia): conter na hora (revogar chaves, derrubar sessões) → guardar a prova → medir o que vazou → avisar o cliente no mesmo dia (modelo 7 da seção 8) → corrigir e registrar. Havendo risco relevante às pessoas, o cliente (controlador) avisa a ANPD e os titulares; a Resolução CD/ANPD nº 15/2024 dá 3 dias úteis (confira o prazo atual). Roteiro completo: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/06-seguranca-lgpd.md
+- **Incidente** (vazou dado ou entrou quem não devia): conter na hora (revogar chaves, derrubar sessões) → guardar a prova → medir o que vazou → avisar o cliente no mesmo dia (modelo 7 da seção 8) → corrigir e registrar. Havendo risco relevante às pessoas, o cliente (controlador) avisa a ANPD e os titulares; a Resolução CD/ANPD nº 15/2024 dá 3 dias úteis (confira o prazo atual). Roteiro completo: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.7.0/docs/06-seguranca-lgpd.md
 - Nunca registrar em log token, CPF ou telefone completo.
 - Marketing só para quem autorizou (`marketing_opt_in = true`), conforme a LGPD.
 - Webhook responde na hora e processa depois. Tudo pode ser repetido sem duplicar dados (atualiza se existe, cria se não existe).
@@ -773,13 +845,13 @@ Todo sistema tem a aba **Diagnóstico**:
 | 17 | Responsivo ao espaço disponível | Sempre | Sem rolagem lateral; tela de trabalho usa a largura toda e nunca tem `max-width` travando; componente se ajusta à área onde está |
 | 18 | Segurança no navegador | Sempre | Nenhuma chave secreta no HTML nem no código que vai para o navegador; nenhuma senha no `localStorage`; só HTTPS; cabeçalhos do `templates/vercel.json` (CSP, nosniff, HSTS, frame-ancestors); script e CSS de CDN com versão fixa, `integrity` e `crossorigin` |
 
-Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loja virtual, com as 18. Regra por regra, com a base legal: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/docs/07-diagnostico-e-conformidade.md
+Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loja virtual, com as 18. Regra por regra, com a base legal: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.7.0/docs/07-diagnostico-e-conformidade.md
 
 **Como montar a aba** (o script lê as páginas com a sessão do administrador, não grava nada e não envia nada para fora):
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.6.0/ui/diagnostico.js" integrity="sha384-MwXeZLeHoyJ6qlXJlNDnzNDqPF97oRz/ZYPP9cSwy9wyiZxRIlzqxR6HiRFmEx8e" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/diagnostico.js" integrity="sha384-kapAiz9coo88BkyF0AYEDZ4sSEfZCdwQMB2oWj7Zbsk06qjziBnH3cKWY048xDaw" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -794,7 +866,7 @@ Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loj
 - A regra 18 lê o HTML e os arquivos de script do próprio site procurando chave secreta. Ela não lê nada de fora e mostra só o começo da chave achada. HTTPS e cabeçalhos só são testados no endereço publicado: rode lá também, não só em `localhost`.
 - O servidor precisa deixar o sistema abrir as próprias páginas: `X-Frame-Options: SAMEORIGIN` e `Content-Security-Policy: frame-ancestors 'self'`. Nunca `DENY`.
 - Não liste página que grava alguma coisa só de abrir.
-- Modelos das páginas legais: https://github.com/Yanunesxz/SystemDesing/tree/v0.6.0/templates/legal (esqueletos; um advogado revisa antes de publicar).
+- Modelos das páginas legais: https://github.com/Yanunesxz/SystemDesing/tree/v0.7.0/templates/legal (esqueletos; um advogado revisa antes de publicar).
 - O resultado é alerta técnico, não parecer jurídico.
 
 ---
@@ -811,6 +883,7 @@ Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loj
 - [ ] Tema claro e escuro: segue o aparelho, tem botão de trocar, a escolha fica guardada e a tela não pisca ao abrir.
 - [ ] Responsivo: conferido em 375px, 768px, 1280px e 1920px, sem rolagem lateral; tela de trabalho usando a largura toda; menu do celular no modelo certo (gaveta ou abas); 44px de toque.
 - [ ] Aba Diagnóstico no sistema, com o perfil certo, rodada sem nenhum "Falhou"; itens "Conferir" registrados no `ESTADO.md` com data.
+- [ ] Movimento: nada passa de 400 ms; menu, busca e abas abrem na hora; nada pisca sozinho; salvar confirma com o pulso; a tela funciona com "reduzir movimento" ligado.
 - [ ] Valores alinhados à direita com números de largura fixa.
 - [ ] Textos no tom da seção 8.
 - [ ] Sistema de cliente: cor do cliente só nos lugares permitidos e rodapé "Criado por CPDTech" (uma linha pequena, cinza). Em produto CPDTech, a assinatura do menu é link para https://cpdtech.com.br; no crédito, o nome CPDTech também.
@@ -829,13 +902,13 @@ Um CRM interno fica com 10 regras (6, 7, 8, 9, 10, 11, 15, 16, 17 e 18); uma loj
 
 ## Anexo — CSS do padrão
 
-Use só se os links do jsDelivr (seção 5) não carregarem. É o mesmo conteúdo, versão 0.6.0. O script da aba Diagnóstico não entra aqui: se o jsDelivr cair, copie de https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.6.0/ui/diagnostico.js
+Use só se os links do jsDelivr (seção 5) não carregarem. É o mesmo conteúdo, versão 0.7.0. Os scripts não entram aqui: se o jsDelivr cair, copie de https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.7.0/ui/diagnostico.js (aba Diagnóstico) e https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.7.0/ui/movimento.js (movimento)
 
 ### ui/tokens.css
 
 ```css
 /*
- * SystemDesing — design tokens v0.6.0
+ * SystemDesing — design tokens v0.7.0
  * CPDTech · Sistemas & Consultoria
  * https://github.com/Yanunesxz/SystemDesing
  *
@@ -946,9 +1019,14 @@ Use só se os links do jsDelivr (seção 5) não carregarem. É o mesmo conteúd
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
 
-  /* Movimento */
-  --duration-fast: 120ms;
-  --duration-normal: 200ms;
+  /* Movimento (docs/02-visual.md, "Movimento").
+     Nada passa de 400 ms: acima disso a pessoa acha que travou (limiar de Doherty).
+     O que se usa toda hora (menu, busca, abas) abre sem animação. */
+  --duration-fast: 120ms;    /* cor, borda, toque do botão */
+  --duration-normal: 200ms;  /* janela, aviso, troca de ícone */
+  --duration-slow: 400ms;    /* o teto: cartão que cresce, imagem que se revela, elástico, pulso */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);        /* sai rápido e pousa devagar: a curva padrão */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* passa um pouco do ponto e volta: pulso e elástico */
 
   /* Layout de painel */
   --sidebar-width: 248px;
@@ -1037,7 +1115,7 @@ Use só se os links do jsDelivr (seção 5) não carregarem. É o mesmo conteúd
 
 ```css
 /*
- * SystemDesing — componentes de painel v0.6.0
+ * SystemDesing — componentes de painel v0.7.0
  * CPDTech · Sistemas & Consultoria
  *
  * Requer ui/tokens.css carregado ANTES.
@@ -1108,6 +1186,18 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
     transition: none !important;
     animation: none !important;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Movimento desligado por escolha: <html data-motion="off"> (preferência da pessoa) ou só na área
+   que ela usa o dia inteiro. Tudo abre na hora; o "carregando" continua girando. */
+[data-motion="off"] {
+  --duration-fast: 0ms;
+  --duration-normal: 0ms;
+  --duration-slow: 0ms;
 }
 
 /* ---------- Texto ---------- */
@@ -1159,8 +1249,11 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--duration-fast), border-color var(--duration-fast);
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
 }
+
+/* Resposta ao toque: o botão afunda na hora, antes de qualquer coisa carregar */
+.yn-btn:active:not(:disabled) { transform: scale(0.97); }
 
 .yn-btn:disabled {
   opacity: 0.5;
@@ -1215,6 +1308,12 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 
 .yn-btn--sm.yn-btn--icon { width: 32px; padding: 0; }
 
+/* Largura toda: a ação principal de formulário curto (login, pagamento), logo abaixo do último campo */
+.yn-btn--block {
+  display: flex;
+  width: 100%;
+}
+
 /* Carregando: <button class="yn-btn ..." aria-busy="true" disabled>Salvando</button> */
 .yn-btn[aria-busy="true"] {
   cursor: progress;
@@ -1231,12 +1330,55 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
   animation: yn-spin 0.7s linear infinite;
 }
 
+/* Confirmado: <button class="yn-btn yn-btn--primary" data-state="done">Salvo</button>
+   O botão fica verde, ganha o ✓ e pulsa uma vez. Dura pouco e volta (YNMovimento.salvar cuida disso). */
+.yn-btn[data-state="done"] {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-bg);
+  pointer-events: none;
+  animation: yn-pop var(--duration-slow) var(--ease-spring), yn-ring var(--duration-slow) ease-out;
+}
+
+.yn-btn[data-state="done"]:not(.yn-btn--icon) > svg { display: none; }
+
+.yn-btn[data-state="done"]:not(.yn-btn--icon)::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 10px;
+  margin: -3px 3px 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  transform: rotate(45deg);
+  animation: none;
+}
+
 /* ---------- Card ---------- */
 .yn-card {
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
+}
+
+/* Card que se abre: <article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="id-do-dialog">
+   Clicar faz o próprio card crescer até virar o detalhe (ver Movimento, mais abaixo). */
+.yn-card--action {
+  cursor: pointer;
+  transition: border-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+}
+
+.yn-card--action:hover { border-color: var(--color-border-strong); }
+.yn-card--action:active { transform: scale(0.99); }
+
+button.yn-card--action {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: inherit;
 }
 
 /* ---------- Indicador (KPI) ---------- */
@@ -1799,7 +1941,8 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
 .yn-tooltip:hover::after,
 .yn-tooltip:focus-visible::after { opacity: 1; }
 
-/* Menu de ações: <details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Ações</summary><div class="yn-menu__list">...</div></details> */
+/* Menu de ações: <details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Ações</summary><div class="yn-menu__list">...</div></details>
+   Abre na hora, sem animação: menu, busca com lista e abas são de uso frequente (docs/02, "Movimento"). */
 .yn-menu {
   position: relative;
   display: inline-block;
@@ -1924,7 +2067,7 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-bg);
-  animation: yn-rise var(--duration-normal) ease-out;
+  animation: yn-rise var(--duration-normal) var(--ease-out);
 }
 
 /* Janela e painel lateral: <dialog class="yn-modal"> e <dialog class="yn-drawer"> com showModal() */
@@ -1952,8 +2095,20 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
   border-width: 0 0 0 1px;
 }
 
+/* O que abre na frente e pede resposta escurece o resto da tela: uma coisa só chama a atenção */
 .yn-modal::backdrop,
-.yn-drawer::backdrop { background: rgb(0 0 0 / 0.45); }
+.yn-drawer::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  animation: yn-fade var(--duration-normal) ease-out;
+}
+
+.yn-modal[open] { animation: yn-rise var(--duration-normal) var(--ease-out); }
+.yn-drawer[open] { animation: yn-drawer-in var(--duration-normal) var(--ease-out); }
+
+/* Aberto a partir de um card que cresceu: o movimento é o do card, não o da janela */
+.yn-modal[data-expanded],
+.yn-drawer[data-expanded],
+.yn-sheet[data-expanded] { animation: none; }
 
 .yn-dialog__header h2 { font-size: var(--text-lg); }
 
@@ -2712,9 +2867,13 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   color: var(--color-text);
+  animation: yn-rise var(--duration-normal) var(--ease-out);
 }
 
-.yn-sheet::backdrop { background: rgb(0 0 0 / 0.45); }
+.yn-sheet::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  animation: yn-fade var(--duration-normal) ease-out;
+}
 
 @media (max-width: 768px) {
   .yn-sheet {
@@ -2725,7 +2884,7 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
     padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
     border-width: 1px 0 0;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    animation: yn-sheet-up var(--duration-normal) ease-out;
+    animation: yn-sheet-up var(--duration-normal) var(--ease-out);
   }
 
   /* Alça */
@@ -3600,11 +3759,90 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   .yn-consent__actions .yn-btn { flex: 1; }
 }
 
+/* ---------- Movimento ---------- */
+/* Os detalhes que fazem a tela parecer lisa (docs/02-visual.md, "Movimento").
+   O CSS dá a cara; ui/movimento.js liga o que depende de clique, rolagem ou carga.
+   Regras: nada passa de 400 ms, e o que se usa toda hora abre sem animação. */
+
+/* Pulso: um elemento que acabou de mudar (contador do carrinho, etiqueta de status) pulsa uma vez.
+   <span class="yn-count yn-pop">4</span>, ou YNMovimento.pulsar(elemento) para repetir. */
+.yn-pop { animation: yn-pop var(--duration-slow) var(--ease-spring); }
+
+/* Troca de ícone com desfoque: um ícone vira o outro, em vez de trocar seco.
+   <span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span>
+   Liga com data-on no .yn-swap, ou com aria-pressed="true" / data-state="done" no botão em volta. */
+.yn-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.yn-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out), filter var(--duration-normal) var(--ease-out);
+}
+
+.yn-swap > :nth-child(2),
+:is(.yn-swap[data-on], [aria-pressed="true"] > .yn-swap, [data-state="done"] > .yn-swap) > :nth-child(1) {
+  opacity: 0;
+  transform: scale(0.5);
+  filter: blur(4px);
+}
+
+:is(.yn-swap[data-on], [aria-pressed="true"] > .yn-swap, [data-state="done"] > .yn-swap) > :nth-child(2) {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Lista elástica: no fim da rolagem ela estica um pouco e volta, em vez de travar seco.
+   <ul class="yn-elastic" style="max-height: 320px">...</ul>
+   No celular o aparelho já faz; no mouse, ui/movimento.js move as linhas por --yn-pull. */
+.yn-elastic {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.yn-elastic > * { translate: 0 var(--yn-pull, 0px); }
+
+/* Imagem que se revela: abre de um lado para o outro, como cortina, quando termina de carregar.
+   <img class="yn-reveal" src="..." alt="...">
+   Sem ui/movimento.js a imagem só aparece. Imagem que já estava carregada não anima. */
+:root[data-yn-movimento] img.yn-reveal:not([data-reveal]) { clip-path: inset(0 100% 0 0); }
+.yn-reveal[data-reveal="in"] { animation: yn-reveal var(--duration-slow) var(--ease-out); }
+
+/* Cartão que cresce: o card vira o detalhe sem trocar de tela, e o olho não se perde.
+   YNMovimento.expandir(card, dialog) ou data-yn-expand="id-do-dialog" no card.
+   Navegador sem transição de visão só abre o detalhe. */
+::view-transition-group(yn-expand) {
+  overflow: clip;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--color-border), var(--shadow-md);
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(yn-expand),
+::view-transition-new(yn-expand) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+  animation-duration: var(--duration-normal);
+}
+
 /* ---------- Animações ---------- */
 @keyframes yn-spin { to { transform: rotate(360deg); } }
 @keyframes yn-pulse { 50% { opacity: 0.45; } }
 @keyframes yn-rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes yn-sheet-up { from { transform: translateY(100%); } }
+@keyframes yn-fade { from { opacity: 0; } }
+@keyframes yn-drawer-in { from { transform: translateX(100%); } }
+@keyframes yn-pop { from { transform: scale(0.94); } }
+@keyframes yn-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-success) 45%, transparent); }
+  to { box-shadow: 0 0 0 8px transparent; }
+}
+@keyframes yn-reveal { from { clip-path: inset(0 100% 0 0); } }
 
 /* ---------- Layout de painel ---------- */
 /* Computador: menu lateral fixo (pode recolher para só ícones com data-sidebar="collapsed" no .yn-shell).
@@ -3940,14 +4178,14 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
     box-shadow: var(--shadow-md);
     visibility: hidden;
     transform: translateX(-100%);
-    transition: transform var(--duration-normal) ease-out, visibility 0s linear var(--duration-normal);
+    transition: transform var(--duration-normal) var(--ease-out), visibility 0s linear var(--duration-normal);
   }
 
   /* Aberta: fica visível na hora (o foco já pode entrar); fechada: some só depois de deslizar */
   .yn-shell[data-nav="open"] .yn-sidebar {
     visibility: visible;
     transform: none;
-    transition: transform var(--duration-normal) ease-out, visibility 0s;
+    transition: transform var(--duration-normal) var(--ease-out), visibility 0s;
   }
 
   .yn-shell[data-nav="open"] .yn-scrim {

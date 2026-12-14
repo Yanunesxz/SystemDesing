@@ -3,6 +3,36 @@
 Todas as mudanças relevantes do padrão ficam registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.7.0] - 2026-12-14
+
+### Adicionado
+
+- **Movimento com regra** ([decisão 0013](decisoes/0013-movimento-com-regra.md)). O [docs/02](docs/02-visual.md#movimento) ganha a seção Movimento, com três regras: nada passa de 400 ms; o que se usa toda hora (menu, busca, abas, filtro) abre sem animação; quem pede menos movimento é atendido ("reduzir movimento" do aparelho e `data-motion="off"`).
+- **Tokens:** `--duration-slow` (400 ms, o teto), `--ease-out` (a curva padrão) e `--ease-spring` (pulso).
+- **Dez detalhes prontos**, cada um com o antes e o depois na [vitrine](https://systemdesing.vercel.app/#movimento):
+  1. pulsar pra confirmar: `.yn-btn[data-state="done"]` fica verde, ganha o ✓ e pulsa uma vez;
+  2. expandir o cartão: `.yn-card--action` com `data-yn-expand` cresce até virar o detalhe e encolhe de volta (`data-yn-collapse`, Esc);
+  3. ícone com desfoque: `.yn-swap` troca um ícone pelo outro; `data-yn-copy` copia e confirma;
+  4. efeito elástico: `.yn-elastic` estica um pouco no fim da rolagem;
+  5. revelar com máscara: `.yn-reveal` abre a imagem como cortina;
+  6. escurecer o fundo: janela, gaveta e folha escurecem o resto com transição;
+  7. uso frequente: menu, busca e abas abrem na hora;
+  8. lei de Fitts: `.yn-btn--block`, o botão principal de largura toda em formulário curto;
+  9. lei de Hick: menu de ações só com o mais usado, o resto em "Mais opções";
+  10. limite de 400 ms: o botão afunda ao toque e a tela responde antes de o servidor confirmar.
+- **`ui/movimento.js`** (`YNMovimento`), sem dependência: `salvar`, `confirmar`, `pulsar`, `trocar`, `expandir`, `recolher`, `naHora` (mostra o resultado, envia e desfaz se o servidor recusar) e `vigiar` (acusa a interação que passou de 400 ms). O que tem `data-yn-*`, `.yn-elastic` ou `.yn-reveal` funciona sozinho.
+- **Ponte do Tailwind 4:** `ease-out` e `ease-spring` com as curvas do padrão e `transition` com 120 ms por padrão.
+- Vitrine: seção "Movimento" (10 cards com antes e depois) e card de fundamentos com os tokens e a chave "Desligar o movimento".
+- `.github/workflows/conferir.yml` confere também o `integrity` e a versão de `ui/movimento.js`.
+
+### Mudado
+
+- Janela, painel lateral e folha de baixo entram com a curva `--ease-out`, e o fundo escurece em 200 ms em vez de aparecer de uma vez.
+- O botão encolhe a 97% enquanto é apertado: resposta ao toque em todo `.yn-btn`.
+- Leis de UX ([docs/08](docs/08-leis-de-ux.md)) 1, 2, 6, 7, 8 e 10 citam os componentes de movimento que as cumprem.
+- Regras de interface: "Movimento com motivo" (regra 15 do docs/02, 17 do `PADRAO-YAN-NUNES.md`).
+- `ui/tokens.css`, `ui/componentes.css` e `ui/diagnostico.js` mudaram: os `integrity` mudaram. Nenhuma classe ou token foi renomeado ou removido; quem sobe de versão só troca os links.
+
 ## [0.6.0] - 2026-12-09
 
 ### Mudado
