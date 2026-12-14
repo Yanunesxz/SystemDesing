@@ -8,16 +8,16 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 | # | Lei | O que diz | O que o sistema faz |
 |---|---|---|---|
-| 1 | Lei de Hick | Mais opções, decisão mais lenta | Um botão principal por tela; menu com até 8 itens por grupo |
-| 2 | Lei de Fitts (tamanho) | Alvo pequeno é difícil de acertar | 44px de toque; a ação principal é o maior botão |
+| 1 | Lei de Hick | Mais opções, decisão mais lenta | Um botão principal por tela; menu com até 8 itens por grupo; ação rara vai para "Mais opções" ou sai |
+| 2 | Lei de Fitts (tamanho) | Alvo pequeno é difícil de acertar | 44px de toque; a ação principal é o maior botão (`.yn-btn--block` em formulário curto) |
 | 3 | Lei de Jakob | A pessoa espera que funcione como os outros sites | Padrões conhecidos: busca no topo, carrinho no canto, logo leva ao início |
 | 4 | Lei da proximidade | O que está perto parece do mesmo grupo | Rótulo colado no campo; grupos separados por espaço maior |
 | 5 | Lei de Miller | A memória curta guarda uns 7 itens | Informação em blocos: máscaras, formulário em seções |
-| 6 | Limiar de Doherty | Resposta em menos de 0,4 s mantém o ritmo | O botão reage na hora; esqueleto enquanto carrega |
-| 7 | Efeito Von Restorff | O diferente é lembrado | Só uma coisa se destaca por tela |
-| 8 | Lei de Fitts (distância) | Alvo longe demora mais | Ações em sequência ficam juntas; ação principal no alcance do polegar |
+| 6 | Limiar de Doherty | Resposta em menos de 0,4 s mantém o ritmo | O botão reage na hora; nenhuma animação passa de 400 ms; esqueleto enquanto carrega |
+| 7 | Efeito Von Restorff | O diferente é lembrado | Só uma coisa se destaca por tela; janela aberta escurece o resto |
+| 8 | Lei de Fitts (distância) | Alvo longe demora mais | Ações em sequência ficam juntas; ação principal colada no último campo e no alcance do polegar |
 | 9 | Efeito de posição serial | Lembra-se do primeiro e do último | O mais usado vai no começo do menu; o que pede ação vai no topo da lista |
-| 10 | Regra do pico-fim | Vale o momento mais forte e o fim | Confirmação de sucesso caprichada, com o próximo passo |
+| 10 | Regra do pico-fim | Vale o momento mais forte e o fim | Confirmação de sucesso caprichada (o botão pulsa uma vez), com o próximo passo |
 | 11 | Efeito Zeigarnik | O que ficou pela metade gruda na cabeça | Mostrar rascunho, progresso e o que falta |
 | 12 | Navalha de Occam | O mais simples que resolve é o melhor | Campo, tela ou etapa sem motivo sai |
 | 13 | Lei de Tesler | A complexidade não some, muda de lado | O sistema faz o trabalho chato (CEP, cálculo, valor padrão) |
@@ -33,13 +33,13 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 1. Lei de Hick
 - **O que diz:** quanto mais opções e mais parecidas, mais a pessoa demora para escolher.
-- **Regra:** um botão principal por tela (`.yn-btn--primary`). Menu com até 8 itens por grupo. Mais de 5 filtros vão para trás de um botão "Filtros". Escolha entre muitos itens vira busca com lista (`.yn-combobox`), não um `select` com 300 clientes.
-- **Exemplo:** na loja, "Comprar" é o único botão forte do produto. "Favoritar" e "Compartilhar" são discretos.
+- **Regra:** um botão principal por tela (`.yn-btn--primary`). Menu com até 8 itens por grupo. Mais de 5 filtros vão para trás de um botão "Filtros". Escolha entre muitos itens vira busca com lista (`.yn-combobox`), não um `select` com 300 clientes. No menu de ações de um item ficam as mais usadas, com ícone; o que quase ninguém usa vai para "Mais opções" ou sai da tela.
+- **Exemplo:** na loja, "Comprar" é o único botão forte do produto. "Favoritar" e "Compartilhar" são discretos. No pedido, o menu mostra "Ver pedido", "Copiar rastreio" e "Reenviar nota"; "Duplicar" e "Exportar" ficam em "Mais opções".
 
 ### 2. Lei de Fitts (tamanho)
 - **O que diz:** o tempo para acertar um alvo depende do tamanho dele.
-- **Regra:** 44px de toque no celular (o `componentes.css` já faz). O rótulo da caixa de seleção também é clicável (`<label>`). A ação principal é o maior botão da tela.
-- **Exemplo:** o "+" da quantidade no catálogo do representante tem 44px, não 24px.
+- **Regra:** 44px de toque no celular (o `componentes.css` já faz). O rótulo da caixa de seleção também é clicável (`<label>`). A ação principal é o maior botão da tela: em formulário curto (login, pagamento, confirmação), ela ocupa a largura toda (`.yn-btn--block`).
+- **Exemplo:** o "+" da quantidade no catálogo do representante tem 44px, não 24px. No checkout, "Pagar agora" tem a largura do formulário.
 
 ### 3. Lei de Jakob
 - **O que diz:** as pessoas passam a maior parte do tempo em outros sites e esperam que o seu funcione igual.
@@ -69,8 +69,10 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 ### 6. Limiar de Doherty
 - **O que diz:** se o sistema responde em menos de 0,4 segundo, a pessoa continua no ritmo; acima disso, ela se distrai.
 - **Regra:**
-  - o botão muda na hora (`aria-busy`, "Salvando");
-  - a tela mostra o resultado antes de o servidor confirmar, quando é seguro;
+  - o botão muda na hora: afunda ao toque e vira "Salvando" (`aria-busy`; `YNMovimento.salvar` faz os dois);
+  - a tela mostra o resultado antes de o servidor confirmar, quando dá para desfazer (`YNMovimento.naHora`); pagamento, nota e mensagem enviada esperam o servidor;
+  - nenhuma animação passa de 400 ms (`--duration-slow` é o teto) e o que se usa toda hora abre sem animação (ver [Movimento](02-visual.md#movimento));
+  - `YNMovimento.vigiar()` ligado nos testes acusa a interação que passou de 400 ms;
   - esqueleto (`.yn-skeleton`) quando a carga demora;
   - lista grande paginada no banco;
   - tela principal abrindo em até 2 segundos no 4G.
@@ -78,13 +80,14 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 7. Efeito Von Restorff
 - **O que diz:** o que é diferente do resto é o que a pessoa lembra.
-- **Regra:** só uma coisa se destaca por tela. A cor da marca vai só na ação principal, no item ativo do menu e na seleção. Cor de status só quando pede atenção. Nada piscando.
-- **Exemplo:** na lista de pedidos, só "Atrasado" fica em vermelho; o resto fica neutro.
+- **Regra:** só uma coisa se destaca por tela. A cor da marca vai só na ação principal, no item ativo do menu e na seleção. Cor de status só quando pede atenção. Nada piscando. Quando uma janela, gaveta ou folha abre, o resto da tela escurece (o `componentes.css` já faz): o destaque passa a ser ela.
+- **Exemplo:** na lista de pedidos, só "Atrasado" fica em vermelho; o resto fica neutro. Ao confirmar o cancelamento de um pedido, a lista atrás escurece e sobra só a pergunta.
 
 ### 8. Lei de Fitts (distância)
 - **O que diz:** quanto mais longe o alvo, mais tempo para chegar nele.
 - **Regra:**
   - ações usadas em sequência ficam juntas;
+  - a ação principal fica logo abaixo do último campo, não no canto oposto da tela;
   - no celular, a ação principal fica no alcance do polegar: rodapé fixo do formulário, abas embaixo ou botão flutuante;
   - ação perigosa (Excluir) fica longe da principal.
 - **Exemplo:** no app do representante, "Adicionar" e "Carrinho" ficam embaixo, onde o dedo já está.
@@ -96,7 +99,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 10. Regra do pico-fim
 - **O que diz:** a pessoa julga a experiência pelo momento mais forte e pelo final, não pela média.
-- **Regra:** o momento de sucesso é caprichado, com confirmação clara e o próximo passo ("Pedido #4821 enviado. O faturamento já recebeu. Ver pedido"). O fim de um fluxo nunca é tela vazia nem erro genérico. Na loja, a mensagem pós-venda e a de entrega no WhatsApp contam como fim.
+- **Regra:** o momento de sucesso é caprichado, com confirmação clara e o próximo passo ("Pedido #4821 enviado. O faturamento já recebeu. Ver pedido"). O botão que concluiu a ação confirma na hora: fica verde, ganha o ✓ e pulsa uma vez (`data-state="done"`). O fim de um fluxo nunca é tela vazia nem erro genérico. Na loja, a mensagem pós-venda e a de entrega no WhatsApp contam como fim.
 - **Exemplo:** depois de pagar, a tela mostra o prazo de entrega e o link para acompanhar, não só "Obrigado".
 
 ### 11. Efeito Zeigarnik

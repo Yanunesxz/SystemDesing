@@ -41,7 +41,7 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [PADRAO-YAN-NUNES.md](PADRAO-YAN-NUNES.md) | **O documento para mandar à IA** (resumo autocontido de tudo) |
 | [docs/00-processo-de-criacao.md](docs/00-processo-de-criacao.md) | As 7 fases de todo projeto (entender, desenhar, modelar, construir, conferir, entregar, acompanhar), cada uma com o portão para seguir |
 | [docs/01-marca.md](docs/01-marca.md) | Posicionamento, atributos, produtos, regras do símbolo, crédito "Criado por", voz |
-| [docs/02-visual.md](docs/02-visual.md) + [ui/](ui/) | Manrope, paleta, tema claro e escuro, tema do cliente, estrutura de um sistema, responsivo, componentes, ponte do Tailwind 4 |
+| [docs/02-visual.md](docs/02-visual.md) + [ui/](ui/) | Manrope, paleta, tema claro e escuro, tema do cliente, estrutura de um sistema, responsivo, componentes, movimento ([ui/movimento.js](ui/movimento.js)), ponte do Tailwind 4 |
 | [ui/exemplos/](ui/exemplos/) | Telas completas para copiar: [menu gaveta](ui/exemplos/menu-gaveta.html) (escritório), [abas embaixo](ui/exemplos/menu-abas.html) (rua) e [aba Diagnóstico](ui/exemplos/diagnostico.html) |
 | [templates/legal/](templates/legal/) | Esqueletos de política de privacidade, termos de uso, reembolso e cookies |
 | [docs/03-dados.md](docs/03-dados.md) | Formatos obrigatórios, nomes de campos, status, cliente |
@@ -56,7 +56,7 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [decisoes/](decisoes/) | Registro de decisões: o que foi decidido e por quê |
 | [checklists/novo-sistema.md](checklists/novo-sistema.md) | Passo a passo para começar um sistema já no padrão |
 
-**Ver o visual funcionando:** **https://systemdesing.vercel.app** — a vitrine do design system: fundamentos, componentes básicos, componentes de sistema e telas completas, cada um funcionando, com o código para copiar e o gerador de tema do cliente. O arquivo é o [`index.html`](index.html) da raiz; abra no navegador para ver sem internet.
+**Ver o visual funcionando:** **https://systemdesing.vercel.app** — a vitrine do design system: fundamentos, componentes básicos, componentes de sistema, movimento (dez detalhes com o antes e o depois) e telas completas, cada um funcionando, com o código para copiar e o gerador de tema do cliente. O arquivo é o [`index.html`](index.html) da raiz; abra no navegador para ver sem internet.
 
 ## Como um sistema "segue" este padrão
 
@@ -66,14 +66,15 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem três m
 2. **O visual é importado, não copiado.** Os CSS vêm direto deste repositório, com versão fixa:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/tokens.css" integrity="sha384-8TWyVp/ZP9FX7wjXj5eag19N3WvhMZa7I7Lus9Fuca+T8lN6nShjg/uwm1L6WQfl" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/componentes.css" integrity="sha384-MndPbXphTSRx777HfglaiHb12EeDnGn+YCsAAlrIt5oFzSDTIGXYGw+dYkQy5TDe" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/tokens.css" integrity="sha384-Xdgwcfu/ybRvJG0kKWtZ6CWr/8u8qZzIBRJeof5HKyh9o3nWTPIHM3uLuCsuEBts" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/componentes.css" integrity="sha384-2i2eAMKK3yCHYMhz5YU4GW1McCBbPIwiFeDCzK1qzTNpOhxZFJ+GE0YFnrD40ryA" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/movimento.js" integrity="sha384-2TyWvciIum6UL5bogRTKX3sLB915zXWpD2rhxfhgaYE9XJhrIdMbuBGkpU3LtmSA" crossorigin="anonymous" defer></script>
    ```
 
    O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 
    Mudou algo aqui? Cria uma versão nova e cada sistema troca o `@v...` (e o `integrity`) quando estiver pronto.
-3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.7.0`.
+3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.8.0`.
 
 ## Versionamento
 
@@ -92,4 +93,4 @@ Ele precisa ser público para o link do jsDelivr funcionar. Então **nunca** col
 
 ## Status
 
-`v0.7.0` — **Visão geral**: todo sistema tem a tela do gestor no celular (`/visao-geral`, abas Hoje e período, de 3 a 6 blocos que levam à tela de trabalho), é instalável na tela inicial do aparelho, e a IA pergunta e propõe os blocos de cada sistema. Na v0.6.0, a marca no código passou a ser CPDTech (o padrão continua "Padrão Yan Nunes"). Sobre a v0.5.2 — segurança (as tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use): `docs/06` cobre os furos que mais vazam dado (chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador, *prompt injection*) e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; e a regra 18 do Diagnóstico (segurança no navegador). Sobre a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.
+`v0.8.0` — **Visão geral**: todo sistema tem a tela do gestor no celular (`/visao-geral`, abas Hoje e período, de 3 a 6 blocos que levam à tela de trabalho), é instalável na tela inicial do aparelho, e a IA pergunta e propõe os blocos de cada sistema. Sobre a v0.7.0 — movimento: três regras (nada passa de 400 ms, uso frequente abre sem animação, quem pede menos movimento é atendido), tokens de duração e curva, dez detalhes prontos (pulsar pra confirmar, card que cresce até o detalhe, troca de ícone com desfoque, lista elástica, imagem que se revela, fundo que escurece, botão de largura toda, resposta na hora) e o script `ui/movimento.js`. Sobre a v0.6 (a marca no código passa a ser CPDTech), a v0.5.2 (segurança: `docs/06` cobre os furos que mais vazam dado, como chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador e *prompt injection*, e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; regra 18 do Diagnóstico. As tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use), a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.
