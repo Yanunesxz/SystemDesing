@@ -223,31 +223,20 @@
   .sc-footer a { color: inherit; }
 
 
-  /* Movimento: antes e depois, lado a lado */
-  .sc-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-  .sc-ba__pane { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
-  .sc-ba__label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
-  .sc-ba__stage { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: var(--space-3); min-width: 0; min-height: 168px; }
-  .sc-ba__stage--menu { display: flex; flex-direction: row-reverse; align-items: flex-start; justify-content: space-between; min-height: 232px; }
-  .sc-ba__stage--lista { align-content: start; }
-  @media (max-width: 640px) { .sc-ba { grid-template-columns: minmax(0, 1fr); } }
-
-  .sc-oculto { display: none !important; }
+  /* Movimento: o palco de cada detalhe */
+  .sc-mov-palco { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: var(--space-3); min-width: 0; min-height: 200px; padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+  .sc-mov-palco--topo { align-content: start; }
+  .sc-mov-palco--menu { align-content: start; justify-items: end; min-height: 232px; }
   .sc-mov-nota[data-tone="danger"] { color: var(--color-danger); }
   .sc-mov-nota[data-tone="success"] { color: var(--color-success); }
   .sc-mov-pedido { display: grid; gap: var(--space-1); box-sizing: border-box; width: min(100%, 260px); }
   .sc-mov-pedido__nome { font-size: var(--text-base); font-weight: var(--weight-semibold); }
-  .sc-mov-seco { display: inline-grid; }
   .sc-mov-lista { box-sizing: border-box; width: 100%; height: 232px; margin: 0; padding: 0 var(--space-3); overflow-y: auto; list-style: none; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-  .sc-mov-lista--seca { overscroll-behavior: none; }
   .sc-mov-lista li { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); }
   .sc-mov-lista li:last-child { border-bottom: 0; }
   .sc-mov-lista li span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sc-mov-produto { width: min(100%, 220px); }
   .sc-mov-produto .yn-product__media { aspect-ratio: 4 / 3; }
-  .sc-mov-clareia[data-fase="wait"] { opacity: 0; }
-  .sc-mov-clareia[data-fase="in"] { animation: sc-clareia 0.6s linear; }
-  @keyframes sc-clareia { from { opacity: 0; } }
   .sc-mov-tela { position: relative; display: grid; place-items: center; width: 100%; min-height: 232px; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
   .sc-mov-tela__grade { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: var(--space-3); }
   .sc-mov-bloco { display: grid; align-content: space-between; min-width: 0; padding: var(--space-2); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
@@ -256,12 +245,8 @@
   .sc-mov-tela__fundo { position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / 0.45); animation: yn-fade var(--duration-normal) ease-out; }
   .sc-mov-tela__janela { position: relative; z-index: 2; display: grid; gap: var(--space-3); box-sizing: border-box; width: min(calc(100% - 32px), 264px); padding: var(--space-4); box-shadow: var(--shadow-md); animation: yn-rise var(--duration-normal) var(--ease-out); }
   .sc-mov-tela__fundo[hidden], .sc-mov-tela__janela[hidden] { display: none; }
-  [data-mov-tela="antes"] .sc-mov-tela__janela { animation: none; }
-  .sc-mov-lento[open] > .yn-menu__list { animation: sc-lento 0.7s ease-in-out; }
-  @keyframes sc-lento { from { opacity: 0; transform: translateY(-12px) scale(0.96); } }
   .sc-mov-opcoes { position: static; width: min(100%, 232px); }
   .sc-mov-login { display: grid; gap: var(--space-4); box-sizing: border-box; width: min(100%, 304px); }
-  .sc-mov-mini { padding: 0; background: none; border: 0; font: inherit; font-size: var(--text-xs); text-decoration: underline; color: var(--color-text-muted); cursor: pointer; }
   .sc-mov-carrinho { display: inline-flex; align-items: center; gap: var(--space-2); }
 
   /* Fundamentos: tokens de movimento */
@@ -601,7 +586,7 @@
                 <button class="yn-btn yn-btn--secondary" type="button" data-mov-curvas>Ver as curvas</button>
                 <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" id="mov-off"> Desligar o movimento nesta página</label>
               </div>
-              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Os dez detalhes, com o antes e o depois de cada um, estão em <a href="#movimento">Movimento</a>.</span></p>
+              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Os dez detalhes, cada um funcionando e com o código para copiar, estão em <a href="#movimento">Movimento</a>.</span></p>
             </div>
           </article>
         </div>
@@ -1655,29 +1640,20 @@
           <div>
             <p class="yn-eyebrow">05 / Biblioteca</p>
             <h2 id="mov-title">Movimento</h2>
-            <p>Dez detalhes que fazem a tela parecer lisa. Em cada um, o antes e o depois.</p>
+            <p>Dez detalhes que fazem a tela parecer lisa. Cada um funcionando, com o código para copiar.</p>
           </div>
           <span class="sc-tag">10 detalhes</span>
         </div>
         <div class="sc-grid">
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
               <div class="sc-card__titles"><span class="sc-num">01</span><h3>Pulsar pra confirmar</h3><p>A pessoa sente que deu certo, sem precisar ler.</p></div>
               <span class="sc-tag">data-state="done"</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Só troca o texto</p>
-                  <div class="sc-ba__stage"><button class="yn-btn yn-btn--primary" type="button" data-mov="salvar-antes">Salvar pedido</button></div>
-                </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Pulsa e confirma</p>
-                  <div class="sc-ba__stage"><button class="yn-btn yn-btn--primary" type="button" data-mov="salvar-depois">Salvar pedido</button></div>
-                </div>
-              </div>
-              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="salvar">Testar os dois</button><span class="yn-hint">Um pulso só, na cor de sucesso. Depois o botão volta ao normal.</span></div>
+              <div class="sc-mov-palco"><button class="yn-btn yn-btn--primary" type="button" data-mov="salvar">Salvar pedido</button></div>
+              <p class="yn-hint">Clique em Salvar. "Salvando" aparece na hora; deu certo, um pulso só, na cor de sucesso, e o botão volta ao normal.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <button class="yn-btn yn-btn--primary" type="button" id="salvar">Salvar pedido</button>
@@ -1692,49 +1668,20 @@
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
               <div class="sc-card__titles"><span class="sc-num">02</span><h3>Expandir o cartão</h3><p>O próprio card cresce até virar o detalhe. O olho não se perde.</p></div>
               <span class="sc-tag">data-yn-expand</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Troca de tela</p>
-                  <div class="sc-ba__stage">
-                    <article class="yn-card yn-card--action sc-mov-pedido" role="button" tabindex="0" data-mov="abrir-seco">
-                      <p class="yn-eyebrow">Pedido #4821</p>
-                      <p class="sc-mov-pedido__nome">Mercado São Jorge</p>
-                      <p class="yn-muted">12 itens · R$ 3.480,00</p>
-                    </article>
-                  </div>
-                </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>O cartão cresce</p>
-                  <div class="sc-ba__stage">
-                    <article class="yn-card yn-card--action sc-mov-pedido" role="button" tabindex="0" data-yn-expand="mov-detalhe">
-                      <p class="yn-eyebrow">Pedido #4821</p>
-                      <p class="sc-mov-pedido__nome">Mercado São Jorge</p>
-                      <p class="yn-muted">12 itens · R$ 3.480,00</p>
-                    </article>
-                  </div>
-                </div>
+              <div class="sc-mov-palco">
+                <article class="yn-card yn-card--action sc-mov-pedido" role="button" tabindex="0" data-yn-expand="mov-detalhe">
+                  <p class="yn-eyebrow">Pedido #4821</p>
+                  <p class="sc-mov-pedido__nome">Mercado São Jorge</p>
+                  <p class="yn-muted">12 itens · R$ 3.480,00</p>
+                </article>
               </div>
-              <p class="yn-hint">Clique em cada card. No segundo, Esc e Fechar encolhem o detalhe de volta para o lugar.</p>
-
-              <dialog class="yn-modal" id="mov-detalhe-seco" data-motion="off" aria-labelledby="mov-detalhe-seco-titulo">
-                <div class="yn-dialog__header">
-                  <h2 id="mov-detalhe-seco-titulo">Pedido #4821</h2>
-                  <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-close><i data-lucide="x"></i></button>
-                </div>
-                <dl class="yn-dl yn-dl--rows">
-                  <div><dt>Cliente</dt><dd>Mercado São Jorge</dd></div>
-                  <div><dt>Itens</dt><dd>12</dd></div>
-                  <div><dt>Total</dt><dd>R$ 3.480,00</dd></div>
-                  <div><dt>Entrega</dt><dd>até 02/10</dd></div>
-                </dl>
-                <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" data-close>Fechar</button></div>
-              </dialog>
+              <p class="yn-hint">Clique no card. Esc e Fechar encolhem o detalhe de volta para o lugar.</p>
 
               <dialog class="yn-modal" id="mov-detalhe" aria-labelledby="mov-detalhe-titulo">
                 <div class="yn-dialog__header">
@@ -1768,29 +1715,17 @@
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><span class="sc-num">03</span><h3>Ícone com desfoque</h3><p>Um ícone vira o outro. Troca seca parece defeito.</p></div>
+              <div class="sc-card__titles"><span class="sc-num">03</span><h3>Ícone com desfoque</h3><p>Um ícone vira o outro, sem troca seca.</p></div>
               <span class="sc-tag">.yn-swap</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Troca seca</p>
-                  <div class="sc-ba__stage">
-                    <button class="yn-btn yn-btn--secondary" type="button" data-mov="copiar-antes"><span class="sc-mov-seco"><i data-lucide="copy"></i><i data-lucide="check" class="sc-oculto"></i></span>Copiar rastreio</button>
-                    <code>BR123456789BR</code>
-                  </div>
-                </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Com desfoque</p>
-                  <div class="sc-ba__stage">
-                    <button class="yn-btn yn-btn--secondary" type="button" data-yn-copy="BR123456789BR" data-mov="copiar-depois"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span>Copiar rastreio</button>
-                    <code>BR123456789BR</code>
-                  </div>
-                </div>
+              <div class="sc-mov-palco">
+                <button class="yn-btn yn-btn--secondary" type="button" data-yn-copy="BR123456789BR"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span>Copiar rastreio</button>
+                <code>BR123456789BR</code>
               </div>
-              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="copiar">Testar os dois</button><span class="yn-hint">Serve para copiar, favoritar, tocar e pausar: todo ícone que muda de estado.</span></div>
+              <p class="yn-hint">Clique para copiar. Serve para copiar, favoritar, tocar e pausar: todo ícone que muda de estado.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <!-- Copia o texto e troca o ícone sozinho -->
@@ -1805,23 +1740,14 @@
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><span class="sc-num">04</span><h3>Efeito elástico</h3><p>No fim da lista, ela estica um pouco e volta. Travar seco parece que quebrou.</p></div>
+              <div class="sc-card__titles"><span class="sc-num">04</span><h3>Efeito elástico</h3><p>No fim da lista, ela estica um pouco e volta.</p></div>
               <span class="sc-tag">.yn-elastic</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Trava seco</p>
-                  <ul class="sc-mov-lista sc-mov-lista--seca" tabindex="0" aria-label="Pedidos, lista que trava"></ul>
-                </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Estica e volta</p>
-                  <ul class="sc-mov-lista yn-elastic" tabindex="0" aria-label="Pedidos, lista elástica"></ul>
-                </div>
-              </div>
-              <p class="yn-hint">Role cada lista até o fim e continue rolando. No celular o aparelho já faz isso sozinho; o padrão só não atrapalha.</p>
+              <ul class="sc-mov-lista yn-elastic" tabindex="0" aria-label="Pedidos, lista elástica"></ul>
+              <p class="yn-hint">Role a lista até o fim e continue rolando. No celular o aparelho já faz isso sozinho; o padrão só não atrapalha.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <ul class="yn-elastic" style="max-height: 320px">
@@ -1832,71 +1758,42 @@
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><span class="sc-num">05</span><h3>Revelar com máscara</h3><p>A imagem abre de um lado para o outro, como cortina. Não fica só clareando.</p></div>
+              <div class="sc-card__titles"><span class="sc-num">05</span><h3>Revelar com máscara</h3><p>A imagem abre de um lado para o outro, como cortina.</p></div>
               <span class="sc-tag">.yn-reveal</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Só aparece</p>
-                  <div class="sc-ba__stage">
-                    <article class="yn-product sc-mov-produto">
-                      <div class="yn-product__media"><img class="sc-mov-clareia" data-mov-foto alt="Foto de exemplo: paisagem em tons de cinza"></div>
-                      <div class="yn-product__body"><p class="yn-product__name">Nova coleção</p><p class="yn-product__meta">Verão 2027</p></div>
-                    </article>
-                  </div>
-                </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Abre de lado</p>
-                  <div class="sc-ba__stage">
-                    <article class="yn-product sc-mov-produto">
-                      <div class="yn-product__media"><img class="yn-reveal" data-mov-foto alt="Foto de exemplo: paisagem em tons de cinza"></div>
-                      <div class="yn-product__body"><p class="yn-product__name">Nova coleção</p><p class="yn-product__meta">Verão 2027</p></div>
-                    </article>
-                  </div>
-                </div>
+              <div class="sc-mov-palco">
+                <article class="yn-product sc-mov-produto">
+                  <div class="yn-product__media"><img class="yn-reveal" data-mov-foto alt="Foto de exemplo: paisagem em tons de cinza"></div>
+                  <div class="yn-product__body"><p class="yn-product__name">Nova coleção</p><p class="yn-product__meta">Verão 2027</p></div>
+                </article>
               </div>
-              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="foto">Carregar de novo</button><span class="yn-hint">Só na primeira vez: imagem que já estava carregada aparece direto.</span></div>
+              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov="foto">Carregar de novo</button><span class="yn-hint">Só na primeira vez: imagem que já estava carregada aparece direto.</span></div>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <div class="yn-product__media"><img class="yn-reveal" src="/produtos/10482.jpg" alt="Camiseta básica preta" loading="lazy"></div>
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
               <div class="sc-card__titles"><span class="sc-num">06</span><h3>Escurecer o fundo</h3><p>Abriu uma janela na frente, o resto recua. Se tudo chama, nada chama.</p></div>
               <span class="sc-tag">::backdrop</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Tudo disputa</p>
-                  <div class="sc-mov-tela" data-mov-tela="antes">
-                    <div class="sc-mov-tela__grade" aria-hidden="true"></div>
-                    <div class="sc-mov-tela__janela yn-card" hidden>
-                      <p class="sc-mov-pedido__nome">Excluir o pedido #4821?</p>
-                      <p class="yn-muted">Isso não pode ser desfeito.</p>
-                      <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-fechar>Cancelar</button><button class="yn-btn yn-btn--danger yn-btn--sm" type="button" data-mov-fechar>Excluir</button></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>O fundo recua</p>
-                  <div class="sc-mov-tela" data-mov-tela="depois">
-                    <div class="sc-mov-tela__grade" aria-hidden="true"></div>
-                    <div class="sc-mov-tela__fundo" hidden></div>
-                    <div class="sc-mov-tela__janela yn-card" hidden>
-                      <p class="sc-mov-pedido__nome">Excluir o pedido #4821?</p>
-                      <p class="yn-muted">Isso não pode ser desfeito.</p>
-                      <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-fechar>Cancelar</button><button class="yn-btn yn-btn--danger yn-btn--sm" type="button" data-mov-fechar>Excluir</button></div>
-                    </div>
-                  </div>
+              <div class="sc-mov-tela" data-mov-tela>
+                <div class="sc-mov-tela__grade" aria-hidden="true"></div>
+                <div class="sc-mov-tela__fundo" hidden></div>
+                <div class="sc-mov-tela__janela yn-card" hidden>
+                  <p class="sc-mov-pedido__nome">Excluir o pedido #4821?</p>
+                  <p class="yn-muted">Isso não pode ser desfeito.</p>
+                  <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-fechar>Cancelar</button><button class="yn-btn yn-btn--danger yn-btn--sm" type="button" data-mov-fechar>Excluir</button></div>
                 </div>
               </div>
-              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="fundo">Testar os dois</button><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-demo="modal">Abrir a janela de verdade</button><span class="yn-hint">Janela, painel lateral e folha de baixo escurecem. Menu e dica não.</span></div>
+              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov="fundo">Abrir aqui</button><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-demo="modal">Abrir a janela de verdade</button></div>
+              <p class="yn-hint">Janela, painel lateral e folha de baixo escurecem. Menu e dica não.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <!-- O <dialog> aberto com showModal() já escurece o fundo e trava o que está atrás -->
@@ -1913,35 +1810,19 @@
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
               <div class="sc-card__titles"><span class="sc-num">07</span><h3>Uso frequente</h3><p>O que a pessoa usa toda hora abre na hora. Quanto mais usa, menos se mexe.</p></div>
               <span class="sc-tag">sem animação</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Anima sempre</p>
-                  <div class="sc-ba__stage sc-ba__stage--menu">
-                    <details class="yn-menu sc-mov-lento" data-mov-menu="uso">
-                      <summary class="yn-btn yn-btn--secondary">Ações<i data-lucide="chevron-down"></i></summary>
-                      <div class="yn-menu__list"><button type="button">Novo pedido</button><button type="button">Abrir recente</button><button type="button">Buscar</button><button type="button">Ajustes</button></div>
-                    </details>
-                    <p class="yn-hint sc-mov-nota" data-tone="danger">espera toda vez</p>
-                  </div>
-                </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Abre na hora</p>
-                  <div class="sc-ba__stage sc-ba__stage--menu">
-                    <details class="yn-menu" data-mov-menu="uso">
-                      <summary class="yn-btn yn-btn--secondary">Ações<i data-lucide="chevron-down"></i></summary>
-                      <div class="yn-menu__list"><button type="button">Novo pedido</button><button type="button">Abrir recente</button><button type="button">Buscar</button><button type="button">Ajustes</button></div>
-                    </details>
-                    <p class="yn-hint sc-mov-nota" data-tone="success">abre na hora</p>
-                  </div>
-                </div>
+              <div class="sc-mov-palco sc-mov-palco--menu">
+                <details class="yn-menu">
+                  <summary class="yn-btn yn-btn--secondary">Ações<i data-lucide="chevron-down"></i></summary>
+                  <div class="yn-menu__list"><button type="button">Novo pedido</button><button type="button">Abrir recente</button><button type="button">Buscar</button><button type="button">Ajustes</button></div>
+                </details>
               </div>
-              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="uso">Testar os dois</button><span class="yn-hint">Menu, busca com lista, abas e filtro não animam. Tela usada o dia inteiro pode desligar o resto com <code>data-motion="off"</code>.</span></div>
+              <p class="yn-hint">Abra o menu: ele não anima. Busca com lista, abas e filtro também não. Tela usada o dia inteiro pode desligar o resto com <code>data-motion="off"</code>.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <!-- O menu do padrão já abre sem animação: não acrescente uma -->
@@ -1955,36 +1836,20 @@
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
               <div class="sc-card__titles"><span class="sc-num">08</span><h3>Lei de Fitts</h3><p>O botão importante é grande e fica perto de onde a pessoa já está.</p></div>
               <span class="sc-tag">.yn-btn--block</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Pequeno e longe</p>
-                  <div class="sc-ba__stage">
-                    <div class="yn-card sc-mov-login">
-                      <div class="sc-between"><p class="sc-mov-pedido__nome">Bem-vindo de volta</p><button class="sc-mov-mini" type="button" data-mov-alvo>entrar</button></div>
-                      <div class="yn-field"><label class="yn-label" for="mov-email-a">E-mail</label><input class="yn-input" id="mov-email-a" type="email" value="carlos@exemplo.com.br" autocomplete="off"></div>
-                      <div class="yn-field"><label class="yn-label" for="mov-senha-a">Senha</label><input class="yn-input" id="mov-senha-a" type="password" value="representante" autocomplete="off"></div>
-                    </div>
-                    <p class="yn-hint yn-num" data-mov-medida></p>
-                  </div>
+              <div class="sc-mov-palco">
+                <div class="yn-card sc-mov-login">
+                  <p class="sc-mov-pedido__nome">Bem-vindo de volta</p>
+                  <div class="yn-field"><label class="yn-label" for="mov-email">E-mail</label><input class="yn-input" id="mov-email" type="email" value="carlos@exemplo.com.br" autocomplete="off"></div>
+                  <div class="yn-field"><label class="yn-label" for="mov-senha">Senha</label><input class="yn-input" id="mov-senha" type="password" value="representante" autocomplete="off"></div>
+                  <button class="yn-btn yn-btn--primary yn-btn--block" type="button" data-mov-alvo>Entrar</button>
                 </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Grande e perto</p>
-                  <div class="sc-ba__stage">
-                    <div class="yn-card sc-mov-login">
-                      <p class="sc-mov-pedido__nome">Bem-vindo de volta</p>
-                      <div class="yn-field"><label class="yn-label" for="mov-email-d">E-mail</label><input class="yn-input" id="mov-email-d" type="email" value="carlos@exemplo.com.br" autocomplete="off"></div>
-                      <div class="yn-field"><label class="yn-label" for="mov-senha-d">Senha</label><input class="yn-input" id="mov-senha-d" type="password" value="representante" autocomplete="off"></div>
-                      <button class="yn-btn yn-btn--primary yn-btn--block" type="button" data-mov-alvo>Entrar</button>
-                    </div>
-                    <p class="yn-hint yn-num" data-mov-medida></p>
-                  </div>
-                </div>
+                <p class="yn-hint yn-num" data-mov-medida></p>
               </div>
               <p class="yn-hint">Formulário curto (login, pagamento): o botão principal ocupa a largura toda, logo abaixo do último campo. No celular, fica no alcance do polegar.</p>
             </div>
@@ -1994,31 +1859,17 @@
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
               <div class="sc-card__titles"><span class="sc-num">09</span><h3>Lei de Hick</h3><p>Quanto mais opção, mais a pessoa demora. Fica só o que importa.</p></div>
               <span class="sc-tag">menu enxuto</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Opção demais</p>
-                  <div class="sc-ba__stage sc-ba__stage--lista">
-                    <div class="yn-menu__list sc-mov-opcoes">
-                      <button type="button">Editar</button><button type="button">Duplicar</button><button type="button">Imprimir</button><button type="button">Exportar PDF</button><button type="button">Exportar planilha</button><button type="button">Enviar por e-mail</button><button type="button">Enviar no WhatsApp</button><button type="button">Mover de etapa</button><button type="button">Arquivar</button><button type="button" class="yn-menu__item--danger">Excluir</button>
-                    </div>
-                    <p class="yn-hint yn-num">10 opções</p>
-                  </div>
+              <div class="sc-mov-palco sc-mov-palco--topo">
+                <div class="yn-menu__list sc-mov-opcoes">
+                  <button type="button"><i data-lucide="pencil"></i>Editar</button><button type="button"><i data-lucide="send"></i>Enviar no WhatsApp</button><button type="button"><i data-lucide="file-text"></i>Imprimir</button><button type="button"><i data-lucide="more-horizontal"></i>Mais opções</button>
                 </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Só o essencial</p>
-                  <div class="sc-ba__stage sc-ba__stage--lista">
-                    <div class="yn-menu__list sc-mov-opcoes">
-                      <button type="button"><i data-lucide="pencil"></i>Editar</button><button type="button"><i data-lucide="send"></i>Enviar no WhatsApp</button><button type="button"><i data-lucide="file-text"></i>Imprimir</button><button type="button"><i data-lucide="more-horizontal"></i>Mais opções</button>
-                    </div>
-                    <p class="yn-hint yn-num">3 opções + Mais</p>
-                  </div>
-                </div>
+                <p class="yn-hint yn-num">3 opções + Mais</p>
               </div>
               <p class="yn-hint">As ações mais usadas ficam à vista, com ícone. O que quase ninguém usa vai para trás de "Mais opções" ou sai.</p>
             </div>
@@ -2035,35 +1886,20 @@
             </textarea>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card">
             <div class="sc-card__head">
               <div class="sc-card__titles"><span class="sc-num">10</span><h3>Limite de 400 ms</h3><p>Clicou, a tela responde em menos de meio segundo. Passou disso, parece que travou.</p></div>
               <span class="sc-tag">YNMovimento.naHora</span>
             </div>
             <div class="sc-demo">
-              <div class="sc-ba">
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="danger">Antes</span>Espera o servidor</p>
-                  <div class="sc-ba__stage">
-                    <div class="sc-row">
-                      <button class="yn-btn yn-btn--secondary" type="button" data-mov="carrinho-antes"><i data-lucide="plus"></i>Adicionar</button>
-                      <span class="sc-mov-carrinho"><i data-lucide="shopping-cart"></i><span class="yn-count" data-mov-total>3</span></span>
-                    </div>
-                    <p class="yn-hint yn-num sc-mov-nota" data-mov-tempo>aguardando o clique</p>
-                  </div>
+              <div class="sc-mov-palco">
+                <div class="sc-row">
+                  <button class="yn-btn yn-btn--secondary" type="button" data-mov="carrinho"><i data-lucide="plus"></i>Adicionar</button>
+                  <span class="sc-mov-carrinho"><i data-lucide="shopping-cart"></i><span class="yn-count" data-mov-total>3</span></span>
                 </div>
-                <div class="sc-ba__pane">
-                  <p class="sc-ba__label"><span class="yn-badge" data-tone="success">Depois</span>Responde na hora</p>
-                  <div class="sc-ba__stage">
-                    <div class="sc-row">
-                      <button class="yn-btn yn-btn--secondary" type="button" data-mov="carrinho-depois"><i data-lucide="plus"></i>Adicionar</button>
-                      <span class="sc-mov-carrinho"><i data-lucide="shopping-cart"></i><span class="yn-count" data-mov-total>3</span></span>
-                    </div>
-                    <p class="yn-hint yn-num sc-mov-nota" data-mov-tempo>aguardando o clique</p>
-                  </div>
-                </div>
+                <p class="yn-hint yn-num sc-mov-nota" data-mov-tempo>aguardando o clique</p>
               </div>
-              <div class="sc-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov-testar="carrinho">Testar os dois</button><span class="yn-hint">Nos dois o servidor leva 1,2 s. No segundo, a tela mostra o resultado antes e desfaz se o servidor recusar.</span></div>
+              <p class="yn-hint">Aqui o servidor leva 1,2 s. A tela mostra o resultado antes e desfaz se o servidor recusar.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <script>
@@ -2163,7 +1999,7 @@
     foot.appendChild(live);
     if (card.hasAttribute("data-nocode")) return;
 
-    /* Card com <textarea data-code>: o código mostrado é o de usar, não o do exemplo "antes e depois" */
+    /* Card com <textarea data-code>: o código mostrado é o de usar, não o da demonstração */
     var custom = card.querySelector("textarea[data-code]");
     var source = dedent(custom ? custom.value : card.querySelector(".sc-demo").innerHTML);
     var id = "codigo-" + (++codeId);
@@ -2724,7 +2560,7 @@
     setTimeout(function () { btn.lastChild.textContent = "Copiar CSS"; }, 2000);
   });
 
-  /* ---------- Movimento: antes e depois ---------- */
+  /* ---------- Movimento ---------- */
   function espera(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   function mov(nome) { return document.querySelector('[data-mov="' + nome + '"]'); }
 
@@ -2735,37 +2571,13 @@
     if (e.target.checked) root.dataset.motion = "off"; else delete root.dataset.motion;
   });
 
-  /* 01 Pulsar pra confirmar */
-  var salvarAntes = mov("salvar-antes"), salvarDepois = mov("salvar-depois");
-  salvarAntes.addEventListener("click", function () {
-    var b = salvarAntes;
-    if (b.dataset.ocupado) return;
-    b.dataset.ocupado = ""; b.disabled = true; b.setAttribute("aria-busy", "true"); b.textContent = "Salvando";
-    espera(500).then(function () { b.removeAttribute("aria-busy"); b.disabled = false; b.textContent = "Salvo"; return espera(1600); })
-      .then(function () { b.textContent = "Salvar pedido"; delete b.dataset.ocupado; });
-  });
-  salvarDepois.addEventListener("click", function () {
-    if (salvarDepois.disabled) return;
-    YNMovimento.salvar(salvarDepois, function () { return espera(500); });
+  /* 01 Pulsar pra confirmar: aqui o "servidor" leva meio segundo */
+  var salvar = mov("salvar");
+  salvar.addEventListener("click", function () {
+    if (!salvar.disabled) YNMovimento.salvar(salvar, function () { return espera(500); });
   });
 
-  /* 02 Expandir o cartão: o "antes" abre a janela seca */
-  var abrirSeco = mov("abrir-seco"), detalheSeco = document.getElementById("mov-detalhe-seco");
-  abrirSeco.addEventListener("click", function () { detalheSeco.showModal(); });
-  abrirSeco.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); detalheSeco.showModal(); } });
-
-  /* 03 Ícone com desfoque: o "antes" troca seco */
-  var copiarAntes = mov("copiar-antes");
-  copiarAntes.addEventListener("click", function () {
-    var ic = copiarAntes.querySelectorAll(".sc-mov-seco > *");
-    ic[0].classList.add("sc-oculto"); ic[1].classList.remove("sc-oculto"); copiarAntes.lastChild.nodeValue = "Copiado";
-    clearTimeout(copiarAntes._volta);
-    copiarAntes._volta = setTimeout(function () {
-      ic[0].classList.remove("sc-oculto"); ic[1].classList.add("sc-oculto"); copiarAntes.lastChild.nodeValue = "Copiar rastreio";
-    }, 1600);
-  });
-
-  /* 04 Efeito elástico: as duas listas têm os mesmos pedidos */
+  /* 04 Efeito elástico */
   var PEDIDOS = [
     ["MS", "Mercado São Jorge", "R$ 3.480,00"], ["DP", "Distribuidora Paraná", "R$ 12.940,00"], ["AB", "Atacado Bom Preço", "R$ 1.270,50"],
     ["RS", "Rede Supernova", "R$ 8.615,00"], ["CL", "Casa & Lar Comércio", "R$ 642,90"], ["SR", "Mercearia Santa Rita", "R$ 2.108,00"],
@@ -2785,96 +2597,54 @@
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#E5E5E5"/>' +
     '<circle cx="304" cy="84" r="34" fill="#A3A3A3"/><path d="M0 300 132 120l92 124 56-70 120 126z" fill="#5C5C5C"/>' +
     '<path d="M0 300 132 120l68 92-64 88z" fill="#202020"/></svg>');
-  var fotos = document.querySelectorAll("[data-mov-foto]"), fotoVez = 0;
-  fotos.forEach(function (img) {
-    img.addEventListener("load", function () { if (img.dataset.fase === "wait") img.dataset.fase = "in"; });
-    img.src = FOTO;
-  });
-  function recarregarFotos() {
+  var foto = document.querySelector("[data-mov-foto]"), fotoVez = 0;
+  foto.src = FOTO;
+  mov("foto").addEventListener("click", function () {
     fotoVez++;
-    fotos.forEach(function (img) {
-      img.removeAttribute("src"); img.removeAttribute("data-reveal");
-      if (img.classList.contains("sc-mov-clareia")) img.dataset.fase = "wait";
-    });
-    setTimeout(function () { fotos.forEach(function (img) { img.src = FOTO + "#" + fotoVez; }); }, 350);
-  }
-
-  /* 06 Escurecer o fundo: uma tela cheia de números disputando atenção */
-  var BLOCOS = [["Pedidos", "128"], ["Notas", "96"], ["Atrasos", "7"], ["Clientes", "342"], ["Estoque", "1.204"], ["Trocas", "3"]];
-  var telas = document.querySelectorAll("[data-mov-tela]");
-  telas.forEach(function (tela) {
-    var grade = tela.querySelector(".sc-mov-tela__grade");
-    BLOCOS.forEach(function (b) {
-      var d = document.createElement("div"); d.className = "sc-mov-bloco";
-      d.innerHTML = "<span></span><b></b>"; d.children[0].textContent = b[0]; d.children[1].textContent = b[1];
-      grade.appendChild(d);
-    });
-    tela.addEventListener("click", function (e) { if (e.target.closest("[data-mov-fechar]")) abrirJanelas(false); });
+    foto.removeAttribute("src"); foto.removeAttribute("data-reveal");
+    setTimeout(function () { foto.src = FOTO + "#" + fotoVez; }, 350);
   });
-  function abrirJanelas(on) {
-    telas.forEach(function (tela) {
-      tela.querySelectorAll(".sc-mov-tela__janela, .sc-mov-tela__fundo").forEach(function (el) { el.hidden = !on; });
-    });
+
+  /* 06 Escurecer o fundo: uma tela cheia de números e a janela na frente */
+  var BLOCOS = [["Pedidos", "128"], ["Notas", "96"], ["Atrasos", "7"], ["Clientes", "342"], ["Estoque", "1.204"], ["Trocas", "3"]];
+  var tela = document.querySelector("[data-mov-tela]"), grade = tela.querySelector(".sc-mov-tela__grade");
+  BLOCOS.forEach(function (b) {
+    var d = document.createElement("div"); d.className = "sc-mov-bloco";
+    d.innerHTML = "<span></span><b></b>"; d.children[0].textContent = b[0]; d.children[1].textContent = b[1];
+    grade.appendChild(d);
+  });
+  function abrirJanela(on) {
+    tela.querySelectorAll(".sc-mov-tela__janela, .sc-mov-tela__fundo").forEach(function (el) { el.hidden = !on; });
+    mov("fundo").textContent = on ? "Fechar" : "Abrir aqui";
   }
+  tela.addEventListener("click", function (e) { if (e.target.closest("[data-mov-fechar]")) abrirJanela(false); });
+  mov("fundo").addEventListener("click", function () { abrirJanela(tela.querySelector(".sc-mov-tela__janela").hidden); });
 
   /* 08 Lei de Fitts: mede o alvo de verdade */
-  function medirAlvos() {
-    document.querySelectorAll("[data-mov-alvo]").forEach(function (alvo) {
-      var r = alvo.getBoundingClientRect(), out = alvo.closest(".sc-ba__stage").querySelector("[data-mov-medida]");
-      if (r.width) out.textContent = "Alvo de " + Math.round(r.width) + " × " + Math.round(r.height) + " px";
-    });
+  function medirAlvo() {
+    var alvo = document.querySelector("[data-mov-alvo]"), r = alvo.getBoundingClientRect();
+    if (r.width) document.querySelector("[data-mov-medida]").textContent = "Alvo de " + Math.round(r.width) + " × " + Math.round(r.height) + " px";
   }
-  medirAlvos();
-  addEventListener("resize", medirAlvos);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirAlvos);
+  medirAlvo();
+  addEventListener("resize", medirAlvo);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirAlvo);
 
-  /* 10 Limite de 400 ms: nos dois o "servidor" leva 1,2 s */
-  function mostrarTempo(nota, t0, bom) {
-    requestAnimationFrame(function () {
-      var ms = Math.max(1, Math.round(performance.now() - t0));
-      nota.textContent = "A tela respondeu em " + ms.toLocaleString("pt-BR") + " ms";
-      nota.dataset.tone = bom ? "success" : "danger";
-    });
-  }
-  function carrinho(botao) {
-    var palco = botao.closest(".sc-ba__stage");
-    return { total: palco.querySelector("[data-mov-total]"), nota: palco.querySelector("[data-mov-tempo]") };
-  }
-  var carrinhoAntes = mov("carrinho-antes"), carrinhoDepois = mov("carrinho-depois");
-  carrinhoAntes.addEventListener("click", function () {
-    var c = carrinho(carrinhoAntes), t0 = performance.now();
-    if (carrinhoAntes.disabled) return;
-    carrinhoAntes.disabled = true;
-    c.nota.textContent = "esperando o servidor"; delete c.nota.dataset.tone;
-    espera(1200).then(function () {
-      c.total.textContent = +c.total.textContent + 1;
-      carrinhoAntes.disabled = false;
-      mostrarTempo(c.nota, t0, false);
-    });
-  });
-  carrinhoDepois.addEventListener("click", function () {
-    var c = carrinho(carrinhoDepois), t0 = performance.now();
+  /* 10 Limite de 400 ms: o "servidor" leva 1,2 s e a tela responde antes */
+  var carrinho = mov("carrinho"), total = document.querySelector("[data-mov-total]"), tempo = document.querySelector("[data-mov-tempo]");
+  carrinho.addEventListener("click", function () {
+    var t0 = performance.now();
     YNMovimento.naHora({
-      aplicar: function () { c.total.textContent = +c.total.textContent + 1; YNMovimento.pulsar(c.total); mostrarTempo(c.nota, t0, true); },
+      aplicar: function () {
+        total.textContent = +total.textContent + 1; YNMovimento.pulsar(total);
+        requestAnimationFrame(function () {
+          var ms = Math.max(1, Math.round(performance.now() - t0));
+          tempo.textContent = "A tela respondeu em " + ms.toLocaleString("pt-BR") + " ms";
+          tempo.dataset.tone = ms <= YNMovimento.limite ? "success" : "danger";
+        });
+      },
       enviar: function () { return espera(1200); },
-      desfazer: function () { c.total.textContent = +c.total.textContent - 1; toast("Não deu para adicionar. Tente de novo."); }
+      desfazer: function () { total.textContent = +total.textContent - 1; toast("Não deu para adicionar. Tente de novo."); }
     });
-  });
-
-  /* "Testar os dois": dispara o antes e o depois juntos, para comparar */
-  var TESTES = {
-    salvar: function () { salvarAntes.click(); salvarDepois.click(); },
-    copiar: function () { copiarAntes.click(); mov("copiar-depois").click(); },
-    foto: recarregarFotos,
-    fundo: function () { abrirJanelas(document.querySelector(".sc-mov-tela__janela").hidden); },
-    uso: function () {
-      var menus = document.querySelectorAll('[data-mov-menu="uso"]'), abrir = !menus[0].open;
-      menus.forEach(function (m) { m.open = abrir; });
-    },
-    carrinho: function () { carrinhoAntes.click(); carrinhoDepois.click(); }
-  };
-  document.querySelectorAll("[data-mov-testar]").forEach(function (b) {
-    b.addEventListener("click", function () { TESTES[b.dataset.movTestar](); });
   });
 
   /* ---------- Início ---------- */
