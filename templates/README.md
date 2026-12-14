@@ -1,6 +1,6 @@
 # NOME-DO-SISTEMA
 
-> Padrão: [SystemDesing v0.6.0](https://github.com/Yanunesxz/SystemDesing/tree/v0.6.0)
+> Padrão: [SystemDesing v0.7.0](https://github.com/Yanunesxz/SystemDesing/tree/v0.7.0)
 
 Uma frase: o que este sistema faz e para quem.
 

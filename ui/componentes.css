@@ -1,5 +1,5 @@
 /*
- * SystemDesing — componentes de painel v0.6.0
+ * SystemDesing — componentes de painel v0.7.0
  * CPDTech · Sistemas & Consultoria
  *
  * Requer ui/tokens.css carregado ANTES.
@@ -70,6 +70,18 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
     transition: none !important;
     animation: none !important;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Movimento desligado por escolha: <html data-motion="off"> (preferência da pessoa) ou só na área
+   que ela usa o dia inteiro. Tudo abre na hora; o "carregando" continua girando. */
+[data-motion="off"] {
+  --duration-fast: 0ms;
+  --duration-normal: 0ms;
+  --duration-slow: 0ms;
 }
 
 /* ---------- Texto ---------- */
@@ -121,8 +133,11 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--duration-fast), border-color var(--duration-fast);
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
 }
+
+/* Resposta ao toque: o botão afunda na hora, antes de qualquer coisa carregar */
+.yn-btn:active:not(:disabled) { transform: scale(0.97); }
 
 .yn-btn:disabled {
   opacity: 0.5;
@@ -177,6 +192,12 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 
 .yn-btn--sm.yn-btn--icon { width: 32px; padding: 0; }
 
+/* Largura toda: a ação principal de formulário curto (login, pagamento), logo abaixo do último campo */
+.yn-btn--block {
+  display: flex;
+  width: 100%;
+}
+
 /* Carregando: <button class="yn-btn ..." aria-busy="true" disabled>Salvando</button> */
 .yn-btn[aria-busy="true"] {
   cursor: progress;
@@ -193,12 +214,55 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
   animation: yn-spin 0.7s linear infinite;
 }
 
+/* Confirmado: <button class="yn-btn yn-btn--primary" data-state="done">Salvo</button>
+   O botão fica verde, ganha o ✓ e pulsa uma vez. Dura pouco e volta (YNMovimento.salvar cuida disso). */
+.yn-btn[data-state="done"] {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-bg);
+  pointer-events: none;
+  animation: yn-pop var(--duration-slow) var(--ease-spring), yn-ring var(--duration-slow) ease-out;
+}
+
+.yn-btn[data-state="done"]:not(.yn-btn--icon) > svg { display: none; }
+
+.yn-btn[data-state="done"]:not(.yn-btn--icon)::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 10px;
+  margin: -3px 3px 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  transform: rotate(45deg);
+  animation: none;
+}
+
 /* ---------- Card ---------- */
 .yn-card {
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
+}
+
+/* Card que se abre: <article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="id-do-dialog">
+   Clicar faz o próprio card crescer até virar o detalhe (ver Movimento, mais abaixo). */
+.yn-card--action {
+  cursor: pointer;
+  transition: border-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+}
+
+.yn-card--action:hover { border-color: var(--color-border-strong); }
+.yn-card--action:active { transform: scale(0.99); }
+
+button.yn-card--action {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: inherit;
 }
 
 /* ---------- Indicador (KPI) ---------- */
@@ -761,7 +825,8 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
 .yn-tooltip:hover::after,
 .yn-tooltip:focus-visible::after { opacity: 1; }
 
-/* Menu de ações: <details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Ações</summary><div class="yn-menu__list">...</div></details> */
+/* Menu de ações: <details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Ações</summary><div class="yn-menu__list">...</div></details>
+   Abre na hora, sem animação: menu, busca com lista e abas são de uso frequente (docs/02, "Movimento"). */
 .yn-menu {
   position: relative;
   display: inline-block;
@@ -886,7 +951,7 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-bg);
-  animation: yn-rise var(--duration-normal) ease-out;
+  animation: yn-rise var(--duration-normal) var(--ease-out);
 }
 
 /* Janela e painel lateral: <dialog class="yn-modal"> e <dialog class="yn-drawer"> com showModal() */
@@ -914,8 +979,20 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
   border-width: 0 0 0 1px;
 }
 
+/* O que abre na frente e pede resposta escurece o resto da tela: uma coisa só chama a atenção */
 .yn-modal::backdrop,
-.yn-drawer::backdrop { background: rgb(0 0 0 / 0.45); }
+.yn-drawer::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  animation: yn-fade var(--duration-normal) ease-out;
+}
+
+.yn-modal[open] { animation: yn-rise var(--duration-normal) var(--ease-out); }
+.yn-drawer[open] { animation: yn-drawer-in var(--duration-normal) var(--ease-out); }
+
+/* Aberto a partir de um card que cresceu: o movimento é o do card, não o da janela */
+.yn-modal[data-expanded],
+.yn-drawer[data-expanded],
+.yn-sheet[data-expanded] { animation: none; }
 
 .yn-dialog__header h2 { font-size: var(--text-lg); }
 
@@ -1674,9 +1751,13 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   color: var(--color-text);
+  animation: yn-rise var(--duration-normal) var(--ease-out);
 }
 
-.yn-sheet::backdrop { background: rgb(0 0 0 / 0.45); }
+.yn-sheet::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  animation: yn-fade var(--duration-normal) ease-out;
+}
 
 @media (max-width: 768px) {
   .yn-sheet {
@@ -1687,7 +1768,7 @@ button.yn-chip:hover { border-color: var(--color-border-strong); }
     padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
     border-width: 1px 0 0;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    animation: yn-sheet-up var(--duration-normal) ease-out;
+    animation: yn-sheet-up var(--duration-normal) var(--ease-out);
   }
 
   /* Alça */
@@ -2562,11 +2643,90 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   .yn-consent__actions .yn-btn { flex: 1; }
 }
 
+/* ---------- Movimento ---------- */
+/* Os detalhes que fazem a tela parecer lisa (docs/02-visual.md, "Movimento").
+   O CSS dá a cara; ui/movimento.js liga o que depende de clique, rolagem ou carga.
+   Regras: nada passa de 400 ms, e o que se usa toda hora abre sem animação. */
+
+/* Pulso: um elemento que acabou de mudar (contador do carrinho, etiqueta de status) pulsa uma vez.
+   <span class="yn-count yn-pop">4</span>, ou YNMovimento.pulsar(elemento) para repetir. */
+.yn-pop { animation: yn-pop var(--duration-slow) var(--ease-spring); }
+
+/* Troca de ícone com desfoque: um ícone vira o outro, em vez de trocar seco.
+   <span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span>
+   Liga com data-on no .yn-swap, ou com aria-pressed="true" / data-state="done" no botão em volta. */
+.yn-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.yn-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out), filter var(--duration-normal) var(--ease-out);
+}
+
+.yn-swap > :nth-child(2),
+:is(.yn-swap[data-on], [aria-pressed="true"] > .yn-swap, [data-state="done"] > .yn-swap) > :nth-child(1) {
+  opacity: 0;
+  transform: scale(0.5);
+  filter: blur(4px);
+}
+
+:is(.yn-swap[data-on], [aria-pressed="true"] > .yn-swap, [data-state="done"] > .yn-swap) > :nth-child(2) {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Lista elástica: no fim da rolagem ela estica um pouco e volta, em vez de travar seco.
+   <ul class="yn-elastic" style="max-height: 320px">...</ul>
+   No celular o aparelho já faz; no mouse, ui/movimento.js move as linhas por --yn-pull. */
+.yn-elastic {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.yn-elastic > * { translate: 0 var(--yn-pull, 0px); }
+
+/* Imagem que se revela: abre de um lado para o outro, como cortina, quando termina de carregar.
+   <img class="yn-reveal" src="..." alt="...">
+   Sem ui/movimento.js a imagem só aparece. Imagem que já estava carregada não anima. */
+:root[data-yn-movimento] img.yn-reveal:not([data-reveal]) { clip-path: inset(0 100% 0 0); }
+.yn-reveal[data-reveal="in"] { animation: yn-reveal var(--duration-slow) var(--ease-out); }
+
+/* Cartão que cresce: o card vira o detalhe sem trocar de tela, e o olho não se perde.
+   YNMovimento.expandir(card, dialog) ou data-yn-expand="id-do-dialog" no card.
+   Navegador sem transição de visão só abre o detalhe. */
+::view-transition-group(yn-expand) {
+  overflow: clip;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--color-border), var(--shadow-md);
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(yn-expand),
+::view-transition-new(yn-expand) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+  animation-duration: var(--duration-normal);
+}
+
 /* ---------- Animações ---------- */
 @keyframes yn-spin { to { transform: rotate(360deg); } }
 @keyframes yn-pulse { 50% { opacity: 0.45; } }
 @keyframes yn-rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes yn-sheet-up { from { transform: translateY(100%); } }
+@keyframes yn-fade { from { opacity: 0; } }
+@keyframes yn-drawer-in { from { transform: translateX(100%); } }
+@keyframes yn-pop { from { transform: scale(0.94); } }
+@keyframes yn-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-success) 45%, transparent); }
+  to { box-shadow: 0 0 0 8px transparent; }
+}
+@keyframes yn-reveal { from { clip-path: inset(0 100% 0 0); } }
 
 /* ---------- Layout de painel ---------- */
 /* Computador: menu lateral fixo (pode recolher para só ícones com data-sidebar="collapsed" no .yn-shell).
@@ -2902,14 +3062,14 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
     box-shadow: var(--shadow-md);
     visibility: hidden;
     transform: translateX(-100%);
-    transition: transform var(--duration-normal) ease-out, visibility 0s linear var(--duration-normal);
+    transition: transform var(--duration-normal) var(--ease-out), visibility 0s linear var(--duration-normal);
   }
 
   /* Aberta: fica visível na hora (o foco já pode entrar); fechada: some só depois de deslizar */
   .yn-shell[data-nav="open"] .yn-sidebar {
     visibility: visible;
     transform: none;
-    transition: transform var(--duration-normal) ease-out, visibility 0s;
+    transition: transform var(--duration-normal) var(--ease-out), visibility 0s;
   }
 
   .yn-shell[data-nav="open"] .yn-scrim {
