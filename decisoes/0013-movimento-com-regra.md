@@ -33,4 +33,4 @@ Detalhes pequenos de movimento mudam a sensação de qualidade de um sistema: o 
 - Mais um arquivo com `integrity` para manter: o workflow `conferir.yml` confere `ui/movimento.js` junto com os outros.
 - O card que cresce usa a transição de visão do navegador. Onde ela não existe, o detalhe só abre: a tela funciona igual, sem o efeito.
 - `YNMovimento.naHora` só vale para o que dá para desfazer. Pagamento, nota fiscal e mensagem enviada continuam esperando o servidor.
-- Animação nova em sistema de cliente precisa caber nas três regras; se virar padrão, entra aqui com o antes e o depois na vitrine.
+- Animação nova em sistema de cliente precisa caber nas três regras; se virar padrão, entra aqui com o exemplo funcionando na vitrine.

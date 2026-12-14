@@ -25,7 +25,7 @@ Este repositório **é o padrão** da CPDTech — Sistemas & Consultoria. Todos 
 - Mudou `ui/tokens.css`, `ui/componentes.css`, `ui/diagnostico.js` ou `ui/movimento.js` (até um comentário)? O `integrity` de todos os links desse arquivo muda. Gere com `openssl dgst -sha384 -binary ui/ARQUIVO | openssl base64 -A`, escreva `sha384-<resultado>` em todo lugar e deixe o workflow `.github/workflows/conferir.yml` confirmar. Tag publicada nunca é movida: errou, publique a próxima versão.
 - Mudou uma regra de `docs/07` ou o `ui/diagnostico.js`? Os dois andam juntos: regra nova ou alterada muda o teste, a seção 11 do `PADRAO-YAN-NUNES.md` e a tabela "Quais regras valem para cada tipo". Rode a aba em `ui/exemplos/diagnostico.html` nos dois perfis: a loja de exemplo tem que continuar acusando os erros de propósito e o sistema interno não pode acusar nada falso.
 - Visual: só Manrope, sem itálico, só preto/branco/cinza + cores de status. Cor do cliente só em `--color-brand`.
-- Movimento: nada passa de 400 ms (`--duration-slow`), duração e curva só dos tokens, o que se usa toda hora (menu, busca, abas) não anima e tudo funciona com "reduzir movimento" e `data-motion="off"`. Detalhe novo entra na seção Movimento da vitrine com o antes e o depois.
+- Movimento: nada passa de 400 ms (`--duration-slow`), duração e curva só dos tokens, o que se usa toda hora (menu, busca, abas) não anima e tudo funciona com "reduzir movimento" e `data-motion="off"`. Detalhe novo entra na seção Movimento da vitrine, num card com o exemplo funcionando.
 - Nunca apague um `TODO(definir)` sem colocar a decisão no lugar.
 - Informações sobre APIs de terceiros (Mercado Livre, Shopee, Meta/WhatsApp) mudam: quando citar limites ou prazos, indique que devem ser conferidos na documentação oficial.
 

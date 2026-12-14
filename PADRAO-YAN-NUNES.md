@@ -549,7 +549,7 @@ YNMovimento.naHora({
 - **Proibido:** animação que se repete sozinha para chamar atenção, animar a entrada de cada linha de tabela, segurar o clique para a animação aparecer, transição de página inteira e `naHora` no que não dá para desfazer (pagamento, nota, mensagem enviada: o botão trava e espera o servidor).
 - Navegador sem transição de visão só abre o detalhe, sem o card crescer. Nada quebra.
 
-Os dez detalhes, com o antes e o depois: https://systemdesing.vercel.app/#movimento
+Os dez detalhes funcionando, com o código para copiar: https://systemdesing.vercel.app/#movimento
 
 ### React + Tailwind 4 (Lovable, v0, Bolt, Claude Code)
 
