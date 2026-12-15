@@ -394,7 +394,7 @@ Nunca escreva duração ou curva na mão. No Tailwind: `duration-120`, `duration
 
 ### Os dez detalhes
 
-Cada um tem o antes e o depois funcionando na [vitrine](https://systemdesing.vercel.app/#movimento).
+Cada um está funcionando na [vitrine](https://systemdesing.vercel.app/#movimento), com o código para copiar.
 
 | # | Detalhe | Por quê | Como |
 |---|---|---|---|

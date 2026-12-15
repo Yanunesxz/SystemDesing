@@ -31,7 +31,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 - **Movimento com regra** ([decisão 0013](decisoes/0013-movimento-com-regra.md)). O [docs/02](docs/02-visual.md#movimento) ganha a seção Movimento, com três regras: nada passa de 400 ms; o que se usa toda hora (menu, busca, abas, filtro) abre sem animação; quem pede menos movimento é atendido ("reduzir movimento" do aparelho e `data-motion="off"`).
 - **Tokens:** `--duration-slow` (400 ms, o teto), `--ease-out` (a curva padrão) e `--ease-spring` (pulso).
-- **Dez detalhes prontos**, cada um com o antes e o depois na [vitrine](https://systemdesing.vercel.app/#movimento):
+- **Dez detalhes prontos**, cada um funcionando na [vitrine](https://systemdesing.vercel.app/#movimento):
   1. pulsar pra confirmar: `.yn-btn[data-state="done"]` fica verde, ganha o ✓ e pulsa uma vez;
   2. expandir o cartão: `.yn-card--action` com `data-yn-expand` cresce até virar o detalhe e encolhe de volta (`data-yn-collapse`, Esc);
   3. ícone com desfoque: `.yn-swap` troca um ícone pelo outro; `data-yn-copy` copia e confirma;
@@ -44,7 +44,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   10. limite de 400 ms: o botão afunda ao toque e a tela responde antes de o servidor confirmar.
 - **`ui/movimento.js`** (`YNMovimento`), sem dependência: `salvar`, `confirmar`, `pulsar`, `trocar`, `expandir`, `recolher`, `naHora` (mostra o resultado, envia e desfaz se o servidor recusar) e `vigiar` (acusa a interação que passou de 400 ms). O que tem `data-yn-*`, `.yn-elastic` ou `.yn-reveal` funciona sozinho.
 - **Ponte do Tailwind 4:** `ease-out` e `ease-spring` com as curvas do padrão e `transition` com 120 ms por padrão.
-- Vitrine: seção "Movimento" (10 cards com antes e depois) e card de fundamentos com os tokens e a chave "Desligar o movimento".
+- Vitrine: seção "Movimento" (10 cards, cada um com o detalhe funcionando e o código para copiar) e card de fundamentos com os tokens e a chave "Desligar o movimento".
 - `.github/workflows/conferir.yml` confere também o `integrity` e a versão de `ui/movimento.js`.
 
 ### Mudado
