@@ -92,3 +92,20 @@ Tempo até a primeira resposta (em horas úteis), espera em faixas, volume por h
 Minha fila (indicadores, comigo agora, lembretes) · **Mensagens** (três painéis: lista de conversas, conversa, painel do caso) · Casos (lista com filtros) · **Caso 360º** (operação à esquerda, prazos e lembretes à direita, linha do tempo) · Pipelines (kanban) · Supervisão (exceções para aprovar, vencidos, filas de cada pessoa) · Base de conhecimento (respostas prontas com Copiar) · Categorias · Relatórios · Conexão do WhatsApp (QR) · Equipe.
 
 **Componentes do padrão:** menu no celular em **gaveta**, `.yn-inbox` + `.yn-thread` + `.yn-bubble` (nota interna com `data-from="note"`; mensagem que falhou com `data-state="failed"`) + `.yn-composer`, `.yn-deadline` (prazo do caso, parado fora do horário), `.yn-count` (fila), `.yn-split` (caso 360º), `.yn-timeline`, `.yn-decision` (exceção para aprovar). Janela de atendimento do WhatsApp e modelos aprovados: confira a regra atual na documentação oficial da Meta.
+
+## Visão geral (o gestor no celular)
+
+Sugestão de partida para a tela [Visão geral](../02-visual.md#visão-geral-a-tela-do-gestor-no-celular). É ponto de partida: os blocos de cada sistema são propostos na fase 2 e aprovados pelo dono.
+
+| Aba | Bloco | Leva para |
+|---|---|---|
+| Hoje | Casos com prazo vencido ou vencendo hoje | Casos filtrados |
+| Hoje | Exceções esperando aprovação (`.yn-decision`) | Supervisão |
+| Hoje | Conversas na fila sem responsável | Mensagens |
+| Hoje | Tempo da primeira resposta hoje, contra a meta | Relatórios |
+| Hoje | Conexão do WhatsApp (só aparece se caiu) | Conexão |
+| Semana | Casos abertos e resolvidos | Relatórios |
+| Semana | Motivos mais comuns (3 primeiros) | Relatórios |
+| Semana | Fila de cada pessoa | Supervisão |
+
+Fica fora: a conversa em si e a base de conhecimento. Nenhum texto de cliente aparece na Visão geral, só contagem.

@@ -194,3 +194,20 @@ Exemplo (ML): `Camiseta Básica Algodão Masculina Marca X Preta Gola Redonda`
 | Demais fotos | Detalhe, uso/ambientado, medidas, embalagem |
 | Formato | JPG (qualidade ~85%) ou WebP na loja própria |
 | Nome do arquivo | `SKU_01.jpg`, `SKU_02.jpg`... (ex.: `CAM-BASIC-PRT-M_01.jpg`) |
+
+## Visão geral (o gestor no celular)
+
+Sugestão de partida para a tela [Visão geral](../02-visual.md#visão-geral-a-tela-do-gestor-no-celular). É ponto de partida: os blocos de cada sistema são propostos na fase 2 e aprovados pelo dono.
+
+| Aba | Bloco | Leva para |
+|---|---|---|
+| Hoje | Vendas do dia por canal (Mercado Livre, Shopee, loja virtual), contra ontem | Pedidos de hoje |
+| Hoje | Pedidos para enviar hoje e atrasados no envio | Expedição |
+| Hoje | Perguntas e reclamações sem resposta, por canal | Mensagens |
+| Hoje | Anúncios pausados ou sem estoque | Anúncios filtrados |
+| Hoje | Integração com erro (só aparece se houver) | Integrações |
+| Mês | Faturamento contra a meta (`.yn-meter`) | Painel |
+| Mês | Produtos mais vendidos (3 primeiros) | Relatórios |
+| Mês | Cancelamentos e devoluções | Pedidos filtrados |
+
+Fica fora: edição de anúncio, cadastro de produto e conciliação financeira. Prazo de envio e de resposta de cada canal muda: confira na documentação oficial do Mercado Livre e da Shopee.

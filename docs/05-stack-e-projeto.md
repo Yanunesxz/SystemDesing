@@ -92,6 +92,27 @@ Todo sistema roda **sem banco**, para vender, treinar e testar:
 - "Recomeçar" volta ao estado inicial.
 - As telas e as `actions` não sabem em que modo estão: só o `store`/`api` muda.
 
+## Instalável no celular (todo sistema)
+
+Todo sistema pode ser colocado na tela inicial do celular, com ícone próprio, e abre sem a barra do navegador. Instalar **não** é funcionar sem internet: fila offline continua sendo só para quem trabalha na rua (seção abaixo).
+
+- **Manifesto** (`manifest.webmanifest`, gerado pelo `vite-plugin-pwa`):
+  - `name` e `short_name` (até 12 letras, é o que aparece embaixo do ícone);
+  - `start_url: "/"` e `display: "standalone"`;
+  - `theme_color` e `background_color` vindos dos tokens;
+  - ícones de 192px e 512px, mais um `maskable`.
+- **iPhone:** `<link rel="apple-touch-icon">` de 180px. O ícone não tem transparência.
+- **O ícone abre a [Visão geral](02-visual.md#visão-geral-a-tela-do-gestor-no-celular) para o gestor.** A rota `/` decide: gestor no celular (ou no app instalado) vai para `/visao-geral`; os outros papéis, para a tela de trabalho deles.
+- **Convite para instalar** na Visão geral e em Configurações, nunca em janela que pula sozinha:
+  - Android (Chrome): botão "Instalar", que chama o pedido do navegador (`beforeinstallprompt`);
+  - iPhone (Safari): não existe botão; mostre o caminho "Compartilhar → Adicionar à Tela de Início";
+  - some depois de instalado (`display-mode: standalone`) ou quando a pessoa toca em "Agora não".
+- **Atualização:** modo `prompt`, igual ao resto. Sistema de escritório não guarda dado no aparelho: só os arquivos do app ficam em cache.
+- **Login igual:** o ícone não pula a senha nem estica a sessão.
+- **Teste no aparelho de verdade**, Android e iPhone: instalar, abrir pelo ícone, conferir ícone, nome e a barra de cima no claro e no escuro.
+
+Os critérios de instalação mudam entre navegadores e versões: confira na documentação oficial do Chrome e do Safari.
+
 ## App que funciona sem internet (PWA)
 
 Para quem trabalha na rua (representante, entregador, técnico):

@@ -12,6 +12,7 @@
 - cores em hexadecimal;
 - a estrutura de um sistema explicada peça por peça, com HTML pronto e o script do menu e do tema;
 - tema claro e escuro (obrigatório) e como ser responsivo, do celular ao monitor, pelo espaço disponível;
+- a tela Visão geral (o que o gestor vê no celular, obrigatória) e como deixar o sistema instalável na tela inicial do aparelho;
 - a aba Diagnóstico, com as 18 regras de conformidade e segurança e quais valem para cada tipo de sistema;
 - as regras de segurança: segredos, RLS, links públicos, dependências, CSP, pagamento, IA e o roteiro de incidente;
 - componentes;
@@ -65,15 +66,15 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem três m
 2. **O visual é importado, não copiado.** Os CSS vêm direto deste repositório, com versão fixa:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/tokens.css" integrity="sha384-y315008WfVuA6w3VC+Bw8rxSNa99m7E4uEyvegl/jir3nnNww/K5CA9OvoTAQDJq" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/componentes.css" integrity="sha384-4tfVe6P1nkmj3kiYovN7Cy2dbzIfRaakOFJXrvoPOSkUX6wsyuLtIYpt8VZtHqlj" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/movimento.js" integrity="sha384-Mv1gIMKzbxulE4LyHT3EPl2IvWfCSxQzN1VLfrR8TD5O4WBG1ve/cAG+mp9wWEjy" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/tokens.css" integrity="sha384-Xdgwcfu/ybRvJG0kKWtZ6CWr/8u8qZzIBRJeof5HKyh9o3nWTPIHM3uLuCsuEBts" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/componentes.css" integrity="sha384-2i2eAMKK3yCHYMhz5YU4GW1McCBbPIwiFeDCzK1qzTNpOhxZFJ+GE0YFnrD40ryA" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/movimento.js" integrity="sha384-2TyWvciIum6UL5bogRTKX3sLB915zXWpD2rhxfhgaYE9XJhrIdMbuBGkpU3LtmSA" crossorigin="anonymous" defer></script>
    ```
 
    O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 
    Mudou algo aqui? Cria uma versão nova e cada sistema troca o `@v...` (e o `integrity`) quando estiver pronto.
-3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.7.0`.
+3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.8.0`.
 
 ## Versionamento
 
@@ -84,7 +85,7 @@ Segue [SemVer](https://semver.org/lang/pt-BR/):
 - **MAJOR** (`1.0.0`): mudança que obriga a alterar sistemas existentes (ex.: renomear um token).
 
 Toda mudança entra no [CHANGELOG.md](CHANGELOG.md). Mudança de regra importante gera um registro em [decisoes/](decisoes/).
-Para publicar uma versão, crie a release no GitHub com a tag no formato `v0.5.0` (v minúsculo e os pontos), escolhida no botão **Tag**, não no título. É essa tag que o link do jsDelivr usa. Tag publicada **nunca** é apagada nem movida: os sistemas confiam no `integrity` dela. Errou? Publique a versão seguinte (`v0.5.3`). **Ordem:** primeiro o merge do PR na `main`, depois a release com target `main`. Release criada antes do merge aponta para a versão antiga, e os `integrity` não batem.
+Para publicar uma versão, crie a release no GitHub com a tag no formato `v0.5.0` (v minúsculo e os pontos), escolhida no botão **Tag**, não no título. É essa tag que o link do jsDelivr usa. Tag publicada **nunca** é apagada nem movida: os sistemas confiam no `integrity` dela. Errou? Publique a versão seguinte (`v0.6.1`). **Ordem:** primeiro o merge do PR na `main`, depois a release com target `main`. Release criada antes do merge aponta para a versão antiga, e os `integrity` não batem.
 
 ## ⚠️ Este repositório é público
 
@@ -92,4 +93,4 @@ Ele precisa ser público para o link do jsDelivr funcionar. Então **nunca** col
 
 ## Status
 
-`v0.7.0` — movimento: três regras (nada passa de 400 ms, uso frequente abre sem animação, quem pede menos movimento é atendido), tokens de duração e curva, dez detalhes prontos (pulsar pra confirmar, card que cresce até o detalhe, troca de ícone com desfoque, lista elástica, imagem que se revela, fundo que escurece, botão de largura toda, resposta na hora) e o script `ui/movimento.js`. Sobre a v0.6 (a marca no código passa a ser CPDTech), a v0.5.2 (segurança: `docs/06` cobre os furos que mais vazam dado, como chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador e *prompt injection*, e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; regra 18 do Diagnóstico. As tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use), a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.
+`v0.8.0` — **Visão geral**: todo sistema tem a tela do gestor no celular (`/visao-geral`, abas Hoje e período, de 3 a 6 blocos que levam à tela de trabalho), é instalável na tela inicial do aparelho, e a IA pergunta e propõe os blocos de cada sistema. Sobre a v0.7.0 — movimento: três regras (nada passa de 400 ms, uso frequente abre sem animação, quem pede menos movimento é atendido), tokens de duração e curva, dez detalhes prontos (pulsar pra confirmar, card que cresce até o detalhe, troca de ícone com desfoque, lista elástica, imagem que se revela, fundo que escurece, botão de largura toda, resposta na hora) e o script `ui/movimento.js`. Sobre a v0.6 (a marca no código passa a ser CPDTech), a v0.5.2 (segurança: `docs/06` cobre os furos que mais vazam dado, como chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador e *prompt injection*, e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; regra 18 do Diagnóstico. As tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use), a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.

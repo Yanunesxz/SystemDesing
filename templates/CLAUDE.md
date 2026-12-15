@@ -28,6 +28,7 @@ Siga o processo de criação da seção 0 do padrão: veja em `ESTADO.md` a fase
 - **Se for de cliente, cor principal:** TODO (ex.: `#D7263D`)
 - **Domínio:** TODO (representantes, CRM, atendimento, e-commerce ou outro; ver `docs/dominios/` do SystemDesing)
 - **Menu no celular:** TODO (gaveta = escritório; abas embaixo = quem trabalha na rua)
+- **Visão geral (o que o gestor vê no celular):** TODO (blocos de "Hoje" e do período, na ordem, e para onde cada um leva; aprovado pelo dono na fase 2)
 - **Perfil do diagnóstico:** página pública TODO (sim/não) · vende online TODO · rastreamento TODO · dado pessoal TODO (decide quais das 18 regras de `docs/07` do SystemDesing valem)
 - **Sistemas com que conversa:** TODO
 - **Dono de cada dado (estoque, clientes, preços):** TODO
@@ -42,5 +43,5 @@ Siga o processo de criação da seção 0 do padrão: veja em `ESTADO.md` a fase
 ## Ao terminar uma tarefa
 
 1. Build e testes sem erro.
-2. Telas conferidas em 375px, 1280px e 1920px (monitor), claro e escuro.
+2. Telas conferidas em 375px, 1280px e 1920px (monitor), claro e escuro. A Visão geral continua cabendo no celular, com os mesmos números do Painel.
 3. `ESTADO.md` atualizado no mesmo PR.

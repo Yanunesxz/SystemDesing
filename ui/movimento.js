@@ -1,5 +1,5 @@
 /*
- * SystemDesing — Movimento v0.7.0
+ * SystemDesing — Movimento v0.8.0
  * CPDTech · Sistemas & Consultoria
  * https://github.com/Yanunesxz/SystemDesing
  *
@@ -7,7 +7,7 @@
  * Sem dependência. Requer ui/tokens.css e ui/componentes.css.
  *
  * Uso: carregue no <head> com defer:
- *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/movimento.js"
+ *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/movimento.js"
  *           integrity="(o hash da versão, na seção 5 do PADRAO-YAN-NUNES.md)" crossorigin="anonymous" defer></script>
  *
  * O que tem atributo ou classe funciona sozinho, também em conteúdo criado depois (React, lista paginada):
@@ -35,7 +35,7 @@
 (function (global) {
   "use strict";
 
-  var VERSAO = "0.7.0";
+  var VERSAO = "0.8.0";
   var LIMITE = 400;          /* ms: acima disso a pessoa acha que travou */
   var CONFIRMA = 1600;       /* ms que a confirmação fica na tela */
   var NOME = "yn-expand";    /* view-transition-name do cartão que cresce */

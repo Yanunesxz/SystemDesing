@@ -82,6 +82,24 @@ Regras no formato **QUANDO** (evento) → **SE** (condição) → **ENTÃO** (a�
 
 ## Telas típicas
 
-Dashboard (indicadores que levam à tela que trabalha o número) · Meu dia (quem chamar hoje) · Clientes e **ficha 360º** (dados à esquerda, o que importa hoje à direita, linha do tempo unificada) · Funis (abas por funil, kanban, construtor de filtros com conjuntos salvos) · Página do negócio (linha do tempo, próxima atividade, protocolo) · Tarefas · Tickets · Mensagens (caixa de entrada) · Usuários e permissões · Configurações (pipelines, campos personalizados).
+Visão geral (gestor no celular) · Painel (indicadores que levam à tela que trabalha o número) · Meu dia (quem chamar hoje) · Clientes e **ficha 360º** (dados à esquerda, o que importa hoje à direita, linha do tempo unificada) · Funis (abas por funil, kanban, construtor de filtros com conjuntos salvos) · Página do negócio (linha do tempo, próxima atividade, protocolo) · Tarefas · Tickets · Mensagens (caixa de entrada) · Usuários e permissões · Configurações (pipelines, campos personalizados).
 
 **Componentes do padrão:** menu no celular em **gaveta**, `.yn-kanban` (colunas `data-lane="won"`/`"lost"`; card se move pelas setas), `.yn-split` (ficha 360º), `.yn-next` (próxima atividade), `.yn-timeline`, `.yn-chips` (filtros rápidos), `.yn-segmented` (lista ou quadro), `.yn-deadline` (sem contato há X dias). Tela de exemplo: [`ui/exemplos/menu-gaveta.html`](../../ui/exemplos/menu-gaveta.html).
+
+## Visão geral (o gestor no celular)
+
+Sugestão de partida para a tela [Visão geral](../02-visual.md#visão-geral-a-tela-do-gestor-no-celular). É ponto de partida: os blocos de cada sistema são propostos na fase 2 e aprovados pelo dono.
+
+| Aba | Bloco | Leva para |
+|---|---|---|
+| Hoje | Descontos e exceções esperando aprovação | Fila de aprovação |
+| Hoje | Negócios sem próxima atividade ou sem contato há X dias | Funil filtrado |
+| Hoje | Tarefas atrasadas da equipe, por pessoa | Tarefas da pessoa |
+| Hoje | Ganhos e perdidos do dia (valor e motivo mais comum) | Lista de encerrados |
+| Hoje | Contatos novos sem responsável | Pré-venda |
+| Mês | Ganho contra a meta (`.yn-meter`) | Painel |
+| Mês | Valor em negociação e quantas oportunidades | Funil |
+| Mês | Taxa de ganho ("Sem dados" abaixo do mínimo de encerradas) | Relatórios |
+| Mês | Quem mais vendeu (`.yn-ranking`, 3 primeiros) | Equipe |
+
+Fica fora: o quadro do funil, a ficha 360º e o construtor de filtros. Não cabem no celular e não pedem decisão rápida.

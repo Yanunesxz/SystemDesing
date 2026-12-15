@@ -199,7 +199,7 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.7.0/ui/diagnostico.js" integrity="sha384-kapAiz9coo88BkyF0AYEDZ4sSEfZCdwQMB2oWj7Zbsk06qjziBnH3cKWY048xDaw" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/diagnostico.js" integrity="sha384-EIyWko/J4yJZVdSwWScGmGohQswwT7u3YD0fAGsBEryOdzJ8Nu2XjYWHjINzR2th" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
