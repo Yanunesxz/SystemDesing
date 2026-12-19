@@ -1,7 +1,7 @@
 # 0012 — No código, a marca é CPDTech; o padrão continua "Padrão Yan Nunes"
 
 - **Data:** 2026-12-09
-- **Status:** aceita
+- **Status:** aceita; o nome do padrão foi substituído pela [0015](0015-padrao-cpdtech.md)
 
 ## Contexto
 

@@ -3,6 +3,15 @@
 Todas as mudanças relevantes do padrão ficam registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.9.0] - 2026-12-19
+
+### Mudado
+
+- **O padrão passa a se chamar "Padrão CPDTech"** ([decisão 0015](decisoes/0015-padrao-cpdtech.md)), no lugar de "Padrão Yan Nunes": README, `docs/`, `templates/`, títulos das telas de exemplo, comentário do tema gerado na vitrine e textos de `ui/diagnostico.js` (o relatório copiado da aba Diagnóstico).
+- **`PADRAO-YAN-NUNES.md` virou `PADRAO-CPDTECH.md`.** Quem aponta para o arquivo antigo na `main` troca o link; quem copiou o arquivo para a raiz do sistema renomeia a cópia e a linha `@PADRAO-YAN-NUNES.md` do `CLAUDE.md`. Links com tag antiga continuam valendo.
+- O nome CPDTech virou link para https://cpdtech.com.br também no topo do README, no topo do `PADRAO-CPDTECH.md` e no rodapé da vitrine.
+- Links do jsDelivr na v0.9.0, com os `integrity` novos (os arquivos de `ui/` só mudaram texto e número da versão; nenhuma regra, token ou classe mudou). Ao atualizar, troque a linha inteira.
+
 ## [0.8.0] - 2026-12-14
 
 ### Adicionado

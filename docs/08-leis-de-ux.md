@@ -1,6 +1,6 @@
 # 08 — Leis de UX
 
-São regras de psicologia que explicam por que uma tela é fácil ou difícil de usar. No padrão Yan Nunes, cada lei vira **uma regra que dá para conferir** na tela. Use na fase 2 do [processo de criação](00-processo-de-criacao.md), ao desenhar, e de novo na fase 5, ao conferir.
+São regras de psicologia que explicam por que uma tela é fácil ou difícil de usar. No padrão CPDTech, cada lei vira **uma regra que dá para conferir** na tela. Use na fase 2 do [processo de criação](00-processo-de-criacao.md), ao desenhar, e de novo na fase 5, ao conferir.
 
 Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensar. O que sobra é decisão de quem desenha a tela.
 

@@ -86,7 +86,7 @@ Criado por CPDTech
 - Quando o símbolo em vetor existir, ele entra pequeno antes do nome.
 - O link aponta para o site da CPDTech, com o texto "CPDTech" (sem palavras de propaganda no link): https://cpdtech.com.br.
 - Em produto CPDTech, a assinatura do menu também é link para o site: `<a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a>`.
-- No código e na tela a marca é sempre **CPDTech**. O padrão continua se chamando "Padrão Yan Nunes" (`PADRAO-YAN-NUNES.md`).
+- No código e na tela a marca é sempre **CPDTech**. O padrão também leva o nome da empresa: "Padrão CPDTech" (`PADRAO-CPDTECH.md`), [decisão 0015](../decisoes/0015-padrao-cpdtech.md). Não entra nome de pessoa no lugar da marca.
 - **Coloque no contrato** que o crédito faz parte da entrega. Cliente que quiser tirar paga a versão sem marca (white label).
 
 ## Voz da marca CPDTech

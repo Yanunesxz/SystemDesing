@@ -1,7 +1,7 @@
 # Política de privacidade — NOME DA EMPRESA
 
 <!--
-  Modelo do padrão Yan Nunes (docs/07-diagnostico-e-conformidade.md, regra 1).
+  Modelo do padrão CPDTech (docs/07-diagnostico-e-conformidade.md, regra 1).
   É um esqueleto: troque cada TODO pela realidade deste sistema e peça para um advogado revisar antes de publicar.
   Publique em /privacidade, com link no rodapé (.yn-legal) e perto de todo formulário.
 -->

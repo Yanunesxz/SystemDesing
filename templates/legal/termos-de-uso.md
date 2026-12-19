@@ -1,7 +1,7 @@
 # Termos de uso — NOME DO SISTEMA OU LOJA
 
 <!--
-  Modelo do padrão Yan Nunes (docs/07-diagnostico-e-conformidade.md, regra 2).
+  Modelo do padrão CPDTech (docs/07-diagnostico-e-conformidade.md, regra 2).
   É um esqueleto: troque cada TODO pela realidade deste sistema e peça para um advogado revisar antes de publicar.
   Publique em /termos, com link no rodapé (.yn-legal). Nada de preço aqui: preço fica na página do produto.
 -->
