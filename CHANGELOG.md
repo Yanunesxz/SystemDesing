@@ -25,7 +25,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - `templates/CLAUDE.md` (linha "Visão geral"), `templates/PROMPT-NOVO-PROJETO.md` e `checklists/novo-sistema.md`.
 - Links do jsDelivr na v0.8.0, com os `integrity` novos (os arquivos de `ui/` só mudaram o número da versão). Ao atualizar, troque a linha inteira.
 
-## [0.7.0] - 2026-12-14
+## [0.7.0] - 2026-12-14 [SEM TAG: use a v0.8.0]
+
+> A 0.7.0 não teve tag publicada: a 0.8.0 entrou na `main` antes da release. **Não existe `@v0.7.0` no jsDelivr.** Tudo o que está abaixo vem na `v0.8.0`, com os `integrity` dela.
 
 ### Adicionado
 
