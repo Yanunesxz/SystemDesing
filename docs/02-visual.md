@@ -3,7 +3,7 @@
 Toda tela (sistema, CRM, painel, site, e-mail) usa os mesmos **design tokens** (variáveis com nome fixo para cor, fonte, espaçamento, borda e sombra) e os mesmos **componentes**.
 
 Para ver tudo funcionando, abra **https://systemdesing.vercel.app** (ou o [`index.html`](../index.html) da raiz no navegador): é a vitrine do design system, com cada componente funcionando, o código para copiar e o gerador de tema do cliente.
-O resumo destas regras para mandar a uma IA está em [`PADRAO-YAN-NUNES.md`](../PADRAO-YAN-NUNES.md).
+O resumo destas regras para mandar a uma IA está em [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md).
 
 ## A regra
 
@@ -38,9 +38,9 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/tokens.css" integrity="sha384-Xdgwcfu/ybRvJG0kKWtZ6CWr/8u8qZzIBRJeof5HKyh9o3nWTPIHM3uLuCsuEBts" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/componentes.css" integrity="sha384-2i2eAMKK3yCHYMhz5YU4GW1McCBbPIwiFeDCzK1qzTNpOhxZFJ+GE0YFnrD40ryA" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/movimento.js" integrity="sha384-2TyWvciIum6UL5bogRTKX3sLB915zXWpD2rhxfhgaYE9XJhrIdMbuBGkpU3LtmSA" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/tokens.css" integrity="sha384-cArQNLrxsSyXRWLXeKZAifypkMg8Ln5Am4g0y2NQguuw0gH8znT1UC+dauk+iMHW" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/componentes.css" integrity="sha384-Rd+p+y1BVblel34wIJ4mLeI1gQ1yV/vowp3IjfeTkSF6wVFIw+9z8MFm6KYEYPX6" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/movimento.js" integrity="sha384-M3YiO1GBvTgMQTB/Mun+aEbNPQfHPLE/SFLMmvqB3rjOkHcXDOn9UrM9zrbtlvVM" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
 

@@ -1,12 +1,12 @@
-# SystemDesing — o padrão Yan Nunes
+# SystemDesing — o padrão CPDTech
 
-**CPDTECH — Sistemas & Consultoria.** Este repositório é a fonte única da verdade para tudo que a CPDTech cria: produtos próprios (CRM, Sales, Production), sistemas sob medida para clientes, automações, integrações, site e conteúdo.
+**[CPDTECH](https://cpdtech.com.br) — Sistemas & Consultoria.** Este repositório é a fonte única da verdade para tudo que a CPDTech cria: produtos próprios (CRM, Sales, Production), sistemas sob medida para clientes, automações, integrações, site e conteúdo.
 
 > **Regra de ouro:** se não está aqui, não é padrão. Se é padrão, está aqui.
 
 ## 👉 Vai criar um sistema? Mande este arquivo para a IA
 
-**[`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md)** é o documento único para anexar no ChatGPT, Claude, Lovable, v0, Cursor ou qualquer outra IA junto com o pedido. Ele tem tudo que ela precisa, sem depender de abrir o resto do repositório:
+**[`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md)** é o documento único para anexar no ChatGPT, Claude, Lovable, v0, Cursor ou qualquer outra IA junto com o pedido. Ele tem tudo que ela precisa, sem depender de abrir o resto do repositório:
 
 - fonte e pesos;
 - cores em hexadecimal;
@@ -24,7 +24,7 @@
 
 O resto do repositório é o detalhe e o histórico de cada regra.
 
-**Projeto novo do zero?** Mande o `PADRAO-YAN-NUNES.md` junto com o [`templates/PROMPT-NOVO-PROJETO.md`](templates/PROMPT-NOVO-PROJETO.md) preenchido. A IA segue as fases do processo e não pula para o código.
+**Projeto novo do zero?** Mande o `PADRAO-CPDTECH.md` junto com o [`templates/PROMPT-NOVO-PROJETO.md`](templates/PROMPT-NOVO-PROJETO.md) preenchido. A IA segue as fases do processo e não pula para o código.
 
 Ele junta três coisas que costumam ser confundidas:
 
@@ -38,7 +38,7 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 
 | Arquivo / pasta | Para que serve |
 |---|---|
-| [PADRAO-YAN-NUNES.md](PADRAO-YAN-NUNES.md) | **O documento para mandar à IA** (resumo autocontido de tudo) |
+| [PADRAO-CPDTECH.md](PADRAO-CPDTECH.md) | **O documento para mandar à IA** (resumo autocontido de tudo) |
 | [docs/00-processo-de-criacao.md](docs/00-processo-de-criacao.md) | As 7 fases de todo projeto (entender, desenhar, modelar, construir, conferir, entregar, acompanhar), cada uma com o portão para seguir |
 | [docs/01-marca.md](docs/01-marca.md) | Posicionamento, atributos, produtos, regras do símbolo, crédito "Criado por", voz |
 | [docs/02-visual.md](docs/02-visual.md) + [ui/](ui/) | Manrope, paleta, tema claro e escuro, tema do cliente, estrutura de um sistema, responsivo, componentes, movimento ([ui/movimento.js](ui/movimento.js)), ponte do Tailwind 4 |
@@ -62,19 +62,19 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 
 Documento que ninguém lê não é padrão, é enfeite. Por isso existem três mecanismos concretos:
 
-1. **A IA lê as regras.** Em conversa (ChatGPT, Claude, Lovable), anexe [`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md). Em repositório de código, copie esse arquivo para a raiz junto com [`templates/CLAUDE.md`](templates/CLAUDE.md), que manda o Claude Code ler o padrão (para outras IAs, copie também como `AGENTS.md`). Vale também para dev novo: é a primeira coisa que ele lê.
+1. **A IA lê as regras.** Em conversa (ChatGPT, Claude, Lovable), anexe [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md). Em repositório de código, copie esse arquivo para a raiz junto com [`templates/CLAUDE.md`](templates/CLAUDE.md), que manda o Claude Code ler o padrão (para outras IAs, copie também como `AGENTS.md`). Vale também para dev novo: é a primeira coisa que ele lê.
 2. **O visual é importado, não copiado.** Os CSS vêm direto deste repositório, com versão fixa:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/tokens.css" integrity="sha384-Xdgwcfu/ybRvJG0kKWtZ6CWr/8u8qZzIBRJeof5HKyh9o3nWTPIHM3uLuCsuEBts" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/componentes.css" integrity="sha384-2i2eAMKK3yCHYMhz5YU4GW1McCBbPIwiFeDCzK1qzTNpOhxZFJ+GE0YFnrD40ryA" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/movimento.js" integrity="sha384-2TyWvciIum6UL5bogRTKX3sLB915zXWpD2rhxfhgaYE9XJhrIdMbuBGkpU3LtmSA" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/tokens.css" integrity="sha384-cArQNLrxsSyXRWLXeKZAifypkMg8Ln5Am4g0y2NQguuw0gH8znT1UC+dauk+iMHW" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/componentes.css" integrity="sha384-Rd+p+y1BVblel34wIJ4mLeI1gQ1yV/vowp3IjfeTkSF6wVFIw+9z8MFm6KYEYPX6" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/movimento.js" integrity="sha384-M3YiO1GBvTgMQTB/Mun+aEbNPQfHPLE/SFLMmvqB3rjOkHcXDOn9UrM9zrbtlvVM" crossorigin="anonymous" defer></script>
    ```
 
-   O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-YAN-NUNES.md`](PADRAO-YAN-NUNES.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
+   O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 
    Mudou algo aqui? Cria uma versão nova e cada sistema troca o `@v...` (e o `integrity`) quando estiver pronto.
-3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.8.0`.
+3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.9.0`.
 
 ## Versionamento
 
@@ -93,4 +93,4 @@ Ele precisa ser público para o link do jsDelivr funcionar. Então **nunca** col
 
 ## Status
 
-`v0.8.0` — **Visão geral**: todo sistema tem a tela do gestor no celular (`/visao-geral`, abas Hoje e período, de 3 a 6 blocos que levam à tela de trabalho), é instalável na tela inicial do aparelho, e a IA pergunta e propõe os blocos de cada sistema. Sobre a v0.7.0 (sem tag própria: vem na `v0.8.0`) — movimento: três regras (nada passa de 400 ms, uso frequente abre sem animação, quem pede menos movimento é atendido), tokens de duração e curva, dez detalhes prontos (pulsar pra confirmar, card que cresce até o detalhe, troca de ícone com desfoque, lista elástica, imagem que se revela, fundo que escurece, botão de largura toda, resposta na hora) e o script `ui/movimento.js`. Sobre a v0.6 (a marca no código passa a ser CPDTech), a v0.5.2 (segurança: `docs/06` cobre os furos que mais vazam dado, como chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador e *prompt injection*, e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; regra 18 do Diagnóstico. As tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use), a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.
+`v0.9.0` — **O padrão passa a se chamar Padrão CPDTech**: o documento para as IAs agora é `PADRAO-CPDTECH.md` (quem apontava para `PADRAO-YAN-NUNES.md` na `main` troca o link) e nenhuma regra mudou. Sobre a v0.8.0 — **Visão geral**: todo sistema tem a tela do gestor no celular (`/visao-geral`, abas Hoje e período, de 3 a 6 blocos que levam à tela de trabalho), é instalável na tela inicial do aparelho, e a IA pergunta e propõe os blocos de cada sistema. Sobre a v0.7.0 (sem tag própria: veio na `v0.8.0`) — movimento: três regras (nada passa de 400 ms, uso frequente abre sem animação, quem pede menos movimento é atendido), tokens de duração e curva, dez detalhes prontos (pulsar pra confirmar, card que cresce até o detalhe, troca de ícone com desfoque, lista elástica, imagem que se revela, fundo que escurece, botão de largura toda, resposta na hora) e o script `ui/movimento.js`. Sobre a v0.6 (a marca no código passa a ser CPDTech), a v0.5.2 (segurança: `docs/06` cobre os furos que mais vazam dado, como chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador e *prompt injection*, e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; regra 18 do Diagnóstico. As tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use), a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.

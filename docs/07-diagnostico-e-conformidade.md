@@ -167,7 +167,7 @@ Lista para conferir (registre onde está cada item no `ESTADO.md` do sistema):
   - quadro ou tabela que rola de lado com espaço sobrando, ou dentro de `.yn-content--narrow`.
 
   Toque de 44px: conferir no celular.
-- **Base:** padrão Yan Nunes; WCAG 2.2, critério 1.4.10.
+- **Base:** padrão CPDTech; WCAG 2.2, critério 1.4.10.
 
 ### 18. Segurança no navegador
 O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a base de clientes. Regras completas em [06-seguranca-lgpd.md](06-seguranca-lgpd.md).
@@ -199,7 +199,7 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.8.0/ui/diagnostico.js" integrity="sha384-EIyWko/J4yJZVdSwWScGmGohQswwT7u3YD0fAGsBEryOdzJ8Nu2XjYWHjINzR2th" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/diagnostico.js" integrity="sha384-EgwMaGHZ7WFPHYTxKik64b1pE98NMmYu8fMUEI7G57wt5EMjMhrjSqmMEAA8/5cU" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -209,7 +209,7 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 </script>
 ```
 
-O `integrity` muda a cada versão: copie a linha da seção 11 do [`PADRAO-YAN-NUNES.md`](../PADRAO-YAN-NUNES.md) da versão que o sistema segue.
+O `integrity` muda a cada versão: copie a linha da seção 11 do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md) da versão que o sistema segue.
 
 React (o mesmo script, carregado no `index.html` com o `integrity` ou copiado para `src/lib/diagnostico.js` e importado):
 
