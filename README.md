@@ -56,7 +56,7 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [decisoes/](decisoes/) | Registro de decisões: o que foi decidido e por quê |
 | [checklists/novo-sistema.md](checklists/novo-sistema.md) | Passo a passo para começar um sistema já no padrão |
 
-**Ver o visual funcionando:** **https://systemdesing.vercel.app** — a vitrine do design system: fundamentos, componentes básicos, componentes de sistema, movimento (dez detalhes funcionando) e telas completas, cada um funcionando, com o código para copiar e o gerador de tema do cliente. O arquivo é o [`index.html`](index.html) da raiz; abra no navegador para ver sem internet.
+**Ver o visual funcionando:** **https://systemdesing.vercel.app** — a vitrine do design system: fundamentos, componentes básicos, componentes de sistema, movimento (dez detalhes funcionando) e telas completas, cada um funcionando, com o código para copiar e o gerador de tema do cliente. O arquivo é o [`index.html`](index.html) da raiz; abra no navegador para ver sem internet. A vitrine publicada pede uma senha (uma só, sem login): quem cuida disso é o [`middleware.js`](middleware.js) da raiz, e a senha fica na variável `VITRINE_SENHA` da Vercel, nunca no repositório.
 
 ## Como um sistema "segue" este padrão
 
