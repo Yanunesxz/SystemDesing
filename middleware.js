@@ -75,7 +75,7 @@ function tela(status, { para = "/", erro = "", semSenha = false } = {}) {
     ? `<h1>Acesso fechado</h1>
   <p>A senha deste site ainda não foi configurada. Fale com a CPDTech.</p>`
     : `<h1>Acesso restrito</h1>
-  <p>Digite a senha para ver o Design System CPDTech.</p>
+  <p>Digite a senha para abrir o Padrão CPDTech.</p>
   <form method="post" action="${ROTA_ENTRAR}">
     <input type="hidden" name="para" value="${esc(para)}">
     <label for="senha">Senha</label>
@@ -89,26 +89,30 @@ function tela(status, { para = "/", erro = "", semSenha = false } = {}) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Acesso restrito · Design System CPDTech</title>
+<title>Acesso restrito, Padrão CPDTech</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <style>
-  :root { color-scheme: light dark; --fundo: #FFFFFF; --texto: #000000; --apoio: #5C5C5C; --borda: #D4D4D4; --erro: #B42318; }
-  @media (prefers-color-scheme: dark) { :root { --fundo: #000000; --texto: #FFFFFF; --apoio: #A3A3A3; --borda: #404040; --erro: #F97066; } }
+  /* Cores e medidas do ui/tokens.css, escritas aqui porque esta tela abre sem carregar nada do padrão */
+  :root { color-scheme: light dark; --fundo: #FFFFFF; --texto: #141414; --apoio: #5C5C5C; --campo: #8A8A8A; --erro: #B3121F; --botao: #000000; --no-botao: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { :root { --fundo: #0A0A0A; --texto: #EDEDED; --apoio: #A6A6A6; --campo: #747474; --erro: #FF7B72; --botao: #FFFFFF; --no-botao: #000000; } }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--fundo); color: var(--texto); font-family: "Manrope", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: var(--fundo); color: var(--texto); font-family: "Manrope", system-ui, sans-serif; font-size: 14px; line-height: 1.5; }
   main { width: 100%; max-width: 360px; }
-  h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; line-height: 1.2; }
-  p { margin: 0 0 24px; color: var(--apoio); }
-  label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
-  input[type="password"] { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--borda); border-radius: 8px; background: var(--fundo); color: var(--texto); font: inherit; }
+  .marca { margin: 0 0 24px; color: var(--texto); font-size: 16px; letter-spacing: 0.12em; }
+  .marca b { font-weight: 700; }
+  h1 { margin: 0; padding-top: 16px; border-top: 2px solid var(--texto); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  p { margin: 4px 0 24px; color: var(--apoio); }
+  label { display: block; margin-bottom: 6px; font-weight: 500; }
+  input[type="password"] { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--campo); border-radius: 6px; background: var(--fundo); color: var(--texto); font: inherit; font-size: 16px; }
   input[aria-invalid="true"] { border-color: var(--erro); }
   input:focus-visible, button:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
-  .erro { margin: 8px 0 0; color: var(--erro); font-size: 14px; }
-  button { width: 100%; height: 44px; margin-top: 16px; border: 0; border-radius: 8px; background: var(--texto); color: var(--fundo); font: inherit; font-weight: 600; cursor: pointer; }
+  .erro { margin: 6px 0 0; color: var(--erro); }
+  button { width: 100%; height: 44px; margin-top: 16px; border: 0; border-radius: 6px; background: var(--botao); color: var(--no-botao); font: inherit; font-weight: 500; cursor: pointer; }
 </style>
 <main>
+  <p class="marca"><b>CPD</b>TECH</p>
   ${corpo}
 </main>
 </html>`;
