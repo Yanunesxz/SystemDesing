@@ -10,7 +10,8 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Sei quem é o dono de cada dado que ele altera (estoque, clientes, preços).
 - [ ] Sei se é produto CPDTech ou sistema de cliente (cliente = tema com a cor dele + crédito no rodapé).
 - [ ] Sei se quem usa trabalha no escritório (menu gaveta) ou na rua (abas embaixo).
-- [ ] Respondi o perfil do sistema (página pública? vende online? rastreamento? dado pessoal?) e sei quais das 18 regras de [07](../docs/07-diagnostico-e-conformidade.md) valem.
+- [ ] Perguntei ao dono se cada pessoa pode escolher a cor do sistema, se ele fixa uma ou se fica só a do cliente ([Aparência](../docs/02-visual.md#aparência-o-que-a-pessoa-escolhe)).
+- [ ] Respondi o perfil do sistema (página pública? vende online? rastreamento? dado pessoal?) e sei quais das 19 regras de [07](../docs/07-diagnostico-e-conformidade.md) valem.
 - [ ] Perguntei ao dono o que ele precisa ver no celular (as 3 perguntas da [Visão geral](../docs/00-processo-de-criacao.md#a-visão-geral-de-cada-sistema)).
 - [ ] Defini de 1 a 3 números de sucesso, com o valor de hoje, e o que fica fora da primeira versão.
 - [ ] O dono aprovou o resumo do entendimento por escrito (modelo 1 de [09-comunicacao.md](../docs/09-comunicacao.md)).
@@ -21,6 +22,7 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Cada tela tem uma ação principal e todos os estados: carregando, vazia, com erro, sem dados e sucesso.
 - [ ] Propus os blocos da Visão geral (3 a 6 por aba, com motivo e destino) e o dono aprovou.
 - [ ] Conferi as telas com as 8 perguntas de [08-leis-de-ux.md](../docs/08-leis-de-ux.md#como-conferir-uma-tela).
+- [ ] Cada lista tem as [quatro telas](../docs/10-acabamento.md#quatro-telas-não-uma) (vazia, filtro sem resultado, erro, tudo resolvido) e passou no [teste do dado feio](../docs/10-acabamento.md#o-teste-do-dado-feio).
 - [ ] Quem vai usar fez a tarefa principal no protótipo (modo demonstração), no celular, sem ajuda.
 
 ## Criação do repositório
@@ -28,7 +30,7 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Nome no padrão de [05-stack-e-projeto.md](../docs/05-stack-e-projeto.md) (`yn-...` ou `cliente-...`).
 - [ ] Repositório **privado** (se tiver qualquer dado ou regra do negócio).
 - [ ] Copiei `PADRAO-CPDTECH.md` para a raiz do sistema.
-- [ ] Copiei de `templates/` também `ESTADO.md`, `PROMPT-NOVO-CHAT.md`, `vercel.json`, `ci.yml` (em `.github/workflows/`) e `dependabot.yml` (em `.github/`).
+- [ ] Copiei de `templates/` também `ESTADO.md`, `PROMPT-NOVO-CHAT.md`, `vercel.json`, `tema.js` (em `public/`), `ci.yml` (em `.github/workflows/`), `dependabot.yml` (em `.github/`) e `conferir-padrao.mjs` (em `scripts/`).
 - [ ] 2FA ligado em todas as contas do sistema (GitHub, Vercel, Supabase, Meta, gateway, domínio).
 - [ ] Copiei de `templates/`: `CLAUDE.md` (também como `AGENTS.md`), `README.md`, `.env.example`, `.gitignore`, `.editorconfig` (e `tema-cliente.css` se for de cliente).
 - [ ] Preenchi a seção "Sobre este sistema" do `CLAUDE.md` e a versão do padrão no `README.md`.
@@ -39,8 +41,13 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Dados no formato de [03-dados.md](../docs/03-dados.md) (centavos, fuso explícito, telefone, nomes em inglês, status, código humano, trava otimista) e do domínio em [dominios/](../docs/dominios/), se houver.
 - [ ] Ponte do Tailwind 4 colada no CSS principal; nenhuma cor crua.
 - [ ] Integrações seguindo [04-integracoes.md](../docs/04-integracoes.md) (webhook rápido, idempotência, retry).
-- [ ] Telas com `ui/tokens.css` + `ui/componentes.css` + `ui/movimento.js`, Manrope e a estrutura de [02-visual.md](../docs/02-visual.md#estrutura-de-um-sistema).
+- [ ] Telas com `ui/tokens.css` + `ui/componentes.css` + `ui/movimento.js` (cópia da tag dentro do site), Manrope e a estrutura de [02-visual.md](../docs/02-visual.md#estrutura-de-um-sistema).
+- [ ] Lista de trabalho no modelo de [02-visual.md](../docs/02-visual.md#lista-de-trabalho); um bloco cheio por tela; status com sinal e palavra.
+- [ ] Nenhum `confirm()`, `alert()` ou `prompt()`: o que volta tem Desfazer, o que não volta tem pergunta com o nome do item.
+- [ ] CNPJ com letras aceito do campo ao banco e em cada integração ([03](../docs/03-dados.md#cpf-e-cnpj)).
 - [ ] Tema claro e escuro: segue o aparelho, botão de trocar no topo, escolha guardada, sem piscar ao abrir.
+- [ ] Configurações → Aparência com tema, vidro e, se combinado, cor e altura das linhas (`data-yn-pref`, sem função própria).
+- [ ] Vidro só no que flutua; nenhum `backdrop-filter` escrito no sistema.
 - [ ] Responsivo: conferido em 375px, 768px, 1280px e 1920px, sem rolagem lateral, tela de trabalho usando a largura toda, 44px de toque no celular.
 - [ ] [Visão geral](../docs/02-visual.md#visão-geral-a-tela-do-gestor-no-celular) em `/visao-geral`: só gestor, uma coluna em 375px, cada bloco leva à tela de trabalho, mesmos números do Painel.
 - [ ] Sistema [instalável](../docs/05-stack-e-projeto.md#instalável-no-celular-todo-sistema): manifesto, ícones, convite para instalar, testado em Android e iPhone de verdade.
@@ -61,13 +68,13 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] **RLS por papel e por dono** em toda tabela, testada pela API com um usuário de cada papel.
 - [ ] Buckets privados; nenhum arquivo de cliente público.
 - [ ] Segredos no painel da hospedagem, não no código nem no README. Nenhuma chave secreta com prefixo `VITE_`.
-- [ ] CI verde com `npm audit` e gitleaks; Dependabot ligado; script e CSS de CDN com `integrity`.
+- [ ] CI verde com `npm audit`, gitleaks e `conferir-padrao.mjs`; Dependabot ligado; script e CSS de CDN com `integrity`.
 - [ ] `vercel.json` com a CSP do modelo, ajustada só com os domínios que o sistema usa.
 - [ ] Se vende: cartão só no checkout do gateway e "pago" confirmado no gateway pelo servidor.
 - [ ] Logs sem token, CPF ou telefone completo.
 - [ ] Aviso de erro chegando no grupo interno.
 - [ ] Sei como desligar rápido se der problema (e quem avisar), e o dono sabe que, se vazar dado pessoal, ele avisa a ANPD ([roteiro de incidente](../docs/06-seguranca-lgpd.md#incidente-vazou-dado-ou-entrou-quem-não-devia)).
-- [ ] Diagnóstico rodado sem nenhum "Falhou", também no endereço publicado (a regra 18 testa HTTPS e cabeçalhos só lá); itens "Conferir" registrados no `ESTADO.md`; páginas legais revisadas por advogado (se houver página pública).
+- [ ] Diagnóstico rodado sem nenhum "Falhou", com até 1 sinal na regra 19, também no endereço publicado (a regra 18 testa HTTPS e cabeçalhos só lá); itens "Conferir" registrados no `ESTADO.md`; páginas legais revisadas por advogado (se houver página pública).
 - [ ] Acesso de administrador, treinamento (vídeo de até 5 min por papel) e canal de suporte entregues; o dono confirmou por escrito (modelo 5).
 
 ## Depois da entrega (fase 7)

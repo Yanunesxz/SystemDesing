@@ -1,17 +1,19 @@
 /*
- * SystemDesing — design tokens v0.9.0
+ * SystemDesing — design tokens v0.10.0
  * CPDTech · Sistemas & Consultoria
  * https://github.com/Yanunesxz/SystemDesing
  *
- * TRÊS PARTES
+ * QUATRO PARTES
  *  0. PALETA DA MARCA: os valores brutos (preto, branco, cinzas).
  *     Os sistemas não usam direto; usam os tokens --color-* da base.
  *  1. BASE (fixa em todo sistema): fonte Manrope, neutros, cores de status,
- *     espaçamento e bordas. Não muda por cliente.
+ *     espaçamento, alturas e bordas. Não muda por cliente.
  *  2. TEMA (muda por cliente): só --color-brand e --color-brand-contrast.
  *     Sem cliente, vale o tema CPDTech (preto no claro, branco no escuro).
  *     Para um cliente, carregue DEPOIS deste arquivo um tema-cliente.css
  *     (modelo em templates/tema-cliente.css, gerador na vitrine: index.html).
+ *  3. ESCOLHA DA PESSOA: tema, cor, vidro e densidade, em atributos do <html>
+ *     (data-theme, data-accent, data-glass, data-density). Lista fechada, medida.
  *
  * O tema padrão usa :where() (peso zero no CSS) de propósito: qualquer
  * :root do tema do cliente vence, no claro e no escuro.
@@ -21,18 +23,18 @@
 
 /* ---------- 0. PALETA DA MARCA ---------- */
 :root {
-  --yn-black: #000000;     /* preto da marca */
+  --yn-black: #000000;     /* preto da marca: botão principal e assinatura */
   --yn-white: #FFFFFF;     /* branco da marca */
   --yn-gray-900: #202020;  /* cinza escuro da marca */
   --yn-gray-500: #808080;  /* cinza médio da marca: reprova como texto (3,95:1 no branco) */
 
   /* Tons de apoio da interface */
-  --yn-gray-950: #101010;
-  --yn-gray-800: #3A3A3A;
-  --yn-gray-700: #4A4A4A;
+  --yn-gray-950: #121212;
+  --yn-gray-800: #2C2C2C;
+  --yn-gray-700: #454545;
   --yn-gray-600: #5C5C5C;
-  --yn-gray-400: #A3A3A3;
-  --yn-gray-300: #D4D4D4;
+  --yn-gray-400: #A6A6A6;
+  --yn-gray-300: #CFCFCF;
   --yn-gray-200: #E5E5E5;
   --yn-gray-100: #F5F5F5;
 }
@@ -41,27 +43,74 @@
 :root {
   color-scheme: light;
 
-  /* Neutros */
+  /* Superfícies: página, menu, card e o que flutua por cima (menu aberto, janela, folha) */
   --color-bg: var(--yn-white);
   --color-surface: var(--yn-gray-100);
   --color-surface-raised: var(--yn-white);
+  --color-surface-overlay: var(--color-surface-raised);
+  --color-scrim: rgb(0 0 0 / 0.45); /* o escuro atrás da janela */
+
+  /* Linhas: divisão (se sente mais do que se vê), contorno do que se aperta e contorno de campo (3:1, WCAG 1.4.11) */
   --color-border: var(--yn-gray-200);
   --color-border-strong: var(--yn-gray-300);
-  --color-text: var(--yn-black);
+  --color-border-field: #8A8A8A;
+
+  /* Tinta. O preto puro fica na marca; o texto é um fio mais claro e cansa menos */
+  --color-text: #141414;
   --color-text-muted: var(--yn-gray-600);
+  --color-text-disabled: #6A6A6A;     /* botão e campo desligados: 4,5:1 também aqui. Nunca opacidade: muda conforme o fundo */
   --color-silver: var(--yn-gray-500); /* só decoração: linhas, ícones, crédito. Nunca texto pequeno. */
 
-  /* Status: iguais em todo sistema, não mudam por cliente */
+  /* Estados: um véu da cor do texto, a 5, 8 e 12%. Transparente de propósito: aparece igual na página, no menu,
+     no card e na janela, escurece no claro, clareia no escuro e não muda com a cor do cliente.
+     Peça sem fundo (linha, item de menu, botão discreto): mouse em cima = hover, escolhida = selected, apertada = pressed.
+     Peça com fundo próprio (chip, contador, campo travado): parada = fill, mouse em cima = selected, apertada = pressed. */
+  --color-fill: color-mix(in srgb, var(--color-text) 5%, transparent);
+  --color-hover: color-mix(in srgb, var(--color-text) 5%, transparent);
+  --color-selected: color-mix(in srgb, var(--color-text) 8%, transparent);
+  --color-pressed: color-mix(in srgb, var(--color-text) 12%, transparent);
+
+  /* Status: iguais em todo sistema, não mudam por cliente.
+     A cor cheia é de texto (4,5:1 ou mais). A -mark é do sinal e da barra: 3:1 basta, e num ponto de 9px a cor de texto vira borrão.
+     Fundo e fio de aviso saem do próprio tom, na dose de --tone-fill e --tone-line. */
   --color-success: #116329;
   --color-warning: #7A5200;
   --color-danger: #B3121F;
   --color-info: #0550AE;
+  --color-success-mark: #1A8A3E;
+  --color-warning-mark: #B87100;
+  --color-danger-mark: #D4232F;
+  --color-info-mark: #1B6FE0;
+  --tint-l: 0.93; /* claridade do balão da equipe: a mesma com qualquer cor de cliente */
+  --tone-fill: 7%;
+  --tone-line: 32%;
+
+  /* Gráfico: uma série só fica em tinta. Com destaque ("você", o mês atual), a marca pinta uma barra e as outras vão para o cinza */
+  --chart-base: color-mix(in srgb, var(--color-text) 80%, var(--color-surface-raised));
+  --chart-previous: #949494; /* período anterior, ou as outras barras quando há uma em destaque */
+  --chart-open: #C9C9C9;     /* o que ainda não fechou e previsão: sempre com o rótulo ao lado */
+  --chart-track: var(--color-fill);
+  --chart-l-min: 0;
+  --mark-l-min: 0.2; /* faixa de claridade da marca usada como sinal */
+  --mark-l-max: 0.55;
 
   /* Foco do teclado: sempre na cor do texto, visível com qualquer cor de cliente */
   --color-focus: var(--color-text);
 
+  /* Vidro: só no que flutua com o conteúdo à vista atrás (abas embaixo, barra do topo do celular, ações presas no pé, menu
+     aberto, botão flutuante, aviso). Nunca em card, tabela, formulário ou menu lateral (docs/02, "Vidro").
+     A porcentagem é o quanto a superfície cobre: sozinha, sem desfoque nenhum, já deixa o texto em 7:1 ou mais.
+     100% desliga o vidro: aparelho fraco, navegador sem desfoque, "reduzir transparência" ou escolha da pessoa. */
+  --glass-bar: 82%;    /* barra com poucas palavras em tinta */
+  --glass-panel: 90%;  /* menu e lista: texto pequeno por cima de qualquer coisa */
+  --glass-l: 0.99;     /* claridade e cor da superfície: um sopro da marca */
+  --glass-c: 0.16;
+  --glass-base: var(--color-surface-overlay);
+  --glass-line: rgb(0 0 0 / 0.1);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.7);
+
   /* Tipografia: Manrope em tudo (marca, site e sistema).
-     Bold/SemiBold: logo, títulos, destaques
+     Bold/SemiBold: logo, títulos, nomes e destaques
      Medium: menus, botões, rótulos, navegação
      Regular: texto, descrições, tabelas
      Manrope não tem itálico: destaque é por peso. */
@@ -84,7 +133,7 @@
   --weight-bold: 700;
 
   --tracking-tight: -0.02em; /* títulos */
-  --tracking-wide: 0.12em;   /* rótulos em maiúsculas, como "SISTEMAS & CONSULTORIA" */
+  --tracking-wide: 0.12em;   /* só na assinatura "CPDTECH". Rótulo de sistema é em caixa normal */
 
   --leading-tight: 1.2;
   --leading-normal: 1.5;
@@ -100,15 +149,22 @@
   --space-12: 48px;
   --space-16: 64px;
 
+  /* Alturas num lugar só: botão, campo, quantidade, segmentado e linha de tabela andam juntos */
+  --control-md: 36px;
+  --control-sm: 28px;
+  --row-height: 40px;
+  --touch-min: 44px; /* área mínima de toque no celular (botão, campo, item de lista) */
+
   /* Bordas: pouco arredondadas, visual sóbrio */
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-lg: 8px;
+  --radius-float: 12px; /* só na barra que flutua: o item de 8px mais os 4px de respiro em volta dele */
   --radius-full: 999px;
 
-  /* Sombras */
+  /* Sombras: só no que flutua */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.05), 0 10px 24px -6px rgb(0 0 0 / 0.16);
 
   /* Movimento (docs/02-visual.md, "Movimento").
      Nada passa de 400 ms: acima disso a pessoa acha que travou (limiar de Doherty).
@@ -120,15 +176,47 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* passa um pouco do ponto e volta: pulso e elástico */
 
   /* Layout de painel */
-  --sidebar-width: 248px;
+  --sidebar-width: 240px;
   --sidebar-collapsed-width: 64px; /* menu recolhido: só ícones */
   --topbar-height: 56px;
-  --tabbar-height: 64px;           /* abas embaixo, no celular */
+  --tabbar-height: 72px;           /* abas embaixo, no celular: 64 da barra e 8 da folga em que ela flutua */
   --content-narrow: 960px;         /* tela de formulário ou de leitura (.yn-content--narrow) */
   /* --content-max (1280px) saiu na v0.4.1: tela de trabalho não tem limite de largura */
+}
 
-  /* Área mínima de toque no celular (botão, campo, item de lista) */
-  --touch-min: 44px;
+/* Densidade: <html data-density="compact"> (escolha da pessoa) ou numa área só.
+   Só no computador: no dedo, tudo continua com 44px. */
+@media (min-width: 769px) and (pointer: fine) {
+  [data-density="compact"] {
+    --control-md: 32px;
+    --control-sm: 26px;
+    --row-height: 32px;
+    --space-4: 12px;
+    --space-5: 16px;
+    --space-6: 16px;
+    --space-8: 24px;
+  }
+}
+
+/* No dedo, todo controle tem 44px: muda o token, não cada componente */
+@media (pointer: coarse) {
+  :root {
+    --control-md: var(--touch-min);
+    --control-sm: var(--touch-min);
+    --row-height: 48px;
+  }
+}
+
+/* Toque grande: tablet na produção ou tela de toque no balcão (que se apresenta como mouse).
+   <html data-density="touch">, guardado no aparelho. Letra 12,5% maior e alvo de 52px. */
+:root[data-density="touch"] {
+  --touch-min: 52px;
+  --control-md: 52px;
+  --control-sm: 52px;
+  --row-height: 60px;
+  --topbar-height: 64px;
+  --tabbar-height: 84px;
+  font-size: 112.5%;
 }
 
 /* ---------- 2. TEMA PADRÃO: CPDTech ---------- */
@@ -139,33 +227,90 @@
 
 /* Derivados do tema: calculados a partir da cor do cliente. Não sobrescreva. */
 :root {
-  --color-brand-hover: color-mix(in oklab, var(--color-brand), var(--color-brand-contrast) 15%);
+  /* Marca suave: 5% da marca em cima de 5% de tinta. A tinta garante que se vê com marca branca, amarela ou preta */
+  --color-brand-subtle: color-mix(in srgb, var(--color-brand) 5%, color-mix(in srgb, var(--color-text) 5%, var(--color-surface-raised)));
   --color-brand-edge: color-mix(in oklab, var(--color-brand), var(--color-text) 20%);
-  --color-brand-subtle: color-mix(in oklab, var(--color-brand) 10%, var(--color-bg));
+
+  /* Navegador sem cor relativa (Safari antes do 18): escurece um pouco, e o preto clareia */
+  --color-brand-hover: color-mix(in srgb-linear, color-mix(in oklab, var(--color-brand) 84%, #000) 98.8%, #fff);
+  --color-brand-pressed: color-mix(in srgb-linear, color-mix(in oklab, var(--color-brand) 72%, #000) 97.5%, #fff);
+
+  /* A marca como sinal, "é aqui": página atual, aba, caixa marcada, chave ligada, etapa de agora, barra em destaque */
+  --color-brand-mark: var(--color-brand);
+  --chart-highlight: var(--color-brand-mark);
+
+  --glass-bar-fill: color-mix(in srgb, var(--glass-base) var(--glass-bar), transparent);
+  --glass-panel-fill: color-mix(in srgb, var(--glass-base) var(--glass-panel), transparent);
+  --glass-brand-fill: color-mix(in srgb, var(--color-brand-hover) max(var(--glass-panel), 90%), transparent);
+  --glass-ink-fill: color-mix(in srgb, var(--color-text) var(--glass-panel), transparent);
+}
+
+/* Botão principal com o mouse em cima: a cor se AFASTA do texto (texto branco: escurece; texto preto: clareia), e o
+   contraste sobe em vez de cair. Preto e branco não têm para onde se afastar: #000 -> #262626 -> #3A3A3A.
+   Medido em 5.832 cores: nenhuma fica abaixo de 4,5:1. */
+@supports (color: oklch(from red calc(l + 0.1) c h)) and (color: light-dark(red, red)) { /* light-dark tira o Chrome 119 a 122, que errava a conta */
+  :root {
+    --color-brand-away: oklch(from var(--color-brand-contrast) clamp(0, (0.6 - l) * 1000, 1) 0 0);
+    --color-brand-hover: oklch(from color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away))
+      calc(l + clamp(0, (0.3 - l) * 1000, 1) * max(0.12, 0.27 - l) - clamp(0, (l - 0.74) * 1000, 1) * 0.1) c h);
+    --color-brand-pressed: oklch(from color-mix(in oklab, var(--color-brand) 78%, var(--color-brand-away))
+      calc(l + clamp(0, (0.266 - l) * 1000, 1) * max(0.2, 0.35 - l) - clamp(0, (l - 0.77) * 1000, 1) * 0.17) c h);
+
+    /* A claridade fica presa numa faixa: marca amarela não some no branco, marinho não some no preto (3:1 no card e no
+       item do menu, medido nas mesmas 5.832 cores), e a barra em destaque não se confunde com o cinza das outras. */
+    --color-brand-mark: oklch(from var(--color-brand) clamp(var(--mark-l-min), l, var(--mark-l-max)) c h);
+    --chart-highlight: oklch(from var(--color-brand-mark) max(l, var(--chart-l-min)) c h);
+    --glass-tint: oklch(from var(--color-brand-mark) var(--glass-l) calc(c * var(--glass-c)) h);
+    --glass-base: color-mix(in oklab, var(--color-surface-overlay), var(--glass-tint) 60%); /* a cor do card do sistema com um sopro da marca */
+    --glass-brand-fill: color-mix(in srgb, color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away)) max(var(--glass-panel), 90%), transparent); /* 12% mais longe do texto: o contraste não cai com o fundo aparecendo atrás */
+  }
 }
 
 /* ---------- TEMA ESCURO ---------- */
-/* Segue o sistema operacional, a menos que a página force data-theme="light" */
+/* Quatro degraus: página, menu, card e o que flutua. Quem está mais perto é mais claro.
+   Segue o sistema operacional, a menos que a página force data-theme="light". Os dois blocos têm os mesmos valores. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --color-bg: var(--yn-black);
+    --color-bg: #0A0A0A;
     --color-surface: var(--yn-gray-950);
-    --color-surface-raised: var(--yn-gray-900);
+    --color-surface-raised: #181818;
+    --color-surface-overlay: color-mix(in srgb, var(--color-surface-raised), #fff 4.3%); /* #222222 no padrão; acompanha quem troca a cor do card */
+    --color-scrim: rgb(0 0 0 / 0.65);
     --color-border: var(--yn-gray-800);
     --color-border-strong: var(--yn-gray-700);
-    --color-text: var(--yn-gray-100);
+    --color-border-field: #747474;
+    --color-text: #EDEDED;
     --color-text-muted: var(--yn-gray-400);
-    --color-silver: var(--yn-gray-500);
+    --color-text-disabled: #939393;
 
     --color-success: #3FB950;
     --color-warning: #D29922;
     --color-danger: #FF7B72;
     --color-info: #58A6FF;
+    --color-success-mark: #3FB950;
+    --color-warning-mark: #D29922;
+    --color-danger-mark: #FF7B72;
+    --color-info-mark: #58A6FF;
+    --tint-l: 0.33;
+    --tone-fill: 13%;
+    --tone-line: 36%;
+
+    --chart-previous: #7A7A7A;
+    --chart-open: #4A4A4A;
+    --chart-l-min: 0.72; /* a barra em destaque fica mais clara que o cinza das outras */
+    --mark-l-min: 0.68;
+    --mark-l-max: 0.93;
+
+    --glass-panel: 93%;
+    --glass-l: 0.27;
+    --glass-c: 0.4;
+    --glass-line: rgb(255 255 255 / 0.14);
+    --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.08);
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
   }
 
   :where(:root:not([data-theme="light"])) {
@@ -178,25 +323,91 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg: var(--yn-black);
+  --color-bg: #0A0A0A;
   --color-surface: var(--yn-gray-950);
-  --color-surface-raised: var(--yn-gray-900);
+  --color-surface-raised: #181818;
+  --color-surface-overlay: color-mix(in srgb, var(--color-surface-raised), #fff 4.3%);
+  --color-scrim: rgb(0 0 0 / 0.65);
   --color-border: var(--yn-gray-800);
   --color-border-strong: var(--yn-gray-700);
-  --color-text: var(--yn-gray-100);
+  --color-border-field: #747474;
+  --color-text: #EDEDED;
   --color-text-muted: var(--yn-gray-400);
-  --color-silver: var(--yn-gray-500);
+  --color-text-disabled: #939393;
 
   --color-success: #3FB950;
   --color-warning: #D29922;
   --color-danger: #FF7B72;
   --color-info: #58A6FF;
+  --color-success-mark: #3FB950;
+  --color-warning-mark: #D29922;
+  --color-danger-mark: #FF7B72;
+  --color-info-mark: #58A6FF;
+  --tint-l: 0.33;
+  --tone-fill: 13%;
+  --tone-line: 36%;
+
+  --chart-previous: #7A7A7A;
+  --chart-open: #4A4A4A;
+  --chart-l-min: 0.72;
+  --mark-l-min: 0.68;
+  --mark-l-max: 0.93;
+
+  --glass-panel: 93%;
+  --glass-l: 0.27;
+  --glass-c: 0.4;
+  --glass-line: rgb(255 255 255 / 0.14);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.08);
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
 }
 
 :where(:root[data-theme="dark"]) {
   --color-brand: var(--yn-white);
   --color-brand-contrast: var(--yn-black);
+}
+
+/* ---------- 3. ESCOLHA DA PESSOA ---------- */
+/* Cor: <html data-accent="petroleo">. Sem o atributo vale a cor do sistema (a do cliente, ou preto e branco).
+   Lista fechada: medida nos dois temas, longe das cores de status, com 7,7:1 ou mais no texto do botão. Tudo que usa a
+   marca acompanha: botão principal, página atual, aba, caixa marcada, etapa, gráfico, balão da equipe, seleção e vidro.
+   Status, foco e texto não mudam. O dono não quer deixar escolher? É só não mostrar o seletor (.yn-swatches).
+   O valor claro e o escuro ficam na própria peça também: a amostra do seletor se pinta sozinha. */
+[data-accent="tinta"] { --accent-light: #000000; --accent-dark: #FFFFFF; }
+[data-accent="marinho"] { --accent-light: #213966; --accent-dark: #A5BFEC; }
+[data-accent="petroleo"] { --accent-light: #065765; --accent-dark: #7EC9D1; }
+[data-accent="oliva"] { --accent-light: #494A26; --accent-dark: #BDC393; }
+[data-accent="terracota"] { --accent-light: #8E371B; --accent-dark: #E8AA8B; }
+[data-accent="ameixa"] { --accent-light: #6B2B61; --accent-dark: #D8A8D8; }
+
+html:root:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-light); --color-brand-contrast: #FFFFFF; }
+
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]):is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-dark); --color-brand-contrast: #0A0A0A; }
+}
+
+html:root[data-theme="dark"]:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-dark); --color-brand-contrast: #0A0A0A; }
+
+/* Vidro desligado: <html data-glass="off">, "reduzir transparência" e "aumentar contraste" do aparelho (quem liga de
+   propósito, com data-glass="on", continua com ele) e navegador que não sabe desfocar. As barras ficam cheias. */
+:root:root[data-glass="off"] { --glass-bar: 100%; --glass-panel: 100%; }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root:root:not([data-glass="on"]) { --glass-bar: 100%; --glass-panel: 100%; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:root:root { --glass-bar: 100%; --glass-panel: 100%; }
+}
+
+/* "Aumentar contraste" no aparelho: texto e linhas em tinta cheia, e o escolhido mais marcado */
+@media (prefers-contrast: more) {
+  :root:root {
+    --color-text-muted: var(--color-text);
+    --color-border: var(--color-border-field);
+    --color-border-strong: var(--color-text);
+    --color-hover: color-mix(in srgb, var(--color-text) 12%, transparent);
+    --color-selected: color-mix(in srgb, var(--color-text) 18%, transparent);
+  }
 }

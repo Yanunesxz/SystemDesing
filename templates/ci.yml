@@ -37,6 +37,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Tela fora do padrão CPDTech. Primeira vez: node scripts/conferir-padrao.mjs --anotar
+      # O que já existe vira teto (padrao-divida.json); só reprova o que aumenta.
+      - name: Acabamento (padrão CPDTech)
+        run: node scripts/conferir-padrao.mjs src
+
       # Pacote com falha de segurança alta ou crítica no que vai para produção.
       # Falhou: atualize o pacote. Nunca desligue este passo para passar.
       - name: Dependências com falha de segurança

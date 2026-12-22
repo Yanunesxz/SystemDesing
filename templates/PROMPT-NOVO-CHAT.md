@@ -46,7 +46,7 @@ Siga o processo de criação (seção 0 do padrão) a partir da fase que está n
 - Português do Brasil, direto, sem enrolação. Aponte erro e risco, mesmo que seja duro.
 - Uma branch e um PR por assunto. Nunca push direto na `main`.
 - Mudança visual global só entra depois de eu aprovar no preview.
-- Tela nova passa pelas 8 perguntas das leis de UX (seção 7 do padrão) antes de eu aprovar.
+- Tela nova passa pelas 8 perguntas das leis de UX e pela lista "Não parecer gerado" (seção 7 do padrão) antes de eu aprovar.
 - Texto de aviso, e-mail ou mensagem ao cliente segue a seção 8 do padrão.
 - "Mesclar sem aplicar não é mesclar": se o PR tem migração, ela precisa estar aplicada.
 

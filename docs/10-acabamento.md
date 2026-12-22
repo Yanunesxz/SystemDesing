@@ -1,0 +1,108 @@
+# 10 — Acabamento
+
+Uma tela pode usar a fonte e as cores certas e ainda parecer feita por robô. O que denuncia não é uma cor errada: é a falta de decisão. Quatro cartões iguais, pílula colorida em tudo, rótulo em MAIÚSCULA ESPAÇADA, caixa dentro de caixa, texto que explica a própria tela.
+
+Este documento diz **o que fazer no lugar**, com medida, e como conferir. O motivo da mudança está em [decisoes/0016](../decisoes/0016-visual-de-ferramenta.md). A [vitrine](https://systemdesing.vercel.app/#acabamento) mostra o vício ao lado do padrão.
+
+## Em uma frase
+
+**Uma coisa manda na tela, o resto apoia, e nada está ali sem motivo.**
+
+## As 15 regras de acabamento
+
+Os componentes `yn-*` já cumprem quase todas. O que sobra é decisão de quem monta a tela.
+
+| # | Regra | Medida |
+|---|---|---|
+| 1 | **Um botão cheio por tela.** Menu, filtro, aba e página atual marcam com véu (`--color-selected`) e peso 600, nunca com a cor cheia | 1 bloco cheio |
+| 2 | **Um número manda.** Indicadores numa faixa (`.yn-kpis`), com um maior (`.yn-kpi--lead`), nunca em cartões iguais | 30px no que manda, 24px nos outros (20px no celular) |
+| 3 | **Status se lê.** Sinal com forma e a palavra em tinta (`.yn-badge`). Pílula colorida, nunca | ○ ◐ ● ✓ × |
+| 4 | **Rótulo em caixa normal**, 12 ou 14px, cinza. Maiúscula espaçada só na assinatura "CPDTECH" | 0 rótulo em maiúscula |
+| 5 | **Caixa só para o que é um objeto**: lista, janela, item repetido. Grupo se separa com espaço ou com um risco. Nunca caixa dentro de caixa | até 6 molduras à vista |
+| 6 | **Três níveis de texto** em 14px: tinta 600 (nome, título), tinta 400 (dado), cinza 400 (apoio) | até 60% do texto em cinza |
+| 7 | **Três vãos:** 12px dentro do assunto, 24px entre blocos, 48px entre seções | escala de 4px |
+| 8 | **Uma linha de base por linha** e uma borda esquerda por coluna | diferença de até 1px |
+| 9 | **Nada pula.** Salvar não empurra Cancelar, marcar uma linha não empurra a lista, esqueleto tem o tamanho do texto | 0px |
+| 10 | **O mouse em cima responde em tudo que se clica**, com fundo; nada sobe, cresce ou ganha sombra | véu de 5%, 8% e 12% |
+| 11 | **Número não quebra em duas linhas** e alinha à direita: `R$&nbsp;8.420,00`, `tabular-nums`, duas casas sempre | 1 linha |
+| 12 | **Botão diz verbo e objeto, e o aviso repete o verbo:** "Salvar pedido", depois "Pedido salvo." | sem "Sucesso!" |
+| 13 | **Carregar sem piscar:** o botão responde na hora; o esqueleto só aparece depois de 200 ms | já vem no CSS |
+| 14 | **Linha de leitura curta** | de 65 a 75 letras |
+| 15 | **O que pede ação vem primeiro**, e o primeiro dado aparece antes da metade da tela | 1280×720 e 375×812 |
+
+## Os 18 sinais de tela gerada
+
+Um sozinho não prova nada. Quatro juntos, e a pessoa sente que ninguém cuidou. A regra 19 da [aba Diagnóstico](07-diagnostico-e-conformidade.md#19-acabamento) conta os 15 primeiros sozinha; os 3 últimos são no olho.
+
+| # | Sinal | No lugar | Acende com |
+|---|---|---|---|
+| 1 | Rótulo em maiúscula espaçada | Caixa normal, 12 ou 14px, cinza | 3 |
+| 2 | Faixa colorida num lado só da caixa | Ícone e frase; no máximo um fundo suave | 1 |
+| 3 | Cartões iguais em fila | Uma faixa (`.yn-kpis`) com um número que manda | 1 fila de 3 |
+| 4 | Caixa dentro de caixa | Um risco ou só espaço | 1 |
+| 5 | Pílula colorida em todo status | `.yn-badge`: sinal e palavra, sem fundo | 4 |
+| 6 | Ícone dentro de quadradinho ou círculo | Ícone solto, da cor do texto | 2 |
+| 7 | Numeração 01, 02, 03 e letra de máquina de enfeite | Nome da seção; letra de máquina só em código | 3 |
+| 8 | "A · B · C", travessão e seta colada no texto | Frase, vírgula ou espaço (`.yn-meta`) | 4 |
+| 9 | Texto quase todo cinza | Tinta no que se lê, cinza no que apoia | mais de 60% |
+| 10 | Mais de um bloco cheio | Um botão principal; o resto com contorno ou véu | 2 |
+| 11 | Tudo dentro de caixa | Espaço e risco | 7 caixas |
+| 12 | Texto que serve para qualquer sistema ("Bem-vindo de volta", "Gerencie seus...", "Tudo em um só lugar") | O que aconteceu ou o que fazer | 1 |
+| 13 | Coisa se mexendo sozinha | Só o "carregando" se mexe | 1 |
+| 14 | Degradê, brilho, emoji, itálico, canto de bolha, vidro em card ou tabela | Preto, branco, cinza e a cor do sistema; vidro [só no que flutua](02-visual.md#vidro-só-no-que-flutua) | 1 |
+| 15 | Letra, tamanho ou cor fora do padrão | Manrope, tamanhos da escala, cor de status ou da marca | 1 |
+| 16 | Só o caminho feliz | Carregando, vazio, filtro sem resultado e erro | no olho |
+| 17 | Número que não bate com o da linha de baixo | Total calculado da própria lista | no olho |
+| 18 | Coisa 1 a 3px fora do lugar | Mesma altura, mesma margem, conferida em zoom | no olho |
+
+- **0 ou 1 sinal: passa. 2 ou 3: atenção. 4 ou mais: reprova.**
+- Exemplo do que não fazer, numa página de documentação, leva `data-sinal-ok="motivo"` no pai e fica de fora da conta.
+- Cor de série de gráfico é aceita quando está registrada em `--color-series-1` a `--color-series-8`, com a decisão escrita no sistema.
+
+## Quatro telas, não uma
+
+Toda lista tem quatro situações além da cheia, e cada uma diz outra coisa:
+
+| Situação | O que diz | Botão |
+|---|---|---|
+| **Vazia de verdade** (`.yn-empty`) | Como o primeiro item entra ali: "Os pedidos do Mercado Livre e da Shopee entram aqui sozinhos." | O próximo passo: "Conectar uma loja" |
+| **Filtro sem resultado** | O filtro que está ligado e quanto tem sem ele: "Nenhum pedido da Shopee com 'Marina'. Limpe os filtros para ver os 312 do mês." | "Limpar filtros" |
+| **Erro** (`data-state="error"`) | O que houve e o que não se perdeu | "Tentar de novo" |
+| **Tudo resolvido** | Boa notícia, em uma linha: "Nada esperando você hoje." | Nenhum |
+
+Trocar de página, filtro ou ordem não apaga a lista: as linhas ficam na tela, mais claras (`aria-busy="true"` na tabela), até as novas chegarem.
+
+## O teste do dado feio
+
+Antes de aprovar, preencha a tela com o que a vida real traz:
+
+- nome de 60 letras e cidade comprida;
+- `R$ 1.284.930,20` no indicador e na tabela;
+- 0, 1 e 300 itens;
+- 15 abas ou 8 filtros;
+- contador com mais de 99 (mostra "99+");
+- campo sem valor (aparece "—", nunca buraco);
+- letra do navegador aumentada para 130% e 200%: nada se sobrepõe, nenhum número é cortado;
+- internet desligada.
+
+## Bloco para colar no pedido à IA
+
+> **Não parecer gerado.** Antes de entregar, confira:
+> 1. Um botão cheio por tela. Menu, filtro e página atual marcam com véu, não com a cor cheia.
+> 2. Indicadores numa faixa (`.yn-kpis`) com um número que manda. Nunca quatro cartões iguais.
+> 3. Status com sinal e palavra (`.yn-badge`). Nunca pílula colorida.
+> 4. Nenhum rótulo em MAIÚSCULA espaçada, nenhuma linha pequena em cima do título.
+> 5. Caixa só para lista, janela e item repetido. Nunca caixa dentro de caixa.
+> 6. Ícone solto, na altura do texto. Nunca em quadradinho.
+> 7. Nenhuma faixa colorida num lado só. Sem "A · B · C", sem "01", sem emoji.
+> 8. Texto que explica a tela sai. Botão diz verbo e objeto; o aviso repete o verbo.
+> 9. Nada anima ao abrir. O mouse em cima muda o fundo, nunca a posição.
+> 10. Vazio, filtro sem resultado, erro e carregando são quatro telas.
+> 11. Teste com nome de 60 letras, R$ 1.284.930,20, 0 itens, 300 itens e sem internet.
+> 12. Rode a aba Diagnóstico: a regra 19 passa com até 1 sinal.
+
+## De onde veio
+
+- **Levantamentos e listas de sinais:** [Adrian Krebs](https://adriankrebs.ch/blog/design-slop/) (1.590 páginas de divulgação medidas, com outra lista de sinais; a faixa de 4 ou mais segue a dele), [Impeccable](https://github.com/pbakaus/impeccable), [No Slop UI](https://github.com/LeoStehlik/no-slop-ui), [Anthropic](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [OpenAI](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4) e o estudo da [NN/g](https://www.nngroup.com/articles/ai-prototyping/).
+- **Como fazem os sistemas de trabalho:** código do [Primer](https://github.com/primer/css) (GitHub), [Polaris](https://github.com/Shopify/polaris) (Shopify), [Carbon](https://github.com/carbon-design-system/carbon) (IBM), [Spectrum](https://github.com/adobe/spectrum-css) (Adobe) e [Radix Themes](https://github.com/radix-ui/themes), e os textos da [Linear](https://linear.app/now/behind-the-latest-design-refresh) e da [Vercel](https://github.com/vercel-labs/web-interface-guidelines).
+- Sinal **não é prova de autoria**: muita tela feita por gente tem os mesmos traços. Ele diz "ninguém decidiu isto aqui".

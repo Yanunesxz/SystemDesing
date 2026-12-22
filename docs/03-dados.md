@@ -13,7 +13,8 @@ Vale para **todo** sistema: CRM, vendas, produção, loja. Regras específicas d
 | Só data | `date`, `AAAA-MM-DD`; ler como data **local** (nunca `new Date("2026-10-01")`, que vira 21h do dia anterior) | `2026-10-01` | Ordena certo e não "volta um dia" |
 | Mês de referência | `date` com dia 1 | `2026-10-01` | Competência, meta do mês |
 | Telefone | Só dígitos, com DDI 55 + DDD | `5511987654321` | É o formato que a API do WhatsApp usa |
-| CPF / CNPJ | Texto, só dígitos | `"12345678909"` | Máscara é só na tela; texto não perde zero à esquerda |
+| CPF | Texto, 11 dígitos | `"12345678909"` | Máscara é só na tela; texto não perde zero à esquerda |
+| CNPJ | Texto, 14 posições: **letras maiúsculas e números**, sem ponto, barra ou traço | `"12ABC34501DE35"` | Desde 31/07/2026 a Receita emite CNPJ com letras (ver [CPF e CNPJ](#cpf-e-cnpj)). Nunca "só dígitos", nunca coluna numérica |
 | CEP | Texto, 8 dígitos | `"01310100"` | Idem |
 | E-mail | Minúsculo, sem espaços | `ana@email.com` | Evita cliente duplicado |
 | UF | 2 letras maiúsculas | `SP` | |
@@ -21,6 +22,38 @@ Vale para **todo** sistema: CRM, vendas, produção, loja. Regras específicas d
 | ID externo | Texto, sempre junto com a origem (`source`; em pedido de loja, `channel`) | `source=bling`, `external_id="2000001234567890"` | ID de marketplace e ERP não cabe em número inteiro comum |
 
 > **Pegadinha do WhatsApp:** em alguns números brasileiros, o WhatsApp devolve o telefone **sem o 9** do celular (`551187654321`). Ao procurar o cliente pelo telefone, compare com e sem o 9.
+
+## CPF e CNPJ
+
+**CNPJ tem letra.** O primeiro CNPJ alfanumérico saiu em 31/07/2026 ([Ministério da Fazenda](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/julho/receita-federal-gera-o-primeiro-cnpj-em-formato-alfanumerico)). Os antigos, só com números, continuam valendo e não mudam. Sistema que corta o que não é dígito recusa cliente novo ou, pior, grava o documento errado.
+
+- **Formato:** 14 posições. As 12 primeiras (8 da raiz e 4 da filial) aceitam `0-9` e `A-Z`; as 2 últimas são sempre números. Na tela: `12.ABC.345/01DE-35`.
+- **Limpar o que a pessoa digitou:** `valor.toUpperCase().replace(/[^A-Z0-9]/g, "")`. Nunca `replace(/\D/g, "")` em CNPJ.
+- **Dígito verificador:** o módulo 11 de sempre; o valor de cada letra é o código ASCII menos 48 (`A` = 17). A mesma conta serve para o CNPJ antigo:
+
+```ts
+function digito(base: string): number {
+  let soma = 0, peso = 2;
+  for (let i = base.length - 1; i >= 0; i--) {
+    soma += (base.charCodeAt(i) - 48) * peso;
+    peso = peso === 9 ? 2 : peso + 1;
+  }
+  const resto = soma % 11;
+  return resto < 2 ? 0 : 11 - resto;
+}
+
+export function cnpjValido(valor: string): boolean {
+  const c = valor.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!/^[A-Z0-9]{12}\d{2}$/.test(c) || /^(.)\1+$/.test(c)) return false;
+  const primeiro = digito(c.slice(0, 12));
+  return c.slice(12) === `${primeiro}${digito(c.slice(0, 12) + primeiro)}`;
+}
+// Teste com os exemplos da Receita: "12.ABC.345/01DE-35" e "00.000.000/E08G-12" são válidos
+```
+
+- **Banco:** `text` com `check (document ~ '^([0-9]{11}|[A-Z0-9]{12}[0-9]{2})$')`.
+- **Campo:** `inputmode="text"` (o teclado só de números não tem letra), `autocapitalize="characters"`, ajuda "Aceita letras e números".
+- **Onde costuma quebrar:** máscara, `\D` em busca e em importação de planilha, coluna numérica, chave de junção com o ERP, validação do gateway e do emissor de nota. Confira com cada integração se ela já aceita.
 
 ## Nomes de campos
 
@@ -110,7 +143,7 @@ Cliente pode ser empresa (CRM, representantes, consultoria) ou pessoa (loja). To
 | `name` | texto | razão social ou nome completo |
 | `trade_name` | texto | nome fantasia (empresa) |
 | `first_name` | texto | pessoa: o que vai nas mensagens |
-| `document` | texto | CPF/CNPJ só dígitos |
+| `document` | texto | CPF (11 dígitos) ou CNPJ (14 posições, com letras), sem máscara |
 | `email`, `phone` | texto | formatos acima |
 | `zip_code`, `city`, `state` | texto | |
 | `source` | texto | de onde veio (indicação, site, Instagram, canal de venda...) |
@@ -120,7 +153,7 @@ Cliente pode ser empresa (CRM, representantes, consultoria) ou pessoa (loja). To
 | `owner_id` | uuid | responsável (vendedor, representante) |
 | `created_at`, `updated_at` | data e hora | |
 
-- Documento validado com dígito verificador (CPF e CNPJ) numa função compartilhada.
+- Documento validado com dígito verificador numa função compartilhada, a mesma no navegador e no servidor (código em [CPF e CNPJ](#cpf-e-cnpj)).
 - Endereço: CEP busca rua e cidade (ViaCEP) com tempo limite, **sem apagar o que a pessoa já digitou**.
 - Um contato (pessoa, telefone, e-mail) pertence a **um** cliente. Achou repetido? Junta, não duplica.
 - Juntar ou excluir cliente mostra antes o impacto em números (pedidos, conversas) e para onde vão os vínculos.

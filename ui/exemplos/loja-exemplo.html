@@ -20,7 +20,9 @@
    - dois títulos h1;
    - faixa com largura fixa que faz a página rolar de lado no celular;
    - formulário que envia para endereço sem HTTPS (o envio é barrado nesta página);
-   - script de ícones puxado do CDN sem integrity.
+   - script de ícones puxado do CDN sem integrity;
+   - sinais de tela gerada (regra 19): degradê, emoji no título, rótulo em maiúscula espaçada, três cartões iguais
+     com ícone em quadradinho, faixa colorida na lateral, cor fora do padrão e texto genérico.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +44,14 @@
   .lx-promo { width: 640px; padding: var(--space-3) var(--space-4); background: var(--color-text); border-radius: var(--radius-md); color: var(--color-bg); font-weight: var(--weight-medium); } /* largura fixa: erro de propósito */
   .lx-fraco { color: #C8C8C8; } /* contraste ruim: erro de propósito */
   .lx-cta { display: inline-flex; width: fit-content; padding: var(--space-2) var(--space-4); background: var(--color-brand); border-radius: var(--radius-md); color: var(--color-brand-contrast); cursor: pointer; } /* div no lugar de botão: erro de propósito */
+  /* sinais de tela gerada: erro de propósito */
+  .lx-hero { background: linear-gradient(120deg, #EDE7FF, #FFF3E0); }
+  .lx-rotulo { margin: 0; font-size: var(--text-xs); font-weight: var(--weight-medium); letter-spacing: 0.14em; text-transform: uppercase; color: #6D28D9; }
+  .lx-motivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+  .lx-motivo { display: grid; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: 14px; box-shadow: 0 12px 40px rgb(109 40 217 / 0.12); }
+  .lx-motivo p { margin: 0; font-size: var(--text-sm); }
+  .lx-icone { display: grid; place-items: center; width: 40px; height: 40px; background: #EDE7FF; border-radius: 10px; color: #6D28D9; }
+  .lx-aviso { padding: var(--space-3) var(--space-4); background: #FFF3E0; border-left: 4px solid #F59E0B; border-radius: var(--radius-md); }
   .lx-form { display: grid; gap: var(--space-4); max-width: 480px; }
 </style>
 
@@ -52,7 +62,8 @@
   </header>
 
   <section class="lx-hero">
-    <h1>Café torrado na hora</h1>
+    <p class="lx-rotulo">Novidade</p>
+    <h1>Café torrado na hora ☕️</h1>
     <p>O melhor do Brasil, com resultado garantido em 7 dias ou seu dinheiro de volta.</p>
     <p class="lx-fraco">Frete grátis acima de R$ 199,00 para todo o Sul.</p>
     <div class="lx-cta">Comprar agora</div>
@@ -77,6 +88,18 @@
       </article>
     </div>
   </section>
+
+  <section>
+    <p class="lx-rotulo">Por que comprar aqui</p>
+    <h2>Transforme seu café da manhã</h2>
+    <div class="lx-motivos">
+      <div class="lx-motivo"><span class="lx-icone"><i data-lucide="truck"></i></span><p class="lx-rotulo">Entrega rápida</p><p>Receba em casa sem complicação.</p></div>
+      <div class="lx-motivo"><span class="lx-icone"><i data-lucide="shield-check"></i></span><p class="lx-rotulo">Compra segura</p><p>Seus dados protegidos com a gente.</p></div>
+      <div class="lx-motivo"><span class="lx-icone"><i data-lucide="star"></i></span><p class="lx-rotulo">Qualidade</p><p>Uma experiência única em cada xícara.</p></div>
+    </div>
+  </section>
+
+  <p class="lx-aviso">Aproveite as condições especiais desta semana.</p>
 
   <section class="lx-form">
     <h2>Ganhe 10% no primeiro pedido</h2>

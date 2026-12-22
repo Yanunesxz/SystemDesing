@@ -1,6 +1,6 @@
 # 07 — Diagnóstico e conformidade
 
-Todo sistema da CPDTech tem a aba **Diagnóstico**. Ela testa 18 regras de lei, acessibilidade, responsivo e segurança nas páginas do próprio sistema e diz o que está certo, o que falhou e o que precisa ser conferido por uma pessoa.
+Todo sistema da CPDTech tem a aba **Diagnóstico**. Ela testa 19 regras de lei, acessibilidade, responsivo, segurança e acabamento nas páginas do próprio sistema e diz o que está certo, o que falhou e o que precisa ser conferido por uma pessoa.
 
 **Cada sistema segue só o que faz sentido para ele.** Quatro perguntas (o perfil) decidem quais regras valem. Um CRM interno não precisa de aviso de cookies nem de política de reembolso; uma loja virtual precisa de tudo. A regra que não vale aparece como **Não se aplica**, com o motivo.
 
@@ -39,10 +39,11 @@ O perfil fica no `CLAUDE.md` do sistema e no código da aba. Mudou o sistema (ab
 | 16 | Riscos jurídicos | Sempre (resumo) | Sim | Sim | Sim | Sim |
 | 17 | Responsivo ao espaço disponível | Sempre | Sim | Sim | Sim | Sim |
 | 18 | Segurança no navegador | Sempre | Sim | Sim | Sim | Sim |
+| 19 | Acabamento | Sempre | Sim | Sim | Sim | Sim |
 
-Um CRM interno fica com 10 regras; uma loja virtual, com as 18.
+Um CRM interno fica com 11 regras; uma loja virtual, com as 19.
 
-## As 18 regras
+## As 19 regras
 
 Cada regra diz o que é o certo e como a aba testa: **automático** (a aba confere sozinha), **conferir** (uma pessoa confirma) ou os dois.
 
@@ -186,6 +187,18 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 - **Achou chave secreta:** revogue no painel da plataforma e gere outra **antes** de tirar do código. Ela já foi publicada; apagar não desfaz.
 - **Base:** LGPD, art. 46 (medidas de segurança) e art. 48 (comunicação de incidente).
 
+### 19. Acabamento
+Mede se a tela parece ter sido decidida por alguém ou montada de molde. Regras, medidas e o que fazer no lugar em [10-acabamento.md](10-acabamento.md).
+- **Teste:** automático, em 1.280px, na primeira tela de cada página. Conta 15 sinais:
+  - rótulo em maiúscula espaçada, faixa colorida num lado só, cartões iguais em fila, caixa dentro de caixa, pílula colorida em todo status;
+  - ícone em quadradinho, numeração 01/02/03, "A · B · C", texto quase todo cinza, mais de um bloco cheio;
+  - tudo dentro de caixa, texto que serve para qualquer sistema, coisa se mexendo sozinha, enfeite (degradê, brilho, emoji, itálico, vidro fora do que flutua), letra, tamanho ou cor fora do padrão.
+- **0 ou 1 sinal passa; 2 ou 3 é Atenção; 4 ou mais é Falhou.** O resultado diz quais sinais e onde estão. Número quebrado em duas linhas também vira Atenção.
+- Exemplo do que não fazer, numa página de documentação: `data-sinal-ok="motivo"` no elemento em volta tira o trecho da conta. Não use para passar no teste.
+- Cor de série de gráfico registrada em `--color-series-1` a `--color-series-8` é aceita.
+- **Conferir no olho:** só o caminho feliz (faltam vazio, erro e carregando), número que não bate, coisa 1 a 3px fora do lugar.
+- **Base:** padrão CPDTech. Não entra no resumo de riscos jurídicos.
+
 ## A aba Diagnóstico
 
 **Onde fica:** endereço `/diagnostico`, no grupo **Sistema** do menu, com o ícone `stethoscope`.
@@ -199,7 +212,7 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/diagnostico.js" integrity="sha384-EgwMaGHZ7WFPHYTxKik64b1pE98NMmYu8fMUEI7G57wt5EMjMhrjSqmMEAA8/5cU" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-VzaGEHTMQ7VBrMOW7IYXmONSEtNMr5oQUGVXNBkFIAUNmlpdxs7DTecVasZc5HpO" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
@@ -258,6 +271,8 @@ Os itens **Conferir** confirmados vão para o `ESTADO.md` com data e quem confer
 | `data-origem` no `<img>` | Toda foto ou ilustração de página pública |
 | `.yn-content` / `.yn-content--narrow` / `.yn-container` | Telas de trabalho, formulário e texto, áreas menores |
 | `data-theme` no `<html>` | Tema claro e escuro |
+| `data-sinal-ok="motivo"` | Exemplo do que não fazer, em página de documentação |
+| `--color-series-1` a `--color-series-8` | Cores de série de gráfico registradas pelo sistema |
 
 ## Páginas legais: modelos
 

@@ -7,7 +7,7 @@
 | Camada | Padrão | Observação |
 |---|---|---|
 | Front | **React + Vite + TypeScript** (`strict`) | React Router para rotas |
-| Estilo | **Tailwind 4** + ponte [`ui/tailwind.css`](../ui/tailwind.css) | Mais `tokens.css` e `componentes.css` no `<head>` (ver [02-visual.md](02-visual.md)) |
+| Estilo | **Tailwind 4** + ponte [`ui/tailwind.css`](../ui/tailwind.css) | Mais `tokens.css`, `componentes.css` e `movimento.js` no `<head>`, de preferência servidos pelo próprio site (ver [02-visual.md](02-visual.md#como-carregar-no-sistema)) |
 | Ícones | `lucide-react` | Traço 1,75 |
 | Banco, login, arquivos | **Supabase** | RLS obrigatória ([06](06-seguranca-lgpd.md)); Storage privado |
 | Funções no servidor | **Supabase Edge Functions** | Webhooks, chamadas com segredo |
@@ -52,8 +52,10 @@ cliente-acme-sac/
 ├── .github/workflows/ci.yml
 ├── .github/dependabot.yml  ← templates/dependabot.yml (atualização semanal de pacotes)
 ├── docs/decisoes/          ← decisões deste sistema, uma por arquivo
-├── scripts/                ← tarefas de linha de comando (ensaio por padrão)
-├── public/tema.js          ← o script de uma linha do tema (fora do HTML por causa da CSP)
+├── padrao-divida.json      ← o que ainda está fora do padrão (só pode diminuir)
+├── scripts/                ← tarefas de linha de comando (ensaio por padrão) e conferir-padrao.mjs
+├── public/tema.js          ← tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer (cópia de templates/tema.js)
+├── public/padrao/vX.Y.Z/   ← cópia dos arquivos do padrão, sem edição
 ├── supabase/
 │   ├── migrations/         ← AAAAMMDDHHMMSS_o_que_faz.sql (versão única)
 │   └── functions/          ← Edge Functions
@@ -158,7 +160,10 @@ Para quem trabalha na rua (representante, entregador, técnico):
    - `npm audit --omit=dev --audit-level=high` (pacote com falha alta ou crítica não vai para produção);
    - gitleaks no histórico (segredo no código);
    - nenhuma variável `VITE_` com nome de chave secreta;
-4. checagens do projeto (ex.: toda rota de topo tem item no menu; nenhuma migração com versão repetida).
+4. acabamento: [`templates/conferir-padrao.mjs`](../templates/conferir-padrao.mjs) procura cor crua, rótulo em maiúscula espaçada, canto de bolha, itálico, `confirm()` e outros desvios;
+5. checagens do projeto (ex.: toda rota de topo tem item no menu; nenhuma migração com versão repetida).
+
+**Sistema antigo entra sem parar tudo:** rode `node scripts/conferir-padrao.mjs --anotar` uma vez. O que já está fora do padrão fica registrado em `padrao-divida.json` e vira teto: o CI só reprova o que **aumenta**. Quem melhora um arquivo roda `--anotar` de novo e o teto desce. Exceção com motivo: comentário `padrao-ok: motivo` na linha.
 
 O Dependabot ([`templates/dependabot.yml`](../templates/dependabot.yml)) abre um PR por semana com as atualizações de pacotes. Regras completas de dependências em [06](06-seguranca-lgpd.md#dependências-e-scripts-de-terceiros).
 

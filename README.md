@@ -8,19 +8,20 @@
 
 **[`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md)** é o documento único para anexar no ChatGPT, Claude, Lovable, v0, Cursor ou qualquer outra IA junto com o pedido. Ele tem tudo que ela precisa, sem depender de abrir o resto do repositório:
 
-- fonte e pesos;
-- cores em hexadecimal;
+- fonte, tamanhos e pesos;
+- cores em hexadecimal, estados (mouse, escolhido, apertado) e status;
 - a estrutura de um sistema explicada peça por peça, com HTML pronto e o script do menu e do tema;
 - tema claro e escuro (obrigatório) e como ser responsivo, do celular ao monitor, pelo espaço disponível;
 - a tela Visão geral (o que o gestor vê no celular, obrigatória) e como deixar o sistema instalável na tela inicial do aparelho;
-- a aba Diagnóstico, com as 18 regras de conformidade e segurança e quais valem para cada tipo de sistema;
+- a aba Diagnóstico, com as 19 regras de conformidade, segurança e acabamento e quais valem para cada tipo de sistema;
 - as regras de segurança: segredos, RLS, links públicos, dependências, CSP, pagamento, IA e o roteiro de incidente;
-- componentes;
+- componentes, qual botão usar e a lista de trabalho pronta para copiar;
+- o que faz uma tela parecer gerada por IA e o que fazer no lugar;
 - o processo de criação, fase por fase, e as leis de UX;
 - textos, avisos e modelos de mensagem para o cliente;
 - formatos de dados;
 - checklist de entrega;
-- os dois CSS completos no anexo.
+- como servir os arquivos do padrão do próprio site.
 
 O resto do repositório é o detalhe e o histórico de cada regra.
 
@@ -41,16 +42,17 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [PADRAO-CPDTECH.md](PADRAO-CPDTECH.md) | **O documento para mandar à IA** (resumo autocontido de tudo) |
 | [docs/00-processo-de-criacao.md](docs/00-processo-de-criacao.md) | As 7 fases de todo projeto (entender, desenhar, modelar, construir, conferir, entregar, acompanhar), cada uma com o portão para seguir |
 | [docs/01-marca.md](docs/01-marca.md) | Posicionamento, atributos, produtos, regras do símbolo, crédito "Criado por", voz |
-| [docs/02-visual.md](docs/02-visual.md) + [ui/](ui/) | Manrope, paleta, tema claro e escuro, tema do cliente, estrutura de um sistema, responsivo, componentes, movimento ([ui/movimento.js](ui/movimento.js)), ponte do Tailwind 4 |
-| [ui/exemplos/](ui/exemplos/) | Telas completas para copiar: [menu gaveta](ui/exemplos/menu-gaveta.html) (escritório), [abas embaixo](ui/exemplos/menu-abas.html) (rua) e [aba Diagnóstico](ui/exemplos/diagnostico.html) |
+| [docs/02-visual.md](docs/02-visual.md) + [ui/](ui/) | Manrope, paleta, estados, status, tema claro e escuro, cor do cliente, aparência que a pessoa escolhe, vidro, qual botão usar, lista de trabalho, estrutura de um sistema, responsivo, densidade, componentes, movimento e ações ([ui/movimento.js](ui/movimento.js)), ponte do Tailwind 4 |
+| [ui/exemplos/](ui/exemplos/) | Telas completas para copiar: [lista de pedidos](ui/exemplos/pedidos.html), [painel com menu gaveta](ui/exemplos/menu-gaveta.html) (escritório), [abas embaixo](ui/exemplos/menu-abas.html) (rua), [Visão geral](ui/exemplos/visao-geral.html) e [aba Diagnóstico](ui/exemplos/diagnostico.html) |
 | [templates/legal/](templates/legal/) | Esqueletos de política de privacidade, termos de uso, reembolso e cookies |
 | [docs/03-dados.md](docs/03-dados.md) | Formatos obrigatórios, nomes de campos, status, cliente |
 | [docs/04-integracoes.md](docs/04-integracoes.md) | Dono de cada dado, webhooks, retry, tokens OAuth, logs |
 | [docs/05-stack-e-projeto.md](docs/05-stack-e-projeto.md) | Stack (React + TypeScript + Supabase), pastas, camadas, modo demonstração, offline, migrações, CI, contexto para IA |
 | [docs/06-seguranca-lgpd.md](docs/06-seguranca-lgpd.md) | Segredos, RLS por papel, login, o que vem de fora (XSS, filtro), links públicos, CSP, dependências e CDN com `integrity`, arquivos, pagamento, LGPD, IA (inclusive *prompt injection*), ambientes e roteiro de incidente |
-| [docs/07-diagnostico-e-conformidade.md](docs/07-diagnostico-e-conformidade.md) + [ui/diagnostico.js](ui/diagnostico.js) | A aba Diagnóstico: 18 regras (privacidade, cookies, reembolso, acessibilidade, contraste, responsivo, segurança no navegador...), o perfil que decide quais valem e como a aba testa |
+| [docs/07-diagnostico-e-conformidade.md](docs/07-diagnostico-e-conformidade.md) + [ui/diagnostico.js](ui/diagnostico.js) | A aba Diagnóstico: 19 regras (privacidade, cookies, reembolso, acessibilidade, contraste, responsivo, segurança no navegador, acabamento...), o perfil que decide quais valem e como a aba testa |
 | [docs/08-leis-de-ux.md](docs/08-leis-de-ux.md) | As 20 leis de UX, o que cada uma diz, a regra que vira no sistema e as 8 perguntas para conferir uma tela |
 | [docs/09-comunicacao.md](docs/09-comunicacao.md) | Comunicação com o cliente (canais, regras e 7 modelos de mensagem) e do sistema com quem usa (avisos, notificações, quando algo para) |
+| [docs/10-acabamento.md](docs/10-acabamento.md) | As 15 regras de acabamento com medida, os 18 sinais de tela gerada e o que fazer no lugar, as quatro telas de toda lista e o teste do dado feio |
 | [docs/dominios/](docs/dominios/) | Regras de um tipo de negócio: [representantes e pedidos B2B](docs/dominios/representantes.md), [CRM comercial](docs/dominios/crm.md), [atendimento/SAC](docs/dominios/atendimento.md) e [e-commerce](docs/dominios/ecommerce.md) |
 | [templates/](templates/) | Arquivos para copiar ao criar um sistema, incluindo o [prompt de projeto novo](templates/PROMPT-NOVO-PROJETO.md) |
 | [decisoes/](decisoes/) | Registro de decisões: o que foi decidido e por quê |
@@ -63,18 +65,19 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 Documento que ninguém lê não é padrão, é enfeite. Por isso existem três mecanismos concretos:
 
 1. **A IA lê as regras.** Em conversa (ChatGPT, Claude, Lovable), anexe [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md). Em repositório de código, copie esse arquivo para a raiz junto com [`templates/CLAUDE.md`](templates/CLAUDE.md), que manda o Claude Code ler o padrão (para outras IAs, copie também como `AGENTS.md`). Vale também para dev novo: é a primeira coisa que ele lê.
-2. **O visual é importado, não copiado.** Os CSS vêm direto deste repositório, com versão fixa:
+2. **O visual é importado, nunca reescrito.** Os arquivos vêm deste repositório, com versão fixa, pelo CDN ou por uma cópia da tag dentro do próprio site (recomendado em produção: o sistema não depende do CDN no ar):
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/tokens.css" integrity="sha384-cArQNLrxsSyXRWLXeKZAifypkMg8Ln5Am4g0y2NQguuw0gH8znT1UC+dauk+iMHW" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/componentes.css" integrity="sha384-Rd+p+y1BVblel34wIJ4mLeI1gQ1yV/vowp3IjfeTkSF6wVFIw+9z8MFm6KYEYPX6" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/movimento.js" integrity="sha384-M3YiO1GBvTgMQTB/Mun+aEbNPQfHPLE/SFLMmvqB3rjOkHcXDOn9UrM9zrbtlvVM" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-yjp7193XFYMnHFOYdoNBYzgNux2kvZU3Jn5+W5FVQmms17Q5S24JDjfWtF/Fde9t" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-AhwhUh0tvPT6WepvO3svsR9z7UReeo0Ywk/Qm3K3remmjARZTd4tE20BMZ8hY1Yg" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-CdR466pfzQwHvWpSlxtF7WmUkq7fj6EJKdF0UT8sw0aPwP+2KXgk8VuDpADlGfYy" crossorigin="anonymous" defer></script>
    ```
 
    O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 
    Mudou algo aqui? Cria uma versão nova e cada sistema troca o `@v...` (e o `integrity`) quando estiver pronto.
-3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.9.0`.
+3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.10.0`.
+4. **O CI do sistema confere.** [`templates/conferir-padrao.mjs`](templates/conferir-padrao.mjs) lê o código e reprova o PR que traz cor crua, maiúscula espaçada, canto de bolha, `confirm()` e outros desvios. Sistema antigo entra com a dívida que já tem anotada: ela só pode diminuir.
 
 ## Versionamento
 
@@ -93,4 +96,4 @@ Ele precisa ser público para o link do jsDelivr funcionar. Então **nunca** col
 
 ## Status
 
-`v0.9.0` — **O padrão passa a se chamar Padrão CPDTech**: o documento para as IAs agora é `PADRAO-CPDTECH.md` (quem apontava para `PADRAO-YAN-NUNES.md` na `main` troca o link) e nenhuma regra mudou. Sobre a v0.8.0 — **Visão geral**: todo sistema tem a tela do gestor no celular (`/visao-geral`, abas Hoje e período, de 3 a 6 blocos que levam à tela de trabalho), é instalável na tela inicial do aparelho, e a IA pergunta e propõe os blocos de cada sistema. Sobre a v0.7.0 (sem tag própria: veio na `v0.8.0`) — movimento: três regras (nada passa de 400 ms, uso frequente abre sem animação, quem pede menos movimento é atendido), tokens de duração e curva, dez detalhes prontos (pulsar pra confirmar, card que cresce até o detalhe, troca de ícone com desfoque, lista elástica, imagem que se revela, fundo que escurece, botão de largura toda, resposta na hora) e o script `ui/movimento.js`. Sobre a v0.6 (a marca no código passa a ser CPDTech), a v0.5.2 (segurança: `docs/06` cobre os furos que mais vazam dado, como chave no navegador, link público com número em sequência, CDN sem `integrity`, filtro montado com texto, pagamento confirmado pelo navegador e *prompt injection*, e traz o roteiro de incidente; CSP completa no `templates/vercel.json`; CI com `npm audit` e gitleaks; Dependabot; regra 18 do Diagnóstico. As tags `v0.5.0` e `v0.5.1` saíram por engano com o conteúdo da v0.4.1: não use), a v0.4 (processo de criação, leis de UX e comunicação, tela de trabalho sem limite de largura), a v0.3 (aba Diagnóstico, responsivo pelo espaço) e a v0.2 (componentes de negócio, menu no celular, tema claro/escuro obrigatório). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.
+`v0.10.0` — **Visual de ferramenta** ([decisão 0016](decisoes/0016-visual-de-ferramenta.md)): um bloco cheio por tela, status com sinal e palavra no lugar da pílula, indicadores numa faixa, rótulo em caixa normal, tema escuro em degraus, botões e linhas mais baixos (cabem 10 pedidos onde cabiam 7), lista de trabalho pronta (ordenar, marcar várias, desfazer, duas linhas por item no celular), cor escolhida pela pessoa numa lista de seis e vidro só no que flutua ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)), regra 19 do Diagnóstico (acabamento) e CNPJ com letras. Nenhuma classe foi renomeada. O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md). Não use as tags `v0.5.0` e `v0.5.1` (saíram com o conteúdo errado) nem procure `v0.7.0` (não existe). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.
