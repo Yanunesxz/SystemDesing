@@ -198,7 +198,7 @@ Pergunte ao dono na fase 1: **deixa escolher** (mostre o seletor), **fixa uma** 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-yjp7193XFYMnHFOYdoNBYzgNux2kvZU3Jn5+W5FVQmms17Q5S24JDjfWtF/Fde9t" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-AhwhUh0tvPT6WepvO3svsR9z7UReeo0Ywk/Qm3K3remmjARZTd4tE20BMZ8hY1Yg" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-xm5YQB1+3Zb8uFn5i/+7/5+WFCaRLZskN+zg5RVlPy1WLBKDGqKrRwBkO5QXpS+U" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <script>addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
@@ -628,7 +628,7 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 | Indicadores | `<div class="yn-kpis"><a class="yn-kpi yn-kpi--lead" href="/pedidos"><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value">R$&nbsp;248.930,50</p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a><a class="yn-kpi" href="/atrasados">...</a></div>`: uma faixa, até 4, um `--lead`. Sem base: `yn-kpi__value yn-kpi__value--empty` com "Sem dados" (nunca 0 ou NaN) |
 | Pendências (a linha inteira é o link) | `<ul class="yn-links"><li><a href="/aprovacoes"><span class="yn-count" data-tone="danger">3</span><span class="yn-links__text">Descontos esperando aprovação</span></a></li></ul>` |
 | Principal e apoio lado a lado | `<div class="yn-cols"><div>lista</div><aside class="yn-cols__side">resumo</aside></div>` |
-| Tabela | Lista de trabalho: seção acima. Simples: `<div class="yn-table-wrap"><table class="yn-table yn-table--stack">` com `data-label` em cada `td`; valores com `class="yn-num"`; grupo com `<tr class="yn-table__group"><th colspan="6" scope="rowgroup">Curitiba <span class="yn-count">12</span></th></tr>` |
+| Tabela | Lista de trabalho: seção acima. Simples: `<div class="yn-table-wrap"><table class="yn-table yn-table--stack">` com `data-label` em cada `td`; valores com `class="yn-num"`; célula sem dado fica vazia com o `data-label` e mostra "—" sozinha; grupo com `<tr class="yn-table__group"><th colspan="6" scope="rowgroup">Curitiba <span class="yn-count">12</span></th></tr>` |
 | Status | `<span class="yn-badge" data-tone="success">Entregue</span>` (`success`, `info`, `warning`, `danger`; sem tom = neutro). O CSS desenha o sinal |
 | Prazo | `<span class="yn-deadline" data-state="late">Atrasado 1 dia</span>` (`soon`, `late`, `done`, `paused`; o texto diz o estado) |
 | Categoria / contador / fatos lado a lado | `<span class="yn-chip">Atacado</span>` · `<span class="yn-count" data-tone="danger">3</span>` (acima de 99: "99+") · `<p class="yn-meta"><span>Cód. 10482</span><span>38 em estoque</span></p>` |

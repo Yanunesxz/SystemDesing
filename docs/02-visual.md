@@ -48,7 +48,7 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-yjp7193XFYMnHFOYdoNBYzgNux2kvZU3Jn5+W5FVQmms17Q5S24JDjfWtF/Fde9t" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-AhwhUh0tvPT6WepvO3svsR9z7UReeo0Ywk/Qm3K3remmjARZTd4tE20BMZ8hY1Yg" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-xm5YQB1+3Zb8uFn5i/+7/5+WFCaRLZskN+zg5RVlPy1WLBKDGqKrRwBkO5QXpS+U" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-CdR466pfzQwHvWpSlxtF7WmUkq7fj6EJKdF0UT8sw0aPwP+2KXgk8VuDpADlGfYy" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
@@ -414,6 +414,7 @@ A tela que mais se usa: pedidos, clientes, casos, anúncios. Filtros, tabela e r
 | Visões prontas | Abas em cima da lista, com contador: "Para separar 5", "Atrasados 2" |
 | Filtros | Escritos uma vez: abertos na barra no computador, folha de baixo no celular. Tracejado é disponível; fundo cheio é aplicado, com o valor dentro e o × para tirar. Do sexto em diante, atrás de "Filtros" |
 | Marcar várias | Caixa na linha, Shift marca o intervalo, Esc limpa. A barra de ações cobre o cabeçalho, na mesma altura: nada pula. No celular é uma barra de vidro no pé da tela. `data-yn-rest` num botão dela ("Marcar todos") marca o que falta da página; linha marcada que o filtro escondeu continua contando, e a barra diz: "3 selecionados (1 fora do filtro)" |
+| Sem dado | `<td data-label="Enviar até"></td>` vazia mostra "—" sozinha: nem zero, nem em branco |
 | Copiar um número | `data-yn-text` na célula do pedido ou do rastreio: dois cliques selecionam o texto, sem abrir a ficha |
 | Lista grande em React | Com mais de 100 linhas, ouça `yn-select-many` na área, chame `ev.preventDefault()` e marque `ev.detail.caixas` com um `setState` só: marcar mil linhas cai de 7 segundos para 40 ms |
 | Rodapé | Quantos de quantos, o total do filtro (calculado no banco) e a paginação. Fica preso embaixo enquanto a lista é maior que a tela |

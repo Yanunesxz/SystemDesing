@@ -801,7 +801,7 @@ button.yn-card--action {
   color: var(--color-text-muted);
 }
 
-/* Célula sem dado não é zero nem branco. Só onde o dado tem nome: a célula de ação ou de enfeite vazia continua vazia */
+/* Célula sem dado não é zero nem branco: <td data-label="Enviar até"></td> mostra "—". Sem o nome da coluna (célula de ação, de enfeite) ela continua vazia */
 .yn-table td:is([data-label], [data-cell], [data-col], .yn-num):empty::after { content: "—"; color: var(--color-text-muted); }
 .yn-table[aria-busy="true"] td:empty::after { content: none; }
 
@@ -3982,7 +3982,8 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
 /* No espaço estreito, o botão fica ao lado do texto, sem ícone de enfeite; botão comprido desce em vez de espremer o texto */
 @container (max-width: 40rem) {
   .yn-next__icon { display: none; }
-  .yn-next__body { flex: 1 1 180px; }
+  .yn-next__body { flex: 1 1 140px; } /* cabe o botão curto e o × na mesma linha; botão comprido desce */
+  .yn-next > .yn-btn--icon:last-child { margin-inline: auto calc(var(--space-2) * -1); }
   .yn-next__meta { font-size: var(--text-xs); }
 }
 
