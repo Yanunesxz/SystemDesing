@@ -31,7 +31,7 @@
  *   <section data-yn-select>                   marcar várias linhas: Shift marca o intervalo, Esc limpa, .yn-bulk aparece;
  *                                              data-yn-rest nela marca o que falta da página
  *   <td class="yn-table__main"><a href="...">  a linha inteira abre a ficha (Ctrl ou botão do meio: em outra aba);
- *                                              data-yn-text na célula do número: dois cliques copiam, sem abrir
+ *                                              data-yn-text na célula do número: dois cliques selecionam, sem abrir
  *   .yn-table-wrap                             ganha data-fits quando a tabela cabe: cabeçalho preso ao rolar
  *   <div class="yn-tabs" role="tablist" data-yn-tabs>   clique e setas trocam a aba e mostram o painel do aria-controls
  *                                              (em React a aba é estado: sem o atributo)
@@ -408,8 +408,8 @@
   /* ---------- 11. Ações: botão ocupado ou indisponível ---------- */
   /* Não recebe clique, mas continua com o foco */
   function barrar(ev) {
-    var b = perto(ev.target, "button, .yn-btn");
-    if (!b || !(b._ynTarefa || (b.matches(".yn-btn, .yn-qty button, .yn-menu__list button") && b.matches('[aria-busy="true"], [aria-disabled="true"]')))) return;
+    var b = perto(ev.target, 'button[aria-busy="true"], .yn-btn[aria-busy="true"], .yn-btn[aria-disabled="true"]');
+    if (!b) return;
     ev.preventDefault();
     ev.stopImmediatePropagation();
     /* No dedo não existe passar o mouse: tocar no botão indisponível diz o porquê */
@@ -705,20 +705,28 @@
   function linhas(area) {
     return [].filter.call(area.querySelectorAll("input[data-yn-row]:not(:disabled)"), function (c) { return !escondida(c); });
   }
-  function assinatura(area) { /* a linha que o filtro escondeu também muda a conta */
-    return area.querySelectorAll("input[data-yn-row]:checked").length + "/" + linhas(area).length + "/" + area.querySelectorAll("input[data-yn-row]").length;
+  /* Uma passada só, que serve à conta e à conferência: com mil linhas, cada varredura a mais se sente.
+     A linha que o filtro escondeu também muda a conta. */
+  function apurar(area, cada) {
+    var n = 0, fora = 0, total = 0, todas = area.querySelectorAll("input[data-yn-row]");
+    [].forEach.call(todas, function (c) {
+      var linha = perto(c, "tr, li"), some = !!(linha && linha.hidden);
+      if (c.checked) { n++; if (some) fora++; }
+      if (!some && !c.disabled) total++;
+      if (cada && linha) cada(linha, c.checked);
+    });
+    return { n: n, fora: fora, total: total, conta: n + "/" + total + "/" + todas.length };
   }
+  function assinatura(area) { return apurar(area).conta; }
 
   function contar(area) {
-    var n = 0, fora = 0, antes = area._ynTotal, total = linhas(area).length;
-    [].forEach.call(area.querySelectorAll("input[data-yn-row]"), function (c) {
-      var linha = perto(c, "tr, li");
-      if (c.checked) { n++; if (escondida(c)) fora++; }
-      if (!linha) return;
-      if (c.checked) linha.setAttribute("aria-selected", "true"); else linha.removeAttribute("aria-selected");
+    var antes = area._ynTotal, v = apurar(area, function (linha, sim) {
+      if (linha.hasAttribute("aria-selected") === sim) return; /* só escreve no que mudou */
+      if (sim) linha.setAttribute("aria-selected", "true"); else linha.removeAttribute("aria-selected");
     });
+    var n = v.n, fora = v.fora, total = v.total;
     area._ynTotal = n;
-    area._ynConta = assinatura(area);
+    area._ynConta = v.conta;
     var todas = area.querySelector("input[data-yn-all]"), barra = area.querySelector(".yn-bulk"), cheia = n > 0 && n - fora === total;
     if (todas) { todas.checked = cheia; todas.indeterminate = n > 0 && !cheia; }
     if (barra) {
@@ -732,7 +740,7 @@
       if (resto) resto.hidden = cheia;
       /* No computador a barra cobre o cabeçalho: o Tab não para no que está embaixo dela */
       var cobre = n > 0 && global.getComputedStyle(barra).order !== "1";
-      [].forEach.call(area.querySelectorAll("thead :is(button, input, a[href])"), function (e) { if (cobre) e.setAttribute("tabindex", "-1"); else e.removeAttribute("tabindex"); });
+      [].forEach.call(area.querySelectorAll("thead :is(button, input, a[href])"), function (e) { if (cobre === (e.getAttribute("tabindex") === "-1")) return; if (cobre) e.setAttribute("tabindex", "-1"); else e.removeAttribute("tabindex"); });
       if (apareceu && cobre && doc.activeElement === todas && limpa) limpa.focus({ preventScroll: true });
       if (n !== antes && (n || antes)) anunciar(n ? txt : "Nada selecionado", area);
     }
@@ -819,7 +827,7 @@
     if (!ev.key || ev.defaultPrevented || ev.repeat || ev.isComposing || (ev.altKey && !altGr) || doc.querySelector(".yn-menu[open]")) return;
     var mod = (ev.ctrlKey || ev.metaKey) && !altGr, combo = (mod ? "control+" : "") + ev.key.toLowerCase();
     var digita = perto(ev.composedPath()[0], "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]"); /* também dentro de um widget com shadow DOM */
-    if (mod ? ev.shiftKey || (digita && combo === "control+z") : digita || perto(ev.target, '[data-shortcuts="off"]')) return;
+    if (mod ? ev.shiftKey || (digita && combo === "control+z") : digita || perto(ev.target, '[data-shortcuts="off"], [role="listbox"], [role="menu"], [role="textbox"], [role="combobox"]')) return; /* ali a letra procura o item */
     var janela = janelaDeCima() || janelaPropria();
     if (janela && !mod) return;
     var alvo = [].filter.call(doc.querySelectorAll("[aria-keyshortcuts]"), function (e) {

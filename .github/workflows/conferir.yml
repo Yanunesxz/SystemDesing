@@ -3,6 +3,7 @@
 # - todo link do jsDelivr aponta para a versão atual;
 # - o bloco @theme do PADRAO-CPDTECH.md é idêntico ao de ui/tailwind.css;
 # - toda classe e todo token citado na documentação existe no CSS;
+# - nenhuma regra com :has() mira peça que se repete por linha (deixa a página lenta);
 # - os scripts não têm erro de sintaxe.
 name: Conferir
 
@@ -67,6 +68,30 @@ jobs:
                   for t in re.findall(r"`(--(?:color|control|row|chart|space|text|duration|ease|radius|touch|glass|accent)-[a-z0-9-]+)`", linha):
                       if t + ":" not in css and not t.startswith(("--color-series-", "--color-page", "--color-panel")):
                           print(f"{arq}:{n}: o token {t} não existe"); erro = 1
+          sys.exit(erro)
+          PY
+
+      # .yn-x:has(...) > .yn-btn faz qualquer clique recalcular todos os botões da página. O :has() escreve uma
+      # variável na própria peça e o filho lê: .yn-x:has(...) { --yn-y: none; }  .yn-x > .yn-btn { display: var(--yn-y, inline-flex); }
+      - name: Regra com :has() não mira peça que se repete por linha
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), open("ui/componentes.css", encoding="utf-8").read(), flags=re.S)
+          def partes(s, onde):  # corta só fora de parênteses
+              n, a, saida = 0, "", []
+              for c in s:
+                  n += (c in "([") - (c in ")]")
+                  if n == 0 and c in onde: saida.append(a); a = ""
+                  else: a += c
+              return [x.strip() for x in saida + [a] if x.strip()]
+          repete = re.compile(r"^(?:\*|:not|(?:tr|td|th|a|li|button|input|summary|label|span|svg)\b)|\.yn-(?:btn|num|badge|check|menu|count|chip|avatar)(?![\w-])")
+          erro = 0
+          for m in re.finditer(r"([^{};]+)\{", css):
+              for sel in ([] if m[1].strip().startswith("@") else partes(m[1], ",")):
+                  p = partes(sel, " >+~\n")
+                  if any(":has(" in x for x in p[:-1]) and repete.search(p[-1]):
+                      print(f"ui/componentes.css:{css.count(chr(10), 0, m.end()) + 1}: {' '.join(sel.split())}"); erro = 1
           sys.exit(erro)
           PY
 

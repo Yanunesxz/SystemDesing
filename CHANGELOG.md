@@ -62,6 +62,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Gaveta aberta deixava o Tab passear pela tela escondida.
 - Cor de cliente clara demais (amarelo no branco) ou escura demais (marinho no preto) sumia no ícone da página atual, na caixa e na chave. Agora a claridade fica presa numa faixa com 3:1.
 - Caixa e opção única são as mesmas no Windows, no Android e no iPhone, na cor do sistema.
+- A imagem que aparece ao compartilhar a vitrine ainda trazia o nome antigo e a v0.1.
 - Tela impressa por quem usa o tema escuro saía com letra clara no papel branco.
 - No celular, o nome e a data do histórico ficavam cada um numa linha, separados da frase.
 - **`YNMovimento.salvar` e `naHora` mostravam "Salvo" quando o Supabase recusava a gravação:** ele devolve `{ error }` em vez de falhar. Agora isso conta como erro, e `fetch` com `ok: false` também. A regra para o código do sistema está em [docs/03](docs/03-dados.md).
@@ -87,6 +88,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`). Mais de 4 números: uma faixa com título para cada assunto |
 | Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
 | Função própria de trocar tema ou cor | `data-yn-pref` |
+| `catch` que já mostra o erro do `YNMovimento.salvar` | Passe `{ falhou: false }`: agora o script avisa sozinho |
+| Seletor próprio com `:has()` que mira botão, linha ou `*` | Ponha a variável no pai e leia no filho: esse seletor recalcula a página a cada clique |
 | `theme-color` escuro `#000000` | `#0A0A0A` |
 | `shadow-lg`, `backdrop-blur-*`, `tracking-wide`, `text-6xl` e as outras da lista acima | `shadow-md` ou nada; vidro só com `.yn-glass`; rótulo em `.yn-eyebrow` |
 | Cartão `.yn-card` em volta de texto, gráfico ou atalhos | `.yn-block` |

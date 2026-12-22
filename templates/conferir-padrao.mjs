@@ -21,7 +21,7 @@ const ESCALA = [12, 14, 16, 18, 20, 24, 30, 36, 48];
 
 const REGRAS = [
   { id: "cor", nome: "Cor fora dos tokens", certo: "bg-raised, text-muted, text-tone-danger, var(--color-...)",
-    re: new RegExp(`(?<![\\w-])(?:${PINTA})-(?:(?:${PALETA})-\\d{2,3}|white|black)(?:\\/\\d+)?(?![\\w-])|-\\[#[0-9a-fA-F]{3,8}\\]|(?<=:\\s*|["'\`]|,\\s*)(?<!--[\\w-]+["'\`]?\\s*:\\s*["'\`]?)#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b(?=[\\s;"'\`,)])`, "g") },
+    re: new RegExp(`(?<![\\w-])(?:${PINTA})-(?:(?:${PALETA})-\\d{2,3}|white|black)(?:\\/\\d+)?(?![\\w-])|-\\[#[0-9a-fA-F]{3,8}\\]|(?<=:\\s*|["'\`]|,\\s*)#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b(?=[\\s;"'\`,)])`, "g") },
   { id: "maiuscula", nome: "Rótulo em maiúscula espaçada", certo: "caixa normal, 12 ou 14px, peso 500",
     linha: l => /\buppercase\b/.test(l) && /\btracking-(?:wide|wider|widest|\[)/.test(l) ? 1 : 0 },
   { id: "tamanho", nome: "Letra fora da escala", certo: "text-xs (12), text-sm (14), text-base, text-lg, text-xl, text-2xl, text-3xl",
@@ -47,7 +47,7 @@ const args = process.argv.slice(2);
 const opc = new Set(args.filter(a => a.startsWith("--")));
 const pastas = args.filter(a => !a.startsWith("--"));
 const ARQUIVO = "padrao-divida.json";
-const PULA = /(?:^|[\\/])(?:node_modules|dist|build|coverage|\.next|\.git|padrao|sistema|fixtures?|__tests__|tests?)(?:[\\/]|$)|\.(?:test|spec|stories|d)\.[jt]sx?$|(?:tokens|componentes)\.css$/;
+const PULA = /(?:^|[\\/])(?:node_modules|dist|build|coverage|\.next|\.git|padrao|fixtures?|__tests__|tests?)(?:[\\/]|$)|\.(?:test|spec|stories|d)\.[jt]sx?$|(?:^|[\\/])(?:(?:tokens|componentes)\.css|(?:movimento|diagnostico)\.js)$/;
 const LE = new Set([".tsx", ".jsx", ".ts", ".js", ".css", ".html", ".vue", ".svelte"]);
 
 function arquivos(dir) {
@@ -67,7 +67,8 @@ if (!raizes.length) { console.error("Não achei a pasta. Passe o caminho: node s
 
 /* Tira o comentário sem mexer na numeração das linhas */
 function semComentario(texto) {
-  return texto.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, c => c.replace(/[^\n]/g, " ")).replace(/(^|[\s;{}(),])\/\/(?!\/).*$/gm, "$1");
+  return texto.replace(/(["'])(?:\\.|(?!\1)[^\\\n])*\1|\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, c => /^["']/.test(c) ? c : c.replace(/[^\n]/g, " "))
+    .replace(/(--[\w-]+["']?\s*:\s*["']?)#[0-9a-fA-F]{3,8}\b/g, "$1").replace(/(^|[\s;{}(),])\/\/(?!\/).*$/gm, "$1");
 }
 
 const hoje = {}, linhas = [];
@@ -99,7 +100,10 @@ let piorou = 0, melhorou = 0;
 console.log("Padrão CPDTech · acabamento\n");
 for (const r of REGRAS) {
   const agora = soma(hoje[r.id]), antes = soma(teto[r.id]);
-  const novos = Object.entries(hoje[r.id] || {}).filter(([a, n]) => n > (teto[r.id]?.[a] || 0));
+  /* Arquivo renomeado leva a dívida dele: o teto dos que sumiram cobre os que apareceram */
+  const passou = Object.entries(hoje[r.id] || {}).filter(([a, n]) => n > (teto[r.id]?.[a] || 0));
+  const sumiu = soma(Object.fromEntries(Object.entries(teto[r.id] || {}).filter(([a]) => !existsSync(a))));
+  const novos = passou.reduce((s, [a, n]) => s + n - (teto[r.id]?.[a] || 0), 0) <= sumiu ? [] : passou;
   if (agora < antes) melhorou += antes - agora;
   if (!agora && !antes) continue;
   console.log(`${novos.length ? "FALHA" : "ok   "} ${r.nome}: ${agora}${antes ? ` (teto ${antes})` : ""}`);

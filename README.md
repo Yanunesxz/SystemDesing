@@ -69,8 +69,8 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro 
 
    ```html
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-l9UezOeyVbmJW0+zMsJclfarl93ngB5q4ikA3isAldq+qM69HktavLv056Y5p7g8" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-8sBvdXgjqnJSfzew87O/Hp3zpQC01ZoGQiwNH+HYlBI6XBUOjFKZdMhwv4k3N5Jg" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-ofaj/P87btEOELGuZTeLbS+fHrW8Igr1q2mphi+cLU3Mzp0WJTXcH+pea/0LCGtM" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-z63c97DuQ+yudOKdY9gEjgFrnT8nmsMwJXVYbaILXbxow53Gmt/R3PE5sISNxajR" crossorigin="anonymous" defer></script>
    ```
 
    O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.

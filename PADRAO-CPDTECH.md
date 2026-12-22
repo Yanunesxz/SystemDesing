@@ -196,10 +196,10 @@ Pergunte ao dono na fase 1: **deixa escolher** (mostre o seletor), **fixa uma** 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-l9UezOeyVbmJW0+zMsJclfarl93ngB5q4ikA3isAldq+qM69HktavLv056Y5p7g8" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-ofaj/P87btEOELGuZTeLbS+fHrW8Igr1q2mphi+cLU3Mzp0WJTXcH+pea/0LCGtM" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-8sBvdXgjqnJSfzew87O/Hp3zpQC01ZoGQiwNH+HYlBI6XBUOjFKZdMhwv4k3N5Jg" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-z63c97DuQ+yudOKdY9gEjgFrnT8nmsMwJXVYbaILXbxow53Gmt/R3PE5sISNxajR" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -415,7 +415,7 @@ No computador os dois são iguais: menu lateral fixo, que recolhe para só ícon
 
 ### Aparência: tema, cor, vidro e altura das linhas
 
-Tela obrigatória em Configurações (ou no menu da conta). Vale na hora, sem Salvar. O `movimento.js` aplica, guarda no aparelho, marca a opção certa e acompanha as outras abas; em React é o mesmo HTML em JSX, com `defaultChecked` no lugar de `checked` (com `checked` o clique não faz nada).
+Tela obrigatória em Configurações (ou no menu da conta). Vale na hora, sem Salvar. O `movimento.js` aplica, guarda no aparelho, marca a opção certa e acompanha as outras abas; em React é o mesmo HTML em JSX, sem `checked`: quem marca a opção certa é o script.
 
 ```html
 <div class="yn-field"><span class="yn-label" id="tema">Tema</span>
@@ -428,7 +428,7 @@ Tela obrigatória em Configurações (ou no menu da conta). Vale na hora, sem Sa
 <div class="yn-field"><span class="yn-label" id="cor">Cor</span>   <!-- só se o dono deixar escolher (seção 3) -->
   <div class="yn-swatches" role="radiogroup" aria-labelledby="cor">
     <!-- Sistema de cliente: diga a cor dele na primeira, no claro e no escuro -->
-    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #D7263D"><input type="radio" name="cor" value="" data-yn-pref="cor" checked><span>Padrão</span></label>
+    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #D7263D"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
     <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
     <!-- marinho, oliva, terracota e ameixa do mesmo jeito -->
   </div></div>
@@ -440,7 +440,7 @@ Tela obrigatória em Configurações (ou no menu da conta). Vale na hora, sem Sa
     <button type="button" data-yn-pref="densidade" value="touch" aria-pressed="false">Toque grande</button>
   </div></div>
 
-<label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro" checked> Barras e menus transparentes</label>
+<label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Barras e menus transparentes</label>
 ```
 
 Pelo código: `YNMovimento.preferir("cor", "petroleo")` (`""` volta ao padrão). Para guardar no perfil, ouça `yn-preference` no `document` (`ev.detail.nome`, `ev.detail.valor`).
@@ -617,7 +617,7 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 ```
 
 - **Some as larguras antes de entregar.** Num monitor de 1280 com o menu aberto sobram 990px para a lista. As colunas que ficam sempre somam até 766px; com as `support`, até 958px; com as `extra`, até 1.198px. Passou disso, ela rola de lado e esconde o valor e o "…". Largura da coluna: o texto mais comprido em 14px, mais 24px. Prontas: caixa 40, código (`ORD-1205`) 96, status 160 (190 com "Aguardando pagamento"), prazo 132, valor 116, "…" 44. O que sobra é do nome, com no mínimo 160.
-- **Marcar várias:** ponha `data-yn-rest` num botão da barra (`<button class="yn-btn yn-btn--link" type="button" data-yn-rest>Marcar todos</button>`) para marcar o que falta da página. A contagem avisa quando o filtro esconde linha marcada. Lista em React com mais de 100 linhas: ouça `yn-select-many` na área, chame `ev.preventDefault()` e marque `ev.detail.caixas` com um `setState` só.
+- **Marcar várias:** ponha `data-yn-rest` num botão da barra (`<button class="yn-btn yn-btn--link" type="button" data-yn-rest>Marcar todos</button>`) para marcar o que falta da página. A contagem avisa quando o filtro esconde linha marcada. Lista em React com mais de 100 linhas: ouça `yn-select-many` na área, chame `ev.preventDefault()` e marque `ev.detail.caixas` com um `setState` só. Lista virtualizada (só parte das linhas no HTML) não usa `data-yn-select`: a contagem só enxerga o que está na página; conte no estado e desenhe a `.yn-bulk` por ele.
 - **Ações da seleção:** até três, com verbo curto ("Separar", "Avisar clientes"); a quarta vai para o "…". A primeira é a principal: fica cheia, e o botão da barra do topo perde o cheio enquanto a barra está aberta.
 - **Número que a pessoa copia** (pedido, rastreio): `data-yn-text` na célula; dois cliques selecionam, sem abrir a ficha.
 - **No celular** valem os quatro cantos: `data-cell="title"` e `"value"` em cima, `"meta"` (até três) e `"status"` embaixo. Célula sem `data-cell` some.
@@ -716,7 +716,7 @@ Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "
 | Busca com lista | `<div class="yn-combobox"><input class="yn-input" id="cliente" role="combobox" aria-expanded="false" aria-controls="l1"><ul class="yn-listbox" role="listbox" id="l1"></ul></div>` + `YNMovimento.sugerir(campo, { procurar: texto => api.clientes(texto), escolher: cliente => {} })`. `procurar` devolve `[{ nome, apoio }]` ou uma promessa; setas movem, Enter escolhe, Esc fecha. Sem resultado, `vazio: { acao: "Cadastrar cliente", executar }` põe o botão. Em React: `useEffect(() => YNMovimento.sugerir(ref.current, {...}), [])` |
 | Filtro rápido fora de lista | `<div class="yn-chips"><button class="yn-chip" aria-pressed="true">Atrasados <span class="yn-count">3</span></button></div>` |
 | Abas / trilha / paginação | `<div class="yn-tabs" role="tablist" data-yn-tabs><button class="yn-tab" type="button" role="tab" aria-selected="true" aria-controls="resumo">Resumo</button>...</div>`: com `data-yn-tabs`, clique e setas mostram o painel do `aria-controls` (os outros começam com `hidden`). Em React a aba é estado: deixe sem o atributo · `<nav class="yn-breadcrumb"><ol><li><a>Clientes</a></li>...</ol></nav>` · `<nav class="yn-pagination">...<button aria-current="page">3</button></nav>` |
-| Menu de ações | `<details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Ações</summary><div class="yn-menu__list" data-title="Pedido 4817"><button>Editar</button><hr><button class="yn-menu__item--danger">Excluir</button></div></details>` |
+| Menu de ações | `<details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Ações</summary><div class="yn-menu__list" data-title="Pedido 4817"><button>Editar</button><hr><button class="yn-menu__item--danger">Excluir</button></div></details>`. Com estado em React: `<details className="yn-menu" open={aberto} onToggle={e => setAberto(e.currentTarget.open)}>` |
 | Dica | `<button class="yn-btn yn-btn--ghost yn-btn--icon yn-tooltip" data-tooltip="Exportar" aria-label="Exportar">...</button>`. Não aparece no celular: o que a pessoa precisa ler vai na tela |
 | Perguntar antes do que não volta | `await YNMovimento.perguntar({ titulo: "Excluir o pedido 4821?", texto: "O histórico some para todos.", acao: "Excluir pedido", perigo: true, fazendo: "Excluindo", feito: "Pedido 4821 excluído.", executar: () => api.excluir(4821) })`. Nunca `confirm()` |
 | Aviso rápido, com Desfazer | `YNMovimento.avisar("3 pedidos arquivados.", { desfazer: () => api.desarquivar(ids) })` |
@@ -1211,7 +1211,7 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-xJLCblSNXEj7+srtzKL85Q1rhG3pCq/SFBW/suDPBAyx9JnDi7oS2+3o0jySEf5I" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-IZy8yY5fQPgS/nQ2Wa1G+B6w1nIQsvpjrHFoSTJrMyJkrS5n1F4ESlyUEoKE9IRf" crossorigin="anonymous" defer></script>
 <script src="/diagnostico-tela.js" defer></script>
 ```
 

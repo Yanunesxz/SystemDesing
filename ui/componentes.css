@@ -10,6 +10,9 @@
  * botões e rótulos, Regular em texto e tabelas.
  *
  * Acabamento (docs/10-acabamento.md): um bloco cheio por tela, que é o botão principal. O resto marca com véu e peso.
+ *
+ * :has() só escreve na própria peça: .yn-x:has(...) { --yn-y: none; } e o filho lê a variável. Mirar o filho comum
+ * (.yn-x:has(...) > .yn-btn) faz qualquer clique recalcular todos os botões da página: 25 ms por mudança com mil linhas.
  */
 
 /* ---------- Base ---------- */
@@ -1131,7 +1134,7 @@ button.yn-card--action {
    No celular ela não gasta altura: a ordem fica nos Filtros e "Marcar todos" aparece com a primeira linha marcada. */
 @container (min-width: 30.01rem) and (max-width: 48rem) {
   .yn-table--list thead:has(.yn-table__check, .yn-table__sort) { position: relative; display: block; width: auto; height: auto; overflow: visible; clip-path: none; border-bottom: 1px solid var(--color-border); }
-  .yn-table--list thead:has(.yn-table__check, .yn-table__sort) > tr { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-4); min-height: 44px; padding-inline: 48px var(--space-4); }
+  .yn-table--list thead > tr { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-4); min-height: 44px; padding-inline: 48px var(--space-4); }
   .yn-table--list.yn-table--list.yn-table--list thead > tr > th { position: absolute; top: auto; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); background: none; border: 0; }
   .yn-table--list.yn-table--list.yn-table--list thead > tr > th[aria-sort] { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .yn-table--list.yn-table--list.yn-table--list thead > tr > th.yn-table__check { inset: 0 auto 0 0; width: 48px; height: auto; overflow: visible; clip-path: none; }
@@ -1849,7 +1852,7 @@ textarea.yn-input {
 
 /* A cor do sistema, escolhida pela pessoa: Configurações > Aparência. Lista fechada (tokens.css, parte 3).
    <div class="yn-swatches" role="radiogroup" aria-label="Cor">
-     <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor" checked><span>Padrão</span></label>
+     <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
      <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label></div>
    A primeira volta para a cor do cliente; diga qual é em style="--accent-light: #D7263D; --accent-dark: #FF8A95". */
 .yn-swatches {
@@ -3051,8 +3054,9 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   gap: var(--space-1);
 }
 
-/* Título com link: "Abrir" sobra */
-.yn-kanban__card:has(> .yn-kanban__card-title a) > .yn-kanban__actions > .yn-btn:not(.yn-btn--icon) { display: none; }
+/* Título com link: "Abrir" sobra. O :has() só escreve no cartão; quem obedece são os filhos */
+.yn-kanban__card:has(> .yn-kanban__card-title a) { --yn-card-open: none; --yn-card-col: 1; }
+.yn-kanban__actions > .yn-btn:not(.yn-btn--icon) { display: var(--yn-card-open, inline-flex); }
 
 @media (hover: hover) and (pointer: fine) {
   .yn-kanban__card:hover { border-color: var(--color-border-strong); }
@@ -3074,7 +3078,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 
 @media (pointer: coarse) {
   .yn-kanban__card:has(> .yn-kanban__card-title a):has(> .yn-kanban__actions) { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-2); }
-  .yn-kanban__card:has(> .yn-kanban__card-title a) > :not(.yn-kanban__actions) { grid-column: 1; }
+  .yn-kanban__card > * { grid-column: var(--yn-card-col, auto); }
   .yn-kanban__card:has(> .yn-kanban__card-title a) > .yn-kanban__actions { grid-area: 1 / 2 / span 3; align-self: center; gap: 0; margin-block: -6px; margin-inline-end: -8px; }
 }
 
@@ -3820,7 +3824,8 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
 }
 
 /* Texto e número misturados: todos na mesma coluna. Só a conta que soma, com tudo em yn-num, vai para a direita */
-.yn-dl--rows:has(> div > dd:not(.yn-num)) dd.yn-num { text-align: start; }
+.yn-dl--rows:has(> div > dd:not(.yn-num)) { --yn-dl-num: start; }
+.yn-dl--rows dd.yn-num { text-align: var(--yn-dl-num, end); }
 
 .yn-dl--rows dt { font-size: var(--text-sm); overflow-wrap: anywhere; }
 .yn-dl--rows dd { margin: 0; }
@@ -4197,10 +4202,10 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 /* Uma linha só no espaço estreito: o aviso divide a linha com os botões. Só quebra se nem a palavra maior couber */
 @container (max-width: 35rem) {
   .yn-form-footer { padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
-  .yn-form-footer > .yn-btn { flex: none; min-width: 0; }
+  .yn-form-footer > .yn-btn { flex: 1; min-width: 0; } /* sem aviso, os botões dividem a linha */
+  .yn-form-footer > .yn-form-footer__status ~ .yn-btn { flex: none; }
   .yn-form-footer > .yn-form-footer__status { flex: 1 1 0; flex-basis: min-content; font-size: var(--text-xs); line-height: 1.34; }
   .yn-form-footer__status > svg { display: none; }
-  .yn-form-footer:not(:has(> .yn-form-footer__status)) > .yn-btn { flex: 1; }
 }
 
 /* ---------- Diagnóstico ---------- */
@@ -4795,7 +4800,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 /* Sem espaço para os dois, quem encurta é o contexto: o título fica inteiro */
 .yn-topbar > div > h1 { flex: none; max-width: 100%; }
 .yn-topbar > div > .yn-eyebrow { flex: 1 1 0; order: 1; min-width: 0; overflow: hidden; font-size: var(--text-sm); font-weight: var(--weight-regular); line-height: 2; text-overflow: ellipsis; white-space: nowrap; }
-.yn-topbar > div:has(> h1) > :not(h1, .yn-eyebrow) { order: 2; }
+.yn-topbar > div > :not(h1, .yn-eyebrow) { order: 2; } /* sem :has aqui: ele fazia cada clique recalcular a página inteira */
 .yn-topbar > div:has(> h1 ~ :not(.yn-eyebrow)) > .yn-eyebrow { flex: 0 1 auto; } /* "atualizado há 3 min" fica junto do título, não na outra ponta da barra */
 
 /* Conteúdo da tela: usa todo o espaço que sobra ao lado do menu, em qualquer monitor.
@@ -5103,8 +5108,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   }
 
   .yn-shell:not(:has(.yn-nav-toggle)):not(.yn-shell--tabs) .yn-sidebar__brand { padding: 0; }
-  .yn-shell:not(:has(.yn-nav-toggle)):not(.yn-shell--tabs) .yn-nav { flex-direction: row; overflow-x: auto; }
-  .yn-shell:not(:has(.yn-nav-toggle)):not(.yn-shell--tabs) .yn-nav a { white-space: nowrap; }
+  .yn-shell:not(:has(.yn-nav-toggle)):not(.yn-shell--tabs) .yn-nav { flex-direction: row; overflow-x: auto; white-space: nowrap; }
 }
 
 /* Celular deitado ou teclado aberto: a barra do topo rola junto e devolve a altura */

@@ -46,8 +46,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-l9UezOeyVbmJW0+zMsJclfarl93ngB5q4ikA3isAldq+qM69HktavLv056Y5p7g8" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-8sBvdXgjqnJSfzew87O/Hp3zpQC01ZoGQiwNH+HYlBI6XBUOjFKZdMhwv4k3N5Jg" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-ofaj/P87btEOELGuZTeLbS+fHrW8Igr1q2mphi+cLU3Mzp0WJTXcH+pea/0LCGtM" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-z63c97DuQ+yudOKdY9gEjgFrnT8nmsMwJXVYbaILXbxow53Gmt/R3PE5sISNxajR" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
 
@@ -144,7 +144,7 @@ Na tela basta o atributo `data-yn-pref` num botão, numa opção ou numa chave. 
   <span class="yn-label" id="cor">Cor</span>
   <div class="yn-swatches" role="radiogroup" aria-labelledby="cor">
     <!-- A primeira volta para a cor do sistema. Em sistema de cliente, diga qual é, no claro e no escuro -->
-    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #D7263D"><input type="radio" name="cor" value="" data-yn-pref="cor" checked><span>Padrão</span></label>
+    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #D7263D"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
     <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
     <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
     <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
@@ -153,7 +153,7 @@ Na tela basta o atributo `data-yn-pref` num botão, numa opção ou numa chave. 
   </div>
 </div>
 
-<label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro" checked> Barras e menus transparentes</label>
+<label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Barras e menus transparentes</label>
 ```
 
 ### As cores da lista
@@ -427,7 +427,7 @@ A tela que mais se usa: pedidos, clientes, casos, anúncios. Filtros, tabela e r
 | Marcar várias | Caixa na linha, Shift marca o intervalo, Esc limpa. A barra de ações cobre o cabeçalho, na mesma altura: nada pula. No celular é uma barra de vidro no pé da tela. `data-yn-rest` num botão dela ("Marcar todos") marca o que falta da página; linha marcada que o filtro escondeu continua contando, e a barra diz: "3 selecionados (1 fora do filtro)" |
 | Sem dado | `<td data-label="Enviar até"></td>` vazia mostra "—" sozinha: nem zero, nem em branco |
 | Copiar um número | `data-yn-text` na célula do pedido ou do rastreio: dois cliques selecionam o texto, sem abrir a ficha |
-| Lista grande em React | Com mais de 100 linhas, ouça `yn-select-many` na área, chame `ev.preventDefault()` e marque `ev.detail.caixas` com um `setState` só: marcar mil linhas cai de 7 segundos para 40 ms |
+| Lista grande em React | Com mais de 100 linhas, ouça `yn-select-many` na área, chame `ev.preventDefault()` e marque `ev.detail.caixas` com um `setState` só: marcar mil linhas cai de 7 segundos para 40 ms. Lista virtualizada (só parte das linhas no HTML) não usa `data-yn-select`: conte no estado e desenhe a `.yn-bulk` por ele |
 | Rodapé | Quantos de quantos, o total do filtro (calculado no banco) e a paginação. Fica preso embaixo enquanto a lista é maior que a tela |
 | Ações da seleção | Até três, com verbo curto; a quarta vai para o "…". A primeira é a principal |
 | Carregar | Primeira vez: linhas vazias com a forma da tabela, com o `data-cell` nas células que aparecem no celular. Depois: as linhas antigas ficam, mais claras (`aria-busy="true"` na `<table>`) |
@@ -697,7 +697,7 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 
 | Função | Para quê |
 |---|---|
-| `YNMovimento.salvar(botao, tarefa, { salvando, salvo, falhou })` | "Salvando" na hora, botão travado contra clique duplo, largura e foco parados e, quando a tarefa termina, o pulso com "Salvo". Se der erro, o botão volta, o motivo sai num aviso e o erro segue para quem chamou; `falhou: false` cala o aviso |
+| `YNMovimento.salvar(botao, tarefa, { salvando, salvo, falhou })` | "Salvando" na hora, botão travado contra clique duplo, largura e foco parados e, quando a tarefa termina, o pulso com "Salvo". Se der erro, o botão volta, o motivo sai num aviso e o erro segue para quem chamou; `falhou: false` cala o aviso, para a tela que já mostra o erro. `{ error }` do Supabase e `ok: false` do `fetch` contam como erro (em `perguntar` e `naHora` também), e o motivo sai em português: sem permissão, registro repetido ou a frase com o código |
 | `await YNMovimento.perguntar({ titulo, texto, acao, perigo, executar, fazendo, feito, cancelar })` | No lugar do `confirm()`: janela do sistema, foco no botão de voltar quando é perigoso, botão que diz `fazendo` ("Excluindo"), aviso `feito` no fim e erro do servidor escrito na própria janela. Se a ação já é cancelar, o outro botão vira "Voltar" |
 | `YNMovimento.avisar(texto, { desfazer })` | Aviso rápido. Com `desfazer`, fica 10 s, para de contar com o mouse ou o foco em cima, aceita `Ctrl+Z` e, se a volta falhar, diz e oferece "Tentar de novo" |
 | `YNMovimento.preferir("cor", "petroleo")` | O mesmo que `data-yn-pref`, pelo código; `""` volta ao padrão |

@@ -733,7 +733,7 @@
       if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL|OPTION|HTML|BODY)$/.test(el.tagName)) return;
       if (el.closest("a[href], button, label, summary, [tabindex], select, [contenteditable]")) return;
       /* Linha ou cartão que abre a ficha com o mouse e tem dentro o link (ou o botão) que o Tab alcança */
-      if (el.querySelector("a[href], summary, [tabindex='0'], button:not(.yn-btn--icon):not(.yn-table__actions button)")) return;
+      if ([].some.call(el.querySelectorAll("a[href], button, [tabindex='0']"), function (x) { return !x.matches(".yn-btn--icon") && !x.closest(".yn-menu, .yn-table__actions"); })) return; /* o menu "..." da linha não abre a ficha */
       /* Itens de lista, menu, abas e grade andam pelas setas, não pelo Tab */
       if (el.closest('[role="listbox"], [role="menu"], [role="menubar"], [role="tablist"], [role="grid"], [role="tree"], [role="radiogroup"]')) return;
       var cs = win.getComputedStyle(el);
@@ -1292,11 +1292,13 @@
 
     return fila.reduce(function (p, item, i) {
       return p.then(function () {
-        var url = item[0], largura = item[1], completo = largura === maior;
+        var url = item[0], largura = item[1], completo = largura === maior, quadro;
         aviso("Abrindo " + url + " em " + largura + "px (" + (i + 1) + " de " + fila.length + ")");
         return abrir(url, largura, esperar).then(function (r) {
+          quadro = r.frame;
           if (r.erro) { erros.push(url + ": " + r.erro); r.frame.remove(); return; }
           var doc = r.frame.contentDocument, win = r.frame.contentWindow;
+          if (!doc) throw new Error("A página foi para outro endereço, como a tela de entrar. Entre no sistema nesta aba e rode de novo.");
           var f = coletar(doc, win, largura, url, completo, largura === doAcabamento);
           snapshots.push(f);
           if (!completo) { r.frame.remove(); return; }
@@ -1321,7 +1323,7 @@
             });
             r.frame.remove();
           });
-        }).catch(function (e) { erros.push(url + ": " + (e && e.message ? e.message : e)); });
+        }).catch(function (e) { if (quadro) quadro.remove(); erros.push(url + ": " + (e && e.message ? e.message : e)); });
       });
     }, Promise.resolve()).then(function () {
       aviso("Conferindo a segurança");
