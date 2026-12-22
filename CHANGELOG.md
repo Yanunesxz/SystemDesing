@@ -30,9 +30,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Aparência** com tema, cor, vidro e altura das linhas, sem código no sistema: `data-yn-pref` num botão, opção ou chave. O `ui/movimento.js` aplica, guarda no aparelho e acompanha as outras abas (`YNMovimento.preferir`). O botão de lua e sol é `data-yn-pref="tema" value="alternar"`. [`templates/tema.js`](templates/tema.js) traz o script do `<head>` pronto.
 - **`.yn-glass`** (barra sua que flutua) e **`.yn-btn--glass`** (botão em cima de foto ou mapa). Código para app nativo com `expo-glass-effect` e plano B na seção 6 do `PADRAO-CPDTECH.md`.
 - **Lista de trabalho** (`.yn-data`): barra com filtros, ordenar com estado, marcar várias linhas (Shift marca o intervalo, Esc limpa), ações em lote sem empurrar a lista, linha que abre a ficha, rodapé com total. No celular, `--list` mostra cada item em duas linhas de texto (64px, eram 223). Tela pronta em [`ui/exemplos/pedidos.html`](ui/exemplos/pedidos.html).
-- **Componentes:** `.yn-kpis` (faixa de indicadores, com `.yn-kpi--lead`), `.yn-btn-group` (colado ou dividido), `.yn-btn--link`, `.yn-btn--danger-solid`, botão que liga e desliga (`aria-pressed`), `.yn-filter` (filtro com valor), `.yn-head`, `.yn-links`, `.yn-cols`, `.yn-meta`, `.yn-affix`, `.yn-choice`, `.yn-field--short`, `.yn-table--fixed`, `.yn-table-wrap--pin`, `.yn-empty--start`, `.yn-skip`, `.yn-swatches`.
+- **Componentes:** `.yn-kpis` (faixa de indicadores, com `.yn-kpi--lead`; passou de 4 números, quebra em linhas alinhadas), `.yn-btn-group` (colado ou dividido), `.yn-btn--link`, `.yn-btn--danger-solid`, botão que liga e desliga (`aria-pressed`), `.yn-filter` (filtro com valor), `.yn-head`, `.yn-links`, `.yn-cols`, `.yn-meta`, `.yn-affix`, `.yn-choice`, `.yn-field--short`, `.yn-table--fixed`, `.yn-table-wrap--pin`, `.yn-empty--start`, `.yn-skip`, `.yn-swatches`.
 - **Janela que não perde o que foi escrito:** `data-yn-guard` no `<dialog>` pergunta antes de descartar; `data-yn-close` no × e no Cancelar. Na lista, `data-yn-rest` marca o que falta da página, `data-yn-text` deixa copiar o número sem abrir a ficha, e o evento `yn-select-many` marca mil linhas em React de uma vez.
 - **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer e **`YNMovimento.anunciar`** (leitor de tela).
+- **`.yn-only-wide` e `.yn-only-narrow`:** o que aparece só no computador ou só no celular. Serve para encurtar o nome da ação na barra do topo ("Abrir funil" no celular) e tirar dela a busca ou a escolha de visão. A regra 17 do Diagnóstico avisa quando a barra passa de uma linha no celular.
 - **Densidade:** `data-density="compact"` (computador, linha de 32px) e `data-density="touch"` (tablet na produção, balcão: alvo de 52px).
 - **Tokens:** `--color-surface-overlay`, `--color-scrim`, `--color-border-field`, `--color-text-disabled`, `--color-fill`, `--color-hover`, `--color-selected`, `--color-pressed`, `--color-brand-pressed`, `--color-brand-mark`, `--color-*-mark`, `--chart-*`, `--control-md`, `--control-sm`, `--row-height`, `--radius-float`, `--glass-*`, `--accent-light`, `--accent-dark`.
 - **[docs/10-acabamento.md](docs/10-acabamento.md):** 15 regras com medida, 18 sinais de tela gerada, as quatro telas de toda lista e o teste do dado feio.
@@ -59,6 +60,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 ### Para atualizar um sistema
 
 1. Troque os links (ou a cópia local) **e** o bloco `@theme` no mesmo PR: o bloco também mudou (raio de 8px, classes novas). Carregue o `movimento.js` e o `public/tema.js` novo.
+   - **Usa o CDN? A versão também está na CSP do `vercel.json`** (`script-src` e `style-src`). Troque lá no mesmo PR: no computador funciona, mas em produção o navegador barra o endereço novo e a tela abre sem estilo.
 2. Procure o que contava com o visual antigo:
 
 | Procure | Troque por |
@@ -70,6 +72,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | Seta própria no `select` (`appearance-none` com ícone) | Só `.yn-input`: a seta já vem |
 | Recuo próprio da barra do topo com `safe-area-inset-top` | Nada: a casca cobre a área do relógio |
 | Tabela virada em cartão por CSS próprio | `height: auto` nas células, ou o modo `--list` do padrão |
+| Ação da barra do topo com nome comprido | O pedaço que não cabe no celular em `<span class="yn-only-wide">` |
+| Busca, filtro ou "Ver como" dentro da barra do topo | `yn-only-wide` nele e outro `yn-only-narrow` no começo do conteúdo: a barra fica com uma linha e gruda |
+| Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`). Mais de 4 números: uma faixa com título para cada assunto |
 | Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
 | Função própria de trocar tema ou cor | `data-yn-pref` |
 | `theme-color` escuro `#000000` | `#0A0A0A` |

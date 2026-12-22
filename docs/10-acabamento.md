@@ -89,7 +89,7 @@ Antes de aprovar, preencha a tela com o que a vida real traz:
 
 > **Não parecer gerado.** Antes de entregar, confira:
 > 1. Um botão cheio por tela. Menu, filtro e página atual marcam com véu, não com a cor cheia.
-> 2. Indicadores numa faixa (`.yn-kpis`) com um número que manda. Nunca quatro cartões iguais.
+> 2. Indicadores numa faixa (`.yn-kpis`) com um número que manda. Nunca quatro cartões iguais, nem doze números sem título.
 > 3. Status com sinal e palavra (`.yn-badge`). Nunca pílula colorida.
 > 4. Nenhum rótulo em MAIÚSCULA espaçada, nenhuma linha pequena em cima do título.
 > 5. Caixa só para lista, janela e item repetido. Nunca caixa dentro de caixa.

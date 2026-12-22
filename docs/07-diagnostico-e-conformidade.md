@@ -161,8 +161,10 @@ Lista para conferir (registre onde está cada item no `ESTADO.md` do sistema):
 - **Tela de trabalho** (lista, quadro, tabela, painel, mensagens) usa toda a largura do monitor (`.yn-content`). Tela de formulário ou de leitura usa `.yn-content--narrow` (960px).
 - **Tela de trabalho nunca tem a largura travada:** nada de `max-width` fixo, `var(--content-max)`, `container`, `mx-auto` ou `max-w-*` nela e em volta dela.
 - Componente que mora num espaço menor que a tela (painel lateral, metade da tela) fica dentro de `.yn-container`. Assim ele se ajusta à largura de onde está, não só ao tamanho do aparelho. Ver [02-visual.md](02-visual.md#responsivo).
+- **Barra do topo com uma linha no celular:** ela fica presa, e duas linhas comem a tela. O pedaço comprido do nome da ação vai em `.yn-only-wide`; busca e escolha de visão descem para o conteúdo.
 - **Teste:** automático:
   - rolagem lateral em cada largura, apontando o elemento que causa;
+  - **Atenção** quando a barra do topo passa de uma linha no celular, com o nome e a largura da peça que empurra;
   - **Falhou** quando um elemento trava a largura da tela de trabalho com `max-width`, apontando qual (com as classes `max-w-*`, `container` ou `mx-auto`, se tiver);
   - tela de trabalho que usa menos de 80% do espaço;
   - quadro ou tabela que rola de lado com espaço sobrando, ou dentro de `.yn-content--narrow`.
@@ -212,7 +214,7 @@ Mede se a tela parece ter sido decidida por alguém ou montada de molde. Regras,
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-VzaGEHTMQ7VBrMOW7IYXmONSEtNMr5oQUGVXNBkFIAUNmlpdxs7DTecVasZc5HpO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-jsCerHM+aU16L0cXo7oZB4ViMEGPKzw8AuaJSAS6PPCosex0H9pFypqMzrviGbVR" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },

@@ -48,7 +48,7 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-yjp7193XFYMnHFOYdoNBYzgNux2kvZU3Jn5+W5FVQmms17Q5S24JDjfWtF/Fde9t" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-xm5YQB1+3Zb8uFn5i/+7/5+WFCaRLZskN+zg5RVlPy1WLBKDGqKrRwBkO5QXpS+U" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-KKWif0kocNbcCHAie0CbImf6gUz6IiSzfTQLHZmXm8zmaOTK7l57PKVtkafc+gDq" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-CdR466pfzQwHvWpSlxtF7WmUkq7fj6EJKdF0UT8sw0aPwP+2KXgk8VuDpADlGfYy" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
@@ -345,6 +345,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | | Página pública | `.yn-legal` (rodapé com links legais e dados da empresa), `.yn-consent` (aviso de cookies) |
 | | Vidro | `.yn-glass` (barra sua que flutua); ver [Vidro](#vidro-só-no-que-flutua) |
 | | Áreas | `.yn-content` (largura toda), `.yn-content--narrow` (formulário e texto), `.yn-container` (área que responde ao próprio espaço) |
+| | Mostrar em parte | `.yn-only-wide` (só no computador), `.yn-only-narrow` (só no celular), `.yn-only-light` e `.yn-only-dark` (só num tema), `.yn-sr-only` (só para o leitor de tela) |
 | | Movimento | `.yn-pop` (pulso), `.yn-swap` (troca de ícone com desfoque), `.yn-elastic` (lista que estica no fim), `.yn-reveal` (imagem que se revela), `data-yn-expand` / `data-yn-collapse` (card que cresce até o detalhe), `data-yn-copy` (copiar), `data-motion="off"` (desliga); ver [Movimento](#movimento) |
 | | Crédito | `.yn-credit` |
 
@@ -461,7 +462,7 @@ Todo sistema tem a mesma casca. Quem já usou um sistema da CPDTech acha tudo no
 | Fundo da gaveta | `.yn-scrim` | Escurece a tela atrás do menu aberto no celular | Modelo gaveta |
 | Coluna principal | `.yn-main` | Tudo o que fica à direita do menu | Sempre |
 | Faixa no topo | `.yn-banner` | Modo demonstração, sem internet, versão nova, integração parada | Só quando acontece |
-| Barra do topo | `.yn-topbar` | Uma linha de 56px: botão do menu (`.yn-nav-toggle`, só no celular), o `h1` com um contexto curto em cinza ao lado (`.yn-eyebrow`: a loja, a hora da atualização), a ação principal e o botão de tema. No celular ela fica presa, de vidro: o contexto desce para baixo do título e a ação com ícone vira só o ícone | Sempre |
+| Barra do topo | `.yn-topbar` | Uma linha de 56px: botão do menu (`.yn-nav-toggle`, só no celular), o `h1` com um contexto curto em cinza ao lado (`.yn-eyebrow`: a loja, a hora da atualização), a ação principal e o botão de tema. No celular ela fica presa, de vidro: o contexto desce para baixo do título e a ação com ícone `plus` vira só o ícone. As outras mostram o nome: o pedaço que não cabe vai em `<span class="yn-only-wide">` ("Abrir funil" no celular, "Abrir funil no CRM" no computador) | Sempre |
 | Conteúdo | `.yn-content` | A tela em si, em grade com 24px entre blocos. Usa toda a largura que sobra ao lado do menu; tela de formulário ou de leitura usa `.yn-content--narrow` (960px) | Sempre |
 | Crédito | `.yn-credit` | "Criado por CPDTech", uma linha pequena | Sistema de cliente |
 | Abas embaixo | `.yn-tabbar` | Menu do celular no modelo abas | Modelo abas |

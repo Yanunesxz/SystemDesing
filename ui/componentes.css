@@ -157,6 +157,12 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 :root[data-theme="dark"] .yn-only-light { display: none !important; }
 :root[data-theme="dark"] .yn-only-dark { display: revert !important; }
 
+/* Mostrar só no computador ou só no celular (a mesma largura em que o menu lateral some).
+   Nome comprido na barra do topo: <a class="yn-btn yn-btn--primary">...Abrir funil<span class="yn-only-wide"> no CRM</span></a> */
+@media (min-width: 769px) { .yn-only-narrow { display: none !important; } }
+@media (max-width: 768px) { .yn-only-wide { display: none !important; } }
+.yn-btn > .yn-only-wide { margin-inline-start: -4px; } /* o espaço de uma palavra, não o vão entre ícone e texto */
+
 /* Número em coluna: largura fixa e alinhado à direita */
 .yn-num {
   font-variant-numeric: tabular-nums;
@@ -625,7 +631,7 @@ button.yn-card--action {
   background: none;
   border: 0;
   border-radius: 0;
-  box-shadow: -1px 0 0 var(--color-border), 0 -1px 0 var(--color-border);
+  box-shadow: 1px 0 0 var(--color-border), 0 1px 0 var(--color-border); /* o da borda some no recorte da faixa */
   color: inherit;
   text-decoration: none;
 }
@@ -637,6 +643,16 @@ button.yn-card--action {
 @media (hover: hover) {
   .yn-kpis > a.yn-kpi:hover { background: var(--color-hover); }
 }
+
+/* Passou de 4: quebra em linhas de três ou quatro, com as colunas alinhadas, em vez de espremer um número no outro.
+   Melhor ainda é separar por assunto: uma faixa com título para cada pergunta. */
+@container (min-width: 56.01rem) {
+  .yn-kpis:has(> .yn-kpi:nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; }
+  .yn-kpis:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (min-width: 64rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container (min-width: 76rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 @container (max-width: 56rem) {
   .yn-kpis,
@@ -4666,6 +4682,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 .yn-topbar > div > h1 { flex: none; max-width: 100%; }
 .yn-topbar > div > .yn-eyebrow { flex: 1 1 0; order: 1; min-width: 0; overflow: hidden; font-size: var(--text-sm); font-weight: var(--weight-regular); line-height: 2; text-overflow: ellipsis; white-space: nowrap; }
 .yn-topbar > div:has(> h1) > :not(h1, .yn-eyebrow) { order: 2; }
+.yn-topbar > div:has(> h1 ~ :not(.yn-eyebrow)) > .yn-eyebrow { flex: 0 1 auto; } /* "atualizado há 3 min" fica junto do título, não na outra ponta da barra */
 
 /* Conteúdo da tela: usa todo o espaço que sobra ao lado do menu, em qualquer monitor.
    Tela de trabalho (lista, quadro, tabela, painel, mensagens) fica assim.
@@ -4814,8 +4831,8 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   }
 
   /* Busca ou escolha de visão dentro da barra: ela passa de uma linha, e presa comeria a tela */
-  .yn-main:has(> .yn-topbar > :is(.yn-segmented, .yn-input-wrap, .yn-field, .yn-combobox)) { --yn-sticky-top: env(safe-area-inset-top, 0px); }
-  .yn-topbar:has(> :is(.yn-segmented, .yn-input-wrap, .yn-field, .yn-combobox)) { position: static; }
+  .yn-main:has(> .yn-topbar > :is(.yn-segmented, .yn-input-wrap, .yn-field, .yn-combobox):not(.yn-only-wide)) { --yn-sticky-top: env(safe-area-inset-top, 0px); }
+  .yn-topbar:has(> :is(.yn-segmented, .yn-input-wrap, .yn-field, .yn-combobox):not(.yn-only-wide)) { position: static; }
 
   .yn-topbar:not(:has(> .yn-nav-toggle)) { padding-inline-start: var(--space-4); }
   .yn-topbar > :is(div:has(> h1), .yn-nav-toggle + :not(.yn-btn)) { flex-basis: 96px; }

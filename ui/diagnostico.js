@@ -572,6 +572,18 @@
         .sort(function (a, b) { return b.getBoundingClientRect().width - a.getBoundingClientRect().width; })
         .slice(0, 3).map(function (el) { return descrever(el) + " com " + Math.round(el.getBoundingClientRect().width) + "px"; });
     }
+    /* Barra do topo no celular: ela fica presa, então só serve com uma linha. Aponta a peça mais larga, que é quem empurra */
+    f.barra = null;
+    var barra = doc.querySelector(".yn-topbar");
+    if (barra && largura <= 768) {
+      var pecas = Array.prototype.filter.call(barra.children, function (el) { return el.getClientRects().length > 0; });
+      var pe = pecas.length ? pecas[0].getBoundingClientRect().bottom - 4 : 0;
+      if (pecas.some(function (el) { return el.getBoundingClientRect().top >= pe; })) {
+        var larga = pecas.filter(function (el) { return !el.querySelector("h1"); })
+          .sort(function (a, b) { return b.getBoundingClientRect().width - a.getBoundingClientRect().width; })[0];
+        f.barra = larga ? "\"" + curto(larga.getAttribute("aria-label") || larga.textContent, 40) + "\" tem " + Math.round(larga.getBoundingClientRect().width) + "px" : "não coube";
+      }
+    }
     f.espaco = null;
     var area = doc.querySelector(".yn-content") || doc.querySelector("main");
     if (area && largura >= 1200) {
@@ -1133,12 +1145,13 @@
     {
       id: 17, titulo: "Responsivo ao espaço disponível", grupo: "Responsivo",
       vale: function () { return sim(); },
-      resolver: "Nada de rolagem lateral na página. Tela de trabalho (lista, quadro, tabela, mensagens) usa a largura toda (.yn-content) e nunca tem a largura travada: tire max-width fixo, var(--content-max), container, mx-auto e max-w-* dela e do que está em volta. Formulário e texto usam .yn-content--narrow. Componente que mora em painel estreito fica dentro de .yn-container para se ajustar ao espaço dele.",
+      resolver: "Nada de rolagem lateral na página. Tela de trabalho (lista, quadro, tabela, mensagens) usa a largura toda (.yn-content) e nunca tem a largura travada: tire max-width fixo, var(--content-max), container, mx-auto e max-w-* dela e do que está em volta. Formulário e texto usam .yn-content--narrow. Componente que mora em painel estreito fica dentro de .yn-container para se ajustar ao espaço dele. Barra do topo com uma linha no celular: o pedaço comprido do nome da ação vai em .yn-only-wide.",
       base: "Padrão CPDTech, docs/02-visual.md (Responsivo); WCAG 2.2, critério 1.4.10 (refluxo).",
       risco: "Tela que corta no celular ou desperdiça metade do monitor: retrabalho e reclamação de quem usa.",
       testar: function (c) {
         var a = [], s = "ok";
         c.snapshots.forEach(function (p) {
+          if (p.barra) { s = pior([s, "warn"]); a.push(p.url + " em " + p.largura + "px: a barra do topo passou de uma linha (" + p.barra + "). Encurte o nome com <span class=\"yn-only-wide\"> ou desça a peça para o conteúdo."); }
           if (p.overflow) { s = "fail"; a.push(p.url + " em " + p.largura + "px: a página rola de lado" + (p.culpados.length ? " (" + p.culpados.join(", ") + ")" : "") + "."); }
           if (p.espaco && p.espaco.trava) {
             s = "fail";

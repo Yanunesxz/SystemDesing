@@ -198,7 +198,7 @@ Pergunte ao dono na fase 1: **deixa escolher** (mostre o seletor), **fixa uma** 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-yjp7193XFYMnHFOYdoNBYzgNux2kvZU3Jn5+W5FVQmms17Q5S24JDjfWtF/Fde9t" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-xm5YQB1+3Zb8uFn5i/+7/5+WFCaRLZskN+zg5RVlPy1WLBKDGqKrRwBkO5QXpS+U" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-KKWif0kocNbcCHAie0CbImf6gUz6IiSzfTQLHZmXm8zmaOTK7l57PKVtkafc+gDq" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <script>addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
@@ -211,6 +211,8 @@ Pergunte ao dono na fase 1: **deixa escolher** (mostre o seletor), **fixa uma** 
 ```
 
 > **Sistema em produção:** prefira uma cópia dos arquivos no próprio site, numa pasta com a versão (`public/padrao/v0.10.0/`), com o mesmo `integrity`. CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo. Como copiar: **Anexo**. Nunca edite a cópia.
+>
+> **Ficou no CDN e vai subir de versão?** O endereço da CSP no `vercel.json` também tem a versão. Trocou só os links, a tela abre sem estilo em produção (no computador não aparece).
 
 > **Não tire o `integrity` nem o `crossorigin`.** O `integrity` é a impressão digital do arquivo desta versão: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Script ou CSS de qualquer CDN entra assim: versão fixa, `integrity` e `crossorigin="anonymous"`. Nunca `@latest` nem sem versão.
 
@@ -254,7 +256,7 @@ Todo sistema tem a mesma casca. Quem usa um sistema da CPDTech acha tudo no mesm
 | Fundo da gaveta | `.yn-scrim` | Escurece a tela atrás do menu aberto no celular | Modelo gaveta |
 | Coluna principal | `.yn-main` | Tudo à direita do menu | Sempre |
 | Faixa no topo | `.yn-banner` | Modo demonstração, sem internet, versão nova, integração parada | Só quando acontece |
-| Barra do topo | `.yn-topbar` | Uma linha de 56px: botão do menu (`.yn-nav-toggle`, só aparece no celular), o `h1` com um contexto curto em cinza ao lado (`.yn-eyebrow`), a ação principal e o botão de tema. No celular a ação com ícone vira só o ícone | Sempre |
+| Barra do topo | `.yn-topbar` | Uma linha de 56px: botão do menu (`.yn-nav-toggle`, só aparece no celular), o `h1` com um contexto curto em cinza ao lado (`.yn-eyebrow`), a ação principal e o botão de tema. No celular a ação com ícone `plus` vira só o ícone; as outras mostram o nome, e o pedaço que não cabe vai em `<span class="yn-only-wide">` ("Abrir funil" no celular, "Abrir funil no CRM" no computador). Busca ou escolha de visão na barra leva `yn-only-wide`, com outra `yn-only-narrow` no começo do conteúdo | Sempre |
 | Conteúdo | `.yn-content` | A tela em si, em grade com 24px entre blocos. Usa toda a largura que sobra ao lado do menu; formulário e texto usam `.yn-content--narrow` (960px) | Sempre |
 | Crédito | `.yn-credit` | "Criado por CPDTech", uma linha pequena, com o nome CPDTech como link para https://cpdtech.com.br | Sistema de cliente |
 | Abas embaixo | `.yn-tabbar` | Menu do celular no modelo abas | Modelo abas |
@@ -625,7 +627,7 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 | Botão de largura toda (login, pagamento) | `<button class="yn-btn yn-btn--primary yn-btn--block">Pagar agora</button>`, logo abaixo do último campo |
 | Título de bloco com ação | `<div class="yn-head"><h2>Pedidos de hoje</h2><a class="yn-btn yn-btn--link" href="/pedidos">Ver todos</a></div>` |
 | Card | `<section class="yn-card">...</section>`: só para o que é um objeto. Nunca card dentro de card |
-| Indicadores | `<div class="yn-kpis"><a class="yn-kpi yn-kpi--lead" href="/pedidos"><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value">R$&nbsp;248.930,50</p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a><a class="yn-kpi" href="/atrasados">...</a></div>`: uma faixa, até 4, um `--lead`. Sem base: `yn-kpi__value yn-kpi__value--empty` com "Sem dados" (nunca 0 ou NaN) |
+| Indicadores | `<div class="yn-kpis"><a class="yn-kpi yn-kpi--lead" href="/pedidos"><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value">R$&nbsp;248.930,50</p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a><a class="yn-kpi" href="/atrasados">...</a></div>`: uma faixa, até 4, um `--lead`. Mais de 4 números: uma faixa com título para cada assunto ("Quanto custou", "O que trouxe"). Sem base: `yn-kpi__value yn-kpi__value--empty` com "Sem dados" (nunca 0 ou NaN) |
 | Pendências (a linha inteira é o link) | `<ul class="yn-links"><li><a href="/aprovacoes"><span class="yn-count" data-tone="danger">3</span><span class="yn-links__text">Descontos esperando aprovação</span></a></li></ul>` |
 | Principal e apoio lado a lado | `<div class="yn-cols"><div>lista</div><aside class="yn-cols__side">resumo</aside></div>` |
 | Tabela | Lista de trabalho: seção acima. Simples: `<div class="yn-table-wrap"><table class="yn-table yn-table--stack">` com `data-label` em cada `td`; valores com `class="yn-num"`; célula sem dado fica vazia com o `data-label` e mostra "—" sozinha; grupo com `<tr class="yn-table__group"><th colspan="6" scope="rowgroup">Curitiba <span class="yn-count">12</span></th></tr>` |
@@ -671,6 +673,7 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 | Lista que estica no fim / imagem que se revela / pulso | `<ul class="yn-elastic" style="max-height: 320px">` · `<img class="yn-reveal" src="..." alt="Camiseta preta">` · `YNMovimento.pulsar(elemento)` |
 | Avatar / texto de apoio / rótulo pequeno | `<span class="yn-avatar">CM</span>` · `<span class="yn-muted">...</span>` · `<p class="yn-eyebrow">Pedidos no mês</p>` (caixa normal) |
 | Área que responde ao espaço | `<div class="yn-container">...</div>`: o que estiver dentro se ajusta à largura dela (painel lateral, metade da tela) |
+| Só no computador / só no celular / só para o leitor de tela | `yn-only-wide` · `yn-only-narrow` (viram na largura em que o menu lateral some, 768px) · `yn-sr-only` |
 | Diagnóstico | `<section id="diagnostico"></section>` + `YNDiagnostico.montar(...)` (seção 11); desenha o `.yn-audit` |
 | Aviso de cookies (página pública com rastreamento) | `<div class="yn-consent" role="region" aria-label="Aviso de cookies"><p>Usamos cookies para... <a href="/cookies">Saiba mais</a></p><div class="yn-consent__actions"><button class="yn-btn yn-btn--secondary">Recusar</button><button class="yn-btn yn-btn--secondary">Configurar</button><button class="yn-btn yn-btn--secondary">Aceitar</button></div></div>` |
 | Rodapé legal (página pública) | `<footer class="yn-legal"><nav class="yn-legal__links" aria-label="Informações legais"><a href="/privacidade">Política de privacidade</a><a href="/termos">Termos de uso</a></nav><p class="yn-legal__company">Razão social, CNPJ, endereço com CEP, e-mail e telefone</p></footer>`, antes do `.yn-credit` |
@@ -901,7 +904,7 @@ Use `regular` onde tem texto; `clear` só por cima de foto ou vídeo. Não ponha
 O que denuncia tela feita por IA não é uma cor errada: é a falta de decisão. Antes de entregar, confira:
 
 1. Um bloco cheio por tela: o botão principal.
-2. Indicadores numa faixa (`.yn-kpis`) com um número que manda. Nunca quatro cartões iguais.
+2. Indicadores numa faixa (`.yn-kpis`) com um número que manda. Nunca quatro cartões iguais, nem doze números sem título.
 3. Status com sinal e palavra (`.yn-badge`). Nunca pílula colorida.
 4. Nenhum rótulo em MAIÚSCULA espaçada, nenhuma linha pequena em cima do título.
 5. Caixa só para lista, janela e item repetido. Nunca caixa dentro de caixa: grupo se separa com espaço ou risco.
@@ -1112,7 +1115,7 @@ Todo sistema tem a aba **Diagnóstico**:
 | 14 | Dados da empresa | Página pública | Rodapé `.yn-legal` com razão social, CNPJ, endereço com CEP, e-mail e telefone |
 | 15 | Conformidade LGPD | Dado pessoal | Encarregado publicado, canal do titular, base legal e prazo de guarda por dado, operadores, plano de incidente |
 | 16 | Riscos jurídicos | Sempre | Resumo do que falhou, com a lei de cada item |
-| 17 | Responsivo ao espaço disponível | Sempre | Sem rolagem lateral; tela de trabalho usa a largura toda e nunca tem `max-width` travando; componente se ajusta à área onde está |
+| 17 | Responsivo ao espaço disponível | Sempre | Sem rolagem lateral; tela de trabalho usa a largura toda e nunca tem `max-width` travando; componente se ajusta à área onde está; barra do topo com uma linha no celular |
 | 18 | Segurança no navegador | Sempre | Nenhuma chave secreta no HTML nem no código que vai para o navegador; nenhuma senha no `localStorage`; só HTTPS; cabeçalhos do `templates/vercel.json` (CSP, nosniff, HSTS, frame-ancestors); script e CSS de CDN com versão fixa, `integrity` e `crossorigin` |
 | 19 | Acabamento | Sempre | Até 1 dos 15 sinais de tela gerada (seção 7): rótulo em maiúscula espaçada, cartões iguais, pílula em todo status, caixa dentro de caixa, mais de um bloco cheio... Exemplo do que não fazer, em página de documentação: `data-sinal-ok="motivo"` |
 
@@ -1122,7 +1125,7 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-VzaGEHTMQ7VBrMOW7IYXmONSEtNMr5oQUGVXNBkFIAUNmlpdxs7DTecVasZc5HpO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-jsCerHM+aU16L0cXo7oZB4ViMEGPKzw8AuaJSAS6PPCosex0H9pFypqMzrviGbVR" crossorigin="anonymous"></script>
 <script>
   YNDiagnostico.montar(document.getElementById("diagnostico"), {
     perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
