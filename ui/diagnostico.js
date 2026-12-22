@@ -382,7 +382,8 @@
     ["generico", 1, "texto que serve para qualquer sistema", "Diga o que aconteceu ou o que fazer."],
     ["mexendo", 1, "coisa se mexendo sozinha", "Só o carregando se mexe; o resto responde ao clique."],
     ["enfeite", 1, "degradê, brilho, emoji, itálico, canto de bolha ou vidro fora do lugar", "Tire: o padrão é preto, branco e cinza. Vidro só no que flutua por cima do conteúdo."],
-    ["fora", 1, "letra, tamanho ou cor fora do padrão", "Só Manrope, nos tamanhos da escala, com cor de status ou da marca."]
+    ["fora", 1, "letra, tamanho ou cor fora do padrão", "Só Manrope, nos tamanhos da escala, com cor de status ou da marca."],
+    ["colado", 2, "título colado no que vem embaixo", "12px dentro do assunto e 24px entre blocos (.yn-stack)."]
   ];
   var EMOJI = new RegExp("\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F", "u");
   var GENERICO = /solu[cç][aã]o (completa|inovadora|inteligente)|revolucion[aá]ri|transforme (seu|sua)|impulsione|eleve (seu|sua)|potencialize|sem complica[cç][aã]o|tudo em um s[oó] lugar|de forma (simples|r[aá]pida|intuitiva|eficiente)|\binsights?\b|bem[- ]vind[oa] (de volta|ao)|clique aqui|^gerencie |em tempo real|opera[cç][aã]o realizada com sucesso|lorem ipsum|john doe|jane doe/i;
@@ -471,6 +472,16 @@
       return bordas >= 3 || /rgb|color|okl/.test(c.boxShadow) || (bg[3] > 0.5 && razao(misturar(bg, fundoDe(el.parentElement)), fundoDe(el.parentElement)) > 1.04);
     });
     var conjunto = new Set(caixas);
+    /* Título sem respiro: a moldura, ou o primeiro texto, de baixo começa a menos de 6px dele. Subtítulo encosta de propósito. */
+    todos.forEach(function (h) {
+      if (!/^H[23]$/.test(h.tagName) || h.closest("dialog, details")) return;
+      var b = h.closest(".yn-head") || h, n = b.nextElementSibling;
+      while (n && !visivel(n, win)) n = n.nextElementSibling;
+      if (!n || n.matches("p, small, span, .yn-eyebrow, .yn-hint")) return;
+      var alvo = conjunto.has(n) || n.querySelector(":scope > table") ? n : textos.filter(function (x) { return n.contains(x); })[0];
+      var vao = alvo ? caixaDe(alvo).top - caixaDe(b).bottom : 99;
+      if (vao > -4 && vao < 6) s.colado.push(frase(h));
+    });
     caixas.forEach(function (el) {
       if (naTela(el) && !el.matches("article, li, a")) s.caixas.push(descrever(el));
       if (el.matches(".yn-kanban__card, .yn-kanban__empty, .yn-bubble, .yn-dropzone, .yn-choice, .yn-alert")) return;
@@ -584,6 +595,11 @@
         f.barra = larga ? "\"" + curto(larga.getAttribute("aria-label") || larga.textContent, 40) + "\" tem " + Math.round(larga.getBoundingClientRect().width) + "px" : "não coube";
       }
     }
+    /* Lista mais larga que a área: ela rola de lado e o que some é o valor e o "…" */
+    f.lista = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll(".yn-table-wrap:not(.yn-table-wrap--pin) > .yn-table--list"), function (t) {
+      if (visivel(t, win)) f.lista = Math.max(f.lista, t.offsetWidth - t.parentElement.clientWidth);
+    });
     f.espaco = null;
     var area = doc.querySelector(".yn-content") || doc.querySelector("main");
     if (area && largura >= 1200) {
@@ -1152,6 +1168,7 @@
         var a = [], s = "ok";
         c.snapshots.forEach(function (p) {
           if (p.barra) { s = pior([s, "warn"]); a.push(p.url + " em " + p.largura + "px: a barra do topo passou de uma linha (" + p.barra + "). Encurte o nome com <span class=\"yn-only-wide\"> ou desça a peça para o conteúdo."); }
+          if (p.lista > 1) { s = pior([s, "warn"]); a.push(p.url + " em " + p.largura + "px: a lista passa " + p.lista + "px da área e esconde as últimas colunas. Diminua as larguras do <colgroup> ou marque coluna de apoio com data-col=\"support\"."); }
           if (p.overflow) { s = "fail"; a.push(p.url + " em " + p.largura + "px: a página rola de lado" + (p.culpados.length ? " (" + p.culpados.join(", ") + ")" : "") + "."); }
           if (p.espaco && p.espaco.trava) {
             s = "fail";
@@ -1404,7 +1421,7 @@
         ", " + (r.paginas.length === 1 ? "em 1 página" : "em " + r.paginas.length + " páginas") + ", com " + emLista(r.larguras) + "px de largura" + (r.erros.length ? ". " + r.erros.length + (r.erros.length === 1 ? " não abriu" : " não abriram") : "") + ".";
       resumo.hidden = false;
       resumo.innerHTML = ["fail", "warn", "manual", "ok", "na"].map(function (s) {
-        return '<div class="yn-audit__count" data-status="' + s + '"><strong>' + r.contagem[s] + "</strong>" + STATUS[s].rotulo + "</div>";
+        return '<div class="yn-audit__count" data-status="' + s + '"' + (r.contagem[s] ? "" : " data-zero") + '><strong>' + r.contagem[s] + "</strong>" + STATUS[s].rotulo + "</div>";
       }).join("");
       var ordem = r.resultados.slice().sort(function (a, b) { return STATUS[b.status].peso - STATUS[a.status].peso || a.id - b.id; });
       var abertos = 0;

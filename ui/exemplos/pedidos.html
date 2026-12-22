@@ -15,7 +15,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
   /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
     </details>
     <nav class="yn-nav" aria-label="Menu principal">
       <a href="visao-geral.html" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
-      <a href="#" aria-current="page" title="Pedidos"><i data-lucide="shopping-cart"></i>Pedidos <span class="yn-count">5</span></a>
+      <a href="#" aria-current="page" title="Pedidos"><i data-lucide="shopping-cart"></i>Pedidos <span class="yn-count">4</span></a>
       <a href="#" title="Mensagens"><i data-lucide="message-circle"></i>Mensagens <span class="yn-count" data-tone="danger">3</span></a>
       <a href="#" title="Anúncios"><i data-lucide="tag"></i>Anúncios</a>
       <a href="#" title="Estoque"><i data-lucide="package"></i>Estoque</a>
@@ -70,7 +70,7 @@
     <main class="yn-content" id="conteudo">
       <div class="yn-tabs" role="tablist" aria-label="Visões">
         <button class="yn-tab" type="button" role="tab" aria-selected="true" data-filtro="">Todos</button>
-        <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="separar">Para separar <span class="yn-count">5</span></button>
+        <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="separar">Para separar <span class="yn-count">4</span></button>
         <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="atrasado">Atrasados <span class="yn-count" data-tone="danger">2</span></button>
         <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="pagamento">Aguardando pagamento <span class="yn-count">1</span></button>
         <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="enviado">Enviados</button>
@@ -78,9 +78,9 @@
 
       <section class="yn-data" aria-label="Pedidos" data-yn-select="1 pedido selecionado|{n} pedidos selecionados">
         <div class="yn-toolbar">
-          <div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search" placeholder="Pedido, cliente ou cidade" aria-label="Buscar pedido" aria-keyshortcuts="/" enterkeyhint="search" data-busca><kbd class="yn-kbd" aria-hidden="true">/</kbd></div>
+          <div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search" placeholder="Pedido, cliente, cidade" aria-label="Buscar pedido" aria-keyshortcuts="/" enterkeyhint="search" data-busca><kbd class="yn-kbd" aria-hidden="true">/</kbd></div>
           <button class="yn-btn yn-btn--secondary yn-filters__toggle" type="button" popovertarget="filtros"><i data-lucide="list-filter"></i>Filtros <span class="yn-count" data-quantos hidden></span></button>
-          <form class="yn-filters" id="filtros" popover aria-label="Filtros">
+          <form class="yn-filters" id="filtros" popover="auto" aria-label="Filtros">
             <div class="yn-dialog__header"><h2>Filtros</h2><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" popovertarget="filtros" popovertargetaction="hide" aria-label="Fechar"><i data-lucide="x"></i></button></div>
             <div class="yn-field"><label class="yn-label" for="canal">Canal</label><select class="yn-input" id="canal" data-canal><option value="">Todos os canais</option><option>Mercado Livre</option><option>Shopee</option><option>Loja virtual</option><option>WhatsApp</option></select></div>
             <div class="yn-field"><label class="yn-label" for="periodo">Período</label><select class="yn-input" id="periodo"><option>Últimos 7 dias</option><option>Hoje</option><option>Este mês</option></select></div>
@@ -101,7 +101,8 @@
             </div>
           </div>
           <table class="yn-table yn-table--list yn-table--fixed">
-            <colgroup><col style="width: 40px"><col style="width: 172px"><col style="width: 72px"><col data-col="extra" style="width: 180px"><col data-col="support" style="width: 120px"><col style="width: 190px"><col style="width: 144px"><col data-col="extra" style="width: 60px"><col style="width: 124px"><col style="width: 44px"></colgroup>
+            <!-- As que ficam sempre somam 766px, o que sobra num monitor de 1057px com o menu aberto. Mais que isso, a lista rola de lado e esconde o total -->
+            <colgroup><col style="width: 40px"><col style="width: 172px"><col style="width: 72px"><col data-col="extra" style="width: 180px"><col data-col="support" style="width: 120px"><col style="width: 190px"><col style="width: 132px"><col data-col="extra" style="width: 60px"><col style="width: 116px"><col style="width: 44px"></colgroup>
             <thead>
               <tr>
                 <th class="yn-table__check"><label><input type="checkbox" data-yn-all aria-label="Selecionar todos"></label></th>
@@ -172,12 +173,12 @@
                 <td data-col="extra">Maringá, PR</td>
                 <td data-cell="meta" data-col="support">WhatsApp</td>
                 <td data-cell="status"><span class="yn-badge" data-tone="info">Enviado</span></td>
-                <td data-ordem="7"><span class="yn-deadline">Chega quinta, 24/12</span></td>
+                <td data-ordem="7"><span class="yn-deadline">Chega qui, 24/12</span></td>
                 <td class="yn-num" data-col="extra">36</td>
                 <td class="yn-num" data-cell="value" data-ordem="1291540">R$&nbsp;12.915,40</td>
                 <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48204"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48204"><button type="button"><i data-lucide="file-text"></i>Abrir pedido</button><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar="48204"><i data-lucide="x"></i>Cancelar pedido</button></div></details></td>
               </tr>
-              <tr data-filtro="separar">
+              <tr data-filtro="">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48203"></label></td>
                 <td class="yn-table__main" data-cell="title" title="Carla Nogueira"><a href="#pedido-48203">Carla Nogueira</a></td>
                 <td data-cell="meta" data-yn-text>48203</td>
@@ -256,7 +257,7 @@
                 <td data-col="extra">Guarapuava, PR</td>
                 <td data-cell="meta" data-col="support">Loja virtual</td>
                 <td data-cell="status"><span class="yn-badge" data-tone="info">Enviado</span></td>
-                <td data-ordem="8"><span class="yn-deadline">Chega sexta, 25/12</span></td>
+                <td data-ordem="8"><span class="yn-deadline">Chega sex, 25/12</span></td>
                 <td class="yn-num" data-col="extra">2</td>
                 <td class="yn-num" data-cell="value" data-ordem="21780">R$&nbsp;217,80</td>
                 <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48188"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48188"><button type="button"><i data-lucide="file-text"></i>Abrir pedido</button><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar="48188"><i data-lucide="x"></i>Cancelar pedido</button></div></details></td>
@@ -310,7 +311,6 @@
   addEventListener("DOMContentLoaded", function () {
     if (window.lucide) lucide.createIcons();
 
-    /* Tema: "light", "dark" ou "" (igual ao aparelho), guardado no navegador */
 
     var shell = document.querySelector(".yn-shell");
     var openBtn = document.querySelector(".yn-nav-toggle");

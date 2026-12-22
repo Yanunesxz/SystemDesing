@@ -152,12 +152,12 @@ Sem culpar ninguém.
 
 | Situação | Texto |
 |---|---|
-| Deu certo | "Pedido #4821 salvo." |
+| Deu certo | "Pedido 4821 salvo." |
 | Deu errado, com saída | "Não deu para salvar: o CNPJ está incompleto." |
 | Algo fora do ar | "O ERP não está respondendo. Os pedidos ficam na fila e sobem quando ele voltar." |
-| Confirmação | "Excluir o pedido #4821? Isso não pode ser desfeito." |
+| Confirmação | "Excluir o pedido 4821? Isso não pode ser desfeito." |
 | Pendência | "3 pedidos esperando a sua aprovação." |
-| Aviso por e-mail ou WhatsApp | "Pedido #4821 de Mercado São Jorge foi faturado. Ver pedido: [link]" |
+| Aviso por e-mail ou WhatsApp | "Pedido 4821 de Mercado São Jorge foi faturado. Ver pedido: [link]" |
 | Voltou ao normal | "Tudo funcionando de novo desde 14:20." |
 
 ### Quando algo para

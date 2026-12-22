@@ -102,7 +102,7 @@
      A porcentagem é o quanto a superfície cobre: sozinha, sem desfoque nenhum, já deixa o texto em 7:1 ou mais.
      100% desliga o vidro: aparelho fraco, navegador sem desfoque, "reduzir transparência" ou escolha da pessoa. */
   --glass-bar: 82%;    /* barra com poucas palavras em tinta */
-  --glass-panel: 90%;  /* menu e lista: texto pequeno por cima de qualquer coisa */
+  --glass-panel: 93%;  /* menu e lista: texto pequeno por cima de qualquer coisa */
   --glass-l: 0.99;     /* claridade e cor da superfície: um sopro da marca */
   --glass-c: 0.16;
   --glass-base: var(--color-surface-overlay);
@@ -260,7 +260,7 @@
        item do menu, medido nas mesmas 5.832 cores), e a barra em destaque não se confunde com o cinza das outras. */
     --color-brand-mark: oklch(from var(--color-brand) clamp(var(--mark-l-min), l, var(--mark-l-max)) c h);
     --chart-highlight: oklch(from var(--color-brand-mark) max(l, var(--chart-l-min)) c h);
-    --glass-tint: oklch(from var(--color-brand-mark) var(--glass-l) calc(c * var(--glass-c)) h);
+    --glass-tint: oklch(from var(--color-brand-mark) var(--glass-l) min(c * var(--glass-c), 0.02) h); /* teto: vermelho de cliente no escuro não vira a cor do erro */
     --glass-base: color-mix(in oklab, var(--color-surface-overlay), var(--glass-tint) 60%); /* a cor do card do sistema com um sopro da marca */
     --glass-brand-fill: color-mix(in srgb, color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away)) max(var(--glass-panel), 90%), transparent); /* 12% mais longe do texto: o contraste não cai com o fundo aparecendo atrás */
   }
@@ -303,7 +303,7 @@
     --mark-l-min: 0.68;
     --mark-l-max: 0.93;
 
-    --glass-panel: 93%;
+    --glass-panel: 97%;
     --glass-l: 0.27;
     --glass-c: 0.4;
     --glass-line: rgb(255 255 255 / 0.14);
@@ -353,7 +353,7 @@
   --mark-l-min: 0.68;
   --mark-l-max: 0.93;
 
-  --glass-panel: 93%;
+  --glass-panel: 97%;
   --glass-l: 0.27;
   --glass-c: 0.4;
   --glass-line: rgb(255 255 255 / 0.14);
@@ -407,6 +407,7 @@ html:root[data-theme="dark"]:is([data-accent="tinta"], [data-accent="marinho"], 
     --color-text-muted: var(--color-text);
     --color-border: var(--color-border-field);
     --color-border-strong: var(--color-text);
+    --glass-line: var(--color-border);
     --color-hover: color-mix(in srgb, var(--color-text) 12%, transparent);
     --color-selected: color-mix(in srgb, var(--color-text) 18%, transparent);
   }

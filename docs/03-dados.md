@@ -126,6 +126,7 @@ Exemplo completo: status de pedido em [dominios/ecommerce.md](dominios/ecommerce
 ## Listas grandes
 
 - O Supabase (PostgREST) devolve **no máximo 1.000 linhas** e corta o resto **sem avisar**. Toda consulta que pode passar disso pagina, e integração que precisa de tudo **falha alto** se não conseguir trazer tudo.
+- **O Supabase não dá erro quando recusa a gravação** (RLS, `check`, linha travada): a promessa termina bem e o motivo vem em `error`. Quem não confere mostra "Pedido salvo" para um pedido que não foi. Toda escrita passa por `actions`, e lá: `const { error } = await supabase.from("orders").update(dados).eq("id", id); if (error) throw error;`. RLS que esconde a linha é pior: o `update` não acha nada, muda 0 linhas e nem `error` traz. Termine com `.select("id").single()`, que acusa.
 - Filtro, busca e recorte por usuário são feitos **no banco**, nunca baixando a tabela inteira para filtrar no navegador.
 
 ## Duas fontes para o mesmo dado

@@ -2,7 +2,7 @@
 
 > **Para a IA que recebeu este arquivo:** você vai criar ou alterar um sistema, site ou tela da **[CPDTECH](https://cpdtech.com.br) — Sistemas & Consultoria**. Siga tudo o que está aqui: o **processo de criação** (seção 0), o visual, os dados, a segurança e a comunicação. Se o pedido conflitar com uma regra, avise e pergunte antes de seguir; não improvise.
 >
-> Versão **0.10.0** · Fonte oficial: https://github.com/Yanunesxz/SystemDesing · Vitrine: https://systemdesing.vercel.app
+> Versão **0.10.0** · Fonte oficial: https://github.com/Yanunesxz/SystemDesing · Vitrine: https://systemdesing.vercel.app (pede senha; o código dela está em https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/index.html)
 
 ---
 
@@ -135,9 +135,9 @@ O sinal muda de **forma**, não só de cor. Na tela é sinal e palavra (`.yn-bad
 | Sinal | Significado | Tema claro | Tema escuro | Exemplos |
 |---|---|---|---|---|
 | ○ | Parado, neutro | `#5C5C5C` | `#A6A6A6` | Rascunho, inativo |
-| ◐ | Em andamento | `#0550AE` | `#58A6FF` | Faturado, enviado, em produção |
+| ◐ | Em andamento | `#0550AE` | `#58A6FF` | Pago, faturado, enviado, em produção |
 | ● | Pede atenção | `#7A5200` | `#D29922` | Aguardando, para separar |
-| ✓ | Concluído | `#116329` | `#3FB950` | Entregue, pago, meta batida |
+| ✓ | Concluído | `#116329` | `#3FB950` | Entregue, meta batida |
 | × | Erro, perda | `#B3121F` | `#FF7B72` | Cancelado, recusado, erro |
 
 A cor do sinal, do ponto e da barra é mais viva que a do texto: `--color-success-mark`, `--color-warning-mark`, `--color-danger-mark` e `--color-info-mark`.
@@ -174,7 +174,7 @@ Pergunte ao dono na fase 1: **deixa escolher** (mostre o seletor), **fixa uma** 
 ## 4. Ícones: Lucide
 
 - **Só Lucide** (https://lucide.dev). Nunca emoji como ícone, Font Awesome, Material Icons ou ícone de outra família.
-- **Traço 1,75.** Tamanho **16px** em botões e campos, **20px** no menu, **24px** em destaque.
+- **Traço 1,75.** Tamanho **16px** em botões e campos, **18px** no menu (20px recolhido e nas abas embaixo), **24px** em destaque. O CSS já aplica.
 - Cor: a mesma do texto ao lado (`currentColor`).
 - Botão só com ícone sempre tem `aria-label` (ex.: `aria-label="Filtrar"`).
 - Web: `<i data-lucide="search"></i>` + script da seção 5. React (Lovable, v0): `lucide-react`, `<Search size={16} strokeWidth={1.75} />`. App: o pacote Lucide da plataforma.
@@ -191,23 +191,31 @@ Pergunte ao dono na fase 1: **deixa escolher** (mostre o seletor), **fixa uma** 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
 <!-- O que a pessoa escolheu em Aparência (tema, cor, vidro, densidade), aplicado antes de a tela aparecer: não pisca -->
-<script>
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
-</script>
+<script src="/tema.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-yjp7193XFYMnHFOYdoNBYzgNux2kvZU3Jn5+W5FVQmms17Q5S24JDjfWtF/Fde9t" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-KKWif0kocNbcCHAie0CbImf6gUz6IiSzfTQLHZmXm8zmaOTK7l57PKVtkafc+gDq" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-l9UezOeyVbmJW0+zMsJclfarl93ngB5q4ikA3isAldq+qM69HktavLv056Y5p7g8" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script>addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-CdR466pfzQwHvWpSlxtF7WmUkq7fj6EJKdF0UT8sw0aPwP+2KXgk8VuDpADlGfYy" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-8sBvdXgjqnJSfzew87O/Hp3zpQC01ZoGQiwNH+HYlBI6XBUOjFKZdMhwv4k3N5Jg" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
   :root { --color-brand: #D7263D; --color-brand-contrast: #FFFFFF; }
 </style>
+```
+
+O `tema.js` fica na pasta pública (sem `defer`). Script escrito dentro do HTML a CSP da seção 10 bloqueia:
+
+```js
+try {
+  [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) {
+    var v = localStorage.getItem(p[0]), html = document.documentElement;
+    if (v && !(p[1] in html.dataset)) html.dataset[p[1]] = v;   // o que o dono fixou no <html> vale mais
+  });
+} catch (e) {}
 ```
 
 > **Sistema em produção:** prefira uma cópia dos arquivos no próprio site, numa pasta com a versão (`public/padrao/v0.10.0/`), com o mesmo `integrity`. CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo. Como copiar: **Anexo**. Nunca edite a cópia.
@@ -238,7 +246,7 @@ Todo sistema tem a mesma casca. Quem usa um sistema da CPDTech acha tudo no mesm
 │ .yn-nav       │   o conteúdo da tela (usa a largura toda)     │
 │  Painel       │                                               │
 │  Pedidos  (3) │                                               │
-│  CADASTROS    │                                               │
+│  Cadastros    │                                               │
 │  Clientes     │                                               │
 │               ├───────────────────────────────────────────────┤
 │ [JR] Juliana  │ .yn-credit   Criado por CPDTech             │
@@ -271,7 +279,7 @@ Todo sistema tem a mesma casca. Quem usa um sistema da CPDTech acha tudo no mesm
   <title>Pedidos · Nome do Sistema</title>
 </head>
 <body>
-<a class="yn-skip" href="#conteudo">Ir para o conteúdo</a>
+<a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="yn-shell">                <!-- modelo abas: class="yn-shell yn-shell--tabs" -->
 
   <!-- 1. MENU LATERAL -->
@@ -380,6 +388,9 @@ function definirRecolhido(sim) {
 }
 try { if (localStorage.getItem("menu-recolhido")) definirRecolhido(true); } catch (e) {}
 recolher?.addEventListener("click", () => definirRecolhido(casca.dataset.sidebar !== "collapsed"));
+
+/* Ícones do Lucide. Em React vêm do pacote lucide-react, sem esta linha */
+addEventListener("DOMContentLoaded", () => window.lucide?.createIcons());
 ```
 
 ### Menu no celular: dois modelos
@@ -398,13 +409,13 @@ No computador os dois são iguais: menu lateral fixo, que recolhe para só ícon
 1. **Começa igual ao aparelho.** Sem `data-theme` no `<html>`, o CSS segue o celular ou o computador.
 2. **A pessoa pode trocar:** botão de lua/sol na barra do topo (na estrutura acima) e a escolha em Configurações → Aparência (abaixo). Os dois são só atributo; não escreva função de tema.
 3. **A escolha fica guardada** no `localStorage` (chave `tema`). Com login, guarde também no perfil para valer em outro aparelho.
-4. **Não pisca ao abrir:** o script de uma linha do `<head>` aplica a escolha antes de a tela aparecer. Em React, a linha do `try` fica no arquivo `public/tema.js` (pronto em `templates/tema.js`), chamado no `<head>` do `index.html` com `<script src="/tema.js"></script>` (sem `defer`). Nunca num componente, e fora do HTML para a CSP não precisar liberar script na página (seção 10).
+4. **Não pisca ao abrir:** o `/tema.js` do `<head>` (`public/tema.js` em React) aplica a escolha antes de a tela aparecer. Sem `defer`, e nunca num componente: ele piscaria.
 5. **Só tokens.** O escuro vem dos tokens: proibido `.dark .bg-white {…}`, remapear a paleta do framework ou escrever cor fixa. Logo e gráfico em imagem têm versão para fundo escuro.
 6. **Toda tela é conferida nos dois temas** antes de entregar.
 
 ### Aparência: tema, cor, vidro e altura das linhas
 
-Tela obrigatória em Configurações (ou no menu da conta). Vale na hora, sem Salvar. O `movimento.js` aplica, guarda no aparelho, marca a opção certa e acompanha as outras abas; em React é o mesmo HTML em JSX.
+Tela obrigatória em Configurações (ou no menu da conta). Vale na hora, sem Salvar. O `movimento.js` aplica, guarda no aparelho, marca a opção certa e acompanha as outras abas; em React é o mesmo HTML em JSX, com `defaultChecked` no lugar de `checked` (com `checked` o clique não faz nada).
 
 ```html
 <div class="yn-field"><span class="yn-label" id="tema">Tema</span>
@@ -417,7 +428,7 @@ Tela obrigatória em Configurações (ou no menu da conta). Vale na hora, sem Sa
 <div class="yn-field"><span class="yn-label" id="cor">Cor</span>   <!-- só se o dono deixar escolher (seção 3) -->
   <div class="yn-swatches" role="radiogroup" aria-labelledby="cor">
     <!-- Sistema de cliente: diga a cor dele na primeira, no claro e no escuro -->
-    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #F0737F"><input type="radio" name="cor" value="" data-yn-pref="cor" checked><span>Padrão</span></label>
+    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #D7263D"><input type="radio" name="cor" value="" data-yn-pref="cor" checked><span>Padrão</span></label>
     <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
     <!-- marinho, oliva, terracota e ameixa do mesmo jeito -->
   </div></div>
@@ -426,6 +437,7 @@ Tela obrigatória em Configurações (ou no menu da conta). Vale na hora, sem Sa
   <div class="yn-segmented" role="group" aria-labelledby="linha">
     <button type="button" data-yn-pref="densidade" value="" aria-pressed="true">Normal</button>
     <button type="button" data-yn-pref="densidade" value="compact" aria-pressed="false">Compacta</button>
+    <button type="button" data-yn-pref="densidade" value="touch" aria-pressed="false">Toque grande</button>
   </div></div>
 
 <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro" checked> Barras e menus transparentes</label>
@@ -441,7 +453,7 @@ A peça que fica **por cima** do conteúdo deixa ver, desfocado, o que passa por
 - **Nunca** em card, tabela, formulário, gráfico, menu lateral ou botão comum, nem vidro dentro de vidro.
 - **Ou escurece, ou deixa ver:** janela, folha e gaveta escurecem o fundo, então são cheias.
 - Texto em cima de vidro é tinta, nunca cinza. Nada de `position: fixed` dentro de uma peça de vidro.
-- Não escreva `backdrop-filter` no sistema: o padrão já contorna os defeitos do Safari e desliga sozinho em aparelho fraco e para quem pediu menos transparência. Desligar para todos: `<html data-glass="off">`.
+- Não escreva `backdrop-filter` no sistema: o padrão já contorna os defeitos do Safari e desliga sozinho em aparelho fraco e para quem pediu mais contraste (menos transparência só o Chrome e o Edge informam; no iPhone a pessoa desliga em Aparência). Desligar para todos: `<html data-glass="off">`.
 
 ### Responsivo
 
@@ -450,8 +462,8 @@ A peça que fica **por cima** do conteúdo deixa ver, desfocado, o que passa por
 | Faixa | Largura | O que acontece |
 |---|---|---|
 | Celular | até 768px | Menu vira gaveta ou abas embaixo; uma coluna; 16px de margem lateral; barra do topo com uma linha só |
-| Tablet e notebook pequeno | 769px a 960px | Menu lateral fixo (recolha se apertar); ficha 360 ainda empilhada; grades se ajustam sozinhas |
-| Computador | acima de 960px | Tudo lado a lado; a tela de trabalho usa toda a largura do monitor |
+| Tablet e notebook pequeno | 769px a 1.247px | Menu lateral fixo (recolha se apertar); principal e apoio ainda empilhados; grades se ajustam sozinhas |
+| Computador | a partir de 1.248px, com o menu aberto | Tudo lado a lado; a tela de trabalho usa toda a largura do monitor |
 | Tela de toque | qualquer largura com dedo (`pointer: coarse`) | Tudo que se aperta tem 44px; campos com letra de 16px (abaixo disso o iPhone dá zoom sozinho) |
 
 **Responsivo pelo espaço, não só pelo aparelho.** O menu muda pelo aparelho (768px). O resto muda pela largura **de onde está**:
@@ -477,7 +489,8 @@ A mesma ficha num painel lateral estreito empilha como no celular, mesmo num mon
 | Peça | Computador | Celular |
 |---|---|---|
 | Menu | Lateral fixo, recolhível | Gaveta (☰) ou abas embaixo |
-| Barra do topo | Título, contexto e ações na mesma linha, 56px | Presa, de vidro; contexto embaixo do título; a ação com ícone fica só com o ícone |
+| Barra do topo | Título, contexto e ações na mesma linha, 56px | Presa, de vidro; contexto embaixo do título; a ação de criar (`plus`) fica só com o ícone |
+| Próximo passo (`.yn-next--lead`) | Em tamanho de título, com o botão ao lado | Título em cima, botão ao lado ou embaixo |
 | Indicadores (`.yn-kpis`) | Uma faixa com até 4 | O que manda em cima; os outros em lista |
 | Lista de trabalho (`.yn-table--list`) | Tabela | Duas linhas de texto por item (64 a 70px) |
 | Tabela de poucas linhas (`.yn-table--stack`) | Tabela | Uma ficha por item, com `data-label` em cada `td` |
@@ -506,7 +519,7 @@ Regras:
 7. **Texto longo** (nome, e-mail, endereço) quebra com `overflow-wrap: anywhere` ou corta com reticências e mostra tudo no detalhe.
 8. **A ação principal fica visível no celular:** no topo, no rodapé fixo do formulário ou no botão flutuante. Nunca escondida num menu. Nenhum gesto escondido (deslizar, segurar).
 9. **O teclado certo em cada campo:** CNPJ `inputmode="text" autocapitalize="characters"` (tem letras, seção 9); CPF, CEP e quantidade `inputmode="numeric"`; dinheiro `inputmode="decimal"`; `type="tel"`, `type="email"` e `type="search"` nos outros. Nunca bloqueie colar.
-10. **Teste** em 375px, 390–430px, 768px, 1280px e 1920px, no claro e no escuro: sem rolagem lateral, menu abrindo e fechando, botões com 44px no celular, e a tela de trabalho usando o monitor todo. A aba Diagnóstico (seção 11) testa isso sozinha.
+10. **Teste** em 375px, 390–430px, 768px, 1280px e 1920px, no claro e no escuro: sem rolagem lateral, menu abrindo e fechando, botões com 44px no celular, e a tela de trabalho usando o monitor todo. Olhe também em 360px, a largura de muito Android. A aba Diagnóstico (seção 11) testa rolagem lateral, coluna escondida, barra do topo e uso da largura; toque de 44px, menu e barra da seleção você confere no celular.
 
 ### Visão geral: a tela do gestor no celular (obrigatória)
 
@@ -516,10 +529,10 @@ Regras:
 |---|---|
 | Nome e rota | "Visão geral", em `/visao-geral`. Primeiro item do menu do gestor. O painel grande do computador chama "Painel", nunca "Visão geral" |
 | Quem vê | Só papel de gestão (dono, gerente, administrador). Os outros papéis abrem na tela de trabalho deles |
-| Topo | `<div><p class="yn-eyebrow" role="status">Atualizado às 14:32</p><h1>Visão geral</h1></div>` (o horário aparece ao lado do título) e um botão de atualizar (`refresh-cw`, com `aria-label`) |
+| Topo | `<div><p class="yn-eyebrow" role="status">Atualizado às 14:32</p><h1>Visão geral</h1></div>` (o horário fica ao lado do título; no celular, embaixo) e um botão de atualizar (`refresh-cw`, com `aria-label`) |
 | Abas | Se dividir, `.yn-segmented` com **Hoje** primeiro e depois o período (**Mês** ou **Semana**). No máximo 3 |
-| Blocos | De 3 a 6 por aba: pendências em `.yn-links`, números em `.yn-kpis`, meta em `.yn-meter`, equipe em `.yn-ranking`, aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` |
-| Instalar | Card "Deixe a Visão geral na tela do celular", com "Instalar" e "Agora não" |
+| Blocos | De 3 a 6 por aba, cada um num `.yn-block`: pendências em `.yn-links`, meta em `.yn-meter`, equipe em `.yn-ranking`; números em `.yn-kpis` e aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` |
+| Instalar | `.yn-next` com "Deixe a Visão geral na tela do celular" e, num `.yn-row`, os botões "Instalar" e "Agora não" |
 
 1. **Feita para 375px.** Uma coluna, sem tabela, sem quadro, sem rolagem lateral. No computador a mesma rota se abre em dois lados (`.yn-cols`); lá quem manda é o Painel.
 2. **Primeiro o que pede decisão** (aprovação parada, prazo vencido, integração com erro), depois o número do dia, depois a meta.
@@ -563,7 +576,7 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
     <div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search" placeholder="Pedido, cliente ou cidade" aria-label="Buscar pedido" aria-keyshortcuts="/"><kbd class="yn-kbd" aria-hidden="true">/</kbd></div>
     <!-- Escrito uma vez: aberto na barra no computador, folha de baixo no celular -->
     <button class="yn-btn yn-btn--secondary yn-filters__toggle" type="button" popovertarget="filtros"><i data-lucide="list-filter"></i>Filtros <span class="yn-count">2</span></button>
-    <form class="yn-filters" id="filtros" popover aria-label="Filtros">
+    <form class="yn-filters" id="filtros" popover="auto" aria-label="Filtros">
       <div class="yn-dialog__header"><h2>Filtros</h2><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" popovertarget="filtros" popovertargetaction="hide" aria-label="Fechar"><i data-lucide="x"></i></button></div>
       <div class="yn-field"><label class="yn-label" for="canal">Canal</label><select class="yn-input" id="canal"><option>Todos os canais</option></select></div>
       <div class="yn-filters__footer"><button class="yn-btn yn-btn--secondary" type="button">Limpar</button><button class="yn-btn yn-btn--primary" type="button" popovertarget="filtros" popovertargetaction="hide">Ver 38 pedidos</button></div>
@@ -603,15 +616,71 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 </section>
 ```
 
+- **Some as larguras antes de entregar.** Num monitor de 1280 com o menu aberto sobram 990px para a lista. As colunas que ficam sempre somam até 766px; com as `support`, até 958px; com as `extra`, até 1.198px. Passou disso, ela rola de lado e esconde o valor e o "…". Largura da coluna: o texto mais comprido em 14px, mais 24px. Prontas: caixa 40, código (`ORD-1205`) 96, status 160 (190 com "Aguardando pagamento"), prazo 132, valor 116, "…" 44. O que sobra é do nome, com no mínimo 160.
 - **Marcar várias:** ponha `data-yn-rest` num botão da barra (`<button class="yn-btn yn-btn--link" type="button" data-yn-rest>Marcar todos</button>`) para marcar o que falta da página. A contagem avisa quando o filtro esconde linha marcada. Lista em React com mais de 100 linhas: ouça `yn-select-many` na área, chame `ev.preventDefault()` e marque `ev.detail.caixas` com um `setState` só.
+- **Ações da seleção:** até três, com verbo curto ("Separar", "Avisar clientes"); a quarta vai para o "…". A primeira é a principal: fica cheia, e o botão da barra do topo perde o cheio enquanto a barra está aberta.
 - **Número que a pessoa copia** (pedido, rastreio): `data-yn-text` na célula; dois cliques selecionam, sem abrir a ficha.
-- **No celular** valem os quatro cantos: `data-cell="title"` e `"value"` em cima, `"meta"` e `"status"` embaixo. Célula sem `data-cell` some.
-- **Filtro aplicado à vista:** `<span class="yn-filter" data-applied><button type="button">Canal <strong>Shopee</strong></button><button type="button" aria-label="Tirar o filtro Canal"><i data-lucide="x"></i></button></span>`; disponível, tracejado: `<button class="yn-filter" type="button">Status</button>`. Do sexto em diante, atrás de "Filtros".
-- **Carregar:** primeira vez, `<table aria-busy="true">` com linhas de `<td></td>` vazias. Trocar de página, filtro ou ordem: as linhas ficam, mais claras (`aria-busy="true"`).
-- **Quatro vazios diferentes:** vazia de verdade (diz como o primeiro item entra), filtro sem resultado (repete o filtro e oferece "Limpar filtros"), erro (o que houve e "Tentar de novo") e tudo resolvido ("Nada esperando você hoje.").
+- **No celular** valem os quatro cantos: `data-cell="title"` e `"value"` em cima, `"meta"` (até três) e `"status"` embaixo. Célula sem `data-cell` some.
+- **Prazo e status na mesma lista:** no celular cabe um. Em cada linha, `data-cell="status"` vai na célula que pede atenção: na do prazo, se está vencendo ou venceu; na do status, se não. O canto `"value"` é do valor ou da quantidade, nunca do prazo.
+- **Filtros:** até cinco campos no `.yn-filters`; o que passar vira aba ou sai. No computador o campo ligado fica marcado e o "Limpar" aparece ao lado; no celular o botão "Filtros" mostra quantos: não repita em etiqueta. "Ordenar por" só no celular: `<div class="yn-field yn-field--sheet">`. A primeira opção de todo `<select>` é "todos".
+- **Tela sem barra de filtros** (quadro, relatório): etiquetas num `.yn-row`. Ligada: `<span class="yn-filter" data-applied><button type="button">Canal <strong>Shopee</strong></button><button type="button" aria-label="Tirar o filtro Canal"><i data-lucide="x"></i></button></span>`; disponível, tracejada: `<button class="yn-filter" type="button">Status</button>`.
+- **Carregar:** primeira vez, `<table aria-busy="true">` com linhas vazias, mantendo o `data-cell` nas células que aparecem no celular. Trocar de página, filtro ou ordem: as linhas ficam, mais claras (`aria-busy="true"`).
+- **Quatro vazios diferentes:** vazia de verdade (diz como o primeiro item entra), filtro sem resultado (repete o filtro e oferece "Limpar filtros"), erro (o que houve e "Tentar de novo") e tudo resolvido ("Nada esperando você hoje."). Embaixo do cabeçalho da lista: `yn-empty yn-empty--start`.
 - Total e contagem saem do banco, com o mesmo filtro. Aba, filtro, ordem e página ficam na URL.
 
+### Ficha (pedido, cliente, ordem de serviço)
+
+Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "…" e o tema. O que fazer agora abre a tela em tamanho de título e leva o botão principal.
+
+```html
+<nav class="yn-breadcrumb" aria-label="Você está em"><ol><li><a href="/pedidos">Pedidos</a></li><li aria-current="page">4817</li></ol></nav>
+
+<div class="yn-next yn-next--lead">   <!-- passou da hora: data-state="late" -->
+  <div class="yn-next__body"><p class="yn-next__title">Separar 12 itens</p><p class="yn-next__meta">A coleta passa hoje, às 15:00</p></div>
+  <button class="yn-btn yn-btn--primary" type="button">Marcar como separado</button>
+</div>
+
+<div class="yn-split">
+  <aside class="yn-split__aside">
+    <section class="yn-card yn-stack yn-stack--sm">
+      <div class="yn-head"><h2>Mercado São Jorge</h2><span class="yn-badge" data-tone="warning">Para separar</span></div>
+      <dl class="yn-dl yn-dl--rows"><div><dt>Telefone</dt><dd>(41) 98765-4321</dd></div><div><dt>CNPJ</dt><dd>12.ABC.345/01DE-35</dd></div></dl>
+      <a class="yn-btn yn-btn--secondary yn-btn--block" href="#"><i data-lucide="message-circle"></i>Falar no WhatsApp</a>
+    </section>
+  </aside>
+  <div class="yn-stack">
+    <div class="yn-tabs" role="tablist" aria-label="Detalhes do pedido" data-yn-tabs>
+      <button class="yn-tab" type="button" role="tab" aria-selected="true" aria-controls="andamento">Andamento</button>
+      <button class="yn-tab" type="button" role="tab" aria-selected="false" aria-controls="itens" tabindex="-1">Itens</button>
+    </div>
+    <!-- .yn-container responde à largura da aba: no monitor grande, etapas e histórico ficam lado a lado -->
+    <div class="yn-container" id="andamento" role="tabpanel"><div class="yn-cols">
+      <section class="yn-cols__side"><div class="yn-stack yn-stack--sm">
+        <div class="yn-head"><h2>Etapas</h2></div>
+        <ol class="yn-steps">
+          <li class="yn-step" data-state="done"><span class="yn-step__dot"><i data-lucide="check"></i></span><div><p class="yn-step__title">Pago</p><p class="yn-step__meta">Pix</p></div><span class="yn-step__meta">hoje, 10:12</span></li>
+          <li class="yn-step" data-state="current"><span class="yn-step__dot"></span><div><p class="yn-step__title">Separação</p><p class="yn-step__meta">Carlos M.</p></div><span class="yn-step__meta">desde 11:05</span></li>
+          <li class="yn-step" data-state="pending"><span class="yn-step__dot"></span><div><p class="yn-step__title">Coleta</p></div><span class="yn-step__meta">até 15:00</span></li>
+        </ol></div></section>
+      <section class="yn-stack yn-stack--sm">
+        <div class="yn-head"><h2>Histórico</h2><button class="yn-btn yn-btn--link" type="button">Registrar contato</button></div>
+        <ol class="yn-timeline"><li class="yn-timeline__item" data-tone="success"><span class="yn-timeline__icon"><i data-lucide="check"></i></span><div><p class="yn-timeline__head"><strong>Mercado São Jorge</strong> pagou no Pix <time class="yn-timeline__time">10:12</time></p></div></li></ol>
+      </section>
+    </div></div>
+    <div id="itens" role="tabpanel" hidden>
+      <div class="yn-table-wrap"><table class="yn-table yn-table--stack">
+        <thead><tr><th scope="col">Item</th><th scope="col" class="yn-num">Quantidade</th><th scope="col" class="yn-num">Valor</th></tr></thead>
+        <tbody><tr><td>Camiseta básica preta</td><td class="yn-num" data-label="Quantidade">12</td><td class="yn-num" data-label="Valor">R$&nbsp;3.480,00</td></tr></tbody>
+        <tfoot><tr><th scope="row" colspan="2">Total</th><td class="yn-num">R$&nbsp;3.480,00</td></tr></tfoot>
+      </table></div>
+    </div>
+  </div>
+</div>
+```
+
 ### Componentes
+
+**Três jeitos de juntar coisas**, e só três: o **bloco** (`.yn-block`) abre com um risco de 2px em tinta, sem caixa, e serve para ler (pendências, ranking, resumo do mês); a **caixa** (`.yn-card`) é um objeto (um cliente, um pedido, um produto); a **moldura** (`.yn-data`) é a lista de trabalho. `.yn-kpis` já abre com o risco. Entre blocos, 24px; dentro, 12px.
 
 | Componente | HTML |
 |---|---|
@@ -626,11 +695,13 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 | Botão carregando / confirmado | `aria-busy="true" aria-disabled="true"` com "Salvando" · `data-state="done"` com "Salvo". `YNMovimento.salvar(botao, () => api.salvar(dados))` faz os dois |
 | Botão de largura toda (login, pagamento) | `<button class="yn-btn yn-btn--primary yn-btn--block">Pagar agora</button>`, logo abaixo do último campo |
 | Título de bloco com ação | `<div class="yn-head"><h2>Pedidos de hoje</h2><a class="yn-btn yn-btn--link" href="/pedidos">Ver todos</a></div>` |
+| Bloco de leitura | `<section class="yn-block"><div class="yn-head"><h2>Precisa de você</h2></div>...</section>`: abre com o risco de 2px, sem caixa. Todo título de bloco fica em `.yn-head`, com ação ou sem |
 | Card | `<section class="yn-card">...</section>`: só para o que é um objeto. Nunca card dentro de card |
-| Indicadores | `<div class="yn-kpis"><a class="yn-kpi yn-kpi--lead" href="/pedidos"><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value">R$&nbsp;248.930,50</p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a><a class="yn-kpi" href="/atrasados">...</a></div>`: uma faixa, até 4, um `--lead`. Mais de 4 números: uma faixa com título para cada assunto ("Quanto custou", "O que trouxe"). Sem base: `yn-kpi__value yn-kpi__value--empty` com "Sem dados" (nunca 0 ou NaN) |
+| Pilha e linha | `yn-stack` (24px entre blocos) · `yn-stack yn-stack--sm` (12px dentro de um) · `yn-row` (botões lado a lado, quebram sozinhos) |
+| Indicadores | `<div class="yn-kpis"><a class="yn-kpi yn-kpi--lead" href="/pedidos"><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value"><small>R$&nbsp;</small>248.930<small>,50</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a><a class="yn-kpi" href="/atrasados">...</a></div>`: uma faixa, até 4, um `--lead`. Dinheiro em dois pesos, como a assinatura CPDTech: o "R$" e os centavos no `<small>`. Mais de 4 números: um `.yn-block` com título e a faixa dentro para cada assunto ("Quanto custou", "O que trouxe"). Sem base: `yn-kpi__value yn-kpi__value--empty` com "Sem dados" (nunca 0 ou NaN) |
 | Pendências (a linha inteira é o link) | `<ul class="yn-links"><li><a href="/aprovacoes"><span class="yn-count" data-tone="danger">3</span><span class="yn-links__text">Descontos esperando aprovação</span></a></li></ul>` |
-| Principal e apoio lado a lado | `<div class="yn-cols"><div>lista</div><aside class="yn-cols__side">resumo</aside></div>` |
-| Tabela | Lista de trabalho: seção acima. Simples: `<div class="yn-table-wrap"><table class="yn-table yn-table--stack">` com `data-label` em cada `td`; valores com `class="yn-num"`; célula sem dado fica vazia com o `data-label` e mostra "—" sozinha; grupo com `<tr class="yn-table__group"><th colspan="6" scope="rowgroup">Curitiba <span class="yn-count">12</span></th></tr>` |
+| Principal e apoio lado a lado | `<div class="yn-cols"><div>blocos</div><aside class="yn-cols__side">resumo</aside></div>`: 24px entre os blocos dos dois lados |
+| Tabela | Lista de trabalho: seção acima. Simples: `<div class="yn-table-wrap"><table class="yn-table yn-table--stack">` com `data-label` em cada `td`; valores com `class="yn-num"`; célula sem dado fica vazia com o `data-label` e mostra "—" sozinha; total no pé, na coluna dos valores: `<tfoot><tr><th scope="row" colspan="2">Total</th><td class="yn-num">R$&nbsp;3.528,00</td></tr></tfoot>`; grupo com `<tr class="yn-table__group"><th colspan="6" scope="rowgroup">Curitiba <span class="yn-count">12</span></th></tr>` |
 | Status | `<span class="yn-badge" data-tone="success">Entregue</span>` (`success`, `info`, `warning`, `danger`; sem tom = neutro). O CSS desenha o sinal |
 | Prazo | `<span class="yn-deadline" data-state="late">Atrasado 1 dia</span>` (`soon`, `late`, `done`, `paused`; o texto diz o estado) |
 | Categoria / contador / fatos lado a lado | `<span class="yn-chip">Atacado</span>` · `<span class="yn-count" data-tone="danger">3</span>` (acima de 99: "99+") · `<p class="yn-meta"><span>Cód. 10482</span><span>38 em estoque</span></p>` |
@@ -638,37 +709,39 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 | Campo com unidade / com ícone | `<div class="yn-affix"><span>R$</span><input class="yn-input" inputmode="decimal"></div>` · `<div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search"></div>` |
 | Campo com erro | `<input class="yn-input" aria-invalid="true" aria-describedby="e1"><span class="yn-error" id="e1">Falta o endereço depois do @.</span>` |
 | Caixa, opção única, chave | `<label class="yn-check"><input type="checkbox"> Enviar NF por e-mail</label>` · chave (vale na hora, sem Salvar): `<label class="yn-check"><input type="checkbox" role="switch" class="yn-switch"> Avisar no WhatsApp</label>` |
+| Grupo de caixas | `<fieldset class="yn-fieldset"><legend>O que ficou junto</legend><label class="yn-check"><input type="checkbox"> Capinha</label>...</fieldset>` |
 | Escolha com explicação | `<label class="yn-choice"><input type="radio" name="frete"><span><strong>Mercado Envios</strong><span>Etiqueta pronta, coleta às 15:00</span></span></label>` |
 | Escolha de visão | `<div class="yn-segmented" role="group" aria-label="Ver como"><button aria-pressed="true">Lista</button><button aria-pressed="false">Quadro</button></div>` |
 | Escolha de cor | `.yn-swatches` > `.yn-swatch` ("Aparência", acima); `yn-swatches--dots` são só as bolinhas, para uma barra |
-| Busca com lista | `<div class="yn-combobox"><input class="yn-input" role="combobox" aria-expanded="false" aria-controls="l1"><ul class="yn-listbox" role="listbox" id="l1"><li role="option" aria-selected="false">Mercado São Jorge <span class="yn-listbox__meta">Curitiba, PR</span></li></ul></div>`: setas movem, Enter escolhe, Esc fecha; sem resultado, `.yn-listbox__empty` oferece cadastrar |
+| Busca com lista | `<div class="yn-combobox"><input class="yn-input" id="cliente" role="combobox" aria-expanded="false" aria-controls="l1"><ul class="yn-listbox" role="listbox" id="l1"></ul></div>` + `YNMovimento.sugerir(campo, { procurar: texto => api.clientes(texto), escolher: cliente => {} })`. `procurar` devolve `[{ nome, apoio }]` ou uma promessa; setas movem, Enter escolhe, Esc fecha. Sem resultado, `vazio: { acao: "Cadastrar cliente", executar }` põe o botão. Em React: `useEffect(() => YNMovimento.sugerir(ref.current, {...}), [])` |
 | Filtro rápido fora de lista | `<div class="yn-chips"><button class="yn-chip" aria-pressed="true">Atrasados <span class="yn-count">3</span></button></div>` |
-| Abas / trilha / paginação | `<div class="yn-tabs" role="tablist"><button class="yn-tab" role="tab" aria-selected="true">Resumo</button>...</div>` · `<nav class="yn-breadcrumb"><ol><li><a>Clientes</a></li>...</ol></nav>` · `<nav class="yn-pagination">...<button aria-current="page">3</button></nav>` |
+| Abas / trilha / paginação | `<div class="yn-tabs" role="tablist" data-yn-tabs><button class="yn-tab" type="button" role="tab" aria-selected="true" aria-controls="resumo">Resumo</button>...</div>`: com `data-yn-tabs`, clique e setas mostram o painel do `aria-controls` (os outros começam com `hidden`). Em React a aba é estado: deixe sem o atributo · `<nav class="yn-breadcrumb"><ol><li><a>Clientes</a></li>...</ol></nav>` · `<nav class="yn-pagination">...<button aria-current="page">3</button></nav>` |
 | Menu de ações | `<details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Ações</summary><div class="yn-menu__list" data-title="Pedido 4817"><button>Editar</button><hr><button class="yn-menu__item--danger">Excluir</button></div></details>` |
 | Dica | `<button class="yn-btn yn-btn--ghost yn-btn--icon yn-tooltip" data-tooltip="Exportar" aria-label="Exportar">...</button>`. Não aparece no celular: o que a pessoa precisa ler vai na tela |
-| Perguntar antes do que não volta | `await YNMovimento.perguntar({ titulo: "Excluir o pedido 4821?", texto: "O histórico some para todos.", acao: "Excluir pedido", perigo: true, executar: () => api.excluir(4821) })`. Nunca `confirm()` |
+| Perguntar antes do que não volta | `await YNMovimento.perguntar({ titulo: "Excluir o pedido 4821?", texto: "O histórico some para todos.", acao: "Excluir pedido", perigo: true, fazendo: "Excluindo", feito: "Pedido 4821 excluído.", executar: () => api.excluir(4821) })`. Nunca `confirm()` |
 | Aviso rápido, com Desfazer | `YNMovimento.avisar("3 pedidos arquivados.", { desfazer: () => api.desarquivar(ids) })` |
 | Aviso na tela | `<div class="yn-alert" data-tone="success"><i data-lucide="circle-check"></i><div><strong class="yn-alert__title">Pedido salvo</strong>O faturamento já recebeu.</div></div>` |
-| Faixa no topo da tela | `<div class="yn-banner" data-tone="warning" role="status"><i data-lucide="wifi-off"></i><p>Sem internet...</p></div>` (sem `data-tone` = faixa preta do modo demonstração) |
+| Faixa no topo da tela | `<div class="yn-banner" data-tone="warning" role="status"><i data-lucide="wifi-off"></i><p>Sem internet...</p></div>`. Modo demonstração: `data-tone="info"`, ícone `flask-conical`, "Modo demonstração. Os dados são de exemplo." Sem `data-tone` ela sai em tinta cheia: só para ambiente de teste que parece o de verdade |
 | Janela / painel lateral / folha de baixo | `<dialog class="yn-modal">`, `<dialog class="yn-drawer">` ou `<dialog class="yn-sheet">` (sobe de baixo no celular), abertos com `showModal()`; dentro, `.yn-dialog__header` e `.yn-dialog__footer`; ações da folha em `.yn-sheet__actions`. Com campo: `data-yn-guard="Descartar o que você escreveu?"` no `<dialog>` (Esc pergunta antes), `data-yn-close` no × e no Cancelar, `autofocus` no primeiro campo |
 | Sanfona | `<details class="yn-accordion"><summary>Pergunta</summary><p>Resposta</p></details>` |
 | Progresso / carregando | `<progress class="yn-progress" value="65" max="100"></progress>` · `<span class="yn-spinner"></span>` · `<div class="yn-skeleton"></div>` |
 | Estado vazio | `<div class="yn-empty"><span class="yn-empty__icon"><i data-lucide="inbox"></i></span><p class="yn-empty__title">Nenhum pedido ainda</p><p>Os pedidos do Mercado Livre entram aqui sozinhos.</p><button class="yn-btn yn-btn--secondary">Conectar uma loja</button></div>` |
 | Falha ao carregar | `<div class="yn-empty" data-state="error" role="alert">` + ícone `cloud-off`, "Não deu para carregar...", botão "Tentar de novo" e `<span class="yn-empty__code">Código PED-503</span>` |
-| Próximo passo | `<div class="yn-next" data-state="late"><span class="yn-next__icon"><i data-lucide="phone"></i></span><div class="yn-next__body"><p class="yn-next__title">Ligar para...</p><p class="yn-next__meta">Hoje, 14:00</p></div><button class="yn-btn yn-btn--secondary">Registrar</button></div>` |
-| Ficha 360 / ficha de dados | `<div class="yn-split"><aside class="yn-split__aside">resumo</aside><div>próximo passo + abas</div></div>` · `<dl class="yn-dl"><div><dt>CNPJ</dt><dd>12.ABC.345/01DE-35</dd></div></dl>` (`.yn-dl--rows` = um por linha; `dd` vazio mostra "—") |
-| Etapas | `<ol class="yn-steps"><li class="yn-step" data-state="done"><span class="yn-step__dot"></span><div><p class="yn-step__title">Faturado</p><p class="yn-step__meta">NF 18.204</p></div></li></ol>` (`done`, `current`, `pending`) |
+| Próximo passo | `yn-next yn-next--lead` abre a tela em tamanho de título (Painel e ficha, um por tela). No meio dela: `<div class="yn-next" data-state="late"><span class="yn-next__icon"><i data-lucide="phone"></i></span><div class="yn-next__body"><p class="yn-next__title">Ligar para...</p><p class="yn-next__meta">Hoje, 14:00</p></div><button class="yn-btn yn-btn--secondary">Registrar</button></div>` |
+| Ficha 360 / ficha de dados | Modelo na seção acima: `<div class="yn-split"><aside class="yn-split__aside">resumo</aside><div class="yn-stack">abas</div></div>` · `<dl class="yn-dl"><div><dt>CNPJ</dt><dd>12.ABC.345/01DE-35</dd></div></dl>` (`.yn-dl--rows` = um por linha; `dd` vazio mostra "—") |
+| Etapas | `<ol class="yn-steps"><li class="yn-step" data-state="done"><span class="yn-step__dot"><i data-lucide="check"></i></span><div><p class="yn-step__title">Faturado</p><p class="yn-step__meta">NF 18.204</p></div></li></ol>` (`done`, `current`, `pending`) |
 | Histórico | `<ol class="yn-timeline"><li class="yn-timeline__item" data-tone="success"><span class="yn-timeline__icon"><i data-lucide="phone"></i></span><div><p class="yn-timeline__head"><strong>Carlos M.</strong> ligou <time class="yn-timeline__time">10:42</time></p><p class="yn-timeline__quote">Texto</p></div></li></ol>` (mais novo em cima) |
-| Quadro (funil, produção) | `<div class="yn-kanban"><section class="yn-kanban__col"><div class="yn-kanban__head"><h2 class="yn-kanban__title">Proposta</h2><span class="yn-count">3</span><span class="yn-kanban__total">R$&nbsp;18.400</span></div><article class="yn-kanban__card">...<div class="yn-kanban__actions">← Abrir →</div></article></section></div>`; colunas `data-lane="won"`/`"lost"` para ganho e perdido. **Todo card se move pelas setas**, não só arrastando |
+| Quadro (funil, produção) | `<div class="yn-kanban"><section class="yn-kanban__col"><div class="yn-kanban__head"><h2 class="yn-kanban__title">Proposta</h2><span class="yn-count">3</span><span class="yn-kanban__total">R$&nbsp;18.400</span></div><article class="yn-kanban__card"><p class="yn-kanban__card-title"><a href="#">Rede Supernova</a></p><div class="yn-kanban__meta"><span>R$&nbsp;9.850,00</span><span class="yn-deadline">Sex 10:30</span></div><div class="yn-kanban__actions">← Abrir →</div></article></section></div>`; colunas `data-lane="won"`/`"lost"` para ganho e perdido. **Todo card se move pelas setas**, não só arrastando |
 | Mensagens (WhatsApp, SAC) | `.yn-inbox` > `.yn-inbox__list` (itens `.yn-inbox__item`) + `.yn-thread` > `.yn-thread__head`, `.yn-thread__body` com `.yn-bubble` (`data-from="them"`, `"me"`, `"note"` nota interna, `"system"`; `data-state="failed"`), `.yn-composer`. No começo de cada balão, `<span class="yn-sr-only">Cliente:</span>` ou `Você:`: quem ouve a tela não vê o lado do balão |
+| Mensagens por dentro | Item: `<li><a class="yn-inbox__item" href="#" aria-current="true"><span class="yn-avatar">MS</span><span class="yn-inbox__name">Mercado São Jorge</span><span class="yn-inbox__time">14:32</span><span class="yn-inbox__preview">Vocês entregam sábado?</span><span class="yn-count">2</span></a></li>` · topo da conversa: `<button class="yn-btn yn-btn--ghost yn-btn--icon yn-thread__back" type="button" aria-label="Voltar para as conversas"><i data-lucide="arrow-left"></i></button><div class="yn-thread__title"><p class="yn-label">Mercado São Jorge</p><p class="yn-hint">WhatsApp, caso SAC-0042</p></div>` · no corpo, `<span class="yn-thread__day">Hoje</span>`; no balão, `<span class="yn-bubble__author">` em cima e `<div class="yn-bubble__meta">09:12</div>` embaixo |
 | Catálogo | `<div class="yn-catalog"><article class="yn-product"><div class="yn-product__media"><img src="..." alt="Camiseta básica vinho" loading="lazy"></div><div class="yn-product__body"><p class="yn-product__name">...</p><p class="yn-product__meta">Cód. 10482, 38 em estoque</p><p class="yn-product__price">R$&nbsp;142,80</p></div></article></div>` (`data-stock="out"` sem estoque) |
 | Quantidade / grade tamanho × cor | `<div class="yn-qty"><button aria-label="Diminuir">−</button><input inputmode="numeric" aria-label="Quantidade"><button aria-label="Aumentar">+</button></div>` · `<div class="yn-grade-wrap"><table class="yn-grade">` com `<input inputmode="numeric" placeholder="0" aria-label="Preto, M">` por célula; sem estoque = `disabled`; total em `.yn-grade__total` |
 | Botão flutuante | `<a class="yn-fab" href="/carrinho"><i data-lucide="shopping-cart"></i>Carrinho <span class="yn-count">3</span></a>` (só no celular, um por tela) |
-| Decisão (aprovar/reprovar) | `<div class="yn-decision"><div class="yn-decision__head">...</div><dl class="yn-dl">fatos</dl><div class="yn-decision__actions">Reprovar, Aprovar</div></div>`; reprovar abre janela com motivo obrigatório |
+| Decisão (aprovar/reprovar) | `<div class="yn-decision"><div class="yn-decision__head"><h3 class="yn-decision__title">Desconto de 15% no pedido 4822</h3></div><dl class="yn-dl yn-dl--rows">fatos</dl><div class="yn-decision__actions"><button class="yn-btn yn-btn--secondary" type="button">Reprovar</button><button class="yn-btn yn-btn--primary" type="button">Aprovar</button></div></div>`; reprovar abre janela com motivo obrigatório |
 | Gráfico de barras | `<ul class="yn-bars"><li class="yn-bars__row" style="--value: 86"><span class="yn-bars__label">Carlos M.</span><span class="yn-bars__track"><span class="yn-bars__fill"></span></span><span class="yn-bars__value">R$&nbsp;82,4 mil</span></li></ul>`; em pé: `.yn-columns` > `<div class="yn-columns__col" data-value="22" style="--value: 55">` (o número em cima e a altura, de 0 a 100) > `.yn-columns__bar` e o nome do dia. `aria-current="true"` destaca uma barra. Sempre com `<details class="yn-as-table"><summary>Ver como tabela</summary>...</details>` |
-| Ranking / régua de meta | `<ol class="yn-ranking"><li aria-current="true"><span class="yn-avatar">CM</span><span class="yn-ranking__name">Carlos M. (você)</span><span class="yn-ranking__value">R$&nbsp;82.400,00</span></li></ol>` · `<div class="yn-meter" data-state="behind" style="--value: 62; --expected: 70"><div class="yn-meter__head">...</div><div class="yn-meter__track"><span class="yn-meter__fill"></span><span class="yn-meter__mark"></span></div><div class="yn-meter__legend">...</div></div>` (`behind`, `ahead`, `done`) |
+| Ranking / régua de meta | `<ol class="yn-ranking"><li aria-current="true"><span class="yn-avatar">CM</span><span class="yn-ranking__name">Carlos M. (você)</span><span class="yn-ranking__value">R$&nbsp;82.400,00</span></li></ol>` · `<div class="yn-meter" data-state="behind" style="--value: 62; --expected: 70"><div class="yn-meter__head"><h2>Meta do mês</h2><p class="yn-meter__value">62%</p></div><div class="yn-meter__track"><span class="yn-meter__fill"></span><span class="yn-meter__mark"></span></div><div class="yn-meter__legend">...</div></div>` (`behind`, `ahead`, `done`) |
 | Formulário longo | `<section class="yn-form-section"><div class="yn-form-section__intro"><h2>Empresa</h2><p>...</p></div><div class="yn-form-grid">campos (`.yn-field--full` ocupa a linha)</div></section>` + `<div class="yn-form-footer"><span class="yn-form-footer__status" data-dirty>Alterações não salvas</span>Cancelar, Salvar</div>` |
-| Envio de arquivos | `<label class="yn-dropzone"><strong>Solte a planilha aqui</strong>ou clique para escolher<input type="file"></label>` (sem `hidden` no campo: o CSS esconde e o teclado alcança) + uma `<div class="yn-file">` por arquivo |
+| Envio de arquivos | `<label class="yn-dropzone"><strong>Solte a planilha aqui</strong>ou clique para escolher<input type="file"></label>` (sem `hidden` no campo: o CSS esconde e o teclado alcança) + um por arquivo: `<div class="yn-file"><i data-lucide="image"></i><div><p class="yn-file__name">frente.jpg</p><p class="yn-file__meta">1,2 MB</p></div><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Tirar frente.jpg"><i data-lucide="x"></i></button></div>` |
 | Card que se abre / copiar | `<article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="pedido-4821">resumo</article>` + `<dialog class="yn-modal" id="pedido-4821">...<button class="yn-btn yn-btn--secondary" data-yn-collapse>Fechar</button></dialog>` · `<button class="yn-btn yn-btn--secondary yn-btn--icon" aria-label="Copiar rastreio" data-yn-copy="BR123456789BR"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span></button>` |
 | Lista que estica no fim / imagem que se revela / pulso | `<ul class="yn-elastic" style="max-height: 320px">` · `<img class="yn-reveal" src="..." alt="Camiseta preta">` · `YNMovimento.pulsar(elemento)` |
 | Avatar / texto de apoio / rótulo pequeno | `<span class="yn-avatar">CM</span>` · `<span class="yn-muted">...</span>` · `<p class="yn-eyebrow">Pedidos no mês</p>` (caixa normal) |
@@ -707,13 +780,14 @@ O movimento serve para **confirmar** que deu certo, **guiar o olho** quando a te
 | 9 | Lei de Hick | No menu, as ações mais usadas, com ícone; o resto vai para "Mais opções" ou sai |
 | 10 | Limite de 400 ms | Botão que afunda ao toque; `YNMovimento.naHora(...)`; `YNMovimento.vigiar()` nos testes |
 
-**O `movimento.js` liga sozinho** (também em conteúdo criado depois): setas e Esc nos `.yn-menu`, clique que não passa em botão com `aria-busy` ou `aria-disabled`, atalho escrito em `aria-keyshortcuts` (menos enquanto se digita; `<html data-shortcuts="off">` desliga), marcar várias linhas (`data-yn-select`), linha que abre a ficha, janela que pergunta antes de descartar (`data-yn-guard`), escolhas de Aparência (`data-yn-pref`), número selecionado ao entrar em `.yn-qty` e `.yn-grade`, foco que volta ao fechar a gaveta. **O resto é chamada:**
+**O `movimento.js` liga sozinho** (também em conteúdo criado depois): setas e Esc nos `.yn-menu`, clique que não passa em botão com `aria-busy` ou `aria-disabled`, atalho escrito em `aria-keyshortcuts` (menos enquanto se digita; `<html data-shortcuts="off">` desliga), marcar várias linhas (`data-yn-select`), linha que abre a ficha, abas (`data-yn-tabs`), janela que pergunta antes de descartar (`data-yn-guard`), escolhas de Aparência (`data-yn-pref`), número selecionado ao entrar em `.yn-qty` e `.yn-grade`, foco que volta ao fechar a gaveta. **O resto é chamada:**
 
 | Função (`YNMovimento.`) | Para quê |
 |---|---|
-| `salvar(botao, tarefa, textos)` | "Salvando" na hora, botão travado contra clique duplo, largura e foco parados e, no fim, o pulso com "Salvo". Deu erro: o botão volta e o erro segue para quem chamou |
-| `await perguntar({ titulo, texto, acao, perigo, executar })` | No lugar do `confirm()`. Foco em "Cancelar" quando é perigoso; a janela só fecha quando `executar` termina e mostra o erro do servidor se falhar |
+| `salvar(botao, tarefa, { salvando, salvo, falhou })` | "Salvando" na hora, botão travado contra clique duplo, largura e foco parados e, no fim, o pulso com "Salvo". Outro verbo: `{ salvando: "Enviando", salvo: "Enviado" }`. Deu erro: o botão volta, o motivo sai num aviso e o erro segue para quem chamou; `falhou: false` cala o aviso quando a tela já mostra o erro no campo. Resposta do Supabase com `error` e do `fetch` com `ok: false` contam como erro, sem `throw` (em `perguntar` e `naHora` também). O erro do banco sai em português: sem permissão, registro repetido ou a frase com o código |
+| `await perguntar({ titulo, texto, acao, perigo, executar, fazendo, feito, cancelar })` | No lugar do `confirm()`. Foco no botão de voltar quando é perigoso; a janela só fecha quando `executar` termina e mostra o erro do servidor se falhar. `fazendo` é o texto durante ("Excluindo"), `feito` é o aviso do fim ("Pedido 4821 excluído."). Se a ação já é cancelar, o outro botão vira "Voltar" |
 | `avisar(texto, { desfazer })` | Aviso rápido. Com Desfazer fica 10 s, `Ctrl+Z` também desfaz e, se a volta falhar, diz e oferece "Tentar de novo" |
+| `sugerir(campo, { procurar, escolher, vazio })` | Busca com lista (`.yn-combobox`): espera a pessoa parar de digitar, ignora resposta atrasada, marca o trecho achado e diz quantos achou. Devolve a função que desliga |
 | `anunciar(texto)` | Fala com o leitor de tela sem mexer na tela: "12 pedidos encontrados" |
 | `confirmar(botao, "Salvo")`, `pulsar(elemento)`, `trocar(elemento, true)` | Só a confirmação, pulso simples, liga um `.yn-swap` |
 | `expandir(card, dialog)`, `recolher(dialog)` | O mesmo de `data-yn-expand` e `data-yn-collapse`, pelo código |
@@ -730,7 +804,7 @@ YNMovimento.avisar(ids.length + " pedidos arquivados.", { desfazer: () => api.de
 YNMovimento.naHora({
   aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
   enviar: () => api.adicionarAoCarrinho(produto),
-  desfazer: () => { total.textContent = --itens; YNMovimento.avisar("Não deu para adicionar. Tente de novo."); }
+  desfazer: () => { total.textContent = --itens; }   // o aviso sai sozinho; falhou: "..." troca o texto
 });
 ```
 
@@ -742,8 +816,8 @@ Os dez detalhes funcionando, com o código para copiar: https://systemdesing.ver
 
 ### React + Tailwind 4 (Lovable, v0, Bolt, Claude Code)
 
-1. Coloque os links do `<head>` (acima) no `index.html`, com o `integrity` (o `movimento.js` inclusive), e use as classes `yn-*` em `className` quando servirem. O script de uma linha das escolhas da pessoa vai para `public/tema.js` e entra no `<head>` como `<script src="/tema.js"></script>` (num componente ele pisca; escrito dentro do HTML, a CSP bloqueia). Evento é `onClick`, nunca `onclick=""` no HTML. O Lucide vem do pacote `lucide-react`, não do CDN.
-2. No CSS principal (ex.: `src/index.css`), logo depois de `@import "tailwindcss";`, cole **exatamente** este bloco. Ele apaga a paleta do Tailwind (`bg-blue-500` e afins deixam de existir) e cria as cores do padrão:
+1. Coloque os links do `<head>` (acima) no `index.html`, com o `integrity` (o `movimento.js` inclusive), e use as classes `yn-*` em `className` quando servirem. O `tema.js` vai para `public/tema.js` (num componente ele pisca). O `sistema.js` não entra: a gaveta e o menu recolhido viram estado. Evento é `onClick`, nunca `onclick=""` no HTML. O Lucide vem do pacote `lucide-react`, não do CDN.
+2. No CSS principal (ex.: `src/index.css`), logo depois de `@import "tailwindcss";`, cole **exatamente** este bloco. Ele apaga a paleta do Tailwind (`bg-blue-500` e afins deixam de existir) e cria as cores do padrão. Somem também, **sem erro no build**: `shadow` sem sufixo, `shadow-xs`, `shadow-lg` a `shadow-2xl`, `drop-shadow-*`, `blur-*` e `backdrop-blur-*` com nome, todo `tracking-*` menos `tracking-tight`, e `text-6xl` para cima.
 
 ```css
 @theme inline {
@@ -822,9 +896,17 @@ Os dez detalhes funcionando, com o código para copiar: https://systemdesing.ver
 
 3. Use só estas classes de cor: `bg-page` (fundo), `bg-panel` (menu), `bg-raised` (card), `bg-overlay` (menu aberto, janela), `hover:bg-veil`, `bg-veil-selected` e `active:bg-veil-pressed` (estados), `border-line` (divisão), `border-line-strong` (botão), `border-line-field` (campo), `text-ink`, `text-muted`, `text-disabled`, `text-decor`, `bg-primary` + `text-on-primary` + `hover:bg-primary-hover` (botão principal), `text-tone-success|info|warning|danger` (texto de status), `bg-mark-*` (sinal e barra), `bg-tone-*/10` (fundo de aviso), `fill-chart*` (gráfico), `outline-ring` (foco). Raios: `rounded-sm|md|lg|full` (e `rounded-float` só na barra que flutua). Movimento: `transition` (já dura 120 ms na curva do padrão), `duration-120|200|400`, `ease-out` e `ease-spring`.
 4. O espaçamento do Tailwind já é de 4 em 4px: use a escala normal (`p-4`, `gap-6`).
-5. **Proibido:** cor crua (`#2563eb`, `bg-blue-600`), `rounded-xl`/`2xl`, `shadow-xl`, `uppercase tracking-wide` em rótulo, `italic`, `hover:-translate-y-1`, `text-[11px]`, `backdrop-blur-*`, `duration-500` ou maior, `animate-bounce` e `animate-ping`, remapear a paleta para fazer o tema escuro. O tema escuro e a cor do cliente já vêm dos tokens.
+5. **Proibido:** cor crua (`#2563eb`, `bg-blue-600`), `dark:`, `rounded-xl`/`2xl`, `shadow-lg` ou maior, `uppercase tracking-wide` em rótulo, `italic`, `hover:-translate-y-1`, `text-[11px]`, `backdrop-blur-*`, `duration-500` ou maior, `animate-bounce`, `animate-ping` e `animate-pulse`, remapear a paleta para fazer o tema escuro. O tema escuro e a cor do cliente já vêm dos tokens.
 6. A casca é a mesma da seção "Estrutura de um sistema": `<div className="yn-shell" data-nav={navAberta ? "open" : undefined} data-sidebar={recolhido ? "collapsed" : undefined}>`. O botão de tema é `<button type="button" className="yn-btn yn-btn--ghost yn-btn--icon" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><Moon className="yn-only-light" /><Sun className="yn-only-dark" /></button>`, sem estado nem função. Ícones: `lucide-react` com `strokeWidth={1.75}`.
-7. **CSS do padrão copiado para o projeto:** importe numa camada, `@import "./padrao/componentes.css" layer(components);`. Fora dela, a classe do padrão ganha da utilidade do Tailwind e `mt-4` ou `hidden` numa peça `yn-*` não faz nada.
+7. **Dinheiro em dois pesos** num componente só, usado dentro de `.yn-kpi__value`:
+   ```tsx
+   // "R$ 62.940,00" ou "R$ 82,4 mil", já formatado pela função de dinheiro do sistema
+   export function DoisPesos({ texto }: { texto: string }) {
+     const p = /^(\D*)([\d.]+(?:,\d(?!\d))?)(.*)$/.exec(texto);
+     return p ? <>{p[1] && <small>{p[1]}</small>}{p[2]}{p[3] && <small>{p[3]}</small>}</> : <>{texto}</>;
+   }
+   ```
+8. **CSS do padrão copiado para o projeto:** importe numa camada, `@import "./padrao/componentes.css" layer(components);`. Fora dela, a classe do padrão ganha da utilidade do Tailwind e `mt-4` ou `hidden` numa peça `yn-*` não faz nada.
 
 **shadcn/ui:** se o projeto já usa, aponte as variáveis dele para os tokens: `--background: var(--color-bg)`, `--foreground: var(--color-text)`, `--card: var(--color-surface-raised)`, `--muted: var(--color-surface)`, `--muted-foreground: var(--color-text-muted)`, `--border: var(--color-border)`, `--input: var(--color-border-field)`, `--popover: var(--color-surface-overlay)`, `--accent: var(--color-hover)`, `--accent-foreground: var(--color-text)`, `--primary: var(--color-brand)`, `--primary-foreground: var(--color-brand-contrast)`, `--destructive: var(--color-danger)`, `--ring: var(--color-focus)`, `--radius: 0.375rem`.
 
@@ -838,15 +920,16 @@ Use as tabelas da seção 3 e estas medidas:
 |---|---|
 | Botão | 36px de altura no computador, 44px no dedo; 16px de padding lateral (12px do lado do ícone), borda arredondada 6px, texto 14px Medium. Um cheio por tela; o resto com contorno `#CFCFCF`/`#454545` ou sem fundo |
 | Campo | 36px de altura (44px no dedo, com letra de 16px), 12px de padding lateral, borda 1px `#8A8A8A`/`#747474`, arredondada 6px, texto 14px Regular |
-| Card | Borda 1px, arredondada 8px, padding 20px. Nunca um dentro do outro |
+| Bloco de leitura | Risco de 2px em tinta em cima, sem caixa; 16px até o título |
+| Card | Borda 1px, arredondada 8px, padding 16px. Só o que é um objeto; nunca um dentro do outro |
 | Tabela | Linha de 40px (48px no dedo), 12px dos lados; cabeçalho 12px Medium, cinza, caixa normal, sem fundo; valor à direita |
 | Lista no celular | Duas linhas de texto por item, 64 a 70px: nome e valor em cima, apoio e status embaixo |
 | Status | Sinal de 9px com forma (○ ◐ ● ✓ ×) e a palavra em 14px, na cor do texto. Sem fundo, sem pílula |
-| Indicadores | Uma faixa com risco fino entre os números: 30px no que manda, 24px nos outros |
+| Indicadores | Uma faixa que abre com o risco de 2px, com risco fino entre os números: 30px no que manda, 24px nos outros; número em Bold, "R$" e centavos em Regular |
 | Menu lateral | 240px de largura (64px recolhido, só ícones), fundo secundário; página atual com véu de 8% e peso 600. No celular: gaveta que desliza da esquerda (até 300px) ou abas embaixo |
 | Barra do topo | 56px, uma linha: título 18px SemiBold e ações |
 | Abas embaixo | Barra de vidro solta, a 8px das bordas (no iPhone, logo acima do traço do sistema); canto de 12px; 3 a 5 destinos, ícone de 20px e nome de 12px; o atual com fundo próprio, ícone na cor principal e nome em tinta |
-| Vidro | Só no que flutua (abas, ações presas no pé, menu aberto, botão em cima de foto). Texto em tinta. Fundo do card a 82% na barra e 90% no menu, com desfoque de 20px; sem desfoque, fundo cheio |
+| Vidro | Só no que flutua (abas, ações presas no pé, menu aberto, botão em cima de foto). Texto em tinta. Fundo do card a 82% na barra e 93% no menu (97% no escuro), com desfoque de 20px; sem desfoque, fundo cheio |
 | Área de toque | 44px em tudo que se aperta |
 | Aparência | Claro e escuro obrigatórios: começa igual ao aparelho. Tema, cor da lista (seção 3) e vidro em Configurações, guardados no aparelho |
 | Foco do teclado | Contorno de 2px na cor do texto, afastado 2px |
@@ -863,13 +946,13 @@ const temVidro = isLiquidGlassAvailable() && isGlassEffectAPIAvailable();
 
 /** Barra que flutua: vidro no iOS 26+, cheia no resto e para quem pediu menos transparência. */
 export function Flutuante({ style, ...resto }: ViewProps) {
-  const cores = useCores();                       // os tokens da seção 3, no tema atual
+  const cores = useCores();                       // função do seu app: { tema: "light" | "dark", surfaceOverlay, border }
   const [cheia, setCheia] = useState(!temVidro);
   useEffect(() => { AccessibilityInfo.isReduceTransparencyEnabled().then(sim => sim && setCheia(true)); }, []);
   const forma = { borderRadius: 12 };
   return cheia
     ? <View style={[forma, { backgroundColor: cores.surfaceOverlay, borderWidth: 1, borderColor: cores.border }, style]} {...resto} />
-    : <GlassView glassEffectStyle="regular" style={[forma, style]} {...resto} />;
+    : <GlassView glassEffectStyle="regular" colorScheme={cores.tema} style={[forma, style]} {...resto} />;
 }
 ```
 
@@ -897,7 +980,7 @@ Use `regular` onde tem texto; `clear` só por cima de foto ou vídeo. Não ponha
 16. **Aba Diagnóstico em todo sistema** (seção 11), com só as regras que valem para o perfil dele.
 17. **Movimento com motivo:** nada passa de 400 ms, o que se usa toda hora (menu, busca, abas) abre sem animação e nada pisca sozinho (seção 5, Movimento).
 18. **Volta atrás, faz e oferece Desfazer; não volta, pergunta** com o nome do item e o verbo no botão ("Excluir pedido"). Nunca `confirm()`, `alert()` ou `prompt()` do navegador, nunca "Sim" e "OK".
-19. **Menu de linha com três ações ou mais:** uma à vista, o resto no "…"; excluir por último, depois do risco. Exportar ou apagar em massa, só gestor e registrado.
+19. **Menu de linha:** a ação à vista é a própria linha, que abre a ficha; as outras ficam no "…", com excluir por último, depois do risco. Exportar ou apagar em massa, só gestor e registrado.
 
 ### Não parecer gerado
 
@@ -907,16 +990,18 @@ O que denuncia tela feita por IA não é uma cor errada: é a falta de decisão.
 2. Indicadores numa faixa (`.yn-kpis`) com um número que manda. Nunca quatro cartões iguais, nem doze números sem título.
 3. Status com sinal e palavra (`.yn-badge`). Nunca pílula colorida.
 4. Nenhum rótulo em MAIÚSCULA espaçada, nenhuma linha pequena em cima do título.
-5. Caixa só para lista, janela e item repetido. Nunca caixa dentro de caixa: grupo se separa com espaço ou risco.
+5. Caixa só para lista, janela e item repetido, até 6 à vista. Nunca caixa dentro de caixa: bloco de leitura abre com risco (`.yn-block`), grupo se separa com espaço.
 6. Ícone solto, na altura do texto. Nunca em quadradinho ou círculo.
-7. Nenhuma faixa colorida num lado só. Sem "A · B · C", sem "01", sem emoji, sem letra de máquina fora de código.
-8. Texto que explica a tela sai. Botão diz verbo e objeto ("Salvar pedido"); o aviso repete o verbo ("Pedido salvo.").
+7. Nenhuma faixa colorida num lado só. Sem "A · B · C", sem travessão (—) nem seta (→) no texto, sem "01", sem emoji, sem letra de máquina fora de código.
+8. Texto que explica a tela sai. Nada de "Bem-vindo", "em tempo real", "insights", "clique aqui" ou "Gerencie seus...". Botão diz verbo e objeto ("Salvar pedido"); o aviso repete o verbo ("Pedido salvo.").
 9. Nada anima ao abrir. O mouse em cima muda o fundo, nunca a posição.
 10. Texto da mesma linha na mesma base; nada pula ao salvar, marcar ou carregar.
 11. Vazio, filtro sem resultado, erro e carregando são quatro telas.
-12. Teste com nome de 60 letras, R$ 1.284.930,20, 0 e 300 itens e sem internet.
+12. Tinta no que se lê: no máximo 60% do texto em cinza.
+13. Nenhum título colado no que vem embaixo: 12px dentro do bloco, 24px entre blocos.
+14. Teste com nome de 60 letras, R$ 1.284.930,20, 0 e 300 itens e sem internet.
 
-A regra 19 da aba Diagnóstico conta 15 desses sinais sozinha: até 1 passa, 4 ou mais reprova. Os 18 sinais, as medidas e o que fazer no lugar: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/10-acabamento.md
+A regra 19 da aba Diagnóstico conta 16 sinais sozinha: até 1 passa, 4 ou mais reprova. Os 19 sinais, as medidas e o que fazer no lugar: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/10-acabamento.md
 
 ### Leis de UX
 
@@ -968,7 +1053,7 @@ Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de
 | Sucesso | "Operação realizada com sucesso!" | "Pedido salvo." |
 | Erro | "Erro inesperado." | "Não deu para salvar: o CNPJ está incompleto." |
 | Vazio | "Nenhum registro encontrado." | "Nenhum cliente ainda. Cadastre o primeiro em Novo cliente." |
-| Confirmação | "Tem certeza?" | "Excluir o pedido #4821? Isso não pode ser desfeito." |
+| Confirmação | "Tem certeza?" | "Excluir o pedido 4821? Isso não pode ser desfeito." |
 
 ### Avisos e notificações do sistema
 
@@ -1040,6 +1125,7 @@ Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/
 - **Histórico:** mudança de status por gatilho, edição com antes/depois, cópia em `jsonb` antes de excluir.
 - **Nunca inventar dado:** o que falta aparece como "A cadastrar".
 - O Supabase devolve no máximo **1.000 linhas** sem avisar: pagine, e filtre no banco, nunca baixando tudo para o navegador.
+- **O Supabase não dá erro quando recusa:** a promessa termina bem e o motivo vem em `error`. Confira antes de dizer "Salvo": `const { error } = await supabase.from("orders").update(dados).eq("id", id); if (error) throw error;`. Sem isso, a pessoa vê "Pedido salvo" e o pedido não foi.
 - Horário útil e prazos calculados num módulo só, com fuso de São Paulo explícito.
 - **CNPJ tem letra desde 31/07/2026.** As 12 primeiras posições aceitam `0-9` e `A-Z`; as 2 últimas são números. Limpe com `.toUpperCase().replace(/[^A-Z0-9]/g, "")`, nunca com `\D`. O dígito é o módulo 11 de sempre, com o valor da letra = código ASCII − 48. Os antigos continuam valendo. Função pronta e testada: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/03-dados.md
 
@@ -1061,7 +1147,7 @@ Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/
 - **O que vem de fora é texto, nunca código** (nome de cliente, mensagem do WhatsApp, pergunta do Mercado Livre): proibido `dangerouslySetInnerHTML` ou `innerHTML` com isso (precisou de HTML, passe pelo DOMPurify). Validação no servidor com Zod. Filtro do Supabase nunca montado juntando texto (`` .or(`name.ilike.%${busca}%`) ``): use `.ilike("name", ...)` ou RPC com parâmetro.
 - **Link público** (acompanhar pedido, proposta, segunda via) usa token aleatório, nunca o número do pedido: com `/pedido/4817`, quem troca para `4818` vê o pedido de outro cliente.
 - **Pagamento:** cartão só no checkout do gateway, nunca passa pelo sistema. "Pago" só depois de o servidor consultar o pagamento no gateway; nunca pelo `?status=approved` da URL de volta nem só pelo corpo do webhook.
-- **CSP** no `vercel.json` (modelo em `templates/vercel.json`): sem script escrito dentro do HTML e sem `onclick=""`; domínio novo (Sentry, SDK do gateway) entra na lista no mesmo PR, nunca com `*`.
+- **CSP** no `vercel.json` (modelo em https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/templates/vercel.json; os outros modelos citados aqui estão na mesma pasta): sem script escrito dentro do HTML e sem `onclick=""`; domínio novo (Sentry, SDK do gateway) entra na lista no mesmo PR, nunca com `*`.
 - **Dependências:** lockfile no Git; `npm audit` e gitleaks no CI (`templates/ci.yml`); Dependabot ligado (`templates/dependabot.yml`). Script ou CSS de CDN com versão fixa, `integrity` e `crossorigin`. Pixel, Analytics e chat de terceiros nunca em tela logada com dado de cliente.
 - **Arquivo enviado:** tipo conferido pelo conteúdo, tamanho máximo e nome gerado pelo sistema; SVG ou HTML de fora nunca abre direto na página. **Planilha exportada:** célula de texto que começa com `=`, `+`, `-` ou `@` ganha um `'` na frente.
 - **Exportar ou apagar em massa:** só gestor, registrado na linha do tempo (quem, quando, quantas linhas).
@@ -1115,9 +1201,9 @@ Todo sistema tem a aba **Diagnóstico**:
 | 14 | Dados da empresa | Página pública | Rodapé `.yn-legal` com razão social, CNPJ, endereço com CEP, e-mail e telefone |
 | 15 | Conformidade LGPD | Dado pessoal | Encarregado publicado, canal do titular, base legal e prazo de guarda por dado, operadores, plano de incidente |
 | 16 | Riscos jurídicos | Sempre | Resumo do que falhou, com a lei de cada item |
-| 17 | Responsivo ao espaço disponível | Sempre | Sem rolagem lateral; tela de trabalho usa a largura toda e nunca tem `max-width` travando; componente se ajusta à área onde está; barra do topo com uma linha no celular |
+| 17 | Responsivo ao espaço disponível | Sempre | Sem rolagem lateral; tela de trabalho usa a largura toda e nunca tem `max-width` travando; componente se ajusta à área onde está; barra do topo com uma linha no celular; lista sem coluna escondida |
 | 18 | Segurança no navegador | Sempre | Nenhuma chave secreta no HTML nem no código que vai para o navegador; nenhuma senha no `localStorage`; só HTTPS; cabeçalhos do `templates/vercel.json` (CSP, nosniff, HSTS, frame-ancestors); script e CSS de CDN com versão fixa, `integrity` e `crossorigin` |
-| 19 | Acabamento | Sempre | Até 1 dos 15 sinais de tela gerada (seção 7): rótulo em maiúscula espaçada, cartões iguais, pílula em todo status, caixa dentro de caixa, mais de um bloco cheio... Exemplo do que não fazer, em página de documentação: `data-sinal-ok="motivo"` |
+| 19 | Acabamento | Sempre | Até 1 dos 16 sinais de tela gerada (seção 7): rótulo em maiúscula espaçada, cartões iguais, pílula em todo status, caixa dentro de caixa, mais de um bloco cheio... Exemplo do que não fazer, em página de documentação: `data-sinal-ok="motivo"` |
 
 Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma loja virtual, com as 19. Regra por regra, com a base legal: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/07-diagnostico-e-conformidade.md
 
@@ -1125,14 +1211,17 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-jsCerHM+aU16L0cXo7oZB4ViMEGPKzw8AuaJSAS6PPCosex0H9pFypqMzrviGbVR" crossorigin="anonymous"></script>
-<script>
-  YNDiagnostico.montar(document.getElementById("diagnostico"), {
-    perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
-    paginas: ["/", "/clientes", "/pedidos"],   // as telas principais e todas as públicas
-    larguras: [375, 1280, 1920]
-  });
-</script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-xJLCblSNXEj7+srtzKL85Q1rhG3pCq/SFBW/suDPBAyx9JnDi7oS2+3o0jySEf5I" crossorigin="anonymous" defer></script>
+<script src="/diagnostico-tela.js" defer></script>
+```
+
+```js
+// diagnostico-tela.js: num arquivo próprio, porque a CSP bloqueia script escrito dentro do HTML
+YNDiagnostico.montar(document.getElementById("diagnostico"), {
+  perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
+  paginas: ["/", "/clientes", "/pedidos"],   // as telas principais e todas as públicas
+  larguras: [375, 1280, 1920]
+});
 ```
 
 - O `integrity` da linha acima é o desta versão. Copie a linha inteira; não escreva o hash de cabeça.
@@ -1157,7 +1246,7 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 - [ ] Lista de trabalho no modelo da seção 5: linha que abre, ordenar, marcar várias, filtros na URL, duas linhas por item no celular.
 - [ ] Nenhum `confirm()`, `alert()` ou `prompt()`: o que volta tem Desfazer, o que não volta tem pergunta com o nome do item.
 - [ ] Tema claro e escuro: segue o aparelho, tem botão de trocar, a escolha fica guardada e a tela não pisca ao abrir.
-- [ ] Responsivo: conferido em 375px, 768px, 1280px e 1920px, sem rolagem lateral; tela de trabalho usando a largura toda; menu do celular no modelo certo (gaveta ou abas); 44px de toque.
+- [ ] Responsivo: conferido em 360px, 375px, 768px, 1280px e 1920px, sem rolagem lateral nem coluna escondida; tela de trabalho usando a largura toda; menu do celular no modelo certo (gaveta ou abas); 44px de toque.
 - [ ] Visão geral em `/visao-geral`: blocos aprovados pelo dono, só gestor, uma coluna em 375px, cada bloco leva à tela de trabalho, mesmos números do Painel.
 - [ ] Sistema instalável no celular: manifesto, ícones e convite para instalar, testado em Android e iPhone de verdade.
 - [ ] Aba Diagnóstico no sistema, com o perfil certo, rodada sem nenhum "Falhou"; itens "Conferir" registrados no `ESTADO.md` com data.
@@ -1180,7 +1269,7 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 
 ## Anexo — cópia local dos arquivos do padrão
 
-Este documento não traz mais o CSS inteiro: eram mais da metade das letras, e a IA não precisa delas para montar a tela (precisa das classes e da marcação, que estão na seção 5). Os arquivos da versão 0.10.0:
+Este documento não traz mais o CSS inteiro: eram mais da metade das letras, e as classes e a marcação de cada peça estão na seção 5. Faltou alguma? No `componentes.css`, o comentário de cada peça traz o HTML dela. Os arquivos da versão 0.10.0:
 
 | Arquivo | Endereço |
 |---|---|
@@ -1192,9 +1281,9 @@ Este documento não traz mais o CSS inteiro: eram mais da metade das letras, e a
 Para servir do próprio site (recomendado em produção):
 
 ```bash
-mkdir -p public/padrao/v0.10.0 && cd public/padrao/v0.10.0 && for f in tokens.css componentes.css movimento.js diagnostico.js; do curl -fsSLO "https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/$f"; done
+(mkdir -p public/padrao/v0.10.0 && cd public/padrao/v0.10.0 && for f in tokens.css componentes.css movimento.js diagnostico.js; do curl -fsSLO "https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/$f" || exit 1; done)
 ```
 
 - Troque o começo dos endereços da seção 5 por `/padrao/v0.10.0/` e mantenha o `integrity`: ele confere a cópia.
 - Versão nova é pasta nova. Nunca edite os arquivos: o que é do sistema vai no CSS dele.
-- Conferir se o sistema está no padrão, no CI: `templates/conferir-padrao.mjs` do SystemDesing.
+- Conferir se o sistema está no padrão, no CI: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/templates/conferir-padrao.mjs

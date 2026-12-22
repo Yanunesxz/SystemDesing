@@ -13,7 +13,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
   /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,8 +81,8 @@
     </header>
 
     <main class="yn-content" id="conteudo">
-      <div class="yn-next">
-        <span class="yn-next__icon"><i data-lucide="phone"></i></span>
+      <!-- A primeira coisa que se lê é o que fazer agora: em tamanho de título, sem caixa -->
+      <div class="yn-next yn-next--lead">
         <div class="yn-next__body">
           <p class="yn-next__title">Ligar para Mercado São Jorge</p>
           <p class="yn-next__meta">Hoje às 14:00, retorno da proposta de setembro</p>
@@ -91,9 +91,9 @@
       </div>
 
       <div class="yn-kpis">
-        <a class="yn-kpi yn-kpi--lead" href="#"><p class="yn-eyebrow">Ganhas em dezembro</p><p class="yn-kpi__value">R$&nbsp;62.940,00</p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+14,6%</strong> sobre R$&nbsp;54.920 até 22/nov</p></a>
-        <a class="yn-kpi" href="#"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value">R$&nbsp;174.950</p><p class="yn-kpi__delta">7 oportunidades</p></a>
-        <a class="yn-kpi" href="#"><p class="yn-eyebrow">Fecham esta semana</p><p class="yn-kpi__value">3</p><p class="yn-kpi__delta">R$&nbsp;70.250</p></a>
+        <a class="yn-kpi yn-kpi--lead" href="#"><p class="yn-eyebrow">Ganhas em dezembro</p><p class="yn-kpi__value"><small>R$&nbsp;</small>62.940<small>,00</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+14,6%</strong> sobre R$&nbsp;54.920,00 até 22/nov</p></a>
+        <a class="yn-kpi" href="#"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value"><small>R$&nbsp;</small>174.950<small>,00</small></p><p class="yn-kpi__delta">7 oportunidades</p></a>
+        <a class="yn-kpi" href="#"><p class="yn-eyebrow">Fecham esta semana</p><p class="yn-kpi__value">3</p><p class="yn-kpi__delta">R$&nbsp;70.250,00</p></a>
         <div class="yn-kpi"><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">Faltam 4 encerradas</p></div>
       </div>
 
@@ -171,7 +171,6 @@
   addEventListener("DOMContentLoaded", function () {
     if (window.lucide) lucide.createIcons();
 
-    /* Tema: "light", "dark" ou "" (igual ao aparelho), guardado no navegador */
     document.querySelector("[data-aparencia]").addEventListener("click", function () { document.getElementById("aparencia").showModal(); });
 
     var shell = document.querySelector(".yn-shell");

@@ -13,7 +13,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
   /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
 <a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="yn-shell yn-shell--tabs">
   <aside class="yn-sidebar" aria-label="Menu">
-    <div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">Sales</span></div>
+    <div class="yn-sidebar__head"><div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">Sales</span></div></div>
     <nav class="yn-nav" aria-label="Menu principal">
       <a href="#"><i data-lucide="house"></i>Início</a>
       <a href="#"><i data-lucide="users"></i>Clientes</a>
@@ -54,9 +54,11 @@
     </header>
 
     <main class="yn-content" id="conteudo">
-      <div class="yn-input-wrap">
-        <i data-lucide="search"></i>
-        <input class="yn-input" type="search" placeholder="Produto, referência ou cor" aria-label="Buscar produto">
+      <div class="yn-toolbar">
+        <div class="yn-input-wrap">
+          <i data-lucide="search"></i>
+          <input class="yn-input" type="search" placeholder="Produto, referência ou cor" aria-label="Buscar produto">
+        </div>
       </div>
 
       <div class="yn-chips" role="group" aria-label="Categorias">
@@ -90,8 +92,8 @@
           <div class="yn-product__media"><img src="fotos/camiseta-mostarda.svg" alt="Camiseta estonada mostarda" width="200" height="200" data-origem="propria"></div>
           <div class="yn-product__body">
             <p class="yn-product__name">Camiseta estonada mostarda</p>
-            <p class="yn-product__meta">Ref. 2052</p>
-            <span class="yn-badge" data-tone="danger">Sem estoque</span>
+            <p class="yn-product__meta">Ref. 2052<br>Sem estoque</p>
+            <p class="yn-product__price">R$&nbsp;59,90</p>
           </div>
         </article>
         <article class="yn-product">

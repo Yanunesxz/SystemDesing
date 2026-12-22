@@ -10,7 +10,7 @@
 
 - fonte, tamanhos e pesos;
 - cores em hexadecimal, estados (mouse, escolhido, apertado) e status;
-- a estrutura de um sistema explicada peça por peça, com HTML pronto e o script do menu e do tema;
+- a estrutura de um sistema explicada peça por peça, com HTML pronto e o script do menu;
 - tema claro e escuro (obrigatório) e como ser responsivo, do celular ao monitor, pelo espaço disponível;
 - a tela Visão geral (o que o gestor vê no celular, obrigatória) e como deixar o sistema instalável na tela inicial do aparelho;
 - a aba Diagnóstico, com as 19 regras de conformidade, segurança e acabamento e quais valem para cada tipo de sistema;
@@ -52,7 +52,7 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [docs/07-diagnostico-e-conformidade.md](docs/07-diagnostico-e-conformidade.md) + [ui/diagnostico.js](ui/diagnostico.js) | A aba Diagnóstico: 19 regras (privacidade, cookies, reembolso, acessibilidade, contraste, responsivo, segurança no navegador, acabamento...), o perfil que decide quais valem e como a aba testa |
 | [docs/08-leis-de-ux.md](docs/08-leis-de-ux.md) | As 20 leis de UX, o que cada uma diz, a regra que vira no sistema e as 8 perguntas para conferir uma tela |
 | [docs/09-comunicacao.md](docs/09-comunicacao.md) | Comunicação com o cliente (canais, regras e 7 modelos de mensagem) e do sistema com quem usa (avisos, notificações, quando algo para) |
-| [docs/10-acabamento.md](docs/10-acabamento.md) | As 15 regras de acabamento com medida, os 18 sinais de tela gerada e o que fazer no lugar, as quatro telas de toda lista e o teste do dado feio |
+| [docs/10-acabamento.md](docs/10-acabamento.md) | As 15 regras de acabamento com medida, os 19 sinais de tela gerada e o que fazer no lugar, as quatro telas de toda lista e o teste do dado feio |
 | [docs/dominios/](docs/dominios/) | Regras de um tipo de negócio: [representantes e pedidos B2B](docs/dominios/representantes.md), [CRM comercial](docs/dominios/crm.md), [atendimento/SAC](docs/dominios/atendimento.md) e [e-commerce](docs/dominios/ecommerce.md) |
 | [templates/](templates/) | Arquivos para copiar ao criar um sistema, incluindo o [prompt de projeto novo](templates/PROMPT-NOVO-PROJETO.md) |
 | [decisoes/](decisoes/) | Registro de decisões: o que foi decidido e por quê |
@@ -62,15 +62,15 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 
 ## Como um sistema "segue" este padrão
 
-Documento que ninguém lê não é padrão, é enfeite. Por isso existem três mecanismos concretos:
+Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro mecanismos concretos:
 
 1. **A IA lê as regras.** Em conversa (ChatGPT, Claude, Lovable), anexe [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md). Em repositório de código, copie esse arquivo para a raiz junto com [`templates/CLAUDE.md`](templates/CLAUDE.md), que manda o Claude Code ler o padrão (para outras IAs, copie também como `AGENTS.md`). Vale também para dev novo: é a primeira coisa que ele lê.
 2. **O visual é importado, nunca reescrito.** Os arquivos vêm deste repositório, com versão fixa, pelo CDN ou por uma cópia da tag dentro do próprio site (recomendado em produção: o sistema não depende do CDN no ar):
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-yjp7193XFYMnHFOYdoNBYzgNux2kvZU3Jn5+W5FVQmms17Q5S24JDjfWtF/Fde9t" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-KKWif0kocNbcCHAie0CbImf6gUz6IiSzfTQLHZmXm8zmaOTK7l57PKVtkafc+gDq" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-CdR466pfzQwHvWpSlxtF7WmUkq7fj6EJKdF0UT8sw0aPwP+2KXgk8VuDpADlGfYy" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-l9UezOeyVbmJW0+zMsJclfarl93ngB5q4ikA3isAldq+qM69HktavLv056Y5p7g8" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-8sBvdXgjqnJSfzew87O/Hp3zpQC01ZoGQiwNH+HYlBI6XBUOjFKZdMhwv4k3N5Jg" crossorigin="anonymous" defer></script>
    ```
 
    O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
@@ -84,7 +84,7 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem três m
 Segue [SemVer](https://semver.org/lang/pt-BR/):
 
 - **PATCH** (`0.1.1`): correção de texto, exemplo novo, ajuste que não muda regra.
-- **MINOR** (`0.2.0`): regra ou componente novo que não obriga ninguém a mudar nada.
+- **MINOR** (`0.2.0`): regra ou componente novo. Nada quebra; o que vale mudar ao atualizar está no CHANGELOG.
 - **MAJOR** (`1.0.0`): mudança que obriga a alterar sistemas existentes (ex.: renomear um token).
 
 Toda mudança entra no [CHANGELOG.md](CHANGELOG.md). Mudança de regra importante gera um registro em [decisoes/](decisoes/).

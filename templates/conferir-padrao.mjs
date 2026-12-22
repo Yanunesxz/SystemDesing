@@ -21,7 +21,7 @@ const ESCALA = [12, 14, 16, 18, 20, 24, 30, 36, 48];
 
 const REGRAS = [
   { id: "cor", nome: "Cor fora dos tokens", certo: "bg-raised, text-muted, text-tone-danger, var(--color-...)",
-    re: new RegExp(`(?<![\\w-])(?:${PINTA})-(?:(?:${PALETA})-\\d{2,3}|white|black)(?:\\/\\d+)?(?![\\w-])|-\\[#[0-9a-fA-F]{3,8}\\]|(?<=:\\s*|["'\`]|,\\s*)#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b(?=[\\s;"'\`,)])`, "g") },
+    re: new RegExp(`(?<![\\w-])(?:${PINTA})-(?:(?:${PALETA})-\\d{2,3}|white|black)(?:\\/\\d+)?(?![\\w-])|-\\[#[0-9a-fA-F]{3,8}\\]|(?<=:\\s*|["'\`]|,\\s*)(?<!--[\\w-]+["'\`]?\\s*:\\s*["'\`]?)#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b(?=[\\s;"'\`,)])`, "g") },
   { id: "maiuscula", nome: "Rótulo em maiúscula espaçada", certo: "caixa normal, 12 ou 14px, peso 500",
     linha: l => /\buppercase\b/.test(l) && /\btracking-(?:wide|wider|widest|\[)/.test(l) ? 1 : 0 },
   { id: "tamanho", nome: "Letra fora da escala", certo: "text-xs (12), text-sm (14), text-base, text-lg, text-xl, text-2xl, text-3xl",

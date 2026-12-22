@@ -191,10 +191,10 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 
 ### 19. Acabamento
 Mede se a tela parece ter sido decidida por alguém ou montada de molde. Regras, medidas e o que fazer no lugar em [10-acabamento.md](10-acabamento.md).
-- **Teste:** automático, em 1.280px, na primeira tela de cada página. Conta 15 sinais:
+- **Teste:** automático, em 1.280px, na página inteira (só "tudo dentro de caixa" e os blocos cheios olham a primeira tela). Conta 16 sinais:
   - rótulo em maiúscula espaçada, faixa colorida num lado só, cartões iguais em fila, caixa dentro de caixa, pílula colorida em todo status;
   - ícone em quadradinho, numeração 01/02/03, "A · B · C", texto quase todo cinza, mais de um bloco cheio;
-  - tudo dentro de caixa, texto que serve para qualquer sistema, coisa se mexendo sozinha, enfeite (degradê, brilho, emoji, itálico, vidro fora do que flutua), letra, tamanho ou cor fora do padrão.
+  - tudo dentro de caixa, título colado no que vem embaixo, texto que serve para qualquer sistema, coisa se mexendo sozinha, enfeite (degradê, brilho, emoji, itálico, vidro fora do que flutua), letra, tamanho ou cor fora do padrão.
 - **0 ou 1 sinal passa; 2 ou 3 é Atenção; 4 ou mais é Falhou.** O resultado diz quais sinais e onde estão. Número quebrado em duas linhas também vira Atenção.
 - Exemplo do que não fazer, numa página de documentação: `data-sinal-ok="motivo"` no elemento em volta tira o trecho da conta. Não use para passar no teste.
 - Cor de série de gráfico registrada em `--color-series-1` a `--color-series-8` é aceita.
@@ -214,14 +214,17 @@ Mede se a tela parece ter sido decidida por alguém ou montada de molde. Regras,
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-jsCerHM+aU16L0cXo7oZB4ViMEGPKzw8AuaJSAS6PPCosex0H9pFypqMzrviGbVR" crossorigin="anonymous"></script>
-<script>
-  YNDiagnostico.montar(document.getElementById("diagnostico"), {
-    perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
-    paginas: ["/", "/clientes", "/pedidos", "/configuracoes"],
-    larguras: [375, 1280, 1920]
-  });
-</script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-xJLCblSNXEj7+srtzKL85Q1rhG3pCq/SFBW/suDPBAyx9JnDi7oS2+3o0jySEf5I" crossorigin="anonymous" defer></script>
+<script src="/diagnostico-tela.js" defer></script>
+```
+
+```js
+// diagnostico-tela.js: num arquivo próprio, porque a CSP bloqueia script escrito dentro do HTML
+YNDiagnostico.montar(document.getElementById("diagnostico"), {
+  perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
+  paginas: ["/", "/clientes", "/pedidos", "/configuracoes"],
+  larguras: [375, 1280, 1920]
+});
 ```
 
 O `integrity` muda a cada versão: copie a linha da seção 11 do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md) da versão que o sistema segue.

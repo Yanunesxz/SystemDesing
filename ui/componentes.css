@@ -79,7 +79,7 @@ a {
 [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
 
 /* Ícones: Lucide (lucide.dev). <i data-lucide="search"></i> + lucide.createIcons().
-   Traço sempre 1,75. Tamanho padrão 16px; .yn-icon-20 no menu, .yn-icon-24 em destaque. */
+   Traço sempre 1,75. Tamanho padrão 16px; no menu já vem 18px (20px recolhido); .yn-icon-20 e .yn-icon-24 em destaque. */
 svg.lucide {
   width: 16px;
   height: 16px;
@@ -331,6 +331,10 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 
 .yn-btn--glass:active { background: var(--glass-base); }
 
+/* Desligado em cima do vidro ganha fundo cheio: o cinza não some no que passa atrás */
+.yn-btn--glass:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]),
+:is(.yn-topbar, .yn-form-footer, .yn-bulk, .yn-glass) .yn-btn:not(.yn-btn--ghost, .yn-btn--link):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background: color-mix(in srgb, var(--color-text) 5%, var(--color-surface-raised)); }
+
 /* Largura toda: a ação principal de formulário curto (login, pagamento), logo abaixo do último campo */
 .yn-btn--block {
   display: flex;
@@ -468,12 +472,25 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  --yn-card-pad: var(--space-5);
+  --yn-card-pad: var(--space-4); /* a mesma margem da lista, dos indicadores e da tela no celular: o texto começa todo na mesma linha */
   padding: var(--yn-card-pad);
 }
 
-/* No espaço estreito, a mesma margem de 16px do resto da tela */
-@container (max-width: 34rem) { .yn-card { --yn-card-pad: var(--space-4); } }
+/* Bloco de leitura (pendências, ranking, resumo): abre com um risco de 2px em tinta, o mesmo da aba escolhida, e fica sem caixa.
+   Caixa (.yn-card) é para o que é um objeto: um pedido, um produto, um cliente.
+   <section class="yn-block"><div class="yn-head"><h2>Precisa de você</h2></div>...</section> */
+.yn-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-block-start: var(--space-4);
+  border-block-start: 2px solid var(--color-text);
+}
+
+.yn-block > :is(p, .yn-head) { margin: 0; }
+.yn-block > p:is(:not([class]), .yn-muted) { font-size: var(--text-sm); }
 
 /* Card que se abre: <article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="id-do-dialog">
    Clicar faz o próprio card crescer até virar o detalhe (ver Movimento, mais abaixo). */
@@ -582,6 +599,10 @@ button.yn-card--action {
   line-height: var(--leading-tight);
 }
 
+/* Dinheiro em dois pesos, como a assinatura CPD|TECH: o número em 700, o "R$" e os centavos em 400.
+   <p class="yn-kpi__value"><small>R$&nbsp;</small>62.940<small>,00</small></p> */
+.yn-kpi__value > small { font-size: inherit; font-weight: var(--weight-regular); }
+
 /* A cor vai só no número da diferença; a base da comparação fica quieta.
    <p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre R$ 221.468 até 22/nov</p>
    Custo que sobe é ruim: use data-tone="danger" no <strong>, não a direção. */
@@ -605,7 +626,8 @@ button.yn-card--action {
 @container (max-width: 12rem) { .yn-card.yn-kpi > .yn-kpi__value:not(.yn-kpi__value--empty) { font-size: var(--text-lg); } }
 @container (max-width: 7.5rem) { .yn-card.yn-kpi > .yn-kpi__value:not(.yn-kpi__value--empty) { font-size: var(--text-base); } }
 
-/* Indicadores juntos: uma faixa só, com risco fino entre os números, no lugar de quatro cartões iguais.
+/* Indicadores juntos: uma faixa que abre com o risco de 2px em tinta e separa os números com risco fino, no lugar de quatro
+   cartões iguais. Dentro de um .yn-block ou .yn-card, quem abre é o bloco.
    Espaço médio: dois por linha. Espaço estreito: lista, nome à esquerda e número à direita.
    <div class="yn-kpis"><div class="yn-kpi yn-kpi--lead">...</div><a class="yn-kpi" href="/atrasados">...</a></div>
    .yn-kpi--lead é o número que a pessoa abre a tela para ver: maior, o primeiro, um por faixa. */
@@ -615,10 +637,11 @@ button.yn-card--action {
   grid-auto-flow: column;
   grid-template-rows: repeat(3, auto);
   overflow: clip;
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-block-start: 2px solid var(--color-text);
 }
+
+:is(.yn-block, .yn-card) > .yn-kpis { border-block-start: 0; }
+:is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi { padding-block-start: 0; }
 
 .yn-kpis:has(> .yn-kpi--lead:first-child) { grid-template-columns: minmax(0, 1.6fr); }
 
@@ -626,7 +649,7 @@ button.yn-card--action {
   grid-row: span 3;
   grid-template-rows: subgrid; /* nome, número e comparação alinhados entre vizinhos, mesmo com nome em duas linhas */
   min-width: 0;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4);
   container-type: normal;
   background: none;
   border: 0;
@@ -636,34 +659,43 @@ button.yn-card--action {
   text-decoration: none;
 }
 
+.yn-kpis > .yn-kpi:first-child { padding-inline-start: 0; } /* quem abre a linha começa na margem da tela */
 .yn-kpis > .yn-kpi > .yn-kpi__value { align-self: end; }
 .yn-kpis > .yn-kpi--lead > .yn-kpi__value:not(.yn-kpi__value--empty) { margin-bottom: -2px; font-size: var(--text-3xl); } /* -2px: a mesma linha de base dos vizinhos */
 .yn-kpis > a.yn-kpi:focus-visible { outline-offset: -2px; }
 
 @media (hover: hover) {
-  .yn-kpis > a.yn-kpi:hover { background: var(--color-hover); }
+  .yn-kpis > a.yn-kpi:hover > .yn-eyebrow { text-decoration: underline; color: var(--color-text); }
 }
 
 /* Passou de 4: quebra em linhas de três ou quatro, com as colunas alinhadas, em vez de espremer um número no outro.
    Melhor ainda é separar por assunto: uma faixa com título para cada pergunta. */
 @container (min-width: 56.01rem) {
   .yn-kpis:has(> .yn-kpi:nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; }
+  .yn-kpis:has(> .yn-kpi:nth-child(5)):not(:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child)) > .yn-kpi:nth-child(4n + 1) { padding-inline-start: 0; }
   .yn-kpis:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yn-kpis:has(> .yn-kpi:nth-child(9):last-child) > .yn-kpi:nth-child(3n + 1) { padding-inline-start: 0; }
 }
 
+@container (min-width: 56.01rem) and (max-width: 63.99rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) > .yn-kpi:nth-child(4) { padding-inline-start: 0; } }
+@container (min-width: 56.01rem) and (max-width: 75.99rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) > .yn-kpi:nth-child(4) { padding-inline-start: 0; } }
 @container (min-width: 64rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @container (min-width: 76rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 @container (max-width: 56rem) {
   .yn-kpis,
   .yn-kpis:has(> .yn-kpi--lead:first-child) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
-  .yn-kpis > .yn-kpi { grid-row: auto; grid-template-rows: none; padding: var(--space-3) var(--space-4); }
+  .yn-kpis > .yn-kpi { padding: var(--space-3) var(--space-4); }
+  .yn-kpis > .yn-kpi:nth-child(odd) { padding-inline-start: 0; }
   .yn-kpis > .yn-kpi:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
 }
+
+@container (min-width: 34.01rem) { .yn-kpis > .yn-kpi > .yn-kpi__value--empty { margin-bottom: -3px; } } /* "Sem dados" na mesma linha de base dos vizinhos */
 
 @container (max-width: 34rem) {
   .yn-kpis,
   .yn-kpis:has(> .yn-kpi--lead:first-child) { grid-template-columns: minmax(0, 1fr); }
+  .yn-kpis > .yn-kpi { grid-row: auto; grid-template-rows: none; padding-inline: 0; }
 
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -694,10 +726,35 @@ button.yn-card--action {
 
 .yn-cols > * { min-width: 0; container-type: inline-size; }
 .yn-cols > .yn-cols__side { display: grid; align-content: start; gap: var(--space-6); }
+:where(.yn-cols > div:not([class])) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-6); }
 
 @container (min-width: 60rem) {
   .yn-cols { grid-template-columns: minmax(0, 1fr) clamp(20rem, 28cqi, 27.5rem); align-items: start; }
   .yn-cols:has(> .yn-cols__side:first-child) { grid-template-columns: clamp(20rem, 28cqi, 27.5rem) minmax(0, 1fr); }
+}
+
+/* Pilha: 24px entre blocos; --sm, 12px dentro de um bloco só. Linha: botões e etiquetas lado a lado, que quebram sozinhos.
+   <div class="yn-stack"><section class="yn-stack yn-stack--sm"><div class="yn-head"><h2>Etapas</h2></div>...</section></div>
+   <div class="yn-row"><button class="yn-btn yn-btn--secondary">Instalar</button>...</div> */
+.yn-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.yn-stack--sm { gap: var(--space-3); }
+.yn-stack > p { margin: 0; }
+.yn-stack > p:is(:not([class]), .yn-muted) { font-size: var(--text-sm); }
+.yn-card.yn-stack > .yn-head:first-child { margin-bottom: 0; }
+
+.yn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
 }
 
 /* ---------- Tabela ---------- */
@@ -818,8 +875,9 @@ button.yn-card--action {
 }
 
 /* Célula sem dado não é zero nem branco: <td data-label="Enviar até"></td> mostra "—". Sem o nome da coluna (célula de ação, de enfeite) ela continua vazia */
-.yn-table td:is([data-label], [data-cell], [data-col], .yn-num):empty::after { content: "—"; color: var(--color-text-muted); }
-.yn-table[aria-busy="true"] td:empty::after { content: none; }
+.yn-table td:is([data-label], [data-cell], [data-col], .yn-num):empty::after,
+.yn-table--list tbody td:not(.yn-table__check, .yn-table__actions):empty::after { content: "—"; color: var(--color-text-muted); }
+.yn-table.yn-table[aria-busy="true"] td:empty::after { content: none; }
 
 /* Larguras decididas no <colgroup>: a coluna não dança ao ordenar, trocar de página ou carregar.
    Dê largura a todas: a sobra do monitor grande se divide entre elas. Soma maior que 720px? Diga em --yn-table-min,
@@ -919,7 +977,7 @@ button.yn-card--action {
   height: 12px;
   background: var(--color-selected);
   border-radius: var(--radius-sm);
-  animation: yn-pulse 1.4s ease-in-out infinite;
+  animation: yn-late 200ms step-end, yn-pulse 1.4s ease-in-out 200ms infinite; /* resposta rápida não chega a mostrar a barra */
 }
 
 .yn-table[aria-busy="true"] td:is(.yn-table__check, .yn-table__actions):empty::before { content: none; }
@@ -1041,6 +1099,8 @@ button.yn-card--action {
   .yn-table--list :is([data-cell="meta"], [data-cell="status"]) > :is(.yn-badge, .yn-deadline) { font-size: inherit; }
 
   .yn-table--list tbody > tr > [data-cell="meta"] { grid-column: 1; padding-inline-end: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
+  .yn-table--list tbody > tr > [data-cell="meta"] { min-width: max-content; } /* o primeiro é o código: nunca corta */
+  .yn-table--list tbody > tr > [data-cell="meta"] ~ [data-cell="meta"] { min-width: 0; }
   .yn-table--list [data-cell="meta"] ~ [data-cell="meta"] { grid-column: 2; }
   .yn-table--list [data-cell="meta"] ~ [data-cell="meta"] ~ [data-cell="meta"] { grid-column: 3; }
   .yn-table--list tbody > tr > [data-cell="meta"] ~ [data-cell="meta"] ~ [data-cell="meta"] ~ [data-cell="meta"] { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
@@ -1071,7 +1131,7 @@ button.yn-card--action {
    No celular ela não gasta altura: a ordem fica nos Filtros e "Marcar todos" aparece com a primeira linha marcada. */
 @container (min-width: 30.01rem) and (max-width: 48rem) {
   .yn-table--list thead:has(.yn-table__check, .yn-table__sort) { position: relative; display: block; width: auto; height: auto; overflow: visible; clip-path: none; border-bottom: 1px solid var(--color-border); }
-  .yn-table--list thead:has(.yn-table__check, .yn-table__sort) > tr { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-1); min-height: 44px; padding-inline: 48px var(--space-4); }
+  .yn-table--list thead:has(.yn-table__check, .yn-table__sort) > tr { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-4); min-height: 44px; padding-inline: 48px var(--space-4); }
   .yn-table--list.yn-table--list.yn-table--list thead > tr > th { position: absolute; top: auto; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); background: none; border: 0; }
   .yn-table--list.yn-table--list.yn-table--list thead > tr > th[aria-sort] { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .yn-table--list.yn-table--list.yn-table--list thead > tr > th.yn-table__check { inset: 0 auto 0 0; width: 48px; height: auto; overflow: visible; clip-path: none; }
@@ -1095,6 +1155,13 @@ button.yn-card--action {
   }
 
   .yn-table--stack { --yn-cell-hover: transparent; --yn-cell-selected: transparent; --yn-cell-both: transparent; }
+  .yn-table--stack, .yn-table--stack > :is(tbody, tfoot) { display: block; }
+
+  /* Total no pé: na mesma coluna dos valores */
+  .yn-table--stack > tfoot > tr { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border-strong); }
+  .yn-card > .yn-table-wrap > .yn-table--stack > tfoot > tr { padding-inline: var(--yn-card-pad); }
+  .yn-table--stack.yn-table--stack > tfoot > tr > :is(th, td) { height: auto; padding: 0; border: 0; white-space: normal; text-align: start; }
+  .yn-table--stack > tfoot > tr > :first-child { flex: none; min-width: 104px; }
   .yn-table--stack tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"]) { background: var(--color-selected); }
 
   /* --stack: nome do campo à esquerda, valor à direita. A primeira célula é o título da ficha. */
@@ -1179,6 +1246,7 @@ button.yn-card--action {
   align-items: center;
   gap: var(--space-1) var(--space-4);
   min-height: 44px;
+  margin-block-start: -1px; /* cobre o risco da última linha à vista: com filtro ligado ela não é a :last-child */
   padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
   background: var(--color-surface-raised);
   border-top: 1px solid var(--color-border);
@@ -1197,13 +1265,15 @@ button.yn-card--action {
 html:has(.yn-data) { scroll-padding-block: calc(var(--row-height) + var(--space-2)) 52px; }
 
 /* Abas em cima da lista são as visões dela: o risco das abas é a borda de cima da lista, e a escolhida pousa nela */
-.yn-content > .yn-tabs + .yn-data { margin-block-start: calc(var(--space-6) * -1 - 1px); }
+.yn-content > .yn-tabs:not([hidden]) + .yn-data { margin-block-start: calc(var(--space-6) * -1 - 1px); }
 .yn-content > .yn-tabs:has(+ .yn-data) { position: relative; z-index: 1; margin-inline: 0; padding-inline: var(--space-3); background: none; }
 
 /* No celular a lista vai de borda a borda: 32px a mais para o nome */
 @media (max-width: 768px) {
   .yn-content > .yn-tabs:has(+ .yn-data) { margin-inline: calc(var(--space-4) * -1); }
   .yn-content > :is(.yn-data, .yn-table-wrap:has(> .yn-table--list)) { margin-inline: calc(var(--space-4) * -1); border-inline: 0; border-radius: 0; }
+  .yn-content > .yn-tabs[hidden] + .yn-data { margin-block-start: calc(var(--space-4) * -1); border-block-start: 0; } /* lista vazia, sem abas: encosta na barra do topo sem risco dobrado */
+  .yn-content > .yn-data > .yn-toolbar { padding-inline: var(--space-4); }
   .yn-content > .yn-data > .yn-data__foot { border-radius: 0; }
 }
 
@@ -1382,7 +1452,7 @@ button.yn-filter { cursor: pointer; }
    <div class="yn-bulk" role="group" aria-label="Ações dos pedidos selecionados" hidden>
      <label><input type="checkbox" checked data-yn-clear aria-label="Desmarcar todos"></label><span class="yn-bulk__count"></span>
      <button class="yn-btn yn-btn--link" type="button" data-yn-rest>Marcar todos</button>
-     <div class="yn-bulk__actions">até 3 botões e o "…"</div></div> */
+     <div class="yn-bulk__actions">até 3 botões de verbo curto; o resto no "…"</div></div> */
 .yn-bulk {
   position: sticky;
   top: var(--yn-sticky-top, 0px);
@@ -1404,7 +1474,8 @@ button.yn-filter { cursor: pointer; }
 .yn-data .yn-bulk { border-radius: 0; }
 .yn-bulk > label { display: grid; place-items: center start; align-self: stretch; width: 40px; padding-inline-start: var(--space-4); cursor: pointer; }
 .yn-bulk input[type="checkbox"] { width: 16px; height: 16px; margin: 0; cursor: inherit; }
-.yn-bulk__count { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.yn-bulk__count { line-height: 1.43; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+@container (min-width: 48.01rem) { .yn-bulk__count { margin-inline-start: var(--space-2); } } /* na mesma linha dos nomes da tabela */
 .yn-bulk__actions { display: flex; gap: var(--space-1); margin-inline-start: var(--space-2); }
 .yn-bulk__actions > .yn-btn--icon:last-child { margin-inline-start: auto; }
 .yn-bulk > .yn-btn--link { color: var(--color-text-muted); }
@@ -1435,8 +1506,9 @@ body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { background: var(-
   .yn-data:has(> .yn-table-wrap > .yn-bulk:not([hidden])) > .yn-data__foot { position: static; } /* a barra da seleção está no lugar dele */
   .yn-bulk > label { width: auto; min-height: var(--control-sm); padding: 0 var(--space-2); }
   .yn-bulk > .yn-btn--link { margin-inline: auto var(--space-2); color: var(--color-text); }
-  .yn-bulk__actions { flex: 1 0 100%; margin: 0; }
-  .yn-bulk__actions > .yn-btn:not(.yn-btn--icon) { flex: 1; }
+  .yn-bulk__actions { flex: 1 0 100%; flex-wrap: wrap; min-width: 0; margin: 0; }
+  .yn-bulk__actions > :is(.yn-btn, .yn-menu):not(.yn-btn--icon, :has(> .yn-btn--icon)) { flex: 1; }
+  .yn-bulk__actions > .yn-menu > .yn-btn:not(.yn-btn--icon) { width: 100%; background: var(--color-fill); }
   .yn-bulk__actions > .yn-btn:not(.yn-btn--icon, :first-child) { background: var(--color-fill); }
 }
 
@@ -1620,6 +1692,8 @@ textarea.yn-input {
 
 @media (hover: none), (pointer: coarse) {
   .yn-input-wrap > .yn-kbd { display: none; }
+  .yn-input-wrap:has(> .yn-kbd) > .yn-input:placeholder-shown { padding-inline-end: var(--space-3); } /* sem o "/" na tela, a dica usa o campo todo */
+  .yn-input[type="search"]:placeholder-shown::-webkit-search-cancel-button { display: none; }
 }
 
 /* Campo com unidade: <div class="yn-affix"><span>R$</span><input class="yn-input" inputmode="decimal"></div>
@@ -1821,6 +1895,7 @@ textarea.yn-input {
 @supports not (color: light-dark(red, red)) {
   .yn-swatch > input { background: var(--accent-light); }
   :root[data-theme="dark"] .yn-swatch > input { background: var(--accent-dark); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yn-swatch > input { background: var(--accent-dark); } }
 }
 
 .yn-swatch > input:checked::before {
@@ -1829,6 +1904,11 @@ textarea.yn-input {
   aspect-ratio: 1;
   background: var(--color-surface-raised);
   clip-path: polygon(4% 54%, 17% 41%, 39% 63%, 83% 15%, 96% 27%, 40% 89%);
+}
+
+/* Cor de cliente clara (amarelo, laranja): o ✓ vira preto */
+@supports (color: oklch(from red l c h)) and (color: light-dark(red, red)) {
+  .yn-swatch > input:checked::before { background: oklch(from light-dark(var(--accent-light), var(--accent-dark)) clamp(0, (0.68 - l) * 1000, 1) 0 0); }
 }
 
 .yn-swatch:has(> input:checked) { background: var(--color-selected); font-weight: var(--weight-semibold); color: var(--color-text); }
@@ -1939,6 +2019,10 @@ button.yn-chip {
   .yn-chips::-webkit-scrollbar { display: none; }
   .yn-chips > * { flex: none; }
   .yn-content > .yn-chips { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); scroll-padding-inline: var(--space-4); }
+
+  @container (max-width: 40rem) {
+    .yn-data > .yn-toolbar > .yn-chips { flex-basis: calc(100% + var(--space-8)); margin-inline: calc(var(--space-4) * -1); padding-inline: 6px var(--space-4); scroll-padding-inline: 6px var(--space-4); }
+  }
 }
 
 /* Contador: <span class="yn-count">12</span>. data-tone="danger" para atrasado ou não lido. */
@@ -2335,7 +2419,7 @@ button.yn-chip {
 .yn-toast-region {
   position: fixed;
   right: max(var(--space-4), env(safe-area-inset-right, 0px));
-  bottom: calc(var(--space-4) + var(--yn-lift, 0px) + env(safe-area-inset-bottom, 0px));
+  bottom: calc(max(var(--yn-lift, 0px) + env(safe-area-inset-bottom, 0px), var(--yn-keyboard, 0px)) + var(--space-4));
   z-index: 50;
   display: grid;
   gap: var(--space-2);
@@ -2372,6 +2456,7 @@ body:has(.yn-form-footer) .yn-toast-region { --yn-lift: calc(var(--control-md) +
 body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 
 @media (max-width: 1100px) {
+  body:has(.yn-bulk:not([hidden])) > .yn-fab { display: none; } /* cobriria a segunda ação da seleção */
   body:has(.yn-bulk:not([hidden])) .yn-toast-region { --yn-lift: calc(2 * var(--control-md) + var(--space-8)); } /* a barra da seleção está no pé */
 }
 
@@ -3072,6 +3157,13 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   color: var(--color-text-muted);
 }
 
+/* No espaço estreito a frase corre inteira e a hora fica no fim, em vez de o nome sobrar sozinho na linha */
+@container (max-width: 40rem) {
+  .yn-timeline__head { display: flow-root; }
+  .yn-timeline__head > :is(strong, span):not([class])::after { content: " "; } /* em JSX as partes chegam sem espaço entre elas */
+  .yn-timeline__time { float: right; line-height: 21px; }
+}
+
 .yn-timeline__body {
   max-width: 72ch;
   margin: var(--space-1) 0 0;
@@ -3422,7 +3514,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 /* Grade de produtos: 2 por linha no celular */
 .yn-catalog {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 146px), 1fr));
   gap: var(--space-4);
 }
 
@@ -3461,8 +3553,12 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 
 /* Nome de uma ou de duas linhas, tanto faz: o preço e a quantidade pousam no pé, na mesma altura dos vizinhos */
 .yn-product__body p { margin: 0; }
-.yn-product__body > :is(.yn-qty, .yn-badge) { align-self: flex-start; margin-top: var(--space-1); }
+.yn-product__body > :is(.yn-qty, .yn-badge) { align-self: flex-start; max-width: 100%; margin-top: var(--space-1); }
 .yn-product__body:has(> .yn-qty) > .yn-product__price { margin-top: auto; }
+/* "Toque grande" em tela de 360 e 375: a caixa cabe no card e o "+" não é cortado */
+:root[data-density="touch"] .yn-product__body > .yn-qty { max-width: 100%; }
+:root[data-density="touch"] .yn-product__body > .yn-qty > button { flex: 0 1 auto; min-width: 40px; }
+:root[data-density="touch"] .yn-product__body > .yn-qty > input { flex: 1 1 36px; }
 
 .yn-product__name {
   display: -webkit-box;
@@ -3503,6 +3599,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 }
 
 .yn-qty button {
+  flex: none; /* no cartão estreito encolhe o campo, nunca o botão */
   display: grid;
   place-items: center;
   width: var(--control-md);
@@ -3677,6 +3774,8 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   justify-content: flex-end;
   gap: var(--space-2);
 }
+
+@container (max-width: 34rem) { .yn-decision { padding: var(--space-4); } } /* o mesmo recuo dos cards e dos números */
 
 /* Ficha de dados: <dl class="yn-dl"><div><dt>CNPJ</dt><dd>12.345.678/0001-90</dd></div></dl>
    Campo sem valor mostra "—" sozinho. .yn-dl--rows = um por linha, rótulo à esquerda e o valor logo ao lado;
@@ -3855,7 +3954,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   align-items: center;
   gap: var(--space-3);
   min-height: 44px;
-  padding: 6px var(--space-2);
+  padding: 6px 0;
   border-bottom: 1px solid var(--color-border);
   font-size: var(--text-sm);
   counter-increment: yn-rank;
@@ -3868,11 +3967,11 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   flex: none;
   min-width: 20px;
   font-variant-numeric: tabular-nums;
-  text-align: center;
+  text-align: start;
   color: var(--color-text-muted);
 }
 
-.yn-ranking > li[aria-current="true"] { background: var(--color-selected); border-color: transparent; border-radius: var(--radius-md); font-weight: var(--weight-semibold); }
+.yn-ranking > li[aria-current="true"] { margin-inline: calc(var(--space-2) * -1); padding-inline: var(--space-2); background: var(--color-selected); border-color: transparent; border-radius: var(--radius-md); font-weight: var(--weight-semibold); }
 
 .yn-ranking__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .yn-ranking__value { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -3995,12 +4094,21 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
 
 .yn-next[data-state="late"] .yn-next__icon { color: var(--color-danger); }
 
+/* O próximo passo que abre a tela (Painel, ficha): em tamanho de título e sem caixa. É a primeira coisa que se lê. Um por tela.
+   <section class="yn-next yn-next--lead"><div class="yn-next__body"><p class="yn-next__title">Ligar para Mercado São Jorge</p>
+   <p class="yn-next__meta">Hoje às 14:00</p></div><button class="yn-btn yn-btn--secondary">Registrar</button></section> */
+.yn-next--lead.yn-next--lead { width: auto; padding: 0; background: none; border: 0; }
+.yn-next--lead > .yn-next__icon { display: none; }
+.yn-next--lead .yn-next__title { font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); text-wrap: balance; }
+.yn-next--lead .yn-next__meta { margin-block-start: 2px; font-size: var(--text-sm); }
+.yn-next--lead[data-state="late"] .yn-next__meta { color: var(--color-danger); }
+
 /* No espaço estreito, o botão fica ao lado do texto, sem ícone de enfeite; botão comprido desce em vez de espremer o texto */
 @container (max-width: 40rem) {
   .yn-next__icon { display: none; }
   .yn-next__body { flex: 1 1 140px; } /* cabe o botão curto e o × na mesma linha; botão comprido desce */
   .yn-next > .yn-btn--icon:last-child { margin-inline: auto calc(var(--space-2) * -1); }
-  .yn-next__meta { font-size: var(--text-xs); }
+  .yn-next:not(.yn-next--lead) .yn-next__meta { font-size: var(--text-xs); }
 }
 
 /* Em área larga o cartão tem o tamanho do que diz, com o botão ao lado do texto e não na outra ponta da tela */
@@ -4177,6 +4285,12 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 
 .yn-audit__count:is([data-status="fail"], [data-status="warn"]) strong { color: var(--yn-audit-tone); }
 .yn-audit__count[data-zero] strong { color: var(--color-text-muted); } /* zero falhas não é notícia ruim */
+
+@container (max-width: 35rem) {
+  .yn-audit__summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yn-audit__count:last-child { grid-column: span 2; }
+}
+
 .yn-audit__item > summary .yn-badge::before { content: none; } /* o ícone da linha já é o sinal */
 
 .yn-audit__list {
@@ -4559,7 +4673,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 
 /* Menu que ocupa a largura toda (seletor de contexto) e menu que abre para cima (rodapé do menu) */
 .yn-menu--block { display: block; }
-.yn-menu--block > .yn-menu__list { left: 0; }
+.yn-menu--block > .yn-menu__list:not([popover]) { left: 0; }
 .yn-menu__list--up { top: auto; bottom: calc(100% + 4px); }
 
 .yn-nav {
@@ -4815,10 +4929,14 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     border-bottom-color: var(--glass-line);
   }
 
+  /* App instalado: relógio e barra num vidro só, sem emenda. Com faixa no topo ou busca dentro da barra, fica como estava */
+  .yn-main:not(:has(> .yn-banner, > .yn-topbar > :is(.yn-segmented, .yn-input-wrap, .yn-field, .yn-combobox):not(.yn-only-wide)))::before { content: none; }
+  .yn-main:not(:has(> .yn-banner, > .yn-topbar > :is(.yn-segmented, .yn-input-wrap, .yn-field, .yn-combobox):not(.yn-only-wide))) > .yn-topbar { top: 0; min-height: calc(var(--topbar-height) + env(safe-area-inset-top, 0px)); padding-top: calc(5px + env(safe-area-inset-top, 0px)); }
+
   /* Título e contexto um embaixo do outro, como no WhatsApp: a barra continua com 56px e nenhum dos dois some.
      Em cima do vidro, só tinta: o cinza não garante leitura. */
   .yn-topbar > div:has(> .yn-eyebrow):has(> h1) { flex-direction: column; align-items: stretch; gap: 0; }
-  .yn-topbar > div > .yn-eyebrow { flex: none; font-size: var(--text-xs); line-height: 16px; color: var(--color-text); }
+  .yn-topbar > div > .yn-eyebrow { flex: none; font-size: var(--text-xs); line-height: 1.34; color: var(--color-text); }
 
   .yn-topbar h1 {
     display: -webkit-box;
@@ -4826,7 +4944,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     -webkit-line-clamp: 2;
     margin-bottom: -2px;
     padding-bottom: 2px; /* a perna do "g" e do "ç" */
-    line-height: 22px;
+    line-height: 1.22;
     white-space: normal;
   }
 
@@ -4941,6 +5059,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     min-width: 18px;
     height: 18px;
     padding: 0 5px;
+    font-size: clamp(12px, var(--text-xs), 13px);
     background: var(--color-text);
     color: var(--color-bg);
   }
@@ -4949,7 +5068,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 
   /* O que fica preso embaixo sobe acima das abas */
   body:has(.yn-shell--tabs) :is(.yn-toast-region, .yn-fab, .yn-consent) { bottom: calc(var(--yn-tabs-top) + var(--space-3)); }
-  body:has(.yn-shell--tabs) .yn-toast-region { bottom: calc(var(--yn-tabs-top) + var(--space-3) + var(--yn-lift, 0px)); }
+  body:has(.yn-shell--tabs) .yn-toast-region { bottom: calc(max(var(--yn-tabs-top) + var(--yn-lift, 0px), var(--yn-keyboard, 0px)) + var(--space-3)); }
 
   /* No celular, as ações do formulário (Salvar, Ver pedido) flutuam no mesmo vidro, logo acima das abas ou do pé da tela */
   .yn-content .yn-form-footer:not(:is(.yn-card, .yn-modal, .yn-drawer, .yn-sheet) *) {
@@ -5028,6 +5147,8 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   }
 
   :root:root .yn-menu__list:popover-open { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* Barra com busca dentro rola com a página: sem vidro nela, o da lista que abre volta a funcionar */
+  :root:root .yn-topbar:has(> :is(.yn-segmented, .yn-input-wrap, .yn-field, .yn-combobox):not(.yn-only-wide)) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 @container (max-width: 48rem) {
@@ -5036,6 +5157,9 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     backdrop-filter: blur(20px) saturate(1.5);
   }
 }
+
+/* Dentro da janela a tela atrás já escureceu: menu e lista são cheios */
+:root:root dialog :is(.yn-menu__list, .yn-listbox) { background: var(--glass-base); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* ---------- Crédito "Criado por" ---------- */
 /* Obrigatório no rodapé de todo sistema entregue: uma linha pequena, como marca d'água.
@@ -5142,8 +5266,8 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   .yn-btn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .yn-swatch > input { forced-color-adjust: none; }
   .yn-swatch:has(> input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
-  :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-inbox__item[aria-current="true"], .yn-table tr[aria-selected="true"], .yn-choice:has(> input:checked), .yn-listbox [role="option"]:is([data-active], [aria-selected="true"])) { outline: 2px solid Highlight; outline-offset: -2px; }
-  :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-inbox__item[aria-current="true"]):focus-visible { outline: 4px double CanvasText; } /* escolhido e com foco não é igual a só escolhido */
+  :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-tabbar [aria-current="page"], .yn-inbox__item[aria-current="true"], .yn-table tr[aria-selected="true"], .yn-choice:has(> input:checked), .yn-listbox [role="option"]:is([data-active], [aria-selected="true"])) { outline: 2px solid Highlight; outline-offset: -2px; }
+  :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-tabbar [aria-current="page"], .yn-inbox__item[aria-current="true"]):focus-visible { outline: 4px double CanvasText; } /* escolhido e com foco não é igual a só escolhido */
   .yn-tab:is([aria-selected="true"], [aria-current="page"]) { border-bottom: 2px solid Highlight; }
   .yn-badge::before,
   .yn-kanban__col[data-lane] .yn-kanban__title::before { background: CanvasText; }
@@ -5178,6 +5302,12 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     --chart-l-min: 0;
     --mark-l-min: 0.2;
     --mark-l-max: 0.55;
+    --tint-l: 0.93;
+    --tone-fill: 7%;
+    --tone-line: 32%;
+    --glass-l: 0.99;
+    --glass-c: 0.16;
+    --glass-line: rgb(0 0 0 / 0.1);
   }
 
   :is(.yn-sidebar, .yn-scrim, .yn-tabbar, .yn-banner, .yn-toolbar, .yn-bulk, .yn-pagination, .yn-fab, .yn-toast-region, .yn-consent, .yn-form-footer, .yn-table__check, .yn-table__actions, .yn-btn, .yn-btn-group, .yn-menu) { display: none !important; }
@@ -5204,5 +5334,5 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   .yn-card,
   .yn-kanban__card { break-inside: avoid; }
   /* O navegador não imprime fundo: sem isto, some a barra do gráfico e o número branco do contador */
-  :is(.yn-badge, .yn-badge::before, .yn-count, .yn-step__dot, .yn-bars__fill, .yn-columns__bar, .yn-meter__track, .yn-meter__fill, .yn-meter__mark, .yn-progress) { print-color-adjust: exact; }
+  :is(.yn-check > input, .yn-choice > input, .yn-switch, .yn-badge, .yn-badge::before, .yn-count, .yn-step__dot, .yn-bars__fill, .yn-columns__bar, .yn-meter__track, .yn-meter__fill, .yn-meter__mark, .yn-progress) { print-color-adjust: exact; }
 }

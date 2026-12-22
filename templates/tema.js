@@ -5,6 +5,6 @@
 try {
   [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) {
     var v = localStorage.getItem(p[0]);
-    if (v) document.documentElement.dataset[p[1]] = v;
+    if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v;
   });
 } catch (e) {}

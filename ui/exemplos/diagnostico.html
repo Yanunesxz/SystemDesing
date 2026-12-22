@@ -14,7 +14,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
   /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
 <script src="../movimento.js" defer></script>
 <script src="../diagnostico.js" defer></script>
 
-<a class="yn-skip" href="#conteudo">Ir para o conteúdo</a>
+<a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="yn-shell">
   <aside class="yn-sidebar" id="menu" aria-label="Menu">
     <div class="yn-sidebar__head">

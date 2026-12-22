@@ -148,7 +148,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 ### 16. Lei da semelhança
 - **O que diz:** coisas parecidas parecem ter a mesma função.
 - **Regra:** mesma ação, mesmo visual, em todo o sistema (componentes `yn-*`). Nunca dois visuais para a mesma ação, nem o mesmo visual para ações diferentes. Um link nunca parece botão de perigo.
-- **Exemplo:** "Pago" é a mesma etiqueta verde na lista, na ficha e no relatório.
+- **Exemplo:** "Pago" tem o mesmo sinal (◐) na lista, na ficha e no relatório.
 
 ### 17. Conectividade uniforme
 - **O que diz:** coisas ligadas por linha ou dentro da mesma caixa parecem relacionadas, mais até do que coisas só próximas.
@@ -193,4 +193,4 @@ Antes de mandar uma tela para aprovação, responda:
 7. A pessoa sabe o que falta e até quando? (11, 18, 20)
 8. O mais importante está no começo do menu e no topo da lista? (9)
 
-Depois passe pelos [18 sinais de tela gerada](10-acabamento.md#os-18-sinais-de-tela-gerada) e pelo [teste do dado feio](10-acabamento.md#o-teste-do-dado-feio).
+Depois passe pelos [19 sinais de tela gerada](10-acabamento.md#os-19-sinais-de-tela-gerada) e pelo [teste do dado feio](10-acabamento.md#o-teste-do-dado-feio).

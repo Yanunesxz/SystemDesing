@@ -41,19 +41,17 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
-<script>
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
-</script>
+<script src="/tema.js"></script> <!-- cópia de templates/tema.js, na pasta pública, sem defer -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-yjp7193XFYMnHFOYdoNBYzgNux2kvZU3Jn5+W5FVQmms17Q5S24JDjfWtF/Fde9t" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-KKWif0kocNbcCHAie0CbImf6gUz6IiSzfTQLHZmXm8zmaOTK7l57PKVtkafc+gDq" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-CdR466pfzQwHvWpSlxtF7WmUkq7fj6EJKdF0UT8sw0aPwP+2KXgk8VuDpADlGfYy" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-l9UezOeyVbmJW0+zMsJclfarl93ngB5q4ikA3isAldq+qM69HktavLv056Y5p7g8" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-8sBvdXgjqnJSfzew87O/Hp3zpQC01ZoGQiwNH+HYlBI6XBUOjFKZdMhwv4k3N5Jg" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
 
-O `<script>` de uma linha aplica o que a pessoa escolheu em [Aparência](#aparência-o-que-a-pessoa-escolhe) antes de a tela aparecer: sem ele, a tela pisca no tema errado. O `interactive-widget` faz o rodapé do formulário subir com o teclado do celular. O [`movimento.js`](#o-script-uimovimentojs) liga o que o CSS sozinho não faz: teclado nos menus, seleção em lote, pergunta antes de excluir, aviso com Desfazer e botão que trava enquanto grava.
+O [`tema.js`](../templates/tema.js) aplica o que a pessoa escolheu em [Aparência](#aparência-o-que-a-pessoa-escolhe) antes de a tela aparecer: sem ele, a tela pisca no tema errado. Fica num arquivo porque a CSP bloqueia script escrito dentro do HTML. O `interactive-widget` faz o rodapé do formulário subir com o teclado do celular. O [`movimento.js`](#o-script-uimovimentojs) liga o que o CSS sozinho não faz: teclado nos menus, seleção em lote, pergunta antes de excluir, aviso com Desfazer e botão que trava enquanto grava.
 
 **Prefere não depender do CDN?** Copie `tokens.css`, `componentes.css` e `movimento.js` da tag para uma pasta com o número da versão no próprio site (ex.: `public/padrao/v0.10.0/`) e aponte os links para lá, com o mesmo `integrity`. Nunca edite a cópia. É o melhor caminho para sistema em produção: CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo.
 
@@ -61,7 +59,7 @@ O `<script>` de uma linha aplica o que a pessoa escolheu em [Aparência](#aparê
 
 Copie o bloco `@theme` de [`ui/tailwind.css`](../ui/tailwind.css) para o CSS principal do projeto, logo depois de `@import "tailwindcss";`. Ele:
 
-- **apaga a paleta do Tailwind**: `bg-blue-500`, `text-slate-900` e afins deixam de existir, então nenhuma cor fora do padrão entra no sistema, nem por engano da IA;
+- **apaga a paleta do Tailwind**: `bg-blue-500`, `text-slate-900` e afins deixam de existir, então nenhuma cor fora do padrão entra no sistema, nem por engano da IA. Somem também, sem erro no build, as sombras grandes (`shadow-lg` para cima), `drop-shadow-*`, `blur-*`, todo `tracking-*` menos `tracking-tight` e `text-6xl` para cima;
 - cria as classes de cor do padrão, que seguem tema claro, escuro e cor do cliente sozinhas;
 - define Manrope e os raios do padrão;
 - aponta `ease-out` e `ease-spring` para as curvas do padrão (`ease-in` e `ease-in-out` deixam de existir) e faz `transition` sozinho durar 120 ms (ver [Movimento](#movimento)).
@@ -98,7 +96,7 @@ O espaçamento do Tailwind já é de 4 em 4px (`p-4` = 16px), igual ao padrão. 
 | Começa igual ao aparelho | Sem `data-theme` no `<html>`, o CSS segue o tema do celular ou do computador (`prefers-color-scheme`). |
 | A pessoa pode trocar | Botão de lua/sol na barra do topo (troca na hora) e a escolha **Aparelho · Claro · Escuro** (`.yn-segmented`) em Configurações ou no menu da conta. |
 | A escolha fica guardada | `localStorage`, chave `tema`, valor `light` ou `dark` (sem chave = igual ao aparelho). Com login, guarde também no perfil para valer em outro aparelho. |
-| Não pisca ao abrir | Script de uma linha no `<head>` aplica a escolha guardada antes de a tela aparecer. |
+| Não pisca ao abrir | O `/tema.js`, no `<head>` e sem `defer`, aplica a escolha guardada antes de a tela aparecer. |
 | Só tokens | O escuro vem **só** dos tokens. Proibido `.dark .bg-white {…}`, remapear a paleta do framework ou escrever cor fixa. |
 | Imagem e logo | Logo, gráfico em imagem e ilustração têm versão para fundo escuro (ou fundo próprio). Foto não muda. |
 | Conferido nos dois | Toda tela é conferida no claro e no escuro antes de entregar. |
@@ -107,9 +105,7 @@ No `<head>`, antes dos CSS:
 
 ```html
 <meta name="color-scheme" content="light dark">
-<script>
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
-</script>
+<script src="/tema.js"></script> <!-- cópia de templates/tema.js, na pasta pública, sem defer -->
 ```
 
 O botão do topo e a escolha em Configurações não precisam de código: o `movimento.js` troca, guarda e acompanha as outras abas abertas.
@@ -148,7 +144,7 @@ Na tela basta o atributo `data-yn-pref` num botão, numa opção ou numa chave. 
   <span class="yn-label" id="cor">Cor</span>
   <div class="yn-swatches" role="radiogroup" aria-labelledby="cor">
     <!-- A primeira volta para a cor do sistema. Em sistema de cliente, diga qual é, no claro e no escuro -->
-    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #F0737F"><input type="radio" name="cor" value="" data-yn-pref="cor" checked><span>Padrão</span></label>
+    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #D7263D"><input type="radio" name="cor" value="" data-yn-pref="cor" checked><span>Padrão</span></label>
     <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
     <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
     <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
@@ -176,7 +172,7 @@ Na tela basta o atributo `data-yn-pref` num botão, numa opção ou numa chave. 
 - **Status nunca muda** com a cor. Para quem não distingue verde de vermelho, terracota e "atenção" ficam parecidas: é por isso que o status tem sinal e palavra, não só cor.
 - **O dono decide se deixa.** Três jeitos: mostrar o seletor; fixar uma cor para todos (`<html data-accent="petroleo">` e nenhum seletor); ou não fazer nada, e vale a cor do cliente. Combine na fase 1.
 - **Ambiente de teste não se avisa só com cor.** Se produção e treino são o mesmo sistema, quem diz onde a pessoa está é a faixa do topo (`.yn-banner`: "Ambiente de treino. Nada daqui vale."). Uma cor fixa em cada ambiente ajuda, mas aí o seletor sai: se cada um escolhe a sua, a cor deixa de avisar.
-- **Com login,** guarde também no perfil, para valer no outro aparelho: ouça `yn-preference` no `document` (`ev.detail.nome` e `ev.detail.valor`) e, ao entrar, chame `YNMovimento.preferir("cor", perfil.cor)`.
+- **Com login,** guarde também no perfil, para valer no outro aparelho: ouça `yn-preference` no `document` (`ev.detail.nome` e `ev.detail.valor`) e, ao entrar, só o que o perfil tiver: `if (perfil.cor != null) YNMovimento.preferir("cor", perfil.cor)`. Sem valor, `preferir` apaga a escolha deste aparelho.
 - **Cor nova na lista** só pelo padrão, com o contraste medido nos dois temas. Sistema nenhum inventa a sétima.
 
 ## Vidro: só no que flutua
@@ -194,10 +190,10 @@ A barra ou o menu que fica **por cima** do conteúdo deixa ver, desfocado, o que
 **A regra que decide:** *ou escurece, ou deixa ver.* Janela que escurece a tela atrás tem superfície cheia; os dois juntos ficam cinza e sujos.
 
 - As peças do padrão **já vêm prontas**. Barra sua, por cima de mapa ou galeria: `<div class="yn-glass">`, e você só posiciona.
-- **Texto em cima de vidro é tinta,** nunca cinza. Nos menus o vidro é mais fechado (90%), porque ali tem texto pequeno.
-- **Lê bem mesmo sem o desfoque.** Contraste medido com o pior fundo possível atrás, em 5.832 cores de cliente: na barra, 11:1 no claro e 7:1 no escuro; no menu, nada abaixo de 4,8:1.
+- **Texto em cima de vidro é tinta,** nunca cinza. Nos menus o vidro é mais fechado (93% no claro, 97% no escuro), porque ali tem texto pequeno.
+- **Lê bem mesmo sem o desfoque.** Contraste medido com o pior fundo possível atrás, em 5.832 cores de cliente: na barra, 11:1 no claro e 7:1 no escuro; no menu, nada abaixo de 4,5:1, contando o item escolhido, o desligado e o que está com o mouse em cima.
 - **O vidro pega um sopro da cor** do sistema (`--glass-base`). Trocou a cor em Aparência, ele acompanha.
-- **Desliga sozinho** em aparelho de entrada (até 3 GB de memória), para quem pediu ao aparelho menos transparência ou mais contraste, e no navegador que não sabe desfocar. As barras ficam cheias e nada mais muda. Para desligar no sistema inteiro: `<html data-glass="off">`.
+- **Desliga sozinho** em aparelho de entrada (até 3 GB de memória), para quem pediu ao aparelho mais contraste ou menos transparência, e no navegador que não sabe desfocar. **Menos transparência, hoje, só o Chrome e o Edge contam para a página:** no iPhone, no Safari e no Firefox a pessoa desliga em Aparência. As barras ficam cheias e nada mais muda. Para desligar no sistema inteiro: `<html data-glass="off">`.
 - **Nada dentro de uma peça de vidro pode ser `position: fixed`:** o desfoque prende a peça ali dentro. Janela e aviso já saem por cima de tudo.
 - O valor do desfoque fica escrito uma vez só, no `componentes.css`. Não repita `backdrop-filter` no sistema: Safari e aparelho fraco têm defeitos com ele que o padrão já contorna.
 
@@ -291,9 +287,9 @@ As únicas cores fora do preto e branco, iguais em todo sistema. **O sinal muda 
 | Token | Sinal | Significa | Exemplos | Texto (claro / escuro) | Sinal (claro / escuro) |
 |---|---|---|---|---|---|
 | nenhum | ○ | Parado ou neutro | Rascunho, inativo, arquivado | `#5C5C5C` / `#A6A6A6` | igual |
-| `--color-info` | ◐ | Em andamento | Faturado, enviado, em produção | `#0550AE` / `#58A6FF` | `#1B6FE0` / `#58A6FF` |
+| `--color-info` | ◐ | Em andamento | Pago, faturado, enviado, em produção | `#0550AE` / `#58A6FF` | `#1B6FE0` / `#58A6FF` |
 | `--color-warning` | ● | Pede atenção | Aguardando pagamento, para separar, vence hoje | `#7A5200` / `#D29922` | `#B87100` / `#D29922` |
-| `--color-success` | ✓ | Concluído, deu certo | Entregue, pago, meta batida | `#116329` / `#3FB950` | `#1A8A3E` / `#3FB950` |
+| `--color-success` | ✓ | Concluído, deu certo | Entregue, meta batida | `#116329` / `#3FB950` | `#1A8A3E` / `#3FB950` |
 | `--color-danger` | × | Erro, perda, parado | Cancelado, devolvido, erro de integração | `#B3121F` / `#FF7B72` | `#D4232F` / `#FF7B72` |
 
 - Na tela, use `.yn-badge` com `data-status` (status de pedido) ou `data-tone="success|info|warning|danger"` (qualquer outro): o CSS desenha o sinal e a palavra fica em tinta. **Sem pílula e sem fundo:** cinquenta fundos coloridos não destacam nenhum.
@@ -320,13 +316,13 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | | Seleção | `.yn-check` (caixa e opção única), `.yn-choice` (opção com explicação), `.yn-fieldset`, `.yn-switch` (vale na hora), `.yn-range`, `.yn-segmented` (2 a 4 opções: tema, lista ou quadro), `.yn-swatches` > `.yn-swatch[data-accent]` (cor da [Aparência](#aparência-o-que-a-pessoa-escolhe); `--dots` só com as bolinhas) |
 | | Pessoas e etiquetas | `.yn-avatar`, `.yn-avatar-group`, `.yn-chip` (categoria), `.yn-badge[data-status]` ou `[data-tone]` (status), `.yn-count` (contador), `.yn-meta` (fatos curtos lado a lado) |
 | | Prazo | `.yn-deadline[data-state="soon/late/done/paused"]` |
-| | Navegação | `.yn-breadcrumb`, `.yn-tabs` + `.yn-tab`, `.yn-pagination`, `.yn-skip` (ir direto para o conteúdo) |
+| | Navegação | `.yn-breadcrumb`, `.yn-tabs` + `.yn-tab` (`data-yn-tabs` liga clique e setas), `.yn-pagination`, `.yn-skip` (ir direto para o conteúdo) |
 | | Contexto | `.yn-tooltip[data-tooltip]`, `.yn-menu` (com `<details>`; `.yn-menu__label`, `<hr>`, `--block`, `__list--up`), `.yn-accordion` |
 | | Avisos e janelas | `.yn-alert[data-tone]`, `.yn-banner[data-tone]` (faixa no topo), `YNMovimento.avisar` (aviso rápido com Desfazer), `YNMovimento.perguntar` (antes de excluir), `.yn-modal`, `.yn-drawer` e `.yn-sheet` (com `<dialog>`; `data-yn-guard` pergunta antes de descartar, `data-yn-close` fecha), `.yn-progress`, `.yn-spinner`, `.yn-skeleton` |
 | Sistema | Layout de painel | `.yn-shell` (`--tabs`, `data-nav`, `data-sidebar`) > `.yn-sidebar` + `.yn-scrim` + `.yn-main` > `.yn-topbar` + `.yn-content`; `.yn-nav-toggle`, `.yn-tabbar` |
 | | Menu lateral | `.yn-sidebar__head`, `.yn-sidebar__brand` + `.yn-sidebar__product`, `.yn-sidebar__toggle`, `.yn-context`, `.yn-nav__label`, `.yn-sidebar__user` |
-| | Bloco | `.yn-card`, `.yn-card--action` (card que se abre), `.yn-head` (título e ação na mesma linha), `.yn-links` (pendências: a linha inteira é o link), `.yn-cols` + `__side` (principal e apoio lado a lado) |
-| | Indicadores | `.yn-kpis` (a faixa) > `.yn-kpi` (`--lead` é o número que manda), `.yn-kpi__value` (`--empty` para "Sem dados"), `.yn-kpi__delta--up/--down` |
+| | Bloco | `.yn-block` (de ler: abre com risco de 2px, sem caixa), `.yn-card` (um objeto), `.yn-card--action` (card que se abre), `.yn-head` (título e ação na mesma linha), `.yn-links` (pendências: a linha inteira é o link), `.yn-cols` + `__side` (principal e apoio lado a lado), `.yn-stack` (blocos com 24px; `--sm`, 12px), `.yn-row` (botões lado a lado); ver [Bloco, caixa ou moldura](#bloco-caixa-ou-moldura) |
+| | Indicadores | `.yn-kpis` (a faixa, que abre com o risco de 2px) > `.yn-kpi` (`--lead` é o número que manda), `.yn-kpi__value` (o "R$" e os centavos no `<small>`: dois pesos, como a assinatura CPD\|TECH; `--empty` para "Sem dados"), `.yn-kpi__delta--up/--down` |
 | | Lista de trabalho | `.yn-data` > `.yn-toolbar` + `.yn-filters` + `.yn-table-wrap` + `.yn-bulk` + `.yn-data__foot`; `.yn-filter[data-applied]`; ver [Lista de trabalho](#lista-de-trabalho) |
 | | Tabela | `.yn-table` com `--list` (duas linhas por item no celular), `--stack` (ficha no celular), `--fixed` (larguras decididas) e `.yn-table-wrap--pin` (tabela larga com a primeira coluna parada); `.yn-table__main`, `__sub`, `__sort`, `__check`, `__actions`, `__group`; números com `.yn-num` |
 | | Ficha de dados | `.yn-dl` (`--rows` um por linha); `dd` vazio mostra "—" |
@@ -337,7 +333,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | | Decisão | `.yn-decision` (fatos + aprovar/reprovar; reprovar pede motivo) |
 | | Gráficos | `.yn-bars`, `.yn-columns` (com `--value` de 0 a 100 e, em `.yn-columns__col`, `data-value="22"` para o número em cima; `aria-current="true"` destaca uma), `.yn-as-table` (ver como tabela) |
 | | Metas | `.yn-ranking`, `.yn-meter` (`--value`, `--expected`, `data-state`) |
-| | Ficha 360 e próximo passo | `.yn-split` > `.yn-split__aside`; `.yn-next[data-state="late"]` |
+| | Ficha 360 e próximo passo | `.yn-split` > `.yn-split__aside`; `.yn-next--lead` (abre a tela em tamanho de título, um por tela), `.yn-next` (no meio dela), `data-state="late"` |
 | | Formulário longo | `.yn-form-section`, `.yn-form-grid`, `.yn-field--full`, `.yn-form-footer` |
 | | Arquivos | `.yn-dropzone`, `.yn-file` (`data-state="error"` no erro) |
 | | Vazio e erro | `.yn-empty` (`--start` encosta à esquerda, dentro de bloco); `.yn-empty[data-state="error"]` + `.yn-empty__code`; as quatro situações em [10](10-acabamento.md#quatro-telas-não-uma) |
@@ -370,11 +366,25 @@ Regras:
 
 1. **Volta atrás? Faça na hora e ofereça Desfazer** (`YNMovimento.avisar`). Não pergunte: arquivar, mover card, separar pedido. Com o aviso na tela, `Ctrl+Z` também desfaz.
 2. **Não volta? Pergunte** (`YNMovimento.perguntar`), com o nome do item no título e o verbo no botão: "Excluir o pedido 4821?" e "Excluir pedido". Nunca "Sim" e "OK", e nunca o `confirm()` do navegador.
-3. **Três ações numa linha:** uma à vista, o resto no "…". Excluir é sempre a última, depois do risco (`<hr>`).
+3. **Ações de uma linha da lista:** a que fica à vista é a própria linha, que abre a ficha; as outras vão no "…". Excluir é sempre a última, depois do risco (`<hr>`).
 4. **Botão desligado diz o motivo:** `aria-disabled="true"` com `data-tooltip="Falta o CNPJ"`. Ele recebe foco, o clique não passa e, no celular, o motivo vira aviso. Sem motivo para dizer, esconda.
 5. **Demora:** até 1 s, girando no próprio botão; de 2 a 10 s, em lote, "Enviando 3 de 12"; mais que isso, faixa ou aviso que deixa a pessoa sair da tela.
-6. **A mesma altura na mesma linha:** botão, campo, filtro e escolha de visão têm 36px com mouse (28px no `--sm`) e 44px no dedo. Ninguém escreve altura na mão.
+6. **A mesma altura na mesma linha:** botão, campo, filtro e escolha de visão têm 36px com mouse (28px no `--sm`) e 44px no dedo (48px na escolha de visão). Ninguém escreve altura na mão.
 7. **Exportar ou apagar em massa:** só gestor, e fica registrado ([06](06-seguranca-lgpd.md)).
+
+## Bloco, caixa ou moldura
+
+Contorno cinza de canto arredondado em tudo é a cara de painel pronto. Aqui há três jeitos de juntar coisas, cada um com um motivo:
+
+| Jeito | Como é | Para quê |
+|---|---|---|
+| **Bloco** `.yn-block` | Abre com um risco de 2px em tinta, o mesmo da aba escolhida. Sem caixa: o texto começa na margem da tela | Ler: pendências, ranking, meta, resumo. Os indicadores (`.yn-kpis`) já abrem assim |
+| **Caixa** `.yn-card` | Contorno fino, canto de 8px, 16px de recuo | Um objeto: um cliente, um pedido, um produto, uma pergunta |
+| **Moldura** `.yn-data` | Filtros, tabela e rodapé num contorno só | A lista de trabalho |
+
+- **O que fazer agora abre a tela** em tamanho de título (`.yn-next--lead`), sem caixa: é a primeira coisa que se lê no Painel e na ficha. Um por tela.
+- **Dinheiro em dois pesos**, como a assinatura CPDTech: o número em Bold, o "R$" e os centavos em Regular. O olho vai ao que importa e as duas casas deixam de pesar: `<p class="yn-kpi__value"><small>R$&nbsp;</small>62.940<small>,00</small></p>`.
+- **Todo título de bloco fica em `.yn-head`**, com ação ou sem. 12px dentro do bloco, 24px entre blocos: `.yn-block`, `.yn-stack` e `.yn-cols` já dão esse vão.
 
 ## Lista de trabalho
 
@@ -382,7 +392,7 @@ A tela que mais se usa: pedidos, clientes, casos, anúncios. Filtros, tabela e r
 
 ```html
 <section class="yn-data" aria-label="Pedidos" data-yn-select="1 pedido selecionado|{n} pedidos selecionados">
-  <div class="yn-toolbar">busca, botão Filtros, <form class="yn-filters" popover>…</form>, <div class="yn-toolbar__end">ações da lista</div></div>
+  <div class="yn-toolbar">busca, botão Filtros, <form class="yn-filters" popover="auto">…</form>, <div class="yn-toolbar__end">ações da lista</div></div>
   <div class="yn-table-wrap">
     <div class="yn-bulk" role="group" aria-label="Ações dos pedidos selecionados" hidden>…</div>
     <table class="yn-table yn-table--list yn-table--fixed">
@@ -410,23 +420,24 @@ A tela que mais se usa: pedidos, clientes, casos, anúncios. Filtros, tabela e r
 | Peça | Regra |
 |---|---|
 | Linha | 40px com mouse, 32px na densidade compacta, 48px no toque. A linha inteira abre a ficha (`.yn-table__main a`); Ctrl abre em outra aba |
-| Colunas | Largura decidida no `<colgroup>`: nada dança ao ordenar ou trocar de página. Monitor grande ganha coluna, não coluna larga: `data-col="support"` aparece com 960px de área e `data-col="extra"` com 1.200px |
+| Colunas | Largura decidida no `<colgroup>`: nada dança ao ordenar ou trocar de página. **Some antes de entregar:** as que ficam sempre, até 766px; com as `support`, até 958px; com as `extra`, até 1.198px. Passou, a lista rola de lado e esconde o valor. Monitor grande ganha coluna, não coluna larga: `data-col="support"` aparece com 960px de área e `data-col="extra"` com 1.200px |
 | Ordenar | `aria-sort` no `<th>` e `.yn-table__sort` dentro. A seta só aparece na coluna ordenada e onde o mouse está |
 | Visões prontas | Abas em cima da lista, com contador: "Para separar 5", "Atrasados 2" |
-| Filtros | Escritos uma vez: abertos na barra no computador, folha de baixo no celular. Tracejado é disponível; fundo cheio é aplicado, com o valor dentro e o × para tirar. Do sexto em diante, atrás de "Filtros" |
+| Filtros | Escritos uma vez: abertos na barra no computador, folha de baixo no celular. Até cinco; o que passar vira aba ou sai. O campo ligado fica marcado, com "Limpar" ao lado: não repita em etiqueta. `.yn-filter` (tracejado é disponível, cheio é aplicado, com × para tirar) é para tela sem barra de filtros |
 | Marcar várias | Caixa na linha, Shift marca o intervalo, Esc limpa. A barra de ações cobre o cabeçalho, na mesma altura: nada pula. No celular é uma barra de vidro no pé da tela. `data-yn-rest` num botão dela ("Marcar todos") marca o que falta da página; linha marcada que o filtro escondeu continua contando, e a barra diz: "3 selecionados (1 fora do filtro)" |
 | Sem dado | `<td data-label="Enviar até"></td>` vazia mostra "—" sozinha: nem zero, nem em branco |
 | Copiar um número | `data-yn-text` na célula do pedido ou do rastreio: dois cliques selecionam o texto, sem abrir a ficha |
 | Lista grande em React | Com mais de 100 linhas, ouça `yn-select-many` na área, chame `ev.preventDefault()` e marque `ev.detail.caixas` com um `setState` só: marcar mil linhas cai de 7 segundos para 40 ms |
 | Rodapé | Quantos de quantos, o total do filtro (calculado no banco) e a paginação. Fica preso embaixo enquanto a lista é maior que a tela |
-| Carregar | Primeira vez: linhas vazias com a forma da tabela. Depois: as linhas antigas ficam, mais claras (`aria-busy="true"` na `<table>`) |
+| Ações da seleção | Até três, com verbo curto; a quarta vai para o "…". A primeira é a principal |
+| Carregar | Primeira vez: linhas vazias com a forma da tabela, com o `data-cell` nas células que aparecem no celular. Depois: as linhas antigas ficam, mais claras (`aria-busy="true"` na `<table>`) |
 | Endereço | Aba, filtro, ordem e página na URL, para o link funcionar |
 
 **No celular, qual tabela?**
 
 | Classe | Vira | Quando |
 |---|---|---|
-| `--list` | Duas linhas de texto por item (64 a 70px): nome e valor em cima, apoio e status embaixo | Lista de trabalho, comprida. Marque os quatro cantos com `data-cell="title"`, `"value"`, `"meta"` e `"status"`; o que não tem `data-cell` some no celular |
+| `--list` | Duas linhas de texto por item (64 a 70px): nome e valor em cima, apoio e status embaixo | Lista de trabalho, comprida. Marque os quatro cantos com `data-cell="title"`, `"value"`, `"meta"` e `"status"`; o que não tem `data-cell` some no celular. Prazo e status na mesma lista: em cada linha, `"status"` vai na célula que pede atenção |
 | `--stack` | Uma ficha por item, com rótulo (`data-label`) | Poucas linhas, em que todo campo importa |
 | `.yn-table-wrap--pin` | Rola de lado com a primeira coluna parada | Comparar colunas: mês a mês, loja a loja |
 
@@ -444,7 +455,7 @@ Todo sistema tem a mesma casca. Quem já usou um sistema da CPDTech acha tudo no
 │ .yn-nav       │   o conteúdo da tela (usa a largura toda)     │
 │  Painel       │                                               │
 │  Pedidos  (3) │                                               │
-│  CADASTROS    │                                               │
+│  Cadastros    │                                               │
 │  Clientes     │                                               │
 │               ├───────────────────────────────────────────────┤
 │ [JR] Juliana  │ .yn-credit   Criado por CPDTech             │
@@ -487,8 +498,8 @@ Telas completas para copiar: [`ui/exemplos/menu-gaveta.html`](../ui/exemplos/men
 | Faixa | Largura | O que acontece |
 |---|---|---|
 | Celular | até 768px | Menu vira gaveta ou abas embaixo; uma coluna; 16px de margem lateral; barra do topo com uma linha só |
-| Tablet e notebook pequeno | 769px a 960px | Menu lateral fixo (recolha se apertar); ficha 360 ainda empilhada; grades se ajustam sozinhas |
-| Computador | acima de 960px | Tudo lado a lado. A tela de trabalho usa toda a largura do monitor; formulário e texto param em 960px (`.yn-content--narrow`) |
+| Tablet e notebook pequeno | 769px a 1.247px | Menu lateral fixo (recolha se apertar); principal e apoio ainda empilhados; grades se ajustam sozinhas |
+| Computador | a partir de 1.248px, com o menu aberto | Tudo lado a lado. A tela de trabalho usa toda a largura do monitor; formulário e texto param em 960px (`.yn-content--narrow`) |
 | Tela de toque | qualquer largura com dedo (`pointer: coarse`) | Tudo que se aperta tem 44px; campos com letra de 16px (abaixo disso o iPhone dá zoom sozinho) |
 
 O menu muda pelo tamanho do **aparelho** (corte de 768px). O resto muda pelo **espaço de onde está**. A página, o `.yn-content` e o `.yn-container` são áreas que respondem ao espaço (`container-type`):
@@ -531,7 +542,7 @@ Quem escolhe é a pessoa, em [Aparência](#aparência-o-que-a-pessoa-escolhe).
 | Peça | Computador | Celular |
 |---|---|---|
 | Menu | Lateral fixo, recolhível | Gaveta (botão ☰) ou abas embaixo |
-| Barra do topo | Título, contexto e ações na mesma linha, 56px | Presa, de vidro, com 56px; contexto embaixo do título; a ação com ícone fica só com o ícone. Com busca ou escolha de visão dentro, ela não gruda |
+| Barra do topo | Título, contexto e ações na mesma linha, 56px | Presa, de vidro, com 56px; contexto embaixo do título; a ação de criar (`plus`) fica só com o ícone. Com busca ou escolha de visão dentro, ela não gruda |
 | Indicadores (`.yn-kpis`) | Uma faixa com até 4 | O que manda em cima; os outros em lista, nome à esquerda e número à direita |
 | Lista de trabalho (`--list`) | Tabela | Duas linhas de texto por item |
 | Filtros da lista (`.yn-filters`) | Abertos na barra | Botão "Filtros" que abre folha de baixo, com "Ver 38 pedidos" |
@@ -601,7 +612,7 @@ O conteúdo muda em cada sistema; a estrutura é sempre a mesma. Tela de exemplo
 | Quem vê | Só papel de gestão (dono, gerente, administrador). Os outros papéis abrem na tela de trabalho deles |
 | Topo | "Visão geral" com "Atualizado às 14:32" ao lado, em cinza (`.yn-eyebrow`), e botão de atualizar |
 | Abas | Se dividir, `.yn-segmented` com **Hoje** primeiro e depois o período (**Mês** ou **Semana**). No máximo 3 |
-| Blocos | De 3 a 6 por aba: pendências em `.yn-links` (a linha inteira é o link), números em `.yn-kpis`, meta em `.yn-meter`, equipe em `.yn-ranking`, aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` põe pendências de um lado e números do outro |
+| Blocos | De 3 a 6 por aba, cada um num `.yn-block`: pendências em `.yn-links` (a linha inteira é o link), meta em `.yn-meter`, equipe em `.yn-ranking`; números em `.yn-kpis` e aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` põe pendências de um lado e números do outro |
 | Instalar | Card "Deixe a Visão geral na tela do celular", que some depois de instalado ou dispensado ([05](05-stack-e-projeto.md#instalável-no-celular-todo-sistema)) |
 
 Regras:
@@ -675,6 +686,7 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 | `data-yn-text` numa célula | Dois cliques selecionam o texto, sem abrir a ficha |
 | `<dialog data-yn-guard="Descartar...?">` | Esc ou `data-yn-close` com algo escrito pergunta antes de jogar fora |
 | `data-yn-pref="tema"`, `"cor"`, `"vidro"` ou `"densidade"` | [Aparência](#aparência-o-que-a-pessoa-escolhe): aplica, guarda e acompanha as outras abas |
+| `data-yn-tabs` na fila de abas | Clique e setas trocam a aba e mostram o painel do `aria-controls`. Em React a aba é estado: não use |
 | `.yn-qty` e `.yn-grade` | Entrar no campo já seleciona o número: digitar 12 não vira 212 |
 | `data-yn-expand="id"` num card ou botão | O card cresce até virar o `<dialog id="id">`; `data-yn-collapse` (e Esc) encolhe de volta |
 | `data-yn-copy="texto"` ou `data-yn-copy-from="id"` | Copia, troca o ícone do `.yn-swap` e diz "Copiado" por um instante |
@@ -685,10 +697,11 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 
 | Função | Para quê |
 |---|---|
-| `YNMovimento.salvar(botao, tarefa, textos)` | "Salvando" na hora, botão travado contra clique duplo, largura e foco parados e, quando a tarefa termina, o pulso com "Salvo". Se der erro, o botão volta e o erro segue para quem chamou |
-| `await YNMovimento.perguntar({ titulo, texto, acao, perigo, executar })` | No lugar do `confirm()`: janela do sistema, foco em "Cancelar" quando é perigoso, botão que diz "Excluindo" e erro do servidor escrito na própria janela |
+| `YNMovimento.salvar(botao, tarefa, { salvando, salvo, falhou })` | "Salvando" na hora, botão travado contra clique duplo, largura e foco parados e, quando a tarefa termina, o pulso com "Salvo". Se der erro, o botão volta, o motivo sai num aviso e o erro segue para quem chamou; `falhou: false` cala o aviso |
+| `await YNMovimento.perguntar({ titulo, texto, acao, perigo, executar, fazendo, feito, cancelar })` | No lugar do `confirm()`: janela do sistema, foco no botão de voltar quando é perigoso, botão que diz `fazendo` ("Excluindo"), aviso `feito` no fim e erro do servidor escrito na própria janela. Se a ação já é cancelar, o outro botão vira "Voltar" |
 | `YNMovimento.avisar(texto, { desfazer })` | Aviso rápido. Com `desfazer`, fica 10 s, para de contar com o mouse ou o foco em cima, aceita `Ctrl+Z` e, se a volta falhar, diz e oferece "Tentar de novo" |
 | `YNMovimento.preferir("cor", "petroleo")` | O mesmo que `data-yn-pref`, pelo código; `""` volta ao padrão |
+| `YNMovimento.sugerir(campo, { procurar, escolher, vazio })` | Busca com lista (`.yn-combobox`): espera parar de digitar, ignora resposta atrasada, marca o trecho achado e diz quantos achou. Devolve a função que desliga (o retorno do `useEffect`) |
 | `YNMovimento.anunciar(texto)` | Fala com o leitor de tela sem mexer na tela: "12 pedidos encontrados" |
 | `YNMovimento.confirmar(botao, "Salvo")` | Só o pulso de confirmação |
 | `YNMovimento.pulsar(elemento)` | Pulso simples: contador do carrinho, etiqueta que mudou de status |
@@ -711,6 +724,8 @@ const sim = await YNMovimento.perguntar({
   texto: "Os itens e o histórico somem para todos. Isso não pode ser desfeito.",
   acao: "Excluir pedido",
   perigo: true,
+  fazendo: "Excluindo",
+  feito: "Pedido 4821 excluído.",
   executar: () => api.excluirPedido(4821)   // a janela só fecha quando termina; se falhar, ela diz por quê
 });
 
@@ -718,7 +733,7 @@ const sim = await YNMovimento.perguntar({
 YNMovimento.naHora({
   aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
   enviar: () => api.adicionarAoCarrinho(produto),
-  desfazer: () => { total.textContent = --itens; YNMovimento.avisar("Não deu para adicionar. Tente de novo."); }
+  desfazer: () => { total.textContent = --itens; }   // o aviso sai sozinho; falhou: "..." troca o texto
 });
 ```
 
@@ -726,7 +741,7 @@ YNMovimento.naHora({
 - **React:** o que é estado fica no estado (`data-state={salvo ? "done" : undefined}`, `aria-pressed`, `data-on`, `hidden`). Os atributos e as classes acima funcionam sem mais nada, e `perguntar` e `avisar` podem ser chamadas de qualquer lugar. `salvar` e `confirmar` mexem no texto do botão: são para tela sem framework.
 - **Menu próprio do sistema** (Radix, Headless UI) não usa `<details class="yn-menu">`: os dois não brigam.
 - **Navegador sem transição de visão** (os mais antigos) só abre o detalhe, sem o card crescer. Nada quebra.
-- **CSP:** o `script-src` de [`templates/vercel.json`](../templates/vercel.json) já libera o endereço do padrão.
+- **CSP:** o `script-src` de [`templates/vercel.json`](../templates/vercel.json) já libera o endereço do padrão, **só nesta versão**. Trocou o link, troque a versão na CSP: com a antiga, a tela publicada abre sem estilo, e no computador isso não aparece.
 
 ### O que não fazer
 
@@ -742,8 +757,8 @@ YNMovimento.naHora({
 ## Ícones: Lucide
 
 - Biblioteca única: **[Lucide](https://lucide.dev)** (gratuita, mesmo traço em todos os ícones). Nunca emoji, Font Awesome ou ícone de outra família.
-- **Traço 1,75.** Tamanhos: **16px** em botões e campos, **20px** no menu, **24px** em destaque.
-- Web: `<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js"></script>`, `<i data-lucide="search"></i>` e `lucide.createIcons()` no fim da página. O `componentes.css` já força o traço e o tamanho.
+- **Traço 1,75.** Tamanhos: **16px** em botões e campos, **18px** no menu (20px recolhido e nas abas embaixo), **24px** em destaque.
+- Web: `<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>`, `<i data-lucide="search"></i>` e `lucide.createIcons()` no fim da página. O `componentes.css` já força o traço e o tamanho.
 - React (Lovable, v0): pacote `lucide-react` com `strokeWidth={1.75}` e `size={16}`.
 - Botão só com ícone sempre tem `aria-label`.
 
@@ -781,8 +796,8 @@ Em produto CPDTech, a assinatura do menu também leva ao site (sem sublinhado at
 14. **Sem itálico** em lugar nenhum (nem para "mensagem apagada"): use o texto secundário.
 15. **Movimento com motivo:** nada passa de 400 ms, o que se usa toda hora abre sem animação e nada pisca sozinho (ver [Movimento](#movimento)).
 16. **Status é sinal e palavra** (`.yn-badge`), sem pílula. Cor sozinha nunca é a informação.
-17. **Caixa só para o que é um objeto** (lista, janela, item repetido). Nunca caixa dentro de caixa.
+17. **Caixa só para o que é um objeto** (lista, janela, item repetido). Bloco de leitura abre com risco. Nunca caixa dentro de caixa (ver [Bloco, caixa ou moldura](#bloco-caixa-ou-moldura)).
 18. **Rótulo em caixa normal.** Maiúscula espaçada só na assinatura "CPDTECH".
 19. **Volta atrás, faz e oferece Desfazer; não volta, pergunta** com o nome do item. Nunca o `confirm()`, o `alert()` ou o `prompt()` do navegador.
 
-As outras medidas de acabamento e os 18 sinais de tela gerada estão em [10-acabamento.md](10-acabamento.md).
+As outras medidas de acabamento e os 19 sinais de tela gerada estão em [10-acabamento.md](10-acabamento.md).

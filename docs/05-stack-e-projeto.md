@@ -131,7 +131,7 @@ Para quem trabalha na rua (representante, entregador, técnico):
 ## Aviso de versão nova (todo app web)
 
 - O build gera `/version.json` com a versão; a Vercel serve esse arquivo sem cache.
-- O app confere de tempos em tempos e, quando muda, mostra a faixa "Versão nova disponível · Atualizar agora".
+- O app confere de tempos em tempos e, quando muda, mostra a faixa "Versão nova disponível", com o botão "Atualizar agora".
 - Tela carregada por demanda (`lazy`) tem um limite de erro: se o arquivo da versão antiga sumiu depois de um deploy, recarrega a página.
 - A versão aparece em Configurações, para o suporte saber o que a pessoa está usando.
 
@@ -168,7 +168,7 @@ Para quem trabalha na rua (representante, entregador, técnico):
 O Dependabot ([`templates/dependabot.yml`](../templates/dependabot.yml)) abre um PR por semana com as atualizações de pacotes. Regras completas de dependências em [06](06-seguranca-lgpd.md#dependências-e-scripts-de-terceiros).
 
 - A `main` é protegida: entra só por PR.
-- **Mudança visual global** (tema, layout, componente usado em muitas telas) só entra depois de o Yan aprovar olhando o preview.
+- **Mudança visual global** (tema, layout, componente usado em muitas telas) só entra depois de o dono aprovar, vendo a tela rodando ou um vídeo curto.
 - A Vercel publica só a `main` (`git.deploymentEnabled`), para não estourar a cota com cada branch.
 
 ## Commits e branches

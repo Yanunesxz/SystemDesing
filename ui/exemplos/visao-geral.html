@@ -18,7 +18,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
   /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
 
       <!-- Hoje: primeiro o que pede decisão, depois o número do dia -->
       <div class="yn-cols" data-painel="hoje">
-        <section class="yn-card" aria-labelledby="vg-precisa">
+        <section class="yn-block" aria-labelledby="vg-precisa">
           <div class="yn-head"><h2 id="vg-precisa">Precisa de você</h2></div>
           <ul class="yn-links">
             <li><a href="#"><span class="yn-count" data-tone="danger">3</span><span class="yn-links__text">Descontos esperando aprovação</span></a></li>
@@ -83,11 +83,11 @@
 
         <div class="yn-cols__side">
           <div class="yn-kpis">
-            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Ganhas hoje</p><p class="yn-kpi__value">R$&nbsp;8.420,00</p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+R$&nbsp;1.900</strong> sobre ontem</p></a>
+            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Ganhas hoje</p><p class="yn-kpi__value"><small>R$&nbsp;</small>8.420<small>,00</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+R$&nbsp;1.900,00</strong> sobre ontem</p></a>
             <a class="yn-kpi" href="#"><p class="yn-eyebrow">Perdidas hoje</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">Motivo mais comum: preço</p></a>
           </div>
-          <section class="yn-card" aria-labelledby="vg-equipe">
-            <div class="yn-head"><h2 id="vg-equipe">Tarefas atrasadas</h2><a class="yn-btn yn-btn--link" href="#">Ver todas</a></div>
+          <section class="yn-block" aria-labelledby="vg-equipe">
+            <div class="yn-head"><h2 id="vg-equipe">Tarefas da equipe</h2><a class="yn-btn yn-btn--link" href="#">Ver todas</a></div>
             <ul class="yn-links">
               <li><a href="#"><span class="yn-avatar">CM</span><span class="yn-links__text">Carlos M.</span><span class="yn-deadline" data-state="late">3 atrasadas</span></a></li>
               <li><a href="#"><span class="yn-avatar">PS</span><span class="yn-links__text">Paula S.</span><span class="yn-deadline" data-state="soon">1 vence hoje</span></a></li>
@@ -98,7 +98,7 @@
 
       <!-- Mês: como o negócio está em relação à meta -->
       <div class="yn-cols" data-painel="mes" hidden>
-        <section class="yn-card">
+        <section class="yn-block">
           <div class="yn-meter" data-state="behind" style="--value: 63; --expected: 71">
             <div class="yn-meter__head"><h2>Meta do mês</h2><p class="yn-meter__value">63%</p></div>
             <div class="yn-meter__track" role="img" aria-label="63% da meta; o esperado para hoje é 71%"><span class="yn-meter__fill"></span><span class="yn-meter__mark"></span></div>
@@ -108,10 +108,10 @@
 
         <div class="yn-cols__side">
           <div class="yn-kpis">
-            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value">R$&nbsp;174.950</p><p class="yn-kpi__delta">7 oportunidades</p></a>
+            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value"><small>R$&nbsp;</small>174.950<small>,00</small></p><p class="yn-kpi__delta">7 oportunidades</p></a>
             <a class="yn-kpi" href="#"><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">Faltam 4 encerradas</p></a>
           </div>
-          <section class="yn-card" aria-labelledby="vg-ranking">
+          <section class="yn-block" aria-labelledby="vg-ranking">
             <div class="yn-head"><h2 id="vg-ranking">Quem mais vendeu</h2><a class="yn-btn yn-btn--link" href="#">Ver equipe</a></div>
             <ol class="yn-ranking">
               <li><span class="yn-avatar">CM</span><span class="yn-ranking__name">Carlos M.</span><span class="yn-ranking__value">R$&nbsp;25.740,00</span></li>
@@ -129,8 +129,10 @@
           <p class="yn-next__title" id="vg-instalar">Deixe a Visão geral na tela do celular</p>
           <p class="yn-next__meta" id="instalar-como">Abre direto aqui, sem digitar o endereço.</p>
         </div>
-        <button class="yn-btn yn-btn--secondary" type="button" id="instalar-botao">Instalar</button>
-        <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" id="instalar-depois" aria-label="Agora não"><i data-lucide="x"></i></button>
+        <div class="yn-row">
+          <button class="yn-btn yn-btn--secondary" type="button" id="instalar-botao">Instalar</button>
+          <button class="yn-btn yn-btn--ghost" type="button" id="instalar-depois">Agora não</button>
+        </div>
       </section>
     </main>
 
@@ -142,7 +144,6 @@
   addEventListener("DOMContentLoaded", function () {
     if (window.lucide) lucide.createIcons();
 
-    /* Tema: "light", "dark" ou "" (igual ao aparelho), guardado no navegador */
 
     var shell = document.querySelector(".yn-shell");
     var openBtn = document.querySelector(".yn-nav-toggle");

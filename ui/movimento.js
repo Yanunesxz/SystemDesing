@@ -33,6 +33,8 @@
  *   <td class="yn-table__main"><a href="...">  a linha inteira abre a ficha (Ctrl ou botão do meio: em outra aba);
  *                                              data-yn-text na célula do número: dois cliques copiam, sem abrir
  *   .yn-table-wrap                             ganha data-fits quando a tabela cabe: cabeçalho preso ao rolar
+ *   <div class="yn-tabs" role="tablist" data-yn-tabs>   clique e setas trocam a aba e mostram o painel do aria-controls
+ *                                              (em React a aba é estado: sem o atributo)
  *   .yn-qty e .yn-grade                        entrar no campo já seleciona o número: digitar 12 não vira 212
  *   .yn-field                                  liga a ajuda e o erro ao campo (aria-describedby) quando falta
  *   <dialog data-yn-guard>                     Esc ou data-yn-close com algo escrito pergunta antes de descartar
@@ -45,6 +47,8 @@
  *   YNMovimento.confirmar(botao, "Salvo")                só o pulso de confirmação
  *   await YNMovimento.perguntar({ titulo, texto, acao, perigo, executar })   no lugar do confirm() do navegador
  *   YNMovimento.avisar("3 pedidos arquivados.", { desfazer: () => api.desarquivar(ids) })
+ *   YNMovimento.sugerir(campo, { procurar: t => api.clientes(t), escolher: c => {} })   busca com lista (.yn-combobox):
+ *                                                        setas, Enter e Esc; ignora resposta atrasada; devolve a função que desliga
  *   YNMovimento.anunciar("12 pedidos encontrados")       fala com o leitor de tela sem mexer na tela
  *   YNMovimento.preferir("cor", "petroleo")              o mesmo que data-yn-pref, por código ("" volta ao padrão)
  *   YNMovimento.pulsar(elemento)                         pulso simples (contador, etiqueta)
@@ -61,6 +65,7 @@
  */
 (function (global) {
   "use strict";
+  if (global.YNMovimento && global.YNMovimento.avisar) return; /* já está na página: duas cópias fariam tudo em dobro */
 
   var VERSAO = "0.10.0";
   var LIMITE = 400;          /* ms: acima disso a pessoa acha que travou */
@@ -82,19 +87,39 @@
     return null;
   }
 
+  /* Atributo sem valor vira "true" no JSX: vale como vazio */
+  function valor(el, atributo) { var v = el.getAttribute(atributo); return v === "true" ? "" : v; }
+
   function perto(alvo, seletor) { return alvo && alvo.closest ? alvo.closest(seletor) : null; }
 
-  function janelaDeCima() { return [].slice.call(doc.querySelectorAll("dialog[open]")).pop() || null; }
+  /* A janela de cima é a última que abriu, não a última do HTML */
+  var pilha = [];
+  function janelaDeCima() {
+    pilha = pilha.filter(function (d) { return d.open && d.isConnected; });
+    [].forEach.call(doc.querySelectorAll("dialog[open]"), function (d) { if (pilha.indexOf(d) < 0) pilha.push(d); });
+    return perto(doc.activeElement, "dialog[open]") || pilha[pilha.length - 1] || null;
+  }
 
-  /* O que dizer quando o servidor recusa. Queda de rede chega como TypeError, em inglês */
+  /* O Supabase não rejeita a promessa quando o servidor recusa: devolve { error }. E o fetch devolve ok: false. É falha também */
+  function conferir(r) {
+    if (r && (r.error || r.ok === false)) throw typeof r.error === "string" ? new Error(r.error) : r.error || new Error("");
+    return r;
+  }
+
+  /* O que dizer quando o servidor recusa. Queda de rede e erro do banco chegam em inglês técnico: quem usa lê a frase
+     e, no que não é comum, o código para passar ao suporte. Mensagem escrita pelo sistema (raise exception) aparece como veio */
+  var RECUSA = { "42501": "Você não tem permissão para fazer isso.", "23505": "Já existe um registro igual a este." };
   function motivo(erro, padrao) {
-    if (erro instanceof TypeError) return "Sem resposta do servidor. Confira a internet e tente de novo.";
-    return (erro && erro.message) || padrao;
+    var m = (erro && erro.message) || "", codigo = String((erro && erro.code) || "");
+    if (/failed to fetch|networkerror|load failed|failed to send a request/i.test(m)) return "Sem resposta do servidor. Confira a internet e tente de novo.";
+    if (RECUSA[codigo]) return RECUSA[codigo];
+    if (/^(\d\d[0-9A-Z]{3}|PGRST\d+)$/.test(codigo)) return padrao + " Código " + codigo + ".";
+    return /^(Type|Reference|Range|Syntax)Error$/.test(erro && erro.name) || /non-2xx/i.test(m) ? padrao : m || padrao;
   }
 
   /* Fala com o leitor de tela sem mexer na tela. Com janela aberta, fala de dentro dela: o resto está mudo. */
   function anunciar(texto, de) {
-    var casa = perto(de, "dialog") || janelaDeCima() || doc.body, voz = casa.querySelector(":scope > [data-yn-voice]");
+    var casa = perto(de, "dialog[open]") || janelaDeCima() || doc.body, voz = casa.querySelector(":scope > [data-yn-voice]");
     if (!voz) {
       voz = doc.createElement("div");
       voz.className = "yn-sr-only";
@@ -160,17 +185,20 @@
     var diz = function (texto) { if (botao) rotulo(botao, no, texto); };
     var rodar = function () { return typeof tarefa === "function" ? tarefa(diz) : tarefa; };
     if (!botao) return Promise.resolve().then(rodar);
+    if (botao._ynTarefa) return botao._ynTarefa; /* clique duplo: vale para qualquer botão, com ou sem .yn-btn */
     travar(botao);
     botao.setAttribute("aria-busy", "true");
     botao.setAttribute("aria-disabled", "true");
     rotulo(botao, no, textos.salvando || "Salvando");
     anunciar(textos.salvando || "Salvando", botao);
     var p;
-    try { p = Promise.resolve(rodar()); } catch (e) { p = Promise.reject(e); }
-    return p.then(function (r) {
+    try { p = Promise.resolve(rodar()).then(conferir); } catch (e) { p = Promise.reject(e); }
+    return botao._ynTarefa = p.then(function (r) {
+      botao._ynTarefa = null;
       confirmar(botao, textos.salvo || "Salvo", textos.ms);
       return r;
     }, function (erro) {
+      botao._ynTarefa = null;
       if (botao._ynVoltar) botao._ynVoltar();
       if (textos.falhou !== false) avisar(textos.falhou || motivo(erro, "Não deu para salvar. Tente de novo."), { ms: 10000 });
       throw erro;
@@ -244,7 +272,7 @@
     return new Promise(function (ok, falha) {
       var a = doc.createElement("textarea");
       a.value = texto; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
-      doc.body.appendChild(a); a.select();
+      (janelaDeCima() || doc.body).appendChild(a); a.select(); /* com janela aberta, o resto da página não recebe foco */
       try { if (doc.execCommand("copy")) ok(); else falha(new Error("copiar")); } catch (e) { falha(e); }
       a.remove();
     });
@@ -351,10 +379,10 @@
     }
     o.aplicar();
     var p;
-    try { p = Promise.resolve(o.enviar()); } catch (e) { p = Promise.reject(e); }
+    try { p = Promise.resolve(o.enviar()).then(conferir); } catch (e) { p = Promise.reject(e); }
     return p.then(function () { return true; }, function (erro) {
       o.desfazer(erro);
-      if (o.falhou !== false) avisar(o.falhou || motivo(erro, "Não deu para salvar.") + " Voltou como estava.", { ms: 10000 });
+      if (o.falhou !== false) avisar(o.falhou || motivo(erro, "Não deu para salvar.").replace(/[.!?]?\s*$/, ". Voltou como estava."), { ms: 10000 });
       return false;
     });
   }
@@ -380,8 +408,8 @@
   /* ---------- 11. Ações: botão ocupado ou indisponível ---------- */
   /* Não recebe clique, mas continua com o foco */
   function barrar(ev) {
-    var b = perto(ev.target, '.yn-btn[aria-busy="true"], .yn-btn[aria-disabled="true"]');
-    if (!b) return;
+    var b = perto(ev.target, "button, .yn-btn");
+    if (!b || !(b._ynTarefa || (b.matches(".yn-btn, .yn-qty button, .yn-menu__list button") && b.matches('[aria-busy="true"], [aria-disabled="true"]')))) return;
     ev.preventDefault();
     ev.stopImmediatePropagation();
     /* No dedo não existe passar o mouse: tocar no botão indisponível diz o porquê */
@@ -453,7 +481,7 @@
 
   /* O menu ou a folha que está por cima. iPhone com iOS 16 não conhece popover, e o seletor quebraria o script */
   function flutuando() {
-    try { return doc.querySelector(":popover-open"); } catch (e) { return doc.querySelector(MENU + "[open] > .yn-menu__list"); }
+    try { return doc.querySelector(':popover-open:not([popover="manual" i])'); } catch (e) { return doc.querySelector(MENU + "[open] > .yn-menu__list"); }
   }
 
   function escurece(f) {
@@ -508,6 +536,7 @@
     if (t.matches(".yn-menu__list[popover]")) { /* o navegador fechou sozinho (Esc, clique fora, Voltar do Android) */
       if (ev.newState === "closed" && !t.matches(":popover-open")) fecharMenu(t.parentNode, false);
     } else if (t.matches(MENU) && t.open && !t._ynAberto && lista(t)) abrirMenu(t, false); /* aberto por código (React) */
+    else if (t.matches(MENU) && !t.open && t._ynAberto) fecharMenu(t, false); /* fechado por código: a lista não fica aberta por baixo */
   }
 
   function focoSaiu(ev) { /* Tab depois do último item: fecha */
@@ -521,6 +550,9 @@
   }
 
   /* ---------- 13. Pergunta antes do que não volta (no lugar do confirm do navegador) ---------- */
+  /* "Excluir pedido" vira "Excluindo" */
+  function fazendo(acao) { var v = /^(\S+[aeio])r(?=\s|$)/i.exec(acao || ""); return v ? v[1] + "ndo" : "Enviando"; }
+
   function perguntar(o) {
     return new Promise(function (responder) {
       var id = "yn-pergunta-" + (++serie), d = doc.createElement("dialog"), feito = false;
@@ -533,7 +565,7 @@
       var t = d.children[0], x = d.children[1], erro = d.children[2], nao = d.querySelector(".yn-btn--secondary"), sim = nao.nextElementSibling;
       t.id = id + "-t"; x.id = id + "-d";
       t.textContent = o.titulo; x.textContent = o.texto || ""; x.hidden = !o.texto;
-      nao.textContent = o.cancelar || "Cancelar"; sim.textContent = o.acao;
+      nao.textContent = o.cancelar || (/^cancelar\b/i.test(o.acao) ? "Voltar" : "Cancelar"); sim.textContent = o.acao || "Confirmar"; /* "Cancelar" e "Cancelar pedido" lado a lado confundem */
       sim.classList.add(o.perigo ? "yn-btn--danger-solid" : "yn-btn--primary");
       function enviando() { return sim.getAttribute("aria-busy") === "true"; }
       function fechar(r) { if (feito) return; feito = true; d.close(); casaDosAvisos(); d.remove(); responder(r); }
@@ -545,7 +577,7 @@
         if (!o.executar) return fechar(true);
         erro.hidden = true;
         nao.setAttribute("aria-disabled", "true");
-        salvar(sim, o.executar, { salvando: o.fazendo, falhou: false }).then(function () { fechar(true); if (o.feito) avisar(o.feito); }, function (e) {
+        salvar(sim, o.executar, { salvando: o.fazendo || fazendo(o.acao), falhou: false }).then(function () { fechar(true); if (o.feito) avisar(o.feito); }, function (e) {
           nao.removeAttribute("aria-disabled");
           erro.textContent = motivo(e, "Não deu certo. Tente de novo.");
           erro.hidden = false;
@@ -562,13 +594,15 @@
   function escreveu(ev) { var d = perto(ev.target, "dialog[data-yn-guard]"); if (d) d._ynMexeu = true; }
   function fecharJanela(d) {
     if (!d._ynMexeu) return d.close();
-    perguntar({ titulo: d.getAttribute("data-yn-guard") || "Descartar o que você escreveu?", acao: "Descartar", cancelar: "Continuar", perigo: true })
-      .then(function (sim) { if (sim) d.close(); });
+    perguntar({ titulo: valor(d, "data-yn-guard") || "Descartar o que você escreveu?", acao: "Descartar", cancelar: "Continuar", perigo: true })
+      .then(function (sim) { if (sim) { d._ynMexeu = false; if (d.hasAttribute("data-expanded")) recolher(d); else d.close(); } });
   }
   function guardar(ev) {
-    if (!ev.target._ynMexeu || ev.defaultPrevented) return;
+    var d = ev.target;
+    if (!d._ynMexeu || ev.defaultPrevented) return;
+    if (!ev.cancelable) { d._ynReabre = true; return; } /* Esc segurado: o Chrome fecha sem perguntar. Reabre no close */
     ev.preventDefault();
-    fecharJanela(ev.target);
+    fecharJanela(d);
   }
 
   /* ---------- 14. Aviso rápido com Desfazer ---------- */
@@ -629,7 +663,7 @@
         if (!r || typeof r.then !== "function") return sair();
         b.setAttribute("aria-busy", "true");
         nome.nodeValue = "Desfazendo"; tecla.hidden = true;
-        r.then(sair, function (e) {
+        r.then(conferir).then(sair, function (e) {
           b.removeAttribute("aria-busy");
           p.textContent = o.falha || "Não deu para desfazer.";
           nome.nodeValue = "Tentar de novo";
@@ -671,7 +705,9 @@
   function linhas(area) {
     return [].filter.call(area.querySelectorAll("input[data-yn-row]:not(:disabled)"), function (c) { return !escondida(c); });
   }
-  function assinatura(area) { return area.querySelectorAll("input[data-yn-row]:checked").length + "/" + area.querySelectorAll("input[data-yn-row]").length; }
+  function assinatura(area) { /* a linha que o filtro escondeu também muda a conta */
+    return area.querySelectorAll("input[data-yn-row]:checked").length + "/" + linhas(area).length + "/" + area.querySelectorAll("input[data-yn-row]").length;
+  }
 
   function contar(area) {
     var n = 0, fora = 0, antes = area._ynTotal, total = linhas(area).length;
@@ -687,8 +723,9 @@
     if (todas) { todas.checked = cheia; todas.indeterminate = n > 0 && !cheia; }
     if (barra) {
       /* A linha marcada que o filtro escondeu continua valendo, e a barra diz quantas são */
-      var txt = (area.getAttribute("data-yn-select") || "1 selecionado|{n} selecionados").split("|")[n === 1 ? 0 : 1].replace("{n}", n) + (fora ? " (" + fora + " fora do filtro)" : "");
+      var frases = (valor(area, "data-yn-select") || "1 selecionado|{n} selecionados").split("|"), txt = (frases[n === 1 ? 0 : 1] || frases[0]).replace("{n}", n) + (fora ? " (" + fora + " fora do filtro)" : "");
       var limpa = barra.querySelector("input[data-yn-clear]"), resto = barra.querySelector("[data-yn-rest]"), apareceu = barra.hidden && n > 0;
+      if (!n && todas && barra.contains(doc.activeElement)) todas.focus({ preventScroll: true }); /* a barra some com o foco dentro: ele fica na lista */
       if (barra.hidden !== !n) barra.hidden = !n;
       if (n) barra.querySelector(".yn-bulk__count").textContent = txt;
       if (limpa) { limpa.checked = n > 0; limpa.indeterminate = n > 0 && !cheia; }
@@ -712,7 +749,8 @@
   function marcar(area, caixas, sim) {
     caixas = caixas.filter(function (c) { return c.checked !== sim; });
     if (caixas.length > 1 && !area.dispatchEvent(new CustomEvent("yn-select-many", { bubbles: true, cancelable: true, detail: { marcar: sim, caixas: caixas } }))) {
-      setTimeout(function () { contar(area); }, 60);
+      /* O sistema pode demorar a desenhar (startTransition, lista grande) */
+      [60, 250, 800, 2000].forEach(function (ms) { setTimeout(function () { if (area._ynConta !== assinatura(area)) contar(area); }, ms); });
       return;
     }
     emLote = true;
@@ -762,8 +800,10 @@
     }
   }
 
+  /* Janela que o sistema já tinha, feita com <div> */
+  function janelaPropria() { return [].filter.call(doc.querySelectorAll('[aria-modal="true"]'), function (j) { return j.getClientRects().length; }).pop() || null; }
   function escNaSelecao(ev) {
-    if (ev.key !== "Escape" || ev.defaultPrevented || doc.querySelector("dialog[open], .yn-menu[open]")) return;
+    if (ev.key !== "Escape" || ev.defaultPrevented || porCima) return;
     if (perto(ev.target, "input:not([type=checkbox], [type=radio]), textarea, select")) return; /* ali o Esc é do campo */
     var area = perto(ev.target, "[data-yn-select]") || doc.querySelector("[data-yn-select]:has(.yn-bulk:not([hidden]))");
     if (area && area.querySelector(".yn-bulk:not([hidden])")) limparSelecao(area);
@@ -776,11 +816,11 @@
      Ctrl+Z aperta o Desfazer do aviso mais novo; dentro de um campo, continua sendo do texto. */
   function atalho(ev) {
     var altGr = !!ev.getModifierState && ev.getModifierState("AltGraph"); /* em muito notebook ABNT2 a barra é AltGr+Q */
-    if (ev.defaultPrevented || ev.repeat || ev.isComposing || (ev.altKey && !altGr) || doc.querySelector(".yn-menu[open]")) return;
+    if (!ev.key || ev.defaultPrevented || ev.repeat || ev.isComposing || (ev.altKey && !altGr) || doc.querySelector(".yn-menu[open]")) return;
     var mod = (ev.ctrlKey || ev.metaKey) && !altGr, combo = (mod ? "control+" : "") + ev.key.toLowerCase();
-    var digita = perto(ev.target, "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]");
+    var digita = perto(ev.composedPath()[0], "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]"); /* também dentro de um widget com shadow DOM */
     if (mod ? ev.shiftKey || (digita && combo === "control+z") : digita || perto(ev.target, '[data-shortcuts="off"]')) return;
-    var janela = janelaDeCima();
+    var janela = janelaDeCima() || janelaPropria();
     if (janela && !mod) return;
     var alvo = [].filter.call(doc.querySelectorAll("[aria-keyshortcuts]"), function (e) {
       return e.getAttribute("aria-keyshortcuts").toLowerCase().split(" ").indexOf(combo) >= 0 && e.getClientRects().length && !e.disabled && (!janela || janela.contains(e));
@@ -815,9 +855,9 @@
   /* Ajuda e erro do campo lidos junto com ele, sem mudar a marcação de ninguém */
   function ligarAjudas() {
     [].forEach.call(doc.querySelectorAll(".yn-field"), function (f) {
-      var campo = f.querySelector("input, select, textarea"), textos = f.querySelectorAll(".yn-hint, .yn-error");
+      var campo = f.querySelector("input, select, textarea"), textos = [].filter.call(f.querySelectorAll(".yn-hint, .yn-error"), function (t) { return global.getComputedStyle(t).display !== "none"; }); /* erro escondido também seria lido */
       if (!campo || (campo.hasAttribute("aria-describedby") && !campo._ynAjuda)) return;
-      var ids = [].map.call(textos, function (t) { return t.id || (t.id = "yn-ajuda-" + (++serie)); }).join(" ");
+      var ids = textos.map(function (t) { return t.id || (t.id = "yn-ajuda-" + (++serie)); }).join(" ");
       if (ids === (campo._ynAjuda || "")) return;
       campo._ynAjuda = ids;
       if (ids) campo.setAttribute("aria-describedby", ids); else campo.removeAttribute("aria-describedby");
@@ -827,7 +867,7 @@
   /* Conteúdo novo na página (React, lista paginada): confere tudo no máximo a cada 200 ms */
   function varrer() {
     varredura = null;
-    tabelas(); prontas(doc); recontar(); ligarAjudas(); refletir();
+    tabelas(); prontas(doc); recontar(); ligarAjudas(); refletir(); mostrarAbas();
     /* Campo de arquivo com hidden não recebe o Tab: aparece para o teclado, e o CSS o mantém invisível */
     [].forEach.call(doc.querySelectorAll('.yn-dropzone > input[type="file"][hidden]'), function (i) { i.hidden = false; });
     if (avisos && !avisos.isConnected) casaDosAvisos();
@@ -876,10 +916,12 @@
   }
 
   /* Dica: Esc esconde (WCAG 1.4.13); sair e voltar mostra de novo */
+  var porCima = false;
   function dica(ev) {
     var t;
     if (ev.type === "keydown") {
       if (ev.key !== "Escape") return;
+      porCima = !!(flutuando() || doc.querySelector("dialog[open], .yn-menu[open]") || janelaPropria()); /* o Esc é dela, e ela já terá fechado quando ele chegar à seleção */
       t = doc.querySelector(".yn-tooltip:hover, .yn-tooltip:focus-visible");
       if (t) t.setAttribute("data-tip", "off");
     } else if ((t = perto(ev.target, '.yn-tooltip[data-tip="off"]')) && !t.contains(ev.relatedTarget)) t.removeAttribute("data-tip");
@@ -909,7 +951,7 @@
     }
     if (global.MutationObserver) new MutationObserver(function (m) {
       if (m.some(function (x) { return x.attributeName === "data-nav"; })) gaveta();
-      if (avisos && avisos.firstChild && m.some(function (x) { return x.target.tagName === "DIALOG"; })) casaDosAvisos(); /* janela abriu ou fechou */
+      if (m.some(function (x) { return x.target.tagName === "DIALOG"; })) { janelaDeCima(); if (avisos && avisos.firstChild) casaDosAvisos(); } /* janela abriu ou fechou */
     }).observe(raiz, { subtree: true, attributes: true, attributeFilter: ["data-nav", "open"] });
     global.addEventListener("resize", gaveta);
   }
@@ -920,14 +962,23 @@
      <input type="radio" name="cor" data-yn-pref="cor" value="petroleo">      value="" volta ao padrão do sistema
      <input type="checkbox" role="switch" data-yn-pref="vidro">               desligada grava "off" */
   var PREF = { tema: "data-theme", cor: "data-accent", vidro: "data-glass", densidade: "data-density" };
+  var VALE = { tema: /^(light|dark)$/, cor: /^(tinta|marinho|petroleo|oliva|terracota|ameixa)$/, vidro: /^(on|off)$/, densidade: /^(compact|touch)$/ };
   function guardada(nome) { try { return global.localStorage.getItem(nome) || ""; } catch (e) { return ""; } }
 
   function aplicar(nome, valor) {
-    var raiz = doc.documentElement, barra = doc.querySelector('meta[name="theme-color"]:not([media])');
-    if (valor) raiz.setAttribute(PREF[nome], valor); else raiz.removeAttribute(PREF[nome]);
-    if (barra && doc.body) barra.content = global.getComputedStyle(doc.body).backgroundColor; /* app instalado: a barra do relógio acompanha */
+    var raiz = doc.documentElement;
+    if (!VALE[nome].test(valor)) valor = ""; /* valor que o padrão não conhece vale como nenhum */
+    var real = nome === "vidro" && !valor && semVidro() ? "off" : valor; /* no aparelho fraco, "padrão" é barra cheia */
+    if (real) raiz.setAttribute(PREF[nome], real); else raiz.removeAttribute(PREF[nome]);
+    pintarTopo();
     refletir();
     doc.dispatchEvent(new CustomEvent("yn-preference", { detail: { nome: nome, valor: valor } }));
+  }
+
+  /* App instalado: a barra do relógio acompanha a tela, também ao abrir e quando o aparelho troca de tema */
+  function pintarTopo() {
+    var cor = doc.body && global.getComputedStyle(doc.body).backgroundColor;
+    if (cor) [].forEach.call(doc.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = cor; });
   }
 
   function preferir(nome, valor) {
@@ -944,6 +995,7 @@
       if (c.value === "alternar") return;
       if (c.type === "checkbox") c.checked = atual !== "off";
       else if (c.type === "radio") c.checked = c.value === atual;
+      else if (c.tagName === "SELECT") c.value = atual;
       else if (c.getAttribute("aria-pressed") !== String(c.value === atual)) c.setAttribute("aria-pressed", String(c.value === atual));
     });
   }
@@ -955,10 +1007,10 @@
 
   function escolheu(ev) {
     var c = perto(ev.target, "[data-yn-pref]");
-    if (!c || (ev.type === "click") !== (c.tagName === "BUTTON")) return;
-    var valor = c.type === "checkbox" ? (c.checked ? (semVidro() ? "on" : "") : "off") : c.value;
-    if (valor === "alternar") valor = escuro() ? "light" : "dark";
-    preferir(c.getAttribute("data-yn-pref"), valor);
+    if (!c || (ev.type === "change") !== (c.tagName === "SELECT") || !/^(BUTTON|INPUT|SELECT)$/.test(c.tagName)) return;
+    var nome = c.getAttribute("data-yn-pref"), v = c.type === "checkbox" ? (c.checked ? (semVidro() ? "on" : "") : "off") : c.value;
+    if (c.tagName === "INPUT") { setTimeout(function () { preferir(nome, v); }, 0); return; } /* lê na captura: o React com checked desmarca de volta logo depois */
+    preferir(nome, v === "alternar" ? (escuro() ? "light" : "dark") : v);
   }
 
   /* Barra cheia no lugar do vidro, a menos que a pessoa ligue: aparelho de entrada (até 3 GB de memória) e quem pediu ao
@@ -968,18 +1020,174 @@
   }
   function prepararPreferencias() {
     var raiz = doc.documentElement;
+    Object.keys(PREF).forEach(function (n) { var v = raiz.getAttribute(PREF[n]); if (v && !VALE[n].test(v)) raiz.removeAttribute(PREF[n]); });
     if (semVidro() && !raiz.hasAttribute("data-glass")) raiz.setAttribute("data-glass", "off");
+    pintarTopo();
+    global.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", pintarTopo);
     global.addEventListener("storage", function (ev) { if (PREF[ev.key]) aplicar(ev.key, ev.newValue || ""); });
     /* Tema trocado pelo próprio sistema: o seletor acompanha */
-    if (global.MutationObserver) new MutationObserver(refletir).observe(raiz, { attributes: true, attributeFilter: ["data-theme", "data-accent", "data-glass", "data-density"] });
+    if (global.MutationObserver) new MutationObserver(function () { pintarTopo(); refletir(); }).observe(raiz, { attributes: true, attributeFilter: ["data-theme", "data-accent", "data-glass", "data-density"] });
   }
 
   /* Ao abrir a tela, a aba escolhida já aparece, mesmo sendo a décima no celular */
   function mostrarAbas() {
     [].forEach.call(doc.querySelectorAll('.yn-tabs > [aria-selected="true"], .yn-tabs > [aria-current="page"], .yn-chips > [aria-pressed="true"]'), function (a) {
       var fila = a.parentNode;
+      if (fila._ynVista) return;
+      fila._ynVista = true;
       if (fila.scrollWidth > fila.clientWidth) fila.scrollLeft = a.offsetLeft - (fila.clientWidth - a.offsetWidth) / 2;
     });
+  }
+
+  /* ---------- 21. Abas que trocam de painel ---------- */
+  /* <div class="yn-tabs" role="tablist" data-yn-tabs><button class="yn-tab" role="tab" aria-selected="true" aria-controls="resumo">...</div>
+     O sistema ouve "yn-tab" (ev.detail.aba) para guardar a aba no endereço. */
+  var ABA = '[data-yn-tabs] [role="tab"]:not([aria-disabled="true"])';
+  function abrirAba(aba) {
+    var fila = perto(aba, "[data-yn-tabs]"), alvo = aba.getAttribute("aria-controls");
+    [].forEach.call(fila.querySelectorAll('[role="tab"]'), function (a) {
+      var id = a.getAttribute("aria-controls"), painel = id && doc.getElementById(id);
+      a.setAttribute("aria-selected", String(a === aba));
+      a.tabIndex = a === aba ? 0 : -1;
+      if (painel) painel.hidden = id !== alvo;
+    });
+    fila.dispatchEvent(new CustomEvent("yn-tab", { bubbles: true, detail: { aba: aba } }));
+  }
+
+  function cliqueNaAba(ev) {
+    var aba = perto(ev.target, ABA);
+    if (aba && aba.getAttribute("aria-selected") !== "true") abrirAba(aba);
+  }
+
+  function teclaNaAba(ev) {
+    var aba = perto(ev.target, ABA), k = ev.key;
+    if (!aba || ev.defaultPrevented || !/^(ArrowLeft|ArrowRight|Home|End)$/.test(k)) return;
+    var l = [].slice.call(perto(aba, "[data-yn-tabs]").querySelectorAll('[role="tab"]:not([aria-disabled="true"])')), i = l.indexOf(aba);
+    var para = k === "Home" ? l[0] : k === "End" ? l[l.length - 1] : l[(i + (k === "ArrowRight" ? 1 : -1) + l.length) % l.length];
+    ev.preventDefault();
+    para.focus();
+    abrirAba(para);
+  }
+
+  /* ---------- 22. Busca com lista ---------- */
+  /* <div class="yn-combobox"><input class="yn-input" role="combobox" aria-expanded="false" aria-controls="lista">
+       <ul class="yn-listbox" role="listbox" id="lista"></ul></div>
+     YNMovimento.sugerir(campo, {
+       procurar: texto => [{ nome, apoio }],   lista, promessa ou consulta do Supabase; texto vazio: devolva os mais usados
+       escolher: item => {},
+       vazio: { texto: "Nenhum cliente com esse nome.", acao: "Cadastrar cliente", executar: texto => {} }
+     })
+     Devolve a função que desliga: em React, é o retorno do useEffect. Nome de cliente entra como texto, nunca como HTML. */
+  function semAcento(t) { return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+  function sugerir(campo, o) {
+    var caixa = perto(campo, ".yn-combobox"), lista = campo && doc.getElementById(campo.getAttribute("aria-controls") || "");
+    if (!caixa || !lista || !o || typeof o.procurar !== "function") throw new Error("YNMovimento.sugerir precisa do campo dentro de .yn-combobox, do aria-controls com o id da lista e de procurar.");
+    var itens = [], atual = -1, vez = 0, relogio = null, escolhendo = false;
+
+    function aberta() { return campo.getAttribute("aria-expanded") === "true"; }
+    function abrir() { campo.setAttribute("aria-expanded", "true"); }
+    function fechar() {
+      vez++; atual = -1; clearTimeout(relogio); /* resposta que chegar depois não abre a lista de novo */
+      campo.setAttribute("aria-expanded", "false"); campo.removeAttribute("aria-activedescendant");
+    }
+
+    function marcarItem(i) {
+      atual = i;
+      campo.removeAttribute("aria-activedescendant");
+      [].forEach.call(lista.querySelectorAll('[role="option"]'), function (li, n) {
+        li.toggleAttribute("data-active", n === i);
+        if (n !== i) return;
+        campo.setAttribute("aria-activedescendant", li.id);
+        var topo = li.offsetTop, pe = topo + li.offsetHeight; /* rola a lista, nunca a página */
+        if (topo < lista.scrollTop) lista.scrollTop = topo - 4; else if (pe > lista.scrollTop + lista.clientHeight) lista.scrollTop = pe - lista.clientHeight + 4;
+      });
+    }
+
+    function nomeDo(item, busca) { /* o trecho achado em negrito, com ou sem acento */
+      var s = doc.createElement("span"), t = String(item.nome).normalize("NFC"), plano = semAcento(t), n = busca && plano.length === t.length ? plano.indexOf(busca) : -1;
+      if (n < 0) { s.textContent = t; return s; }
+      var m = doc.createElement("mark");
+      m.textContent = t.slice(n, n + busca.length);
+      s.append(t.slice(0, n), m, t.slice(n + busca.length));
+      return s;
+    }
+
+    function recado(texto, acao, executar) {
+      var li = doc.createElement("li"), b;
+      itens = []; li.className = "yn-listbox__empty"; li.textContent = texto;
+      if (acao) {
+        b = doc.createElement("button"); b.type = "button"; b.className = "yn-btn yn-btn--secondary yn-btn--sm"; b.textContent = acao;
+        b.addEventListener("click", function () { var t = campo.value.trim(); campo.focus(); fechar(); if (executar) executar(t); });
+        li.appendChild(b);
+      }
+      lista.replaceChildren(li); marcarItem(-1); abrir();
+    }
+
+    function mostrar(achados, texto) {
+      if (!achados.length) {
+        var v = typeof o.vazio === "string" ? { texto: o.vazio } : o.vazio || {};
+        recado(v.texto || (texto ? "Nada encontrado com \"" + texto + "\"." : "Nada para mostrar ainda."), v.acao, v.executar);
+        anunciar("Nenhum resultado", campo);
+        return;
+      }
+      itens = achados;
+      lista.replaceChildren.apply(lista, achados.map(function (x, i) {
+        var li = doc.createElement("li"), a;
+        li.id = lista.id + "-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", String(!!texto && x.nome === campo.value));
+        li.appendChild(nomeDo(x, semAcento(texto)));
+        if (x.apoio) { a = doc.createElement("span"); a.className = "yn-listbox__meta"; a.textContent = x.apoio; li.appendChild(a); }
+        return li;
+      }));
+      abrir(); lista.scrollTop = 0;
+      marcarItem(texto ? 0 : -1); /* digitou: Enter já pega o primeiro */
+      anunciar(achados.length === 1 ? "1 resultado" : achados.length + " resultados", campo);
+    }
+
+    function buscar() {
+      clearTimeout(relogio);
+      var minha = ++vez, texto = campo.value.trim();
+      var demora = setTimeout(function () { if (minha === vez && !aberta()) recado("Buscando..."); }, 300);
+      new Promise(function (ok) { ok(o.procurar(texto)); }).then(conferir).then(function (r) {
+        clearTimeout(demora); if (minha === vez) mostrar([].concat((r && r.data) || r || []), texto);
+      }).catch(function (e) {
+        clearTimeout(demora); if (minha === vez) recado(motivo(e, "Não deu para buscar. Tente de novo."));
+      });
+    }
+
+    function escolher(i) {
+      var x = itens[i];
+      if (!x) return;
+      escolhendo = true; /* escreve pelo caminho do navegador, para o React também ficar sabendo */
+      Object.getOwnPropertyDescriptor(global.HTMLInputElement.prototype, "value").set.call(campo, x.nome);
+      campo.dispatchEvent(new Event("input", { bubbles: true }));
+      escolhendo = false;
+      fechar();
+      if (o.escolher) o.escolher(x);
+    }
+
+    var ouve = [
+      [campo, "input", function () { if (!escolhendo) { clearTimeout(relogio); relogio = setTimeout(buscar, o.espera == null ? 150 : o.espera); } }],
+      [campo, "click", function () { if (!aberta()) buscar(); }],
+      [campo, "keydown", function (ev) {
+        var k = ev.key, n = itens.length;
+        if (ev.isComposing) return;
+        if (k === "ArrowDown" || k === "ArrowUp") {
+          ev.preventDefault();
+          if (!aberta()) buscar(); else if (n) marcarItem((atual + (k === "ArrowDown" ? 1 : atual < 0 ? 0 : -1) + n) % n);
+        } else if (k === "Enter" && aberta() && atual >= 0) { ev.preventDefault(); escolher(atual); }
+        else if (k === "Escape" && aberta()) { ev.preventDefault(); ev.stopPropagation(); fechar(); } /* só a lista: a janela em volta fica */
+      }],
+      [lista, "mousedown", function (ev) { if (perto(ev.target, '[role="option"]')) ev.preventDefault(); }], /* o foco fica no campo */
+      [lista, "click", function (ev) { var li = perto(ev.target, '[role="option"]'); if (li) escolher([].indexOf.call(lista.querySelectorAll('[role="option"]'), li)); }],
+      [caixa, "focusout", function (ev) { if (!caixa.contains(ev.relatedTarget)) fechar(); }]
+    ];
+    ouve.forEach(function (x) { x[0].addEventListener(x[1], x[2]); });
+    if (!campo.hasAttribute("autocomplete")) campo.setAttribute("autocomplete", "off");
+    campo.setAttribute("aria-autocomplete", "list");
+    if (!lista.hasAttribute("aria-label") && !lista.hasAttribute("aria-labelledby") && campo.labels && campo.labels[0]) lista.setAttribute("aria-label", campo.labels[0].textContent.trim());
+    fechar();
+    return function () { fechar(); ouve.forEach(function (x) { x[0].removeEventListener(x[1], x[2]); }); };
   }
 
   /* ---------- Liga sozinho pelo atributo ---------- */
@@ -991,7 +1199,7 @@
     var fecha = t.closest("[data-yn-collapse]");
     if (fecha) {
       var d = fecha.closest("dialog, [data-expanded]");
-      if (d) { ev.preventDefault(); recolher(d); }
+      if (d) { ev.preventDefault(); if (d._ynMexeu) fecharJanela(d); else recolher(d); }
       return;
     }
     var copia = t.closest("[data-yn-copy], [data-yn-copy-from]");
@@ -1007,7 +1215,7 @@
     var abre = t.closest("[data-yn-expand]");
     if (!abre) return;
     /* Botão ou link dentro do card faz a própria ação, não abre o detalhe */
-    var interno = t.closest("a, button, input, select, textarea, label");
+    var interno = t.closest("a, button, input, select, textarea, label, summary, .yn-menu");
     if (!interno || interno === abre || !abre.contains(interno)) expandir(abre, abre.getAttribute("data-yn-expand"));
   }
 
@@ -1022,13 +1230,14 @@
   /* Esc num detalhe que veio de um card: encolhe de volta em vez de sumir */
   function aoCancelar(ev) {
     var d = ev.target;
-    if (!d || !d._ynOrigem || !d.hasAttribute || !d.hasAttribute("data-expanded")) return;
+    if (!d || d._ynMexeu || !d._ynOrigem || !d.hasAttribute || !d.hasAttribute("data-expanded")) return; /* com algo escrito, quem cuida é guardar() */
     ev.preventDefault();
     recolher(d);
   }
 
   function aoFechar(ev) {
     var d = ev.target;
+    if (d && d._ynReabre) { d._ynReabre = false; ev.stopImmediatePropagation(); d.showModal(); return; }
     if (d) d._ynMexeu = false;
     if (d && d.hasAttribute && d.hasAttribute("data-expanded") && !d.open) { d.removeAttribute("data-expanded"); d._ynOrigem = null; }
   }
@@ -1056,6 +1265,8 @@
     doc.addEventListener("keydown", teclaNoMenu);
     doc.addEventListener("toggle", menuMudou, true);
     doc.addEventListener("focusout", focoSaiu);
+    doc.addEventListener("click", cliqueNaAba);
+    doc.addEventListener("keydown", teclaNaAba);
     doc.addEventListener("click", cliqueNaSelecao);
     doc.addEventListener("keydown", escNaSelecao);
     doc.addEventListener("keydown", atalho);
@@ -1067,7 +1278,7 @@
     doc.addEventListener("keydown", dica, true);
     doc.addEventListener("mouseout", dica);
     doc.addEventListener("focusout", dica);
-    doc.addEventListener("click", escolheu);
+    doc.addEventListener("click", escolheu, true);
     doc.addEventListener("change", escolheu);
     global.addEventListener("scroll", reposicionar, { capture: true, passive: true });
     global.addEventListener("resize", reposicionar);
@@ -1083,7 +1294,7 @@
     trocar: trocar, copiar: copiar,
     revelar: revelar, iniciar: prontas,
     naHora: naHora, vigiar: vigiar,
-    perguntar: perguntar, avisar: avisar, anunciar: anunciar,
+    perguntar: perguntar, avisar: avisar, anunciar: anunciar, sugerir: sugerir,
     fecharJanela: fecharJanela, preferir: preferir, preferencia: guardada,
     contarSelecao: contar, limparSelecao: limparSelecao
   };

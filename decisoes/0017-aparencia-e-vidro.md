@@ -31,7 +31,7 @@ O que pesou:
 5. **Só no que flutua:** barra do topo e abas embaixo no celular, ações presas no pé, menu aberto, busca com lista, aviso rápido, botão flutuante e botão em cima de foto. Nunca em card, tabela, formulário, menu lateral ou botão comum.
 6. **Ou escurece, ou deixa ver.** Janela, folha e gaveta escurecem o fundo, então são cheias.
 7. **Legível sem o desfoque.** O preenchimento garante o contraste com o pior fundo atrás; o desfoque é só acabamento.
-8. **Desliga sozinho** em aparelho de entrada, para quem pediu menos transparência ou mais contraste, e no navegador que não sabe desfocar.
+8. **Desliga sozinho** em aparelho de entrada, para quem pediu mais contraste ou menos transparência (esta, hoje, só o Chrome e o Edge informam), e no navegador que não sabe desfocar.
 9. **Em app nativo (Expo)**, `expo-glass-effect` com plano B cheio: ele só existe no iOS 26 ou mais novo.
 
 ## Alternativas consideradas
