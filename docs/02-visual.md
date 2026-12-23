@@ -46,14 +46,14 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-UAPs7W/8bhRITLzMR1b+K3D1a8c2FtoR6dg5uIuBq7m/NTI7Dpnapvu8JgJ2BcPU" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
 O [`tema.js`](../templates/tema.js) aplica o que a pessoa escolheu em [Aparência](#aparência-o-que-a-pessoa-escolhe) antes de a tela aparecer: sem ele, a tela pisca no tema errado. Fica num arquivo porque a CSP bloqueia script escrito dentro do HTML. O `interactive-widget` faz o rodapé do formulário subir com o teclado do celular (o Safari não conhece e avisa no console: pode ignorar). O [`movimento.js`](#o-script-uimovimentojs) liga o que o CSS sozinho não faz: teclado nos menus, seleção em lote, pergunta antes de excluir, aviso com Desfazer e botão que trava enquanto grava.
 
-Os links apontam para a versão leve ([`ui/min/`](../ui/min/)): o mesmo código sem comentário, com metade do peso (61 KB no lugar de 132, já comprimido). Para ler, use os arquivos de [`ui/`](../ui/), que têm o HTML de cada peça no comentário.
+Os links apontam para a versão leve ([`ui/min/`](../ui/min/)): o mesmo código sem comentário, com metade do peso (62 KB no lugar de 134, já comprimido). Para ler, use os arquivos de [`ui/`](../ui/), que têm o HTML de cada peça no comentário.
 
 **Prefere não depender do CDN?** Copie `tokens.css`, `componentes.css` e `movimento.js` de `ui/min/` da tag para uma pasta com o número da versão no próprio site (ex.: `public/padrao/v0.10.0/`) e aponte os links para lá, com o mesmo `integrity`. O comando pronto está no fim do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md): ele cria junto o `.gitattributes` da pasta, sem o qual o Git do Windows troca o fim de linha da cópia e o navegador recusa os arquivos. Nunca edite a cópia. É o melhor caminho para sistema em produção: CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo.
 
@@ -258,7 +258,7 @@ As únicas cores fora do preto e branco, iguais em todo sistema. **O sinal muda 
 - **A cor do cliente ou da pessoa nunca mexe no status.** Ela pode ser um verde ou um vermelho igual ao dele, e é por isso que status é sempre sinal e palavra. Excluir nunca fica cheio na cor da pessoa. E cor de status não separa categoria: categoria é etiqueta cinza (`.yn-chip`).
 - **Na lista, cor só no que atrasou, vence hoje ou deu errado,** uma por linha. "Pago", "Enviado", "Entregue", "Cancelado" e "Aguardando pagamento" (quem espera é o comprador) saem com o mesmo sinal, em cinza: já vem no CSS da `.yn-table`. A cor sobra para "Vence hoje" e "Atrasado".
 - Na tela, use `.yn-badge` com `data-status` (status de pedido) ou `data-tone="success|info|warning|danger"` (qualquer outro): o CSS desenha o sinal e a palavra fica em tinta. **Sem pílula e sem fundo:** cinquenta fundos coloridos não destacam nenhum.
-- A cor de texto (`--color-*`) tem contraste de 4,5:1. A cor do sinal (`--color-*-mark`) é mais viva, só para sinal, ponto e barra.
+- A cor de texto (`--color-*`) tem contraste de 4,5:1. A cor do sinal (`--color-*-mark`) é mais viva, só para sinal, ponto, barra e ícone do número.
 - **Etapa de funil não é status,** é posição: na lista, texto simples; no quadro, a coluna já diz.
 - Prazo é `.yn-deadline`: aqui o texto ganha a cor, porque é ele que pede ação ("Atrasado 1 dia").
 
@@ -293,7 +293,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | Sistema | Layout de painel | `.yn-shell` (`--tabs`, `data-nav`, `data-sidebar`) > `.yn-sidebar` + `.yn-scrim` + `.yn-main` > `.yn-topbar` + `.yn-content`; `.yn-nav-toggle`, `.yn-tabbar` |
 | | Menu lateral | `.yn-sidebar__head`, `.yn-sidebar__brand` + `.yn-sidebar__product`, `.yn-sidebar__toggle`, `.yn-context`, `.yn-nav__label`, `.yn-sidebar__user` |
 | | Bloco | `.yn-block` (de ler: abre com risco de 2px, sem caixa), `.yn-card` (um objeto), `.yn-card--action` (card que se abre), `.yn-head` (título e ação na mesma linha), `.yn-links` (pendências: a linha inteira é o link), `.yn-cols` + `__side` (principal e apoio lado a lado), `.yn-stack` (blocos com 24px; `--sm`, 12px), `.yn-row` (botões lado a lado); ver [Bloco, caixa ou moldura](#bloco-caixa-ou-moldura) |
-| | Indicadores | `.yn-kpis` (a faixa, que abre com o risco de 2px) > `.yn-kpi` (`--lead` é o número que manda), `.yn-kpi__icon` (o ícone, na cor da situação por `data-tone`; sem ele, a cor do sistema), `.yn-kpi__value` (o "R$" e os centavos no `<small>`: dois pesos, como a assinatura CPD\|TECH; `--empty` para "Sem dados"), `.yn-kpi__delta--up/--down` |
+| | Indicadores | `.yn-kpis` (a faixa, que abre com o risco de 2px) > `.yn-kpi` (`--lead` é o número que manda), `.yn-kpi__icon` (o ícone, na cor da situação por `data-tone`; sem ele, em tinta), `.yn-kpi__value` (o "R$" e os centavos no `<small>`: dois pesos, como a assinatura CPD\|TECH; `--empty` para "Sem dados"), `.yn-kpi__delta--up/--down` |
 | | Lista de trabalho | `.yn-data` > `.yn-toolbar` + `.yn-filters` + `.yn-table-wrap` + `.yn-bulk` + `.yn-data__foot`; `.yn-filter[data-applied]`; ver [Lista de trabalho](#lista-de-trabalho) |
 | | Tabela | `.yn-table` com `--list` (duas linhas por item no celular), `--stack` (ficha no celular), `--fixed` (larguras decididas) e `.yn-table-wrap--pin` (tabela larga com a primeira coluna parada); `.yn-table__main`, `__sub`, `__sort`, `__check`, `__actions`, `__group`; números com `.yn-num` |
 | | Ficha de dados | `.yn-dl` (`--rows` um por linha); `dd` vazio mostra "—" |
@@ -420,7 +420,7 @@ A tela que mais se usa: pedidos, clientes, casos, anúncios. Filtros, tabela e r
 | Classe | Vira | Quando |
 |---|---|---|
 | `--list` | Duas linhas de texto por item (64 a 70px): nome e valor em cima, apoio e status embaixo | Lista de trabalho, comprida. Marque os quatro cantos com `data-cell="title"`, `"value"`, `"meta"` e `"status"`; o que não tem `data-cell` some no celular. Prazo e status na mesma lista: em cada linha, `"status"` vai na célula que pede atenção |
-| `--stack` | Uma ficha por item, com rótulo (`data-label`) | Poucas linhas, em que todo campo importa |
+| `--stack` | Uma ficha por item, com rótulo (`data-label`). O comentário ao lado do valor desce para baixo dele quando não cabe | Poucas linhas, em que todo campo importa |
 | `.yn-table-wrap--pin` | Rola de lado com a primeira coluna parada | Comparar colunas: mês a mês, loja a loja |
 
 ## Estrutura de um sistema
@@ -490,7 +490,7 @@ O menu muda pelo tamanho do **aparelho** (corte de 768px). O resto muda pelo **e
 |---|---|
 | Principal e apoio lado a lado (`.yn-cols`) | 960px |
 | Ficha 360 (`.yn-split`) | 896px |
-| Faixa de indicadores (`.yn-kpis`) | 896px: dois por linha; 544px: lista |
+| Faixa de indicadores (`.yn-kpis`) | 1.136px, com quatro números: o ícone diminui e vai para a linha do nome; 896px: dois por linha; 544px: lista |
 | Tabela `--list` | 768px |
 | Formulário longo e caixa de mensagens | 720px |
 | Tabela `--stack` | 640px |
@@ -824,7 +824,7 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 | Janela, painel e folha abertos com `showModal()` | Saem do lado do clique. Ao fechar, somem na hora, a tela já responde, e só a luz volta em 120 ms. A linha de onde a janela saiu fica marcada |
 | `data-yn-back`, `.yn-flow`, `.yn-done` e `.yn-opening` | [Voltar para a lista](#voltar-para-a-lista), [passos](#passos-numa-janela), [fim de um fluxo](#o-fim-de-um-fluxo) e a abertura, que acontece uma vez só |
 | Clique duplo | O segundo clique, no mesmo ponto e em menos de 350 ms, não vale quando o primeiro mudou a tela: a linha arquivada saiu e a de baixo subiu, a janela abriu ou fechou, o passo avançou, o formulário virou o fim. Ninguém leu nada nesse tempo. O [governo britânico](https://design-system.service.gov.uk/components/button/) segura o segundo clique do botão por 1 segundo |
-| `data-yn-follow` no `.yn-thread__body` | A conversa abre no fim e acompanha. Quem está lendo lá em cima fica onde está e vê "2 novas", que leva à primeira que não viu; mensagem antiga que entra em cima não tira a leitura do lugar; mandou pela caixa de escrever, vai para o fim. É como WhatsApp e [Stream](https://getstream.io/chat/docs/sdk/react-native/ui-components/scroll-to-bottom-button/) fazem. Não escreva `scrollIntoView` a cada mensagem |
+| `data-yn-follow` no `.yn-thread__body` | A conversa abre no fim e acompanha. Quem está lendo lá em cima fica onde está e vê "2 novas", que leva à primeira que não viu; mensagem antiga que entra em cima não tira a leitura do lugar; mandou pela caixa de escrever (mensagem, nota interna, arquivo que demora a subir), vai para o fim. É como WhatsApp e [Stream](https://getstream.io/chat/docs/sdk/react-native/ui-components/scroll-to-bottom-button/) fazem. Não escreva `scrollIntoView` a cada mensagem |
 | `aria-keyshortcuts="n"` ou `"/"` | O atalho escrito no botão ou no campo funciona, menos enquanto se digita. `<html data-shortcuts="off">` desliga |
 | `data-yn-select` numa lista, com `data-yn-row`, `data-yn-all` e `data-yn-clear` nas caixas | Marca várias linhas: Shift marca o intervalo, Esc limpa e a barra `.yn-bulk` aparece com a contagem |
 | `<td class="yn-table__main"><a href>` | A linha inteira abre a ficha; Ctrl ou o botão do meio abre em outra aba |
@@ -911,7 +911,7 @@ YNMovimento.naHora({
 ## Ícones: Lucide
 
 - Biblioteca única: **[Lucide](https://lucide.dev)** (gratuita, mesmo traço em todos os ícones). Nunca emoji, Font Awesome ou ícone de outra família.
-- **Traço 1,75.** Tamanhos: **16px** em botões e campos, **18px** no menu (20px recolhido e nas abas embaixo), **24px** em destaque.
+- **Traço 1,75.** Tamanhos: **16px** em botões e campos, **18px** no menu (20px recolhido e nas abas embaixo), **20px** no ícone do número (`.yn-kpi__icon`), **24px** em destaque.
 - Web: `<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>`, `<i data-lucide="search"></i>` e `lucide.createIcons()` no fim da página. O `componentes.css` já força o traço e o tamanho.
 - React (Lovable, v0): pacote `lucide-react` com `strokeWidth={1.75}` e `size={16}`.
 - Botão só com ícone sempre tem `aria-label`.

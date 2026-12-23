@@ -18,7 +18,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
   /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty(["--accent", "--accent-on"][i], c); }); }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,7 +124,7 @@
           </section>
           <div class="yn-kpis">
             <a class="yn-kpi" href="#"><span class="yn-kpi__icon" data-tone="info"><i data-lucide="handshake"></i></span><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value"><small>R$&nbsp;</small>174.950<small>,00</small></p><p class="yn-kpi__delta">7 oportunidades</p></a>
-            <a class="yn-kpi" href="#"><span class="yn-kpi__icon"><i data-lucide="percent"></i></span><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">Faltam 4 encerradas</p></a>
+            <div class="yn-kpi"><span class="yn-kpi__icon"><i data-lucide="percent"></i></span><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">Faltam 4 encerradas</p></div>
           </div>
           <section class="yn-block" aria-labelledby="vg-maiores">
             <div class="yn-head"><h2 id="vg-maiores">Maiores em negociação</h2><a class="yn-btn yn-btn--link" href="#">Ver as 7</a></div>

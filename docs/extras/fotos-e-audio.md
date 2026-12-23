@@ -21,6 +21,7 @@ Todas do mesmo tamanho, quantas couberem na largura. O link abre a foto grande m
 | O que você quer | Como |
 |---|---|
 | Foto | `<a class="yn-gallery__item" href="grande.jpg" data-yn-view data-name="caixa.jpg"><img src="pequena.jpg" alt="..."></a>` |
+| Foto numa conversa | A mesma `.yn-gallery` dentro do `.yn-bubble`: uma sai larga, várias saem duas por linha. `<img>` solta fica maior que a conversa |
 | Vídeo | O mesmo, com `data-yn-view="video"` e `<span class="yn-gallery__badge"><i data-lucide="play"></i>0:12</span>` depois da imagem |
 | PDF, planilha | `yn-gallery__item yn-gallery__item--file`, com o ícone, `.yn-gallery__name` e `.yn-gallery__meta`. Abre em outra aba |
 | Mostrar só as primeiras | `data-limit="6"` na lista. A sexta vira "mais 3" |

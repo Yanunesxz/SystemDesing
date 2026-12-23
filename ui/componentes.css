@@ -131,7 +131,7 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 
 /* No topo de um card ele é o título: não pode ter a mesma letra do cabeçalho da tabela que vem embaixo */
 .yn-card:not(.yn-kpi) > .yn-eyebrow:first-child,
-.yn-card:not(.yn-kpi) > :is(header, .yn-row, .yn-head, div:not([class*="yn-"])):first-child > .yn-eyebrow:first-child { /* título com uma etiqueta ou um botão ao lado */
+.yn-card:not(.yn-kpi) > :is(header, .yn-row, .yn-head, div:not([class*="yn-"])):first-child > .yn-eyebrow:first-child:not(:has(+ :is(p, h2, h3, h4, strong, time, .yn-num, span:not([class*="yn-"])))) { /* título com uma etiqueta ou um botão ao lado; com o valor ao lado, é rótulo */
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   line-height: 20px;
@@ -583,10 +583,11 @@ button.yn-card--action {
 .yn-kpi__delta > [data-tone] { color: var(--yn-tone); }
 
 /* Ícone do número: ajuda a achar o número certo de relance. A cor diz a situação (data-tone), nunca enfeita: vermelho perdeu ou
-   atrasou, âmbar pede atenção, verde entrou ou bateu, azul está andando. Sem data-tone, a cor do sistema.
+   atrasou, âmbar pede atenção, verde entrou ou bateu, azul está andando. Sem data-tone, em tinta: na cor da marca, "Ticket médio"
+   numa marca vermelha parecia "atrasado". Carregando: <span class="yn-kpi__icon yn-skeleton"></span>.
    <a class="yn-kpi" href="/atrasados"><span class="yn-kpi__icon" data-tone="danger"><i data-lucide="clock"></i></span><p class="yn-eyebrow">Atrasados</p>...</a> */
 .yn-kpi:has(> .yn-kpi__icon) { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--yn-kpi-gap, var(--space-3)); }
-.yn-kpi__icon ~ * { grid-column: var(--yn-kpi-text, 2); }
+.yn-kpi > .yn-kpi__icon ~ * { grid-column: var(--yn-kpi-text, 2); } /* com o pai na frente: solta, o navegador a testava na página toda, e a lista comprida travava a busca */
 .yn-kpi__icon ~ .yn-eyebrow { grid-column: 2; align-self: var(--yn-kpi-name, auto); }
 
 .yn-kpi__icon {
@@ -602,11 +603,13 @@ button.yn-card--action {
   color: var(--yn-mark);
 }
 
-.yn-kpi__icon:not([data-tone]) { --yn-mark: var(--color-brand-mark); }
+.yn-kpi__icon:not([data-tone]) { --yn-mark: var(--color-text); }
+.yn-kpi__icon.yn-skeleton { height: var(--yn-kpi-tile, 40px); border-radius: var(--radius-lg); box-shadow: none; }
 .yn-kpi__icon > svg.lucide { width: var(--yn-kpi-draw, 20px); height: var(--yn-kpi-draw, 20px); }
 
-/* Indicador num cartão estreito: o número diminui, nunca quebra nem vaza */
+/* Indicador num cartão estreito: o ícone vai para a linha do nome, e o número diminui; nunca quebra nem vaza */
 .yn-card.yn-kpi { container-type: inline-size; }
+@container (max-width: 15rem) { .yn-card.yn-kpi > * { --yn-kpi-tile: 28px; --yn-kpi-draw: 16px; --yn-kpi-rows: 1; --yn-kpi-text: 1 / -1; --yn-kpi-name: center; } }
 @container (max-width: 12rem) { .yn-card.yn-kpi > .yn-kpi__value:not(.yn-kpi__value--empty) { font-size: var(--text-lg); } }
 @container (max-width: 7.5rem) { .yn-card.yn-kpi > .yn-kpi__value:not(.yn-kpi__value--empty) { font-size: var(--text-base); } }
 
@@ -624,16 +627,21 @@ button.yn-card--action {
   border-block-start: 2px solid var(--color-text);
 }
 
-/* A primeira linha encosta no título; o nome da linha de baixo não encosta no risco (8px, que a margem devolve em cima) */
-:is(.yn-block, .yn-card) > .yn-kpis { border-block-start: 0; margin-block-start: calc(var(--space-2) * -1); }
-:is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi { padding-block-start: var(--space-2); }
+/* A primeira linha encosta no título; o nome da linha de baixo não encosta no risco (8px, que a margem devolve em cima).
+   Vale também com a faixa dentro de um .yn-container: quem abre continua sendo o bloco. O :where não pesa na conta */
+:is(.yn-block, .yn-card) > .yn-kpis,
+:is(.yn-block, .yn-card) > :where(.yn-container) > .yn-kpis { border-block-start: 0; margin-block-start: calc(var(--space-2) * -1); }
+:is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi,
+:is(.yn-block, .yn-card) > :where(.yn-container) > .yn-kpis > .yn-kpi { padding-block-start: var(--space-2); }
 
 @container (max-width: 34rem) {
-  :is(.yn-block, .yn-card) > .yn-kpis { margin-block-start: 0; }
-  :is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi { padding-block-start: 0; }
+  :is(.yn-block, .yn-card) > .yn-kpis,
+  :is(.yn-block, .yn-card) > :where(.yn-container) > .yn-kpis { margin-block-start: 0; }
+  :is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi,
+  :is(.yn-block, .yn-card) > :where(.yn-container) > .yn-kpis > .yn-kpi { padding-block-start: 0; }
 }
 
-.yn-kpis:has(> .yn-kpi--lead:first-child) { grid-template-columns: minmax(0, 1.6fr); }
+.yn-kpis:has(> .yn-kpi--lead:first-child) { grid-template-columns: minmax(0, 1.35fr); }
 
 .yn-kpis > .yn-kpi {
   grid-row: span 3;
@@ -651,31 +659,38 @@ button.yn-card--action {
 
 .yn-kpis > .yn-kpi:first-child { padding-inline-start: 0; } /* quem abre a linha começa na margem da tela */
 .yn-kpis > .yn-kpi > .yn-kpi__value { align-self: end; }
-.yn-kpis > .yn-kpi--lead > .yn-kpi__value:not(.yn-kpi__value--empty) { margin-bottom: -2px; font-size: var(--text-3xl); } /* -2px: a mesma linha de base dos vizinhos */
-.yn-kpis > a.yn-kpi:focus-visible { outline-offset: -2px; }
+.yn-kpis > .yn-kpi--lead > .yn-kpi__value:not(.yn-kpi__value--empty) { margin-bottom: calc((var(--text-2xl) - 1em) / 3); font-size: var(--yn-kpi-lead, var(--text-3xl)); } /* a margem é a mesma linha de base dos vizinhos, de 24 a 30px */
+.yn-kpis > button.yn-kpi { width: 100%; font: inherit; text-align: start; cursor: pointer; } /* número que abre uma lista na própria tela */
+.yn-kpis > :is(a, button).yn-kpi:focus-visible { outline-offset: -2px; }
 
 @media (hover: hover) {
-  .yn-kpis > a.yn-kpi:hover > .yn-eyebrow { text-decoration: underline; color: var(--color-text); }
+  .yn-kpis > :is(a, button).yn-kpi:hover > .yn-eyebrow { text-decoration: underline; color: var(--color-text); }
 }
 
 /* Passou de 4: quebra em linhas de três ou quatro, com as colunas alinhadas, em vez de espremer um número no outro.
    Melhor ainda é separar por assunto: uma faixa com título para cada pergunta. */
 @container (min-width: 56.01rem) {
-  .yn-kpis:has(> .yn-kpi:nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; }
+  .yn-kpis:has(> .yn-kpi:nth-child(5)) { --yn-kpi-lead: clamp(var(--text-2xl), 2.5cqi, var(--text-3xl)); grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; } /* colunas iguais: o número que manda cresce só até onde R$ 1 milhão cabe */
   .yn-kpis:has(> .yn-kpi:nth-child(5)):not(:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child)) > .yn-kpi:nth-child(4n + 1) { padding-inline-start: 0; }
-  .yn-kpis:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yn-kpis:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) { --yn-kpi-lead: var(--text-3xl); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .yn-kpis:has(> .yn-kpi:nth-child(9):last-child) > .yn-kpi:nth-child(3n + 1) { padding-inline-start: 0; }
+  .yn-kpis > .yn-kpi:last-child:is(:nth-child(7), :nth-child(11)) { grid-column: span 2; } /* o último ocupa o resto da linha: sem risco ao lado de um lugar vazio */
+  .yn-kpis > .yn-kpi:last-child:nth-child(10) { grid-column: span 3; }
 }
 
-@container (min-width: 56.01rem) and (max-width: 63.99rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) > .yn-kpi:nth-child(4) { padding-inline-start: 0; } }
+@container (min-width: 56.01rem) and (max-width: 63.99rem) {
+  .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) > .yn-kpi:nth-child(4) { padding-inline-start: 0; }
+  .yn-kpis > .yn-kpi:last-child:nth-child(5) { grid-column: span 2; }
+}
+
 @container (min-width: 56.01rem) and (max-width: 75.99rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) > .yn-kpi:nth-child(4) { padding-inline-start: 0; } }
-@container (min-width: 64rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@container (min-width: 76rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@container (min-width: 64rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) { --yn-kpi-lead: clamp(var(--text-2xl), 1.99cqi, var(--text-3xl)); grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container (min-width: 76rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) { --yn-kpi-lead: clamp(var(--text-2xl), 1.66cqi, var(--text-3xl)); grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 /* Coluna apertada (notebook com quatro números, ou cinco e seis lado a lado): o ícone diminui e vai para a linha do nome,
    e o número fica com a coluna inteira */
-@container (min-width: 56.01rem) and (max-width: 70.99rem) {
-  .yn-kpis:has(> .yn-kpi:nth-child(4)) { --yn-kpi-tile: 28px; --yn-kpi-draw: 16px; --yn-kpi-gap: var(--space-2); --yn-kpi-rows: 1; --yn-kpi-text: 1 / -1; --yn-kpi-name: center; }
+@container (min-width: 56.01rem) and (max-width: 70.99rem) { /* com 5, 6 e 9 são três colunas largas: ali não precisa */
+  .yn-kpis:has(> .yn-kpi:nth-child(4)):not(:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child)) { --yn-kpi-tile: 28px; --yn-kpi-draw: 16px; --yn-kpi-gap: var(--space-2); --yn-kpi-rows: 1; --yn-kpi-text: 1 / -1; --yn-kpi-name: center; }
 }
 
 @container (min-width: 64rem) and (max-width: 79.99rem) {
@@ -688,10 +703,10 @@ button.yn-card--action {
 
 @container (max-width: 56rem) {
   .yn-kpis,
-  .yn-kpis:has(> .yn-kpi--lead:first-child) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  .yn-kpis:has(> .yn-kpi--lead:first-child) { --yn-kpi-lead: min(var(--text-3xl), 5cqi); grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
   .yn-kpis > .yn-kpi { padding: var(--space-3) var(--space-4); }
   .yn-kpis > .yn-kpi:nth-child(odd) { padding-inline-start: 0; }
-  .yn-kpis > .yn-kpi:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
+  .yn-kpis > .yn-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; } /* o que sobrou na linha, ou o único, ocupa a linha: sem risco ao lado de nada */
 }
 
 @container (min-width: 34.01rem) { .yn-kpis > .yn-kpi > .yn-kpi__value--empty { margin-bottom: -3px; } } /* "Sem dados" na mesma linha de base dos vizinhos */
@@ -710,19 +725,31 @@ button.yn-card--action {
     padding-block: 10px;
   }
 
+  /* Sem comparação é uma linha só: com duas, o nome e o número ficavam 6px acima do meio do ícone */
+  .yn-kpis > .yn-kpi:not(:has(> .yn-kpi__delta:not(:empty, [hidden]))) { --yn-kpi-lines: 1; }
+  .yn-kpis > .yn-kpi > .yn-kpi__delta:empty { display: none; }
+
   /* Letra do navegador aumentada: o número para de crescer antes de encostar no nome ou sair do cartão */
-  .yn-kpis > .yn-kpi--lead > .yn-kpi__value:not(.yn-kpi__value--empty) { font-size: min(var(--text-3xl), 11cqi); }
+  .yn-kpis > .yn-kpi--lead > .yn-kpi__value:not(.yn-kpi__value--empty) { font-size: min(var(--text-3xl), 10.5cqi); }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > :not(.yn-kpi__value) { grid-column: 1; overflow-wrap: anywhere; }
-  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__value { grid-area: 1 / 2 / span 2; align-self: center; font-size: min(var(--text-xl), 7.5cqi); text-align: right; }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__value { grid-area: 1 / 2 / span var(--yn-kpi-lines, 2); align-self: center; font-size: min(var(--text-xl), 7.5cqi); text-align: right; }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__value--empty { font-size: var(--text-sm); }
-  .yn-kpis > .yn-kpi:not(.yn-kpi--lead):not(:has(> .yn-kpi__delta)) > .yn-kpi__value { grid-row: 1; }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__delta { font-size: var(--text-xs); }
 
-  /* Com ícone: ele abre a linha, o nome no meio, o número no fim */
-  .yn-kpis > .yn-kpi:not(.yn-kpi--lead):has(> .yn-kpi__icon) { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-3); }
-  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon { grid-area: 1 / 1 / span 2; width: 36px; height: 36px; }
+  /* Com ícone: ele abre a linha, o nome no meio, o número no fim. O mesmo tamanho em todos, para os nomes começarem juntos */
+  .yn-kpis { --yn-kpi-tile: 36px; }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead):has(> .yn-kpi__icon) { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--yn-kpi-gap, var(--space-3)); }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon { grid-area: 1 / 1 / span var(--yn-kpi-lines, 2); }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon ~ :not(.yn-kpi__value) { grid-column: 2; }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon ~ .yn-kpi__value { grid-column: 3; }
+}
+
+/* Letra do navegador em 130% ou mais no celular: o ícone cede o lugar, para o nome não partir no meio da palavra.
+   19.5rem só passa de 312px com a letra aumentada; com a letra normal o corte é 17rem */
+@container (max-width: 17rem) or ((max-width: 19.5rem) and (min-width: 313px)) {
+  .yn-kpis { --yn-kpi-gap: 0px; }
+  .yn-kpis > .yn-kpi > .yn-kpi__icon { display: none; }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon ~ .yn-kpi__value { margin-inline-start: var(--space-3); }
 }
 
 /* Principal + apoio: em área larga, dois lados; no espaço estreito, um embaixo do outro, na ordem do HTML.
@@ -802,7 +829,7 @@ button.yn-card--action {
   border-radius: var(--radius-lg);
 }
 
-.yn-table-wrap[data-fits] { overflow: visible; }
+.yn-table-wrap[data-fits] { min-width: 0; overflow: visible; } /* min-width: 0: numa grade, a moldura segurava a largura antiga quando a janela estreitava */
 .yn-table-wrap:focus-visible { outline-offset: -2px; }
 
 /* Não coube na largura: rola na própria moldura, da altura da tela. O cabeçalho, as ações da seleção e a barra de
@@ -868,7 +895,7 @@ button.yn-card--action {
 /* Tabela dentro de card: sem segunda moldura. Vai de borda a borda, entre dois riscos, com o texto na margem do card. */
 .yn-card > .yn-table-wrap { margin-inline: calc(var(--yn-card-pad) * -1); background: none; border-width: 1px 0; border-radius: 0; }
 .yn-card > .yn-table-wrap:first-child { margin-top: calc(var(--yn-card-pad) * -1); border-top: 0; border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0; }
-.yn-card > .yn-table-wrap:nth-last-child(1 of :not(dialog, template, script)) { /* janela fechada depois da tabela não conta */ margin-bottom: calc(var(--yn-card-pad) * -1); border-bottom: 0; border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); }
+.yn-card > .yn-table-wrap:nth-last-child(1 of :not(dialog, template, script, style, [hidden], [type="hidden"], [popover], .yn-sr-only)) { /* janela fechada depois da tabela não conta */ margin-bottom: calc(var(--yn-card-pad) * -1); border-bottom: 0; border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); }
 
 @container (min-width: 48.01rem) {
   .yn-card > .yn-table-wrap > .yn-table :is(th, td):first-child:not(.yn-table__check) { padding-inline-start: var(--yn-card-pad); }
@@ -1230,13 +1257,20 @@ button.yn-card--action {
     text-align: left;
   }
 
-  .yn-table--stack td > :is(.yn-badge, .yn-deadline) { min-width: 0; white-space: normal; }
-  .yn-table--stack td > .yn-badge::before { align-self: start; margin-block-start: calc((1lh - 10px) / 2); } /* em duas linhas, o sinal fica na primeira */
+  /* O nome do campo fica pendurado na margem: o comentário que não cabe ao lado do valor desce para baixo dele, e nenhum número parte no meio */
+  .yn-table--stack td[data-label]:not(:first-child) { row-gap: 0; padding-inline-start: calc(104px + var(--space-2)); }
+  .yn-table--stack td[data-label]:not(:first-child):has(> *) { flex-wrap: wrap; } /* só texto: ele mesmo quebra, ao lado do nome */
+  .yn-table--stack td[data-label]:not(:first-child) > * { max-width: 100%; overflow-wrap: break-word; }
+  .yn-table--stack td[data-label] > input.yn-input { flex: 1 1 5rem; } /* a unidade continua ao lado do campo */
+  .yn-table--stack td :is(.yn-badge, .yn-deadline) { white-space: normal; }
+  .yn-table--stack td .yn-deadline > svg { align-self: start; margin-block-start: calc((1lh - 14px) / 2); }
+  .yn-table--stack td .yn-badge::before { align-self: start; margin-block-start: calc((1lh - 10px) / 2); } /* em duas linhas, o sinal fica na primeira */
 
   /* O valor encosta no nome do campo: com um em cada ponta, o olho atravessa a tela a cada linha */
   .yn-table--stack td::before {
     content: attr(data-label);
     flex: 0 0 104px;
+    margin-inline-start: calc(-104px - var(--space-2));
     font-size: var(--text-xs);
     font-weight: var(--weight-regular);
     color: var(--color-text-muted);
@@ -1639,6 +1673,7 @@ body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { color: var(--colo
 
 /* O texto do <select> começa na mesma margem do campo ao lado, e a seta é a do Lucide, não a do navegador */
 select.yn-input:not([multiple], [size]) {
+  overflow: clip; /* no Safari, o nome comprido escolhido alargava a página inteira */
   appearance: none;
   padding-inline-end: 34px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -2356,7 +2391,7 @@ button.yn-chip {
 }
 
 @media (max-width: 768px) {
-  .yn-content > .yn-tabs { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-3); scroll-padding-inline: var(--space-3); }
+  .yn-content > .yn-tabs { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-3); scroll-padding-inline: var(--space-3); background-position: 0 100%; background-size: 100% 1px; } /* a linha vai de ponta a ponta, como a da barra do topo */
 }
 
 .yn-tab:is([aria-selected="true"], [aria-current="page"]) { color: var(--color-text); }
@@ -2608,14 +2643,14 @@ button.yn-chip {
 .yn-accordion > summary::after { color: var(--color-text-muted); }
 
 .yn-accordion > :not(summary) {
-  max-width: 72ch;
   margin: 0 0 var(--space-3);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-/* 72 letras é medida de texto: a tabela dentro da sanfona perdia a última coluna */
-.yn-accordion > :is(.yn-table-wrap, .yn-data, .yn-cols, .yn-kpis, .yn-kanban, .yn-form-grid) { max-width: none; }
+/* 72 letras é medida de texto: tabela e formulário usam a largura toda */
+.yn-accordion > :is(p, blockquote, ul:not([class]), ol:not([class])),
+.yn-accordion > :not(summary) :is(p, blockquote) { max-width: 72ch; }
 
 /* ---------- Avisos e sobreposições ---------- */
 /* Aviso: <div class="yn-alert" data-tone="success" role="status"><i data-lucide="circle-check"></i><div><strong class="yn-alert__title">Título</strong>Texto</div></div>
@@ -2897,6 +2932,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 
 .yn-empty--start { justify-items: start; padding: var(--space-6) var(--space-4); text-align: start; }
 .yn-empty--start p:not(.yn-empty__title) { max-width: 60ch; }
+:is(.yn-content, .yn-block) > .yn-empty--start { padding-inline: 0; } /* fora da moldura de uma lista, começa na margem, com o título */
 
 /* Falha ao carregar: não é vazio. Diz o que houve e oferece "Tentar de novo".
    <div class="yn-empty" data-state="error" role="alert">... */
@@ -3150,7 +3186,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 .yn-deadline[data-state="done"] { color: var(--color-success); }
 
 /* Faixa no topo da tela inteira: modo demonstração, sem internet, versão nova, manutenção.
-   Primeiro filho de .yn-main (ou do body). Sem data-tone = faixa invertida (modo demonstração).
+   Primeiro filho de .yn-main (ou do body). Modo demonstração: data-tone="info". Sem data-tone, em tinta cheia: só para ambiente de teste que parece o de verdade.
    <div class="yn-banner" data-tone="warning" role="status"><i data-lucide="wifi-off"></i><p>...</p><button class="yn-btn yn-btn--sm yn-btn--secondary">...</button></div> */
 .yn-banner {
   display: flex;
@@ -3442,11 +3478,22 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   border-radius: var(--radius-lg);
 }
 
-/* A conversa cabe na tela: quem rola é a lista e as mensagens, e a caixa de escrever está sempre à vista */
-.yn-content > .yn-inbox { height: max(420px, calc(100dvh - var(--topbar-height) - 2 * var(--space-6))); }
+/* A conversa cabe na tela: quem rola é a lista e as mensagens, e a caixa de escrever está sempre à vista. Ela fica com o que sobra
+   da tela, então faixa de aviso, abas ou filtro em cima não empurram o campo para fora */
+.yn-content:has(> .yn-inbox) { display: flex; flex: 1 0 auto; flex-direction: column; padding-block-end: var(--yn-inbox-foot, var(--space-6)); }
+.yn-content:has(> .yn-inbox) > .yn-segmented { align-self: start; }
+.yn-content > .yn-inbox { flex: 1 0 auto; min-height: min(320px, 100dvh - var(--topbar-height) - 2 * var(--space-4)); } /* com muita coisa em cima, ou o teclado aberto, ela não encolhe até sumir: aí a página rola */
+
+/* Quem pede altura é a conversa: topo, avisos dela, umas 5 linhas de mensagem e a caixa. A lista e a ficha ao lado ocupam o que ela der */
+@media screen {
+  .yn-content > .yn-inbox > :not(.yn-thread) { contain: size; }
+  .yn-content > .yn-inbox > .yn-thread > .yn-thread__body { flex-basis: 0px; min-height: 120px; }
+}
+
+.yn-main:has(> .yn-content > .yn-inbox):has(> .yn-credit) { --yn-inbox-foot: var(--space-1); --yn-credit-pad: var(--space-1); } /* o crédito cabe na mesma tela sem tirar mensagem */
 
 @media (max-width: 768px) {
-  .yn-content > .yn-inbox { height: calc(100dvh - var(--topbar-height) - var(--yn-sticky-bottom, 0px) - env(safe-area-inset-top, 0px) - 2 * var(--space-4)); min-height: 0; }
+  .yn-content:has(> .yn-inbox) { padding-block-end: var(--yn-inbox-foot, var(--space-4)); }
 }
 
 .yn-inbox__list {
@@ -3532,6 +3579,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   border-bottom: 1px solid var(--color-border);
 }
 
+.yn-thread > :is(.yn-thread__head, .yn-composer) { flex-shrink: 0; } /* só as mensagens encolhem: o topo não fica por cima do aviso */
 .yn-thread__title { flex: 1 1 96px; min-width: 0; }
 .yn-thread__title p { margin: 0; }
 .yn-thread__back { display: none; }
@@ -3585,7 +3633,9 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 }
 
 .yn-bubble p { margin: 0; }
-.yn-bubble > p:nth-last-child(2) { display: inline; } /* o texto antes da hora: ela entra no fim da última linha */
+.yn-bubble > p:has(+ .yn-bubble__meta:last-child):not(.yn-bubble__author) { display: inline; } /* o texto antes da hora: ela entra no fim da última linha */
+.yn-bubble > :is(img, video, audio), .yn-bubble > a > img { display: block; } /* foto e vídeo soltos: a hora embaixo, não ao lado */
+:where(.yn-bubble > :is(img, video), .yn-bubble > a > img) { max-width: 100%; height: auto; } /* foto sem tamanho saía do balão */
 
 .yn-bubble[data-from="me"] {
   align-self: flex-end;
@@ -3628,15 +3678,17 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
    Fica no fim da última linha quando cabe, como no WhatsApp; senão desce. Numa linha só dela, cabiam 10 mensagens onde cabem 14. */
 .yn-bubble__meta {
   display: flex;
-  float: inline-end;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-1);
-  margin: var(--space-1) 0 -1px var(--space-3);
+  margin-block-start: 2px;
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
+
+/* Só a hora que fecha o balão sobe para a última linha. "Não enviada. Tentar de novo" fica na linha dela, senão o balão alarga à toa. */
+.yn-bubble:not([data-state="failed"]) > .yn-bubble__meta:last-child { float: inline-end; margin: var(--space-1) 0 -1px var(--space-3); }
 
 .yn-bubble__meta svg { width: 14px; height: 14px; }
 .yn-bubble[data-from][data-state="failed"] {
@@ -4331,7 +4383,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
 .yn-split > * { min-width: 0; }
 
 @media screen {
-  .yn-split > :has(.yn-kpis) { container-type: inline-size; } /* a faixa de números mede a coluna, não a tela: no notebook, um número ficava em cima do outro */
+  .yn-split > :has(.yn-kpis:not(dialog *)) { container-type: inline-size; } /* a faixa de números mede a coluna, não a tela: no notebook, um número ficava em cima do outro */
 }
 
 .yn-split__aside {
@@ -4818,12 +4870,16 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 }
 
 .yn-swap > :nth-child(2),
-:is(.yn-swap[data-on], [aria-pressed="true"] > .yn-swap, [data-state="done"] > .yn-swap) > :nth-child(1) {
+.yn-swap[data-on] > :nth-child(1),
+[aria-pressed="true"] > .yn-swap > :nth-child(1),
+[data-state="done"] > .yn-swap > :nth-child(1) {
   opacity: 0;
   transform: scale(0.5);
 }
 
-:is(.yn-swap[data-on], [aria-pressed="true"] > .yn-swap, [data-state="done"] > .yn-swap) > :nth-child(2) {
+.yn-swap[data-on] > :nth-child(2),
+[aria-pressed="true"] > .yn-swap > :nth-child(2),
+[data-state="done"] > .yn-swap > :nth-child(2) {
   opacity: 1;
   transform: none;
 }
@@ -5566,7 +5622,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   align-items: center;
   justify-content: center;
   gap: 0 var(--space-1);
-  padding: var(--space-4);
+  padding: var(--yn-credit-pad, var(--space-4)) var(--space-4);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
@@ -5640,6 +5696,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   /* Link sozinho: o texto não cresce, a área de toque sim */
   :is(.yn-btn--link, .yn-breadcrumb a, .yn-legal__links a, .yn-credit a) { position: relative; }
   :is(.yn-btn--link, .yn-breadcrumb a, .yn-legal__links a, .yn-credit a)::after { content: ""; position: absolute; inset: -13px -4px; }
+  .yn-credit a::after { inset-block-end: calc(-1 * min(13px, var(--yn-credit-pad, 13px))); } /* embaixo da conversa, a área do dedo não faz a página rolar */
   .yn-legal__links { row-gap: 26px; padding-block: 13px; }
 }
 
@@ -5728,8 +5785,9 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   /* Sem área que responde, a faixa voltaria a uma linha só: na folha em pé, um número em cima do outro */
   .yn-kpis.yn-kpis.yn-kpis { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
   .yn-kpis > .yn-kpi:nth-child(odd) { padding-inline-start: 0; }
-  .yn-kpis > .yn-kpi:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
+  .yn-kpis > .yn-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* Conversa e quadro têm a altura da tela: no papel, só sairia a primeira folha. Com a conversa aberta, a lista (outros clientes) não sai */
+  .yn-content.yn-content:has(> .yn-inbox) { display: block; }
   .yn-content.yn-content > :is(.yn-inbox, .yn-kanban) { height: auto; max-height: none; overflow: visible; }
   .yn-kanban.yn-kanban { grid-auto-columns: minmax(0, 1fr); }
   :is(.yn-thread, .yn-thread__body) { flex: none; overflow: visible; }
@@ -5754,6 +5812,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 .yn-swatch:active { background-color: var(--color-pressed); transition-duration: 0s; }
 :is(.yn-tab, .yn-accordion > summary):not([aria-selected="true"], [aria-current]):active,
 .yn-choice:active:not(:has(> input:disabled)) { background-color: var(--color-hover); transition-duration: 0s; }
+button.yn-kpi:active,
 a.yn-kpi:active { background-color: var(--color-hover); transition-duration: 0s; }
 .yn-kanban__card-title a:active { color: var(--color-text-muted); }
 .yn-as-table > summary:active { opacity: 0.6; } /* no dedo ela já é cinza: a cor não mudava */
@@ -6058,7 +6117,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
 
 /* Dinheiro: o "R$" e os centavos ficam um tom abaixo do número. Número que leva a outra tela engrossa o risco de cima */
 .yn-kpi__value > small { color: var(--color-text-muted); }
-@media (hover: hover) { .yn-kpis > a.yn-kpi:hover { background-image: linear-gradient(var(--color-text) 0 0); background-size: 100% 2px; background-repeat: no-repeat; } }
+@media (hover: hover) { .yn-kpis > :is(a, button).yn-kpi:hover { background-image: linear-gradient(var(--color-text) 0 0); background-size: 100% 2px; background-repeat: no-repeat; } }
 
 /* Contador vermelho: o mesmo vermelho do botão, com número branco nos dois temas */
 .yn-count[data-tone="danger"]:not(.yn-links a > :first-child),
