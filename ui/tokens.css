@@ -77,6 +77,11 @@
   --color-warning: #7A5200;
   --color-danger: #B3121F;
   --color-info: #0550AE;
+  /* Fundo cheio de perigo, com letra branca nos dois temas. Texto e campo com erro continuam em --color-danger */
+  --color-danger-fill: #B3121F;
+  --color-danger-fill-hover: #9F101B;
+  --color-danger-fill-pressed: #8A0D17;
+  --color-on-danger: #FFFFFF;
   --color-success-mark: #1A8A3E;
   --color-warning-mark: #B87100;
   --color-danger-mark: #D4232F;
@@ -97,17 +102,18 @@
   /* Foco do teclado: sempre na cor do texto, visível com qualquer cor de cliente */
   --color-focus: var(--color-text);
 
-  /* Vidro: só no que flutua com o conteúdo à vista atrás (abas embaixo, barra do topo do celular, ações presas no pé, menu
-     aberto, botão flutuante, aviso). Nunca em card, tabela, formulário ou menu lateral (docs/02, "Vidro").
-     A porcentagem é o quanto a superfície cobre: sozinha, sem desfoque nenhum, já deixa o texto em 7:1 ou mais.
-     100% desliga o vidro: aparelho fraco, navegador sem desfoque, "reduzir transparência" ou escolha da pessoa. */
+  /* O que flutua (menu aberto, abas embaixo, barra do topo do celular, ações presas no pé, aviso) é cheio. */
+  --glass-base: var(--color-surface-overlay);
+  --glass-line: var(--color-border);
+  --glass-edge: 0 0 transparent;
+  /* Vidro é extra, para o projeto que pede: data-glass="on" no <html> ou só na área que precisa (parte 3 e docs/02, "Vidro").
+     A porcentagem é o quanto a superfície cobre: sozinha, sem desfoque nenhum, já deixa o texto em 7:1 ou mais. */
   --glass-bar: 82%;    /* barra com poucas palavras em tinta */
   --glass-panel: 93%;  /* menu e lista: texto pequeno por cima de qualquer coisa */
   --glass-l: 0.99;     /* claridade e cor da superfície: um sopro da marca */
   --glass-c: 0.16;
-  --glass-base: var(--color-surface-overlay);
-  --glass-line: rgb(0 0 0 / 0.1);
-  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --glass-rim: rgb(0 0 0 / 0.1);
+  --glass-shine: rgb(255 255 255 / 0.7);
 
   /* Tipografia: Manrope em tudo (marca, site e sistema).
      Bold/SemiBold: logo, títulos, nomes e destaques
@@ -164,16 +170,56 @@
 
   /* Sombras: só no que flutua */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.05), 0 10px 24px -6px rgb(0 0 0 / 0.16);
+  --shadow-md: 0 1px 1px rgb(0 0 0 / 0.04), 0 4px 8px -4px rgb(0 0 0 / 0.1), 0 16px 24px -8px rgb(0 0 0 / 0.16);
+
+  /* Acabamento (docs/10-acabamento.md, "A matéria das peças"). O que se aperta tem relevo, o que se preenche tem rebaixo e o que só
+     se lê é liso: assim o relevo diz alguma coisa. A luz é neutra, fraca e vem sempre de cima; a sombra é curta e fica embaixo.
+     Mouse em cima, a luz acende. Apertou, ela apaga e a sombra entra. Desligou, some tudo. As peças estão no fim do componentes.css. */
+  /* A linha mais fina que a tela desenha: um ponto na tela boa, meio tom na comum */
+  --hairline: 0.5px;
+
+  /* Peça clara: botão de contorno, lista de opções, cartão que abre */
+  --plate: var(--color-surface-raised);
+  --plate-line: rgb(0 0 0 / 0.2);
+  --plate-line-hover: rgb(0 0 0 / 0.36);
+  --relief-plate: inset 0 -1px 0 rgb(0 0 0 / 0.06), 0 1px 0 rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.08);
+  --relief-plate-hover: inset 0 -1px 0 rgb(0 0 0 / 0.06), 0 1px 0 rgb(0 0 0 / 0.05), 0 2px 5px rgb(0 0 0 / 0.12);
+  /* Apertada, ou que ficou ligada: a luz apaga, a sombra entra 2px e a peça escurece. Afunda igual nos dois temas */
+  --plate-press: color-mix(in srgb, #000 9%, var(--plate));
+  --relief-in: inset 0 2px 3px rgb(0 0 0 / 0.18), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.08);
+  --relief-in-fill: inset 0 2px 3px rgb(0 0 0 / 0.34), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.12);
+  /* Rebaixo: campo, caixa vazia, trilho */
+  --relief-well: inset 0 1px 2px rgb(0 0 0 / 0.08);
+  /* Botão cheio: a espessura dele e o contato com a tela */
+  --relief-foot: inset 0 0 0 var(--hairline) rgb(255 255 255 / 0.1), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+  --relief-contact: 0 1px 0 rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.22);
+  --relief-contact-hover: 0 1px 0 rgb(0 0 0 / 0.08), 0 2px 5px rgb(0 0 0 / 0.26);
+  /* Botão cheio inteiro: a luz do alto, a espessura e o contato */
+  --relief-brand: inset 0 var(--hairline) 0 var(--brand-shine), var(--relief-foot), var(--relief-contact);
+  --relief-brand-hover: inset 0 var(--hairline) 0 color-mix(in srgb, var(--brand-shine), #fff 50%), var(--relief-foot), var(--relief-contact-hover);
+  --relief-danger: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.46), var(--relief-foot), var(--relief-contact);
+  --relief-danger-hover: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.74), var(--relief-foot), var(--relief-contact-hover);
+  /* O vão pintado entre a peça e o contorno do foco */
+  --focus-gap: 0 0 0 2px var(--color-bg);
+  /* A placa que diz "é aqui": a visão escolhida e a página atual. O fio de quem fica ligado sem subir: filtro, número da página */
+  --plate-on: var(--color-surface-overlay);
+  --relief-on: 0 0 0 var(--hairline) rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.1);
+  --line-on: rgb(0 0 0 / 0.13);
+  /* O que flutua: fio nítido e sombra que só desce */
+  --float-line: rgb(0 0 0 / 0.13);
+
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 6 9.5 17.5 4 12'/%3E%3C/svg%3E");
 
   /* Movimento (docs/02-visual.md, "Movimento").
-     Nada passa de 400 ms: acima disso a pessoa acha que travou (limiar de Doherty).
+     Nada passa de 400 ms: é o teto de animação grande. A resposta do clique é outra conta: até 200 ms.
      O que se usa toda hora (menu, busca, abas) abre sem animação. */
-  --duration-fast: 120ms;    /* cor, borda, toque do botão */
-  --duration-normal: 200ms;  /* janela, aviso, troca de ícone */
-  --duration-slow: 400ms;    /* o teto: cartão que cresce, imagem que se revela, elástico, pulso */
+  --duration-fast: 120ms;    /* cor, borda, toque do botão, ficha ao lado */
+  --duration-normal: 200ms;  /* janela, aviso, troca de ícone, cartão que cresce */
+  --duration-slow: 400ms;    /* o teto: a abertura, o fim de um fluxo, a marca que clareia e o que é raro */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);        /* sai rápido e pousa devagar: a curva padrão */
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* passa um pouco do ponto e volta: pulso e elástico */
+  --ease-move: cubic-bezier(0.2, 0, 0, 1);           /* começa e termina na tela: a foto que cresce */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* passa um pouco do ponto e volta: só o pulso */
+  --ease-draw: cubic-bezier(0.5, 0.5, 0.2, 1);        /* a mão que risca: pega velocidade e freia. Só da assinatura: .yn-opening e .yn-done */
 
   /* Layout de painel */
   --sidebar-width: 240px;
@@ -184,7 +230,7 @@
   /* --content-max (1280px) saiu na v0.4.1: tela de trabalho não tem limite de largura */
 }
 
-/* Densidade: <html data-density="compact"> (escolha da pessoa) ou numa área só.
+/* Densidade: <html data-density="compact"> (escolha da pessoa, ou fixa para todos). Vale para o sistema inteiro, nunca para um pedaço da tela.
    Só no computador: no dedo, tudo continua com 44px. */
 @media (min-width: 769px) and (pointer: fine) {
   [data-density="compact"] {
@@ -231,6 +277,17 @@
   --color-brand-subtle: color-mix(in srgb, var(--color-brand) 5%, color-mix(in srgb, var(--color-text) 5%, var(--color-surface-raised)));
   --color-brand-edge: color-mix(in oklab, var(--color-brand), var(--color-text) 20%);
 
+  /* O contorno do botão cheio é preto transparente em cima do próprio corpo: acompanha qualquer cor, o mouse e o aperto */
+  --fill-line: rgb(0 0 0 / 0.26);
+  --fill-line-top: var(--fill-line);
+
+  /* Botão principal: tudo sai da cor do cliente. Navegador antigo fica com a cor chapada, o fio e a luz */
+  --brand-fill: var(--color-brand);
+  --brand-light: none;
+  --brand-line: var(--fill-line);
+  --brand-line-top: var(--brand-line);
+  --brand-shine: rgb(255 255 255 / 0.42);
+
   /* Navegador sem cor relativa (Safari antes do 18): escurece um pouco, e o preto clareia */
   --color-brand-hover: color-mix(in srgb-linear, color-mix(in oklab, var(--color-brand) 84%, #000) 98.8%, #fff);
   --color-brand-pressed: color-mix(in srgb-linear, color-mix(in oklab, var(--color-brand) 72%, #000) 97.5%, #fff);
@@ -239,30 +296,40 @@
   --color-brand-mark: var(--color-brand);
   --chart-highlight: var(--color-brand-mark);
 
-  --glass-bar-fill: color-mix(in srgb, var(--glass-base) var(--glass-bar), transparent);
-  --glass-panel-fill: color-mix(in srgb, var(--glass-base) var(--glass-panel), transparent);
-  --glass-brand-fill: color-mix(in srgb, var(--color-brand-hover) max(var(--glass-panel), 90%), transparent);
-  --glass-ink-fill: color-mix(in srgb, var(--color-text) var(--glass-panel), transparent);
+  --glass-bar-fill: var(--glass-base);
+  --glass-panel-fill: var(--glass-base);
+  --glass-brand-fill: var(--color-brand);
+  --glass-ink-fill: var(--color-text);
 }
 
-/* Botão principal com o mouse em cima: a cor se AFASTA do texto (texto branco: escurece; texto preto: clareia), e o
-   contraste sobe em vez de cair. Preto e branco não têm para onde se afastar: #000 -> #262626 -> #3A3A3A.
-   Medido em 5.832 cores: nenhuma fica abaixo de 4,5:1. */
+/* Botão principal: tudo sai da cor do cliente. Com o mouse, a cor se afasta da letra (letra branca: fica mais funda; letra
+   preta: mais viva) e o quase preto clareia. Apertado, toda cor fica mais funda. Medido em 6.003 cores, nos dois temas, com a
+   luz por cima: a letra nunca fica abaixo de 4,5:1, e o mouse sempre muda alguma coisa. */
 @supports (color: oklch(from red calc(l + 0.1) c h)) and (color: light-dark(red, red)) { /* light-dark tira o Chrome 119 a 122, que errava a conta */
   :root {
     --color-brand-away: oklch(from var(--color-brand-contrast) clamp(0, (0.6 - l) * 1000, 1) 0 0);
     --color-brand-hover: oklch(from color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away))
-      calc(l + clamp(0, (0.3 - l) * 1000, 1) * max(0.12, 0.27 - l) - clamp(0, (l - 0.74) * 1000, 1) * 0.1) c h);
-    --color-brand-pressed: oklch(from color-mix(in oklab, var(--color-brand) 78%, var(--color-brand-away))
-      calc(l + clamp(0, (0.266 - l) * 1000, 1) * max(0.2, 0.35 - l) - clamp(0, (l - 0.77) * 1000, 1) * 0.17) c h);
+      calc(l + clamp(0, (0.3 - l) * 1000, 1) * max(0.1, 0.33 - l) - clamp(0, (l - 0.8) * 1000, 1) * 0.1)
+      calc(c * (1 + clamp(0, (l - 0.8) * 1000, 1) * 0.136)) h);
+    /* Depois de afastar 10%, letra branca dá sempre menos que 0,57 de claridade e letra preta, mais. O 0,61 é o piso da letra preta */
+    --color-brand-pressed: oklch(from color-mix(in oklab, var(--color-brand) 90%, var(--color-brand-away))
+      max(0.61 * clamp(0, (l - 0.57) * 1000, 1), max(l, 0.21) - 0.09 - 0.05 * clamp(0, (l - 0.57) * 1000, 1))
+      min(c * 1.45, max(c * 1.075, 0.09)) h);
 
     /* A claridade fica presa numa faixa: marca amarela não some no branco, marinho não some no preto (3:1 no card e no
        item do menu, medido nas mesmas 5.832 cores), e a barra em destaque não se confunde com o cinza das outras. */
     --color-brand-mark: oklch(from var(--color-brand) clamp(var(--mark-l-min), l, var(--mark-l-max)) c h);
     --chart-highlight: oklch(from var(--color-brand-mark) max(l, var(--chart-l-min)) c h);
-    --glass-tint: oklch(from var(--color-brand-mark) var(--glass-l) min(c * var(--glass-c), 0.02) h); /* teto: vermelho de cliente no escuro não vira a cor do erro */
-    --glass-base: color-mix(in oklab, var(--color-surface-overlay), var(--glass-tint) 60%); /* a cor do card do sistema com um sopro da marca */
-    --glass-brand-fill: color-mix(in srgb, color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away)) max(var(--glass-panel), 90%), transparent); /* 12% mais longe do texto: o contraste não cai com o fundo aparecendo atrás */
+
+    /* Acabamento do botão cheio: tudo sai da cor da marca */
+    /* O corpo nunca encosta no preto nem no branco puro: é a folga de que o fio escuro e a luz precisam para aparecer */
+    --brand-fill: oklch(from var(--color-brand) clamp(0.24, l, 0.955) c h);
+    --brand-line: oklch(from var(--color-brand) 0 0 0 / max(0.24 - max(0, l - 0.7) * 0.36, (0.42 - l) * 3)); /* em volta do preto, preto puro; em volta do rosa claro, só um tom */
+    --brand-shine: oklch(from var(--color-brand) 1 0 0 / clamp(0.42, l * 0.85, 0.85)); /* quanto mais clara a cor, mais luz para se ver */
+    /* Luz neutra no corpo, até 16%. Vai sempre para o lado que ajuda a letra: escurece embaixo quando ela é branca, clareia em cima quando é preta */
+    --brand-light: linear-gradient(
+      oklch(from var(--color-brand) 1 0 0 / calc(clamp(0, (l - 0.66) * 0.9, 0.16) + max(0, (0.34 - l) * 0.18))), transparent 50%,
+      oklch(from var(--color-brand) 0 0 0 / clamp(0, (0.56 - l) * 0.5, 0.12)));
   }
 }
 
@@ -306,11 +373,34 @@
     --glass-panel: 97%;
     --glass-l: 0.27;
     --glass-c: 0.4;
-    --glass-line: rgb(255 255 255 / 0.14);
-    --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --glass-rim: rgb(255 255 255 / 0.14);
+    --glass-shine: rgb(255 255 255 / 0.08);
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
+    --shadow-md: 0 0 0 1px rgb(0 0 0 / 0.7), 0 4px 8px -4px rgb(0 0 0 / 0.5), 0 16px 32px -8px rgb(0 0 0 / 0.6);
+
+    /* Acabamento: no escuro a sombra quase não aparece, quem dá o relevo é a luz de cima */
+    --plate: color-mix(in srgb, var(--color-surface-raised), #fff 4%);
+    --plate-line: rgb(255 255 255 / 0.17);
+    --plate-line-hover: rgb(255 255 255 / 0.3);
+    --relief-plate: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.22), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.5);
+    --relief-plate-hover: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.42), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.6);
+    --plate-press: color-mix(in srgb, #000 42%, var(--plate));
+    --relief-in: inset 0 2px 3px rgb(0 0 0 / 0.6), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.2);
+    --relief-in-fill: inset 0 2px 3px rgb(0 0 0 / 0.42), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.16);
+    --relief-well: inset 0 1px 2px rgb(0 0 0 / 0.5);
+    --relief-contact: 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.6);
+    --relief-contact-hover: 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.7);
+    --plate-on: color-mix(in srgb, var(--color-surface-overlay), #fff 7%);
+    --relief-on: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.24), 0 0 0 var(--hairline) rgb(0 0 0 / 0.7), 0 1px 3px rgb(0 0 0 / 0.5);
+    --line-on: rgb(255 255 255 / 0.14);
+    --float-line: rgb(255 255 255 / 0.14);
+    --color-danger-fill: #C4202D;
+    --color-danger-fill-hover: #D02A37;
+    --color-danger-fill-pressed: #A01722;
+    --fill-line-top: transparent;
+    --brand-line: var(--fill-line);
+    --brand-line-top: transparent; /* no fundo preto o contorno escuro só come 1px da peça: ele fica no pé, e em cima manda a luz */
   }
 
   :where(:root:not([data-theme="light"])) {
@@ -356,11 +446,33 @@
   --glass-panel: 97%;
   --glass-l: 0.27;
   --glass-c: 0.4;
-  --glass-line: rgb(255 255 255 / 0.14);
-  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --glass-rim: rgb(255 255 255 / 0.14);
+  --glass-shine: rgb(255 255 255 / 0.08);
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
+  --shadow-md: 0 0 0 1px rgb(0 0 0 / 0.7), 0 4px 8px -4px rgb(0 0 0 / 0.5), 0 16px 32px -8px rgb(0 0 0 / 0.6);
+
+  --plate: color-mix(in srgb, var(--color-surface-raised), #fff 4%);
+  --plate-line: rgb(255 255 255 / 0.17);
+  --plate-line-hover: rgb(255 255 255 / 0.3);
+  --relief-plate: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.22), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.5);
+  --relief-plate-hover: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.42), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.6);
+  --plate-press: color-mix(in srgb, #000 42%, var(--plate));
+  --relief-in: inset 0 2px 3px rgb(0 0 0 / 0.6), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.2);
+  --relief-in-fill: inset 0 2px 3px rgb(0 0 0 / 0.42), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.16);
+  --relief-well: inset 0 1px 2px rgb(0 0 0 / 0.5);
+  --relief-contact: 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.6);
+  --relief-contact-hover: 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.7);
+  --plate-on: color-mix(in srgb, var(--color-surface-overlay), #fff 7%);
+  --relief-on: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.24), 0 0 0 var(--hairline) rgb(0 0 0 / 0.7), 0 1px 3px rgb(0 0 0 / 0.5);
+  --line-on: rgb(255 255 255 / 0.14);
+  --float-line: rgb(255 255 255 / 0.14);
+  --color-danger-fill: #C4202D;
+  --color-danger-fill-hover: #D02A37;
+  --color-danger-fill-pressed: #A01722;
+  --fill-line-top: transparent;
+  --brand-line: var(--fill-line);
+  --brand-line-top: transparent;
 }
 
 :where(:root[data-theme="dark"]) {
@@ -368,36 +480,70 @@
   --color-brand-contrast: var(--yn-black);
 }
 
-/* ---------- 3. ESCOLHA DA PESSOA ---------- */
-/* Cor: <html data-accent="petroleo">. Sem o atributo vale a cor do sistema (a do cliente, ou preto e branco).
-   Lista fechada: medida nos dois temas, longe das cores de status, com 7,7:1 ou mais no texto do botão. Tudo que usa a
-   marca acompanha: botão principal, página atual, aba, caixa marcada, etapa, gráfico, balão da equipe, seleção e vidro.
-   Status, foco e texto não mudam. O dono não quer deixar escolher? É só não mostrar o seletor (.yn-swatches).
-   O valor claro e o escuro ficam na própria peça também: a amostra do seletor se pinta sozinha. */
-[data-accent="tinta"] { --accent-light: #000000; --accent-dark: #FFFFFF; }
-[data-accent="marinho"] { --accent-light: #213966; --accent-dark: #A5BFEC; }
-[data-accent="petroleo"] { --accent-light: #065765; --accent-dark: #7EC9D1; }
-[data-accent="oliva"] { --accent-light: #494A26; --accent-dark: #BDC393; }
-[data-accent="terracota"] { --accent-light: #8E371B; --accent-dark: #E8AA8B; }
-[data-accent="ameixa"] { --accent-light: #6B2B61; --accent-dark: #D8A8D8; }
+/* O Firefox arredonda a sombra de dentro: com meio pixel, ela some em metade dos lugares */
+@supports (-moz-appearance: none) { :root { --hairline: 1px; } }
 
-html:root:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-light); --color-brand-contrast: #FFFFFF; }
-
-@media (prefers-color-scheme: dark) {
-  html:root:not([data-theme="light"]):is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-dark); --color-brand-contrast: #0A0A0A; }
+/* Quem pede mais contraste ganha o contorno em tinta */
+@media (prefers-contrast: more) {
+  :root:root { --plate-line: var(--color-border-strong); --plate-line-hover: var(--color-text); --line-on: var(--color-text); --float-line: var(--color-text); }
 }
 
-html:root[data-theme="dark"]:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-dark); --color-brand-contrast: #0A0A0A; }
+/* ---------- 3. ESCOLHA DA PESSOA ---------- */
+/* Cor escolhida pela pessoa. Extra, desligado de fábrica: sem o atributo vale a cor do sistema (a do cliente, ou preto e
+   branco), e é assim na maioria dos projetos. Quem liga mostra o seletor (.yn-color). A cor é UMA SÓ e vale igual no claro e no
+   escuro: a que a pessoa vê na escolha é a que sai no botão. São quinze prontas (data-accent="petroleo") e todas as outras, na
+   cartela, na roda e na régua (data-accent="#2563d9 #ffffff", a cor e a letra em cima dela, que o ui/cor.js escreve).
+   Tudo que usa a marca acompanha: botão principal, página atual, aba, caixa marcada, etapa, gráfico e seleção. Nas marcas finas
+   o tom se ajusta sozinho para não sumir no fundo (--color-brand-mark). Status, foco e texto não mudam. O valor fica na própria
+   peça também: a amostra do seletor se pinta sozinha. */
+[data-accent="vermelho"] { --accent: #C62A3C; }
+[data-accent="laranja"] { --accent: #EE7A1C; --accent-on: #000000; }
+[data-accent="amarelo"] { --accent: #F2B90F; --accent-on: #000000; }
+[data-accent="verde"] { --accent: #1F7A4C; }
+[data-accent="turquesa"] { --accent: #0E7C86; }
+[data-accent="azul"] { --accent: #2563D9; }
+[data-accent="anil"] { --accent: #3F4FC4; }
+[data-accent="roxo"] { --accent: #6C47C6; }
+[data-accent="rosa"] { --accent: #D13C78; }
+[data-accent="ameixa"] { --accent: #6B2B61; }
+[data-accent="terracota"] { --accent: #8E371B; }
+[data-accent="oliva"] { --accent: #5B5F2C; }
+[data-accent="petroleo"] { --accent: #065765; }
+[data-accent="marinho"] { --accent: #213966; }
+[data-accent="grafite"] { --accent: #3F4650; }
 
-/* Vidro desligado: <html data-glass="off">, "reduzir transparência" e "aumentar contraste" do aparelho (quem liga de
-   propósito, com data-glass="on", continua com ele) e navegador que não sabe desfocar. As barras ficam cheias. */
-:root:root[data-glass="off"] { --glass-bar: 100%; --glass-panel: 100%; }
+html:root[data-accent] { --color-brand: var(--accent, var(--yn-black)); --color-brand-contrast: var(--accent-on, #FFFFFF); }
+
+/* Preto (em sistema de cliente com cor): o único que troca de lado, porque preto no preto some */
+[data-accent="tinta"] { --accent: var(--yn-black); --accent-on: var(--yn-white); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [data-accent="tinta"], :root[data-accent="tinta"]:not([data-theme="light"]) { --accent: var(--yn-white); --accent-on: var(--yn-black); } }
+:root[data-theme="dark"] [data-accent="tinta"], :root[data-accent="tinta"][data-theme="dark"] { --accent: var(--yn-white); --accent-on: var(--yn-black); }
+
+/* Vidro: <html data-glass="on">, ou só na área com foto ou mapa (<div data-glass="on">). Continua cheio para quem desligou
+   em Aparência (data-glass="off" no <html>), em aparelho fraco, com "reduzir transparência" ou "aumentar contraste" ligado e
+   em navegador que não sabe desfocar. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-glass="on"] {
+    --glass-line: var(--glass-rim);
+    --glass-edge: inset 0 1px 0 var(--glass-shine);
+    --glass-bar-fill: color-mix(in srgb, var(--glass-base) var(--glass-bar), transparent);
+    --glass-panel-fill: color-mix(in srgb, var(--glass-base) var(--glass-panel), transparent);
+    --glass-brand-fill: color-mix(in srgb, var(--color-brand-hover) max(var(--glass-panel), 90%), transparent);
+    --glass-ink-fill: color-mix(in srgb, var(--color-text) var(--glass-panel), transparent);
+  }
+
+  @supports (color: oklch(from red calc(l + 0.1) c h)) and (color: light-dark(red, red)) {
+    [data-glass="on"] {
+      --glass-tint: oklch(from var(--color-brand-mark) var(--glass-l) min(c * var(--glass-c), 0.02) h); /* teto: vermelho de cliente no escuro não vira a cor do erro */
+      --glass-base: color-mix(in oklab, var(--color-surface-overlay), var(--glass-tint) 60%); /* a cor do card do sistema com um sopro da marca */
+      --glass-brand-fill: color-mix(in srgb, color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away)) max(var(--glass-panel), 90%), transparent); /* 12% mais longe do texto: o contraste não cai com o fundo aparecendo atrás */
+    }
+  }
+}
+
+:root[data-glass="off"] { --glass-bar: 100%; --glass-panel: 100%; }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
-  :root:root:not([data-glass="on"]) { --glass-bar: 100%; --glass-panel: 100%; }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root:root:root { --glass-bar: 100%; --glass-panel: 100%; }
 }
 
@@ -407,7 +553,7 @@ html:root[data-theme="dark"]:is([data-accent="tinta"], [data-accent="marinho"], 
     --color-text-muted: var(--color-text);
     --color-border: var(--color-border-field);
     --color-border-strong: var(--color-text);
-    --glass-line: var(--color-border);
+    --glass-rim: var(--color-border);
     --color-hover: color-mix(in srgb, var(--color-text) 12%, transparent);
     --color-selected: color-mix(in srgb, var(--color-text) 18%, transparent);
   }

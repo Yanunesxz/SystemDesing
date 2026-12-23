@@ -13,8 +13,8 @@
 -->
 <meta name="color-scheme" content="light dark">
 <script>
-  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
       <a href="menu-gaveta.html" title="Clientes"><i data-lucide="users"></i>Clientes</a>
       <p class="yn-nav__label">Sistema</p>
       <a href="diagnostico.html" aria-current="page" title="Diagnóstico"><i data-lucide="stethoscope"></i>Diagnóstico</a>
-      <a href="#" title="Configurações"><i data-lucide="settings"></i>Configurações</a>
+      <a href="configuracoes.html" title="Configurações"><i data-lucide="settings"></i>Configurações</a>
     </nav>
     <div class="yn-sidebar__user">
       <span class="yn-avatar">JR</span>
@@ -111,16 +111,18 @@
     function definirGaveta(aberta) {
       if (aberta) casca.dataset.nav = "open"; else delete casca.dataset.nav;
       abrirMenu.setAttribute("aria-expanded", String(aberta));
-      if (aberta) casca.querySelector(".yn-nav a").focus();
+      if (aberta) casca.querySelector(".yn-nav a").focus({ preventScroll: true });
     }
     abrirMenu.addEventListener("click", function () { definirGaveta(casca.dataset.nav !== "open"); });
     document.querySelector(".yn-scrim").addEventListener("click", function () { definirGaveta(false); });
-    addEventListener("keydown", function (e) { if (e.key === "Escape" && casca.dataset.nav === "open") { definirGaveta(false); abrirMenu.focus(); } });
-    recolher.addEventListener("click", function () {
-      var sim = casca.dataset.sidebar !== "collapsed";
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && casca.dataset.nav === "open") { definirGaveta(false); abrirMenu.focus({ preventScroll: true }); } });
+    function definirRecolhido(sim) {
       if (sim) casca.dataset.sidebar = "collapsed"; else delete casca.dataset.sidebar;
       recolher.setAttribute("aria-expanded", String(!sim));
       recolher.setAttribute("aria-label", sim ? "Abrir menu" : "Recolher menu");
-    });
+      try { localStorage.setItem("menu-recolhido", sim ? "1" : ""); } catch (e) {}
+    }
+    try { if (localStorage.getItem("menu-recolhido")) definirRecolhido(true); } catch (e) {}
+    recolher.addEventListener("click", function () { definirRecolhido(casca.dataset.sidebar !== "collapsed"); });
   });
 </script>

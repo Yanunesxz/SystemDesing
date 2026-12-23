@@ -13,18 +13,18 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 | 3 | Lei de Jakob | A pessoa espera que funcione como os outros sites | Padrões conhecidos: busca no topo, carrinho no canto, logo leva ao início |
 | 4 | Lei da proximidade | O que está perto parece do mesmo grupo | Rótulo colado no campo; grupos separados por espaço maior |
 | 5 | Lei de Miller | A memória curta guarda uns 7 itens | Informação em blocos: máscaras, formulário em seções |
-| 6 | Limiar de Doherty | Resposta em menos de 0,4 s mantém o ritmo | O botão reage na hora; nenhuma animação passa de 400 ms; esqueleto enquanto carrega |
+| 6 | Limiar de Doherty | Resposta rápida mantém o ritmo | A peça reage no aperto, a tela muda em até 200 ms; esqueleto enquanto carrega |
 | 7 | Efeito Von Restorff | O diferente é lembrado | Só uma coisa se destaca por tela; janela aberta escurece o resto |
 | 8 | Lei de Fitts (distância) | Alvo longe demora mais | Ações em sequência ficam juntas; ação principal colada no último campo e no alcance do polegar |
 | 9 | Efeito de posição serial | Lembra-se do primeiro e do último | O mais usado vai no começo do menu; o que pede ação vai no topo da lista |
-| 10 | Regra do pico-fim | Vale o momento mais forte e o fim | Confirmação de sucesso caprichada (o botão pulsa uma vez), com o próximo passo |
+| 10 | Regra do pico-fim | Vale o momento mais forte e o fim | Confirmação de sucesso caprichada (✓ e a palavra no próprio botão), com o próximo passo |
 | 11 | Efeito Zeigarnik | O que ficou pela metade gruda na cabeça | Mostrar rascunho, progresso e o que falta |
 | 12 | Navalha de Occam | O mais simples que resolve é o melhor | Campo, tela ou etapa sem motivo sai |
 | 13 | Lei de Tesler | A complexidade não some, muda de lado | O sistema faz o trabalho chato (CEP, cálculo, valor padrão) |
 | 14 | Lei de Postel | Aceite qualquer formato, guarde no formato certo | CPF com ou sem ponto; telefone com ou sem 55 |
 | 15 | Lei de Murphy | Se pode dar errado, vai dar | Sem internet, clique duplo e integração parada pensados antes |
 | 16 | Lei da semelhança | O que é parecido parece ter a mesma função | Mesma ação, mesmo visual, em todo o sistema |
-| 17 | Conectividade uniforme | O que está ligado parece relacionado | O que é do mesmo assunto fica no mesmo card ou ligado por linha |
+| 17 | Conectividade uniforme | O que está ligado parece relacionado | O que é do mesmo assunto fica no mesmo bloco ou ligado por linha |
 | 18 | Lei de Parkinson | A tarefa ocupa todo o tempo que tiver | Prazo visível e verdadeiro |
 | 19 | Carga cognitiva | Esforço mental para usar a tela | Um assunto por tela, texto curto, valor padrão |
 | 20 | Efeito gradiente de meta | Perto da meta, a pessoa acelera | Mostrar quanto falta |
@@ -67,12 +67,13 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 - **Exemplo:** o código de rastreio aparece em grupos e tem botão de copiar.
 
 ### 6. Limiar de Doherty
-- **O que diz:** se o sistema responde em menos de 0,4 segundo, a pessoa continua no ritmo; acima disso, ela se distrai.
+- **O que diz:** se o sistema responde rápido, a pessoa continua no ritmo; demorou, ela se distrai. O estudo é de 1982, da IBM, e fala em "abaixo de um segundo". O "0,4 segundo" que todo site repete não está nele: o número que vale hoje é o do Google, 200 ms do clique até a tela mudar.
 - **Regra:**
-  - o botão muda na hora: afunda ao toque e vira "Salvando" (`aria-busy`; `YNMovimento.salvar` faz os dois);
+  - toda peça que se clica muda no aperto, no mouse e no dedo (já vem no `componentes.css`);
+  - a tela muda em até 200 ms; "Salvando" só aparece depois de 300 ms (`YNMovimento.salvar` faz os dois);
   - a tela mostra o resultado antes de o servidor confirmar, quando dá para desfazer (`YNMovimento.naHora`); pagamento, nota e mensagem enviada esperam o servidor;
-  - nenhuma animação passa de 400 ms (`--duration-slow` é o teto) e o que se usa toda hora abre sem animação (ver [Movimento](02-visual.md#movimento));
-  - `YNMovimento.vigiar()` ligado nos testes acusa a interação que passou de 400 ms;
+  - o que se usa toda hora abre sem animação (ver [Movimento](02-visual.md#movimento));
+  - `YNMovimento.vigiar()` ligado nos testes acusa a interação que passou de 200 ms;
   - esqueleto (`.yn-skeleton`) quando a carga demora;
   - lista grande paginada no banco;
   - tela principal abrindo em até 2 segundos no 4G.
@@ -80,7 +81,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 7. Efeito Von Restorff
 - **O que diz:** o que é diferente do resto é o que a pessoa lembra.
-- **Regra:** só uma coisa se destaca por tela. A cor cheia vai só na ação principal: menu, filtro e página atual marcam com véu. Um número manda na faixa de indicadores (`.yn-kpi--lead`). Status é sinal e palavra; cor no texto só quando pede atenção. Nada piscando. Quando uma janela, gaveta ou folha abre, o resto da tela escurece (o `componentes.css` já faz): o destaque passa a ser ela.
+- **Regra:** só uma coisa se destaca por tela. A cor cheia vai só na ação principal: menu, filtro e página atual marcam com placa ou véu. Um número manda na faixa de indicadores (`.yn-kpi--lead`). Status é sinal e palavra; cor no texto só quando pede atenção. Nada piscando. Quando uma janela, gaveta ou folha abre, o resto da tela escurece (o `componentes.css` já faz): o destaque passa a ser ela.
 - **Exemplo:** na lista de pedidos, só "Atrasado" fica em vermelho; o resto fica neutro. Ao confirmar o cancelamento de um pedido, a lista atrás escurece e sobra só a pergunta.
 
 ### 8. Lei de Fitts (distância)
@@ -99,7 +100,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 10. Regra do pico-fim
 - **O que diz:** a pessoa julga a experiência pelo momento mais forte e pelo final, não pela média.
-- **Regra:** o momento de sucesso é caprichado, com confirmação clara e o próximo passo ("Pedido #4821 enviado. O faturamento já recebeu. Ver pedido"). O botão que concluiu a ação confirma na hora: fica verde, ganha o ✓ e pulsa uma vez (`data-state="done"`). O fim de um fluxo nunca é tela vazia nem erro genérico. Na loja, a mensagem pós-venda e a de entrega no WhatsApp contam como fim.
+- **Regra:** o momento de sucesso é caprichado, com confirmação clara e o próximo passo ("Pedido #4821 enviado. O faturamento já recebeu. Ver pedido"). O botão que concluiu a ação confirma ali mesmo, com ✓ e a palavra no passado (`data-state="done"`); o pulo fica para o que é raro, como a venda ganha. O fim de um fluxo comprido fica na tela ([`.yn-done`](02-visual.md#o-fim-de-um-fluxo)): nunca é tela vazia, erro genérico nem só um aviso que some. Na loja, a mensagem pós-venda e a de entrega no WhatsApp contam como fim.
 - **Exemplo:** depois de pagar, a tela mostra o prazo de entrega e o link para acompanhar, não só "Obrigado".
 
 ### 11. Efeito Zeigarnik
@@ -152,7 +153,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 17. Conectividade uniforme
 - **O que diz:** coisas ligadas por linha ou dentro da mesma caixa parecem relacionadas, mais até do que coisas só próximas.
-- **Regra:** o que é do mesmo assunto fica no mesmo card (`.yn-card`) ou ligado por linha (`.yn-steps`, `.yn-timeline`). Para separar assuntos, use outra caixa ou um divisor.
+- **Regra:** o que é do mesmo assunto fica no mesmo bloco (`.yn-block`) ou ligado por linha (`.yn-steps`, `.yn-timeline`). Caixa (`.yn-card`) só para um objeto: um pedido, um cliente. Para separar assuntos, espaço e o risco do bloco, nunca outra caixa ([10](10-acabamento.md)).
 - **Exemplo:** o histórico do pedido usa uma linha ligando as etapas, do recebido ao entregue.
 
 ### 18. Lei de Parkinson

@@ -1,30 +1,14 @@
 /*
  * Tema do cliente: NOME-DO-CLIENTE
  *
- * Gere os valores na vitrine (https://systemdesing.vercel.app, card "A cor do cliente"): digite a cor do cliente
- * e clique em "Copiar CSS". A página confere o contraste e cria a variação
- * para o tema escuro quando precisa.
+ * Gere os valores na vitrine (https://systemdesing.vercel.app, card "A cor do cliente"): cole o código da cor do cliente,
+ * ou escolha ali, e clique em "Copiar CSS". A página escolhe a letra que se lê em cima dela.
  *
  * Carregue este arquivo DEPOIS de tokens.css e componentes.css.
- * Só estas duas variáveis mudam por cliente. Todo o resto é a base CPDTech.
+ * Só estas duas variáveis mudam por cliente, e valem iguais no claro e no escuro. Todo o resto é a base CPDTech.
  */
 
 :root {
   --color-brand: #D7263D;          /* cor principal do cliente */
-  --color-brand-contrast: #FFFFFF; /* texto em cima dela: #FFFFFF ou #000000 */
+  --color-brand-contrast: #FFFFFF; /* letra em cima dela: #FFFFFF ou #000000 */
 }
-
-/* Só se o gerador criar uma variação para o tema escuro. Acontece com cor escura: o vermelho acima não precisa,
-   mas o marinho #1B2A49 some no fundo escuro e o gerador devolve #5F6A80: */
-/*
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-brand: #5F6A80;
-    --color-brand-contrast: #FFFFFF;
-  }
-}
-:root[data-theme="dark"] {
-  --color-brand: #5F6A80;
-  --color-brand-contrast: #FFFFFF;
-}
-*/

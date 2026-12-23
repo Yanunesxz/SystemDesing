@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<title>Entrar · CPDTech Sales</title>
+<!--
+  Tela de exemplo do padrão CPDTech: o login, em todos os momentos. É a única tela fora da casca (.yn-shell).
+  À esquerda o que está acontecendo, à direita o que fazer. No celular vira uma coluna.
+  Funciona de verdade: mostrar a senha, Caps Lock, erro, esqueci a senha, sem internet. Digite "errada" para ver a recusa.
+  Outros momentos: ?estado=erro, ?estado=sessao, ?estado=criar, ?estado=esqueci, ?estado=enviado, ?estado=codigo, ?estado=sem-internet.
+  Copie a estrutura; troque o conteúdo. Num sistema, cada momento é uma tela, e quem responde é o servidor (docs/06, "Login e sessão").
+-->
+<meta name="color-scheme" content="light dark">
+<script>
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../componentes.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
+<script src="../movimento.js" defer></script>
+</head>
+<body>
+<!-- yn-opening: o risco corre e o título sai de trás dele, uma vez só. Quer parado? Tire a classe -->
+<div class="yn-login yn-opening">
+  <main class="yn-login__box">
+    <header class="yn-login__head">
+      <div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">Sales</span></div>
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+    </header>
+
+    <!-- Entrar. O e-mail digitado errado não se apaga; quem recebe o foco depois da recusa é a senha, já selecionada -->
+    <div class="yn-login__intro" data-momento="entrar">
+      <h1 id="t-entrar" tabindex="-1">Entrar</h1>
+      <p data-motivo>Pedidos, clientes e estoque da Loja Curitiba.</p>
+      <div class="yn-alert" data-tone="warning" role="status" data-sem-internet hidden><i data-lucide="wifi-off"></i><div>Sem internet. Confira o Wi-Fi ou os dados do celular.</div></div>
+    </div>
+    <form class="yn-login__form" data-momento="entrar" aria-labelledby="t-entrar" novalidate>
+      <div class="yn-field">
+        <label class="yn-label" for="email">E-mail</label>
+        <input class="yn-input" id="email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <span class="yn-error" hidden></span>
+      </div>
+      <div class="yn-field">
+        <label class="yn-label" for="senha">Senha</label>
+        <div class="yn-password">
+          <input class="yn-input" id="senha" name="senha" type="password" autocomplete="current-password" required>
+          <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" type="button" data-yn-show-password aria-label="Mostrar a senha" aria-pressed="false"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button>
+        </div>
+        <span class="yn-hint" data-yn-caps hidden>Caps Lock ligado</span>
+        <span class="yn-error" role="alert" hidden></span>
+      </div>
+      <button class="yn-btn yn-btn--primary yn-btn--block" type="submit">Entrar</button>
+      <button class="yn-btn yn-btn--link" type="button" data-ir="esqueci">Esqueci a senha</button>
+    </form>
+    <p class="yn-login__help" data-momento="entrar">Ainda não tem acesso? Peça para a gestão da loja.</p>
+
+    <!-- Primeiro acesso: a senha provisória só serve para chegar aqui. Um campo só, com "mostrar", no lugar de repetir -->
+    <div class="yn-login__intro" data-momento="criar" hidden>
+      <h1 id="t-criar" tabindex="-1">Crie a sua senha</h1>
+      <p>Juliana, este é o seu primeiro acesso. A senha é só sua: ninguém da equipe consegue ver.</p>
+    </div>
+    <form class="yn-login__form" data-momento="criar" aria-labelledby="t-criar" novalidate hidden>
+      <input type="email" name="email" value="juliana@lojacuritiba.com.br" autocomplete="username" hidden>
+      <div class="yn-field">
+        <label class="yn-label" for="senha-nova">Senha nova</label>
+        <div class="yn-password">
+          <input class="yn-input" id="senha-nova" name="senha" type="password" autocomplete="new-password" minlength="10" required>
+          <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" type="button" data-yn-show-password aria-label="Mostrar a senha" aria-pressed="false"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button>
+        </div>
+        <span class="yn-hint" data-tamanho>Pelo menos 10 caracteres. Uma frase curta serve.</span>
+        <span class="yn-hint" data-yn-caps hidden>Caps Lock ligado</span>
+        <span class="yn-error" role="alert" hidden></span>
+      </div>
+      <button class="yn-btn yn-btn--primary yn-btn--block" type="submit">Criar senha e entrar</button>
+      <button class="yn-btn yn-btn--link" type="button" data-ir="entrar">Entrar com outra conta</button>
+    </form>
+
+    <!-- Esqueci a senha: a resposta é a mesma, exista ou não o e-mail -->
+    <div class="yn-login__intro" data-momento="esqueci" hidden>
+      <h1 id="t-esqueci" tabindex="-1">Crie uma senha nova</h1>
+      <p>Diga o e-mail que você usa para entrar. Mandamos um link para criar outra.</p>
+    </div>
+    <form class="yn-login__form" data-momento="esqueci" aria-labelledby="t-esqueci" novalidate hidden>
+      <div class="yn-field">
+        <label class="yn-label" for="email-link">E-mail</label>
+        <input class="yn-input" id="email-link" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <span class="yn-error" role="alert" hidden></span>
+      </div>
+      <button class="yn-btn yn-btn--primary yn-btn--block" type="submit">Mandar o link</button>
+      <button class="yn-btn yn-btn--link" type="button" data-ir="entrar">Voltar para entrar</button>
+    </form>
+
+    <div class="yn-login__intro" data-momento="enviado" hidden>
+      <h1 id="t-enviado" tabindex="-1">Veja o seu e-mail</h1>
+      <p>Se <strong data-email>juliana@lojacuritiba.com.br</strong> estiver cadastrado, o link chega em alguns minutos. Olhe também o spam.</p>
+    </div>
+    <form class="yn-login__form" data-momento="enviado" aria-labelledby="t-enviado" hidden>
+      <button class="yn-btn yn-btn--secondary yn-btn--block yn-num" type="submit" data-de-novo aria-disabled="true">Mandar de novo em 60 s</button>
+      <button class="yn-btn yn-btn--link" type="button" data-ir="entrar">Voltar para entrar</button>
+    </form>
+
+    <!-- Segundo fator. Um campo só: dá para colar o código inteiro -->
+    <div class="yn-login__intro" data-momento="codigo" hidden>
+      <h1 id="t-codigo" tabindex="-1">Confirme que é você</h1>
+      <p>Digite o código de 6 números do aplicativo de códigos, no seu celular.</p>
+    </div>
+    <form class="yn-login__form" data-momento="codigo" aria-labelledby="t-codigo" novalidate hidden>
+      <div class="yn-field yn-field--short">
+        <label class="yn-label" for="codigo">Código</label>
+        <input class="yn-input" id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+        <span class="yn-error" role="alert" hidden></span>
+      </div>
+      <button class="yn-btn yn-btn--primary yn-btn--block" type="submit">Confirmar</button>
+      <button class="yn-btn yn-btn--link" type="button" data-ir="entrar">Entrar com outra conta</button>
+    </form>
+  </main>
+  <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var EXEMPLO = "juliana@lojacuritiba.com.br", relogio;
+  var estado = new URLSearchParams(location.search).get("estado") || "entrar";
+  var destino = estado === "sessao" ? "pedido.html?n=48213" : "pedidos.html"; /* sessão vencida: volta para onde a pessoa estava */
+  function form(m) { return document.querySelector('form[data-momento="' + m + '"]'); }
+
+  /* Faz de conta que é o servidor: responde em 0,7 s. "errada" (ou 000000 no código) é recusada */
+  function servidor(recusa) { return new Promise(function (ok) { setTimeout(function () { ok(!navigator.onLine ? "rede" : recusa ? "recusado" : ""); }, 700); }); }
+
+  function erro(campo, texto) {
+    var e = campo.closest(".yn-field").querySelector(".yn-error");
+    e.textContent = texto; e.hidden = !texto;
+    if (texto) campo.setAttribute("aria-invalid", "true"); else campo.removeAttribute("aria-invalid");
+    return !texto;
+  }
+
+  /* Troca de momento: o endereço acompanha, e o foco vai para o primeiro campo vazio */
+  function ir(m, digitado, nova) {
+    clearInterval(relogio);
+    document.querySelectorAll("[data-momento]").forEach(function (e) { e.hidden = e.dataset.momento !== m; });
+    document.title = document.getElementById("t-" + m).textContent + " · CPDTech Sales";
+    if (m === "esqueci" && digitado) form(m).email.value = digitado;
+    if (m === "enviado") { document.querySelector("[data-email]").textContent = digitado || EXEMPLO; esperar(); }
+    /* O e-mail fica no histórico do navegador, nunca no endereço: recarregar não troca a pessoa e o Voltar volta um momento */
+    history[nova ? "pushState" : "replaceState"]({ m: m, email: digitado || "" }, "", m === "entrar" ? location.pathname : "?estado=" + m);
+  }
+  function focar(m) {
+    var f = form(m), campo = f && [].find.call(f.elements, function (c) { return c.matches("input:not([hidden])") && !c.value; });
+    (campo || document.getElementById("t-" + m)).focus({ preventScroll: true });
+  }
+  document.querySelectorAll("[data-ir]").forEach(function (b) {
+    b.addEventListener("click", function () { ir(b.dataset.ir, form("entrar").email.value.trim(), b.dataset.ir === "esqueci"); focar(b.dataset.ir); });
+  });
+  addEventListener("popstate", function (ev) { var s = ev.state || {}; ir(s.m || "entrar", s.email); focar(s.m || "entrar"); });
+
+  /* Do clique à resposta: o botão diz o que está fazendo e o clique duplo não passa */
+  function enviar(f, fazendo, recusa, sai) {
+    var b = f.querySelector('[type="submit"]'), nome = b.textContent;
+    b.setAttribute("aria-busy", "true"); b.textContent = fazendo;
+    function volta() { b.removeAttribute("aria-busy"); b.textContent = nome; }
+    /* Aceito e vai trocar de tela: o botão continua "Entrando" até ela aparecer. Só volta se a pessoa apertar Voltar */
+    return servidor(recusa).then(function (r) { if (r || !sai) volta(); else { addEventListener("pageshow", volta, { once: true }); setTimeout(volta, 8000); } return r; }); /* 8 s sem a tela trocar (parou o carregamento, caiu a rede): também volta */
+  }
+  var REDE = "Sem internet. Confira a conexão e tente de novo.";
+
+  form("entrar").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = this;
+    if (f.querySelector("[aria-busy]")) return;
+    var emailOk = erro(f.email, f.email.value.trim() ? "" : "Digite o e-mail."), senhaOk = erro(f.senha, f.senha.value ? "" : "Digite a senha.");
+    if (!emailOk || !senhaOk) return (emailOk ? f.senha : f.email).focus();
+    enviar(f, "Entrando", f.senha.value === "errada", true).then(function (r) {
+      if (!r) return location.assign(destino);
+      erro(f.senha, r === "rede" ? REDE : "E-mail ou senha não conferem."); /* nunca diz qual dos dois */
+      f.senha.focus(); f.senha.select();
+    });
+  });
+
+  form("criar").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = this, falta = 10 - f.senha.value.length;
+    if (f.querySelector("[aria-busy]")) return;
+    if (!erro(f.senha, falta > 0 ? "A senha precisa de pelo menos 10 caracteres." : "")) return f.senha.focus();
+    enviar(f, "Entrando", false, true).then(function (r) { if (!r) return location.assign(destino); erro(f.senha, REDE); });
+  });
+  form("criar").senha.addEventListener("input", function () {
+    var n = this.value.length, falta = 10 - n;
+    erro(this, "");
+    document.querySelector("[data-tamanho]").textContent = !n ? "Pelo menos 10 caracteres. Uma frase curta serve." : falta > 1 ? "Faltam " + falta + " caracteres." : falta === 1 ? "Falta 1 caractere." : "Boa, com " + n + " caracteres.";
+  });
+
+  form("esqueci").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = this, email = f.email.value.trim();
+    if (f.querySelector("[aria-busy]")) return;
+    if (!erro(f.email, !email ? "Digite o e-mail." : /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "" : "Confira o e-mail: falta o @ ou o final.")) return f.email.focus();
+    enviar(f, "Mandando").then(function (r) { if (r) return erro(f.email, REDE); ir("enviado", email); focar("enviado"); });
+  });
+
+  /* Um link por minuto: o servidor recusa antes disso, então o botão já diz quanto falta */
+  function esperar() {
+    var b = document.querySelector("[data-de-novo]"), falta = 60;
+    clearInterval(relogio);
+    function conta() {
+      b.textContent = falta > 0 ? "Mandar de novo em " + falta + " s" : "Mandar de novo";
+      if (falta > 0) b.setAttribute("aria-disabled", "true"); else { b.removeAttribute("aria-disabled"); clearInterval(relogio); }
+      falta--;
+    }
+    conta(); relogio = setInterval(conta, 1000);
+  }
+  form("enviado").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var b = document.querySelector("[data-de-novo]");
+    if (b.hasAttribute("aria-disabled") || b.hasAttribute("aria-busy")) return;
+    enviar(this, "Mandando").then(function (r) { if (r) return YNMovimento.avisar(REDE); YNMovimento.avisar("Mandamos outro link."); esperar(); });
+  });
+
+  form("codigo").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = this, c = f.codigo.value.replace(/\D/g, "");
+    if (f.querySelector("[aria-busy]")) return;
+    if (!erro(f.codigo, c.length === 6 ? "" : "O código tem 6 números.")) return f.codigo.focus();
+    enviar(f, "Conferindo", c === "000000", true).then(function (r) {
+      if (!r) return location.assign(destino);
+      erro(f.codigo, r === "rede" ? REDE : "Código errado ou vencido. Digite o que está na tela agora."); f.codigo.focus(); f.codigo.select();
+    });
+  });
+
+  /* Conexão: o aviso aparece e some sozinho */
+  function rede() { document.querySelector("[data-sem-internet]").hidden = navigator.onLine && estado !== "sem-internet"; }
+  /* O erro sai quando a pessoa começa a corrigir (o da recusa é dos dois campos) e quando a internet volta */
+  document.querySelectorAll(".yn-field input").forEach(function (c) {
+    c.addEventListener("input", function () { erro(c, ""); if (c.id === "email" && form("entrar").senha.value) erro(form("entrar").senha, ""); });
+    addEventListener("online", function () { if (c.closest(".yn-field").querySelector(".yn-error").textContent === REDE) erro(c, ""); });
+  });
+  addEventListener("online", function () { estado = ""; rede(); }); addEventListener("offline", rede); rede();
+
+  /* Momentos que são o mesmo formulário com outro começo */
+  if (estado === "sessao") {
+    document.getElementById("t-entrar").textContent = "Entre de novo";
+    document.querySelector("[data-motivo]").textContent = "Sua sessão venceu. Depois de entrar, você volta para o pedido 48213.";
+    form("entrar").email.value = EXEMPLO;
+  }
+  if (estado === "erro") { form("entrar").email.value = EXEMPLO; form("entrar").senha.value = "errada"; erro(form("entrar").senha, "E-mail ou senha não conferem."); }
+  if (/^(criar|esqueci|enviado|codigo)$/.test(estado)) ir(estado, (history.state || {}).email);
+  /* Com mouse e teclado, já começa no campo. No celular não: o teclado cobriria a tela antes de a pessoa ler */
+  if (window === parent && matchMedia("(hover: hover)").matches) focar(/^(criar|esqueci|enviado|codigo)$/.test(estado) ? estado : "entrar");
+  addEventListener("DOMContentLoaded", function () { window.lucide && lucide.createIcons(); });
+})();
+</script>
+</body>
+</html>

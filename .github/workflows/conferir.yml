@@ -1,9 +1,13 @@
 # Confere o que é fácil de esquecer ao mudar o padrão (ver CLAUDE.md):
 # - o integrity (SRI) de cada arquivo do padrão bate com o arquivo;
-# - todo link do jsDelivr aponta para a versão atual;
+# - a versão leve (ui/min) é a mesma de ui/, gerada de novo aqui;
+# - todo link do jsDelivr aponta para a versão atual, e todo arquivo citado por endereço existe;
 # - o bloco @theme do PADRAO-CPDTECH.md é idêntico ao de ui/tailwind.css;
 # - toda classe e todo token citado na documentação existe no CSS;
 # - nenhuma regra com :has() mira peça que se repete por linha (deixa a página lenta);
+# - todo ícone usado na vitrine tem o desenho dentro dela;
+# - regra de mouse que muda a tela não vale no toque;
+# - todo bloco do HTML fecha no lugar certo;
 # - os scripts não têm erro de sintaxe.
 name: Conferir
 
@@ -24,7 +28,7 @@ jobs:
       - name: integrity dos arquivos do padrão
         run: |
           erro=0
-          for f in tokens.css componentes.css diagnostico.js movimento.js; do
+          for f in min/tokens.css min/componentes.css min/diagnostico.js min/movimento.js min/cor.js min/campos.js min/midia.js min/painel.js min/som.js; do
             certo="sha384-$(openssl dgst -sha384 -binary "ui/$f" | openssl base64 -A)"
             achados=$(grep -rhoE "ui/$f\" integrity=\"[^\"]+\"" --include='*.md' --include='*.html' --include='*.js' --exclude=CHANGELOG.md --exclude-dir=decisoes . | sed -E 's/.*integrity="([^"]+)"/\1/' | sort -u)
             if [ -z "$achados" ]; then echo "Nenhum integrity encontrado para ui/$f"; erro=1; fi
@@ -32,15 +36,45 @@ jobs:
               if [ "$h" != "$certo" ]; then echo "ui/$f: integrity $h não bate com o arquivo. O certo é $certo"; erro=1; fi
             done
           done
+          sem=$(grep -rnoE '(src|href)="https://cdn\.jsdelivr\.net/gh/Yanunesxz/SystemDesing@[^"]+\.(css|js)"( [a-z]+="[^"]*")*' --include='*.md' --include='*.html' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -v ' integrity=' || true)
+          if [ -n "$sem" ]; then echo "Link sem integrity:"; echo "$sem"; erro=1; fi
+          pesado=$(grep -rnoE '(src|href)="https://cdn\.jsdelivr\.net/gh/Yanunesxz/SystemDesing@[^"/]+/ui/[a-z]+\.(css|js)"' --include='*.md' --include='*.html' --include='*.js' --exclude=CHANGELOG.md --exclude-dir=decisoes . || true)
+          if [ -n "$pesado" ]; then echo "Link para o arquivo com comentários. O leve é o de ui/min/:"; echo "$pesado"; erro=1; fi
           exit $erro
+
+      - name: Versão leve (ui/min) igual à de ui
+        run: |
+          SAIDA="$(mktemp -d)"; export SAIDA
+          bash ui/min/gerar.sh
+          if ! diff -rq "$SAIDA" ui/min --exclude=gerar.sh; then echo "A versão leve está atrasada. Rode: bash ui/min/gerar.sh"; exit 1; fi
 
       - name: Links do jsDelivr na versão atual
         run: |
           v=$(grep -oE 'var VERSAO = "[0-9]+\.[0-9]+\.[0-9]+"' ui/diagnostico.js | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           m=$(grep -oE 'var VERSAO = "[0-9]+\.[0-9]+\.[0-9]+"' ui/movimento.js | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           if [ "$m" != "$v" ]; then echo "ui/movimento.js está na v$m e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
-          outras=$(grep -rnoE 'SystemDesing@v[0-9]+\.[0-9]+\.[0-9]+' --include='*.md' --include='*.html' --include='*.js' --include='*.json' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -v "@v$v\$" || true)
+          c=$(grep -oE 'versao: "[0-9]+\.[0-9]+\.[0-9]+"' ui/cor.js | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          if [ "$c" != "$v" ]; then echo "ui/cor.js está na v$c e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
+          for f in campos midia painel som; do
+            c=$(grep -oE 'versao: "[0-9]+\.[0-9]+\.[0-9]+"' "ui/$f.js" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+            if [ "$c" != "$v" ]; then echo "ui/$f.js está na v$c e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
+          done
+          outras=$(grep -rnoE 'SystemDesing(@([a-z]{2,}|v?[0-9][0-9.]*[0-9])|/((tree|blob)/)?v[0-9]+\.[0-9]+\.[0-9]+)' --include='*.md' --include='*.html' --include='*.js' --include='*.json' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -vE "[@/]v$v\$" || true)
           if [ -n "$outras" ]; then echo "Versão atual é v$v, mas estes links apontam para outra:"; echo "$outras"; exit 1; fi
+
+      # A IA lê estes endereços. Arquivo citado que não existe vira "não consegui abrir" no meio de um projeto
+      - name: Todo arquivo do padrão citado por endereço existe
+        run: |
+          python3 - <<'PY'
+          import glob, os, re, sys
+          erro = 0
+          for arq in glob.glob("**/*.md", recursive=True) + glob.glob("**/*.html", recursive=True):
+              if arq == "CHANGELOG.md" or arq.startswith("decisoes/"): continue
+              for n, linha in enumerate(open(arq, encoding="utf-8"), 1):
+                  for c in re.findall(r"Yanunesxz/SystemDesing(?:@|/(?:blob/|tree/)?)(?:v[0-9.]+[0-9]|main)/([A-Za-z0-9_./-]*[A-Za-z0-9_/-])", linha):
+                      if not os.path.exists(c): print(f"{arq}:{n}: {c} não existe"); erro = 1
+          sys.exit(erro)
+          PY
 
       - name: Bloco @theme do PADRAO-CPDTECH.md igual ao de ui/tailwind.css
         run: |
@@ -54,18 +88,29 @@ jobs:
           PY
 
       # Token citado na documentação que não existe no CSS vira instrução errada para a IA
+      - name: Bloco tema.js do PADRAO-CPDTECH.md igual ao de templates/tema.js
+        run: |
+          python3 - <<'EOF'
+          import re, sys
+          bloco = re.search(r"```js\n(try \{.*?)```", open("PADRAO-CPDTECH.md", encoding="utf-8").read(), re.S)
+          arquivo = open("templates/tema.js", encoding="utf-8").read().split("*/", 1)[1]
+          if not bloco or bloco[1].strip() != arquivo.strip():
+              print("O bloco tema.js da seção 5 do PADRAO-CPDTECH.md não está igual ao templates/tema.js.")
+              sys.exit(1)
+          EOF
       - name: Tokens e classes citados existem no CSS
         run: |
           python3 - <<'PY'
           import glob, re, sys
-          css = "".join(open(f, encoding="utf-8").read() for f in ("ui/tokens.css", "ui/componentes.css", "ui/diagnostico.js", "ui/movimento.js"))
+          css = "".join(open(f, encoding="utf-8").read() for f in ("ui/tokens.css", "ui/componentes.css", "ui/diagnostico.js", "ui/movimento.js", "ui/cor.js", "ui/campos.js", "ui/midia.js", "ui/painel.js", "ui/som.js"))
+          classes = set(re.findall(r"yn-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*", css))
           erro = 0
           for arq in ["PADRAO-CPDTECH.md", "README.md", *glob.glob("docs/**/*.md", recursive=True)]:
               for n, linha in enumerate(open(arq, encoding="utf-8"), 1):
-                  for c in re.findall(r"\.(yn-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*)", linha):
-                      if c not in css:
+                  for c in re.findall(r"\.(yn-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*)", linha) + [c for g in re.findall(r'class(?:Name)?="([^"]*)"', linha) for c in g.split() if re.fullmatch(r"yn-[a-z0-9_-]+", c)]:
+                      if c not in classes:
                           print(f"{arq}:{n}: a classe .{c} não existe no CSS"); erro = 1
-                  for t in re.findall(r"`(--(?:color|control|row|chart|space|text|duration|ease|radius|touch|glass|accent)-[a-z0-9-]+)`", linha):
+                  for t in re.findall(r"(?:`|var\()(--(?:color|control|row|chart|space|text|duration|ease|radius|touch|glass|accent|shadow)-[a-z0-9-]+)(?=[`),])", linha):
                       if t + ":" not in css and not t.startswith(("--color-series-", "--color-page", "--color-panel")):
                           print(f"{arq}:{n}: o token {t} não existe"); erro = 1
           sys.exit(erro)
@@ -95,5 +140,70 @@ jobs:
           sys.exit(erro)
           PY
 
+      # No Safari do celular, a página que muda quando o dedo encosta engole o clique: o toque vira só "passar o mouse"
+      - name: Regra de mouse não muda a tela no toque
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          MUDA = re.compile(r"(?:^|;)\s*(?:display|visibility|content-visibility|width|height|position|float)\s*:")
+          ruim = 0
+          for f in ["ui/componentes.css", "index.html", *sorted(glob.glob("ui/exemplos/*.html"))]:
+              t = open(f, encoding="utf-8").read()
+              if f.endswith(".html"): t = "\n".join(re.findall(r"<style[^>]*>([\s\S]*?)</style>", t))
+              t = re.sub(r"/\*[\s\S]*?\*/", "", t); pilha = []; ini = 0
+              for i, c in enumerate(t):
+                  if c == "{": pilha.append((t[ini:i].strip(), i)); ini = i + 1
+                  elif c == "}" and pilha:
+                      sel, a = pilha.pop(); corpo = t[a + 1:i]; ini = i + 1
+                      if "{" in corpo or ":hover" not in sel or any("hover: hover" in p for p, _ in pilha): continue
+                      if "::" in sel or sel.startswith(".yn-btn-group "): continue # desenho por cima; e o contorno do botão colado, que não anda
+                      if MUDA.search(corpo): ruim = 1; print(f"{f}: {' '.join(sel.split())[:110]} fora de @media (hover: hover)")
+          sys.exit(ruim)
+          PY
+
+      # A barra do topo é presa: foco comum no botão dela rola a página até onde a barra mora, no começo
+      - name: Foco do menu não rola a página
+        run: |
+          if grep -nE '(openBtn|abrirMenu|botao|gatilho\(menu\)|links\[0\]|\.yn-nav a"\))\??\.focus\(\)' index.html ui/movimento.js ui/exemplos/*.html PADRAO-CPDTECH.md docs/*.md; then echo "Use focus({ preventScroll: true })"; exit 1; fi
+
+      # A vitrine traz os desenhos dos ícones dentro dela. Ícone usado e não incluído vira um botão em branco
+      - name: Todo ícone da vitrine tem desenho
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          t = open("index.html", encoding="utf-8").read()
+          i = t.index("var ICONS = {"); tem = set(re.findall(r'"([a-z0-9-]+)":"<', t[i:t.index("\n", i)]))
+          falta = sorted(set(re.findall(r'data-lucide="([a-z0-9-]+)"', re.sub(r"<textarea[\s\S]*?</textarea>", "", t))) - tem)
+          if falta: print("index.html usa e não desenha:", ", ".join(falta)); sys.exit(1)
+          PY
+
+      # Um </div> a mais fecha o cartão antes da hora, e o resto da página muda de lugar sem erro nenhum
+      - name: Todo bloco do HTML fecha no lugar certo
+        run: |
+          python3 - <<'PY'
+          import glob, sys
+          from html.parser import HTMLParser
+          VAZIAS = set("area base br col embed hr img input link meta source track wbr".split())
+          class Blocos(HTMLParser):
+              def __init__(s): super().__init__(); s.abertos = []; s.erros = []
+              def handle_starttag(s, t, a):
+                  if t not in VAZIAS: s.abertos.append((t, s.getpos()[0]))
+              def handle_startendtag(s, t, a): pass
+              def handle_endtag(s, t):
+                  if s.abertos and s.abertos[-1][0] == t: s.abertos.pop(); return
+                  s.erros.append(f"linha {s.getpos()[0]}: </{t}> " + (f"fecha <{s.abertos[-1][0]}> da linha {s.abertos[-1][1]}" if s.abertos else "sobrando"))
+                  for k in range(len(s.abertos) - 1, -1, -1):
+                      if s.abertos[k][0] == t: del s.abertos[k:]; break
+          ruim = 0
+          for f in ["index.html", *sorted(glob.glob("ui/exemplos/*.html"))]:
+              b = Blocos(); b.feed(open(f, encoding="utf-8").read())
+              e = b.erros + [f"<{t}> da linha {l} nunca fecha" for t, l in b.abertos if t not in ("html", "body")]
+              if e: ruim = 1; print(f + "\n  " + "\n  ".join(e[:8]))
+          sys.exit(ruim)
+          PY
+
       - name: Scripts sem erro de sintaxe
-        run: for f in ui/*.js templates/*.mjs templates/*.js middleware.js; do node --check "$f" || exit 1; done
+        run: |
+          cp middleware.js /tmp/middleware.mjs # tem export: como .js, o node --check do Node 22 não vê o erro
+          for f in ui/*.js templates/*.mjs templates/*.js /tmp/middleware.mjs; do node --check "$f" || exit 1; done
+          node -e 'const { Script } = require("vm"); for (const m of require("fs").readFileSync("index.html", "utf8").replace(/<textarea[\s\S]*?<\/textarea>/g, "").matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(m[1], { filename: "index.html" })'

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<title>Exemplo: configurações da conta · Padrão CPDTech</title>
+<!--
+  Tela de exemplo do padrão CPDTech: Configurações da conta, onde a pessoa deixa o sistema com a cara dela.
+  Aparência vale na hora, sem Salvar: a tela inteira é a prévia. A aba fica no endereço (?aba=avisos).
+  Tema existe em todo sistema. "Cor do sistema" é extra: só no projeto que liga (docs/extras/cor-por-pessoa.md). Sem ele, a seção
+  e o cor.js saem. Num sistema, os CSS e scripts vêm do jsDelivr (ver PADRAO-CPDTECH.md).
+-->
+<meta name="color-scheme" content="light dark">
+<script>
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../componentes.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
+<script src="../movimento.js" defer></script>
+<script src="../cor.js" defer></script>
+</head>
+<body>
+<a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="yn-shell">
+  <aside class="yn-sidebar" id="menu" aria-label="Menu">
+    <div class="yn-sidebar__head">
+      <div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">Sales</span></div>
+      <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon yn-sidebar__toggle" type="button" aria-label="Recolher menu" aria-expanded="true"><i data-lucide="panel-left"></i></button>
+    </div>
+    <details class="yn-menu yn-menu--block">
+      <summary class="yn-context"><span class="yn-context__mark">LJ</span><span class="yn-context__text"><span class="yn-context__label">Loja</span><span class="yn-context__name">Loja Curitiba</span></span><i data-lucide="chevrons-up-down"></i></summary>
+      <div class="yn-menu__list"><button type="button" aria-current="true"><i data-lucide="check"></i>Loja Curitiba</button><button type="button" data-avisar="Aqui a tela trocaria para a Loja Joinville."><i data-lucide="store"></i>Loja Joinville</button></div>
+    </details>
+    <nav class="yn-nav" aria-label="Menu principal">
+      <a href="visao-geral.html" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
+      <a href="pedidos.html" title="Pedidos"><i data-lucide="shopping-cart"></i>Pedidos <span class="yn-count">7</span></a>
+      <a href="#" title="Mensagens"><i data-lucide="message-circle"></i>Mensagens <span class="yn-count" data-tone="danger">3</span></a>
+      <a href="#" title="Anúncios"><i data-lucide="tag"></i>Anúncios</a>
+      <a href="#" title="Estoque"><i data-lucide="package"></i>Estoque</a>
+      <p class="yn-nav__label">Cadastros</p>
+      <a href="#" title="Clientes"><i data-lucide="users"></i>Clientes</a>
+      <a href="#" title="Integrações"><i data-lucide="plug"></i>Integrações</a>
+      <a href="#" title="Relatórios"><i data-lucide="chart-column"></i>Relatórios</a>
+    </nav>
+    <div class="yn-sidebar__user">
+      <span class="yn-avatar">JR</span>
+      <span class="yn-sidebar__user-text"><span class="yn-sidebar__user-name">Juliana R.</span><span class="yn-sidebar__user-role">Expedição</span></span>
+      <details class="yn-menu">
+        <summary class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" aria-label="Opções da conta"><i data-lucide="ellipsis-vertical"></i></summary>
+        <div class="yn-menu__list yn-menu__list--up"><a href="configuracoes.html" aria-current="page"><i data-lucide="settings"></i>Configurações</a><a href="entrar.html"><i data-lucide="log-out"></i>Sair</a></div>
+      </details>
+    </div>
+  </aside>
+  <div class="yn-scrim" aria-hidden="true"></div>
+
+  <div class="yn-main">
+    <header class="yn-topbar">
+      <button class="yn-btn yn-btn--ghost yn-btn--icon yn-nav-toggle" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+      <div><p class="yn-eyebrow">Juliana R.</p><h1>Configurações</h1></div>
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+    </header>
+
+    <main class="yn-content yn-content--narrow" id="conteudo">
+      <div class="yn-tabs" role="tablist" aria-label="Configurações" data-yn-tabs>
+        <button class="yn-tab" type="button" role="tab" id="aba-perfil" aria-selected="false" aria-controls="perfil" tabindex="-1">Perfil</button>
+        <button class="yn-tab" type="button" role="tab" id="aba-aparencia" aria-selected="true" aria-controls="aparencia">Aparência</button>
+        <button class="yn-tab" type="button" role="tab" id="aba-avisos" aria-selected="false" aria-controls="avisos" tabindex="-1">Avisos</button>
+        <button class="yn-tab" type="button" role="tab" id="aba-seguranca" aria-selected="false" aria-controls="seguranca" tabindex="-1">Segurança</button>
+      </div>
+
+      <form id="perfil" role="tabpanel" aria-labelledby="aba-perfil" hidden>
+        <section class="yn-form-section">
+          <div class="yn-form-section__intro"><h2>Seus dados</h2><p>O nome aparece para a equipe no histórico e nas mensagens.</p></div>
+          <div class="yn-form-grid">
+            <div class="yn-field"><label class="yn-label" for="p-nome">Nome</label><input class="yn-input" id="p-nome" name="name" autocomplete="name" value="Juliana Ramos" required></div>
+            <div class="yn-field"><label class="yn-label" for="p-fone">WhatsApp</label><input class="yn-input" id="p-fone" name="tel" type="tel" inputmode="tel" autocomplete="tel" value="(41) 90000-0000"></div>
+            <div class="yn-field yn-field--full"><label class="yn-label" for="p-mail">E-mail</label><input class="yn-input" id="p-mail" type="email" value="juliana@exemplo.com.br" readonly><span class="yn-hint">É o seu login. Quem troca é o administrador.</span></div>
+          </div>
+        </section>
+        <div class="yn-form-footer"><span class="yn-form-footer__status" role="status"></span><button class="yn-btn yn-btn--primary" type="submit">Salvar</button></div>
+      </form>
+
+      <div id="aparencia" role="tabpanel" aria-labelledby="aba-aparencia">
+        <section class="yn-form-section">
+          <div class="yn-form-section__intro"><h2 id="c-tema">Tema</h2><p>Igual ao aparelho, ou sempre o mesmo.</p></div>
+          <div class="yn-segmented" role="group" aria-labelledby="c-tema">
+            <button type="button" data-yn-pref="tema" value="" aria-pressed="true"><i data-lucide="monitor"></i>Aparelho</button>
+            <button type="button" data-yn-pref="tema" value="light" aria-pressed="false"><i data-lucide="sun"></i>Claro</button>
+            <button type="button" data-yn-pref="tema" value="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
+          </div>
+        </section>
+
+        <!-- Extra "cor": só no projeto que tem. Sem ele, apague esta seção e o cor.js -->
+        <section class="yn-form-section">
+          <div class="yn-form-section__intro"><h2 id="c-cor">Cor do sistema</h2><p>Só você vê, e vale na hora.</p></div>
+          <div class="yn-color">
+            <div class="yn-swatches" role="radiogroup" aria-labelledby="c-cor">
+              <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
+              <label class="yn-swatch" data-accent="vermelho"><input type="radio" name="cor" value="vermelho" data-yn-pref="cor"><span>Vermelho</span></label>
+              <label class="yn-swatch" data-accent="laranja"><input type="radio" name="cor" value="laranja" data-yn-pref="cor"><span>Laranja</span></label>
+              <label class="yn-swatch" data-accent="amarelo"><input type="radio" name="cor" value="amarelo" data-yn-pref="cor"><span>Amarelo</span></label>
+              <label class="yn-swatch" data-accent="verde"><input type="radio" name="cor" value="verde" data-yn-pref="cor"><span>Verde</span></label>
+              <label class="yn-swatch" data-accent="turquesa"><input type="radio" name="cor" value="turquesa" data-yn-pref="cor"><span>Turquesa</span></label>
+              <label class="yn-swatch" data-accent="azul"><input type="radio" name="cor" value="azul" data-yn-pref="cor"><span>Azul</span></label>
+              <label class="yn-swatch" data-accent="anil"><input type="radio" name="cor" value="anil" data-yn-pref="cor"><span>Anil</span></label>
+              <label class="yn-swatch" data-accent="roxo"><input type="radio" name="cor" value="roxo" data-yn-pref="cor"><span>Roxo</span></label>
+              <label class="yn-swatch" data-accent="rosa"><input type="radio" name="cor" value="rosa" data-yn-pref="cor"><span>Rosa</span></label>
+              <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
+              <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
+              <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
+              <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
+              <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
+              <label class="yn-swatch" data-accent="grafite"><input type="radio" name="cor" value="grafite" data-yn-pref="cor"><span>Grafite</span></label>
+            </div>
+            <div class="yn-palette" data-yn-palette></div>
+            <div class="yn-wheel" data-yn-wheel></div>
+            <input class="yn-tone" type="range" min="0" max="100" value="0" data-yn-tone aria-label="Escurecer a cor">
+            <p class="yn-color__now"><strong data-yn-color-name>Padrão</strong><input class="yn-input" data-yn-color-code aria-label="Código da cor" maxlength="7" spellcheck="false" autocomplete="off"></p>
+          </div>
+        </section>
+
+        <section class="yn-form-section">
+          <div class="yn-form-section__intro"><h2>Como fica</h2><p>O status não muda de cor.</p></div>
+          <div class="yn-stack">
+            <div class="yn-row"><button class="yn-btn yn-btn--primary" type="button">Separar pedidos</button><button class="yn-btn yn-btn--secondary" type="button">Exportar</button></div>
+            <div class="yn-row"><label class="yn-check"><input type="checkbox" checked> Com nota</label><label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" checked> Avisar o comprador</label><span class="yn-badge" data-tone="warning">Vence hoje</span></div>
+            <progress class="yn-progress" value="62" max="100" aria-label="62% dos pedidos separados">62%</progress>
+          </div>
+        </section>
+      </div>
+
+      <div id="avisos" role="tabpanel" aria-labelledby="aba-avisos" hidden>
+          <section class="yn-form-section">
+            <div class="yn-form-section__intro"><h2>Pedido atrasado</h2><p>Passou do prazo de postar.</p></div>
+            <div class="yn-row"><label class="yn-check"><input type="checkbox" checked aria-label="Pedido atrasado: No sistema"> No sistema</label><label class="yn-check"><input type="checkbox" checked aria-label="Pedido atrasado: WhatsApp"> WhatsApp</label><label class="yn-check"><input type="checkbox" aria-label="Pedido atrasado: E-mail"> E-mail</label></div>
+          </section>
+          <section class="yn-form-section">
+            <div class="yn-form-section__intro"><h2>Comprador respondeu</h2><p>Mensagem nova no WhatsApp, no Mercado Livre ou na Shopee.</p></div>
+            <div class="yn-row"><label class="yn-check"><input type="checkbox" checked aria-label="Comprador respondeu: No sistema"> No sistema</label><label class="yn-check"><input type="checkbox" aria-label="Comprador respondeu: WhatsApp"> WhatsApp</label><label class="yn-check"><input type="checkbox" aria-label="Comprador respondeu: E-mail"> E-mail</label></div>
+          </section>
+          <section class="yn-form-section">
+            <div class="yn-form-section__intro"><h2>Estoque acabando</h2><p>O produto chegou no mínimo que você definiu.</p></div>
+            <div class="yn-row"><label class="yn-check"><input type="checkbox" checked aria-label="Estoque acabando: No sistema"> No sistema</label><label class="yn-check"><input type="checkbox" aria-label="Estoque acabando: WhatsApp"> WhatsApp</label><label class="yn-check"><input type="checkbox" checked aria-label="Estoque acabando: E-mail"> E-mail</label></div>
+          </section>
+          <section class="yn-form-section">
+            <div class="yn-form-section__intro"><h2>Resumo do dia</h2><p>Às 18:00, em dia útil: vendas, atrasos e o que ficou para amanhã.</p></div>
+            <div class="yn-row"><label class="yn-check"><input type="checkbox" aria-label="Resumo do dia: No sistema"> No sistema</label><label class="yn-check"><input type="checkbox" aria-label="Resumo do dia: WhatsApp"> WhatsApp</label><label class="yn-check"><input type="checkbox" checked aria-label="Resumo do dia: E-mail"> E-mail</label></div>
+          </section>
+      </div>
+
+      <div id="seguranca" role="tabpanel" aria-labelledby="aba-seguranca" hidden>
+        <section class="yn-form-section">
+          <div class="yn-form-section__intro"><h2>Senha</h2><p>Trocada há 3 meses.</p></div>
+          <div class="yn-row"><button class="yn-btn yn-btn--secondary" type="button" data-avisar="Aqui abriria a troca de senha.">Trocar senha</button></div>
+        </section>
+        <section class="yn-form-section">
+          <div class="yn-form-section__intro"><h2>Onde você está conectada</h2><p>Não reconhece um aparelho? Saia dele e troque a senha.</p></div>
+          <dl class="yn-dl yn-dl--rows"><div><dt>Chrome no Windows</dt><dd>Este aparelho</dd></div><div><dt>Safari no iPhone</dt><dd>Ontem, 18:20 <button class="yn-btn yn-btn--link" type="button" data-sair>Sair dele</button></dd></div></dl>
+        </section>
+      </div>
+    </main>
+
+    <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
+  </div>
+</div>
+
+<script>
+  addEventListener("DOMContentLoaded", function () {
+    if (window.lucide) lucide.createIcons();
+
+    var shell = document.querySelector(".yn-shell");
+    var openBtn = document.querySelector(".yn-nav-toggle");
+    var collapseBtn = document.querySelector(".yn-sidebar__toggle");
+
+    /* Gaveta (celular): abre pelo botão; fecha no fundo escuro, no Esc e ao escolher um item */
+    function setNav(open) {
+      if (open) shell.dataset.nav = "open"; else delete shell.dataset.nav;
+      openBtn.setAttribute("aria-expanded", String(open));
+      if (open) shell.querySelector(".yn-nav a").focus({ preventScroll: true });
+    }
+    openBtn.addEventListener("click", function () { setNav(shell.dataset.nav !== "open"); });
+    document.querySelector(".yn-scrim").addEventListener("click", function () { setNav(false); });
+    document.querySelectorAll(".yn-nav a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
+    addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && shell.dataset.nav === "open") { setNav(false); openBtn.focus({ preventScroll: true }); }
+    });
+
+    /* Recolher (computador): a escolha fica guardada no navegador */
+    function setCollapsed(on) {
+      if (on) shell.dataset.sidebar = "collapsed"; else delete shell.dataset.sidebar;
+      collapseBtn.setAttribute("aria-expanded", String(!on));
+      collapseBtn.setAttribute("aria-label", on ? "Abrir menu" : "Recolher menu");
+      try { localStorage.setItem("menu-recolhido", on ? "1" : ""); } catch (e) {}
+    }
+    try { if (localStorage.getItem("menu-recolhido")) setCollapsed(true); } catch (e) {}
+    collapseBtn.addEventListener("click", function () { setCollapsed(shell.dataset.sidebar !== "collapsed"); });
+
+    /* ---------- A aba no endereço: o link abre onde a pessoa estava ---------- */
+    var abas = document.querySelector("[data-yn-tabs]"), qual = document.getElementById("aba-" + new URLSearchParams(location.search).get("aba"));
+    if (qual) qual.click();
+    abas.addEventListener("yn-tab", function (e) {
+      var u = new URL(location.href); u.searchParams.set("aba", e.detail.aba.getAttribute("aria-controls"));
+      try { history.replaceState(null, "", u); } catch (x) {}
+    });
+
+    /* Num sistema com login, a aparência vai também para o perfil: a pessoa entra em outro aparelho e ele já abre do jeito dela.
+       document.addEventListener("yn-preference", function (e) { ...grave e.detail.nome e e.detail.valor na linha dela... });
+       O código está em docs/extras/cor-por-pessoa.md */
+
+    var perfil = document.getElementById("perfil"), aviso = perfil.querySelector(".yn-form-footer__status");
+    perfil.addEventListener("input", function () { aviso.dataset.dirty = ""; aviso.textContent = "Alterações não salvas"; });
+    perfil.addEventListener("submit", function (e) {
+      e.preventDefault();
+      YNMovimento.salvar(e.submitter, function () { return new Promise(function (ok) { setTimeout(ok, 600); }); }, { salvando: "Salvando", salvo: "Salvo" })
+        .then(function () { delete aviso.dataset.dirty; aviso.textContent = ""; });
+    });
+    /* Sair, fechar ou recarregar com alteração sem salvar: o navegador pergunta antes (regra 12) */
+    addEventListener("beforeunload", function (e) { if ("dirty" in aviso.dataset) { e.preventDefault(); e.returnValue = "sim"; } });
+
+    /* Avisos valem na hora: grava a cada toque. No sistema, na linha da pessoa; aqui, no aparelho */
+    var avisos = {};
+    try { avisos = JSON.parse(localStorage.getItem("avisos")) || {}; } catch (x) {}
+    document.querySelectorAll("#avisos input").forEach(function (c) {
+      var nome = c.getAttribute("aria-label");
+      if (nome in avisos) c.checked = avisos[nome];
+      c.addEventListener("change", function () { avisos[nome] = c.checked; try { localStorage.setItem("avisos", JSON.stringify(avisos)); } catch (x) {} });
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-avisar]"), a = e.target.closest('a[href="#"], a[href="#cliente"]');
+      if (b) return YNMovimento.avisar(b.dataset.avisar);
+      if (!a || a.hasAttribute("aria-current")) return;
+      e.preventDefault(); /* link sem tela atrás: mudo, parece quebrado */
+      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || ((a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || {}).firstChild || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
+    });
+    document.querySelector("[data-sair]").addEventListener("click", function (e) { e.currentTarget.closest("div").remove(); YNMovimento.avisar("Você saiu do iPhone."); });
+  });
+</script>
+</body>
+</html>

@@ -57,7 +57,7 @@ jobs:
 
       - name: Nenhuma chave secreta com prefixo VITE_
         run: |
-          if grep -rnE 'VITE_[A-Z0-9_]*(SERVICE_ROLE|SECRET|PRIVATE|ANTHROPIC|OPENAI)' --include='*.ts' --include='*.tsx' --include='*.js' --include='.env.example' --exclude-dir=node_modules --exclude-dir=dist .; then
+          if grep -rnE 'VITE_([A-Z0-9_]*(SERVICE_ROLE|SECRET|PRIVATE|PASSWORD|ANTHROPIC|OPENAI|GEMINI)|([A-Z0-9_]*_)?(MP|ML|MERCADO[A-Z]*|META|WHATSAPP|SHOPEE)_[A-Z0-9_]*TOKEN)' --include='*.ts' --include='*.tsx' --include='*.js' --include='*.jsx' --include='*.mjs' --include='.env.example' --exclude-dir=node_modules --exclude-dir=dist .; then
             echo "Variável VITE_ vai para o navegador. Chave secreta fica só no servidor (docs/06 do SystemDesing)."
             exit 1
           fi

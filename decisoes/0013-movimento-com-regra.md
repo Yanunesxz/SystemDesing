@@ -34,3 +34,13 @@ Detalhes pequenos de movimento mudam a sensação de qualidade de um sistema: o 
 - O card que cresce usa a transição de visão do navegador. Onde ela não existe, o detalhe só abre: a tela funciona igual, sem o efeito.
 - `YNMovimento.naHora` só vale para o que dá para desfazer. Pagamento, nota fiscal e mensagem enviada continuam esperando o servidor.
 - Animação nova em sistema de cliente precisa caber nas três regras; se virar padrão, entra aqui com o exemplo funcionando na vitrine.
+
+## Atualização (v0.10.0)
+
+- O card que cresce **não usa mais** a transição de visão do navegador: ela fotografa a página inteira e segurava a tela de 0,05 a 0,4 s. Agora só a janela se mexe (`transform` e `opacity`), e funciona em todo navegador.
+- Cartão que cresce e imagem que se revela viraram [extra](0019-base-e-extras.md): só entram no projeto que pede.
+- **O número do clique é 200 ms, não 400.** Fomos ler o estudo de 1982 que dá nome ao "limiar de Doherty": ele fala em "abaixo de um segundo", e o 0,4 não está lá. O limite que vale é o do Google para a tela mudar depois do clique. Os 400 ms ficam só como teto de animação.
+- **Toda peça que se clica reage no aperto.** Só 4 de 15 reagiam, e no celular isso parecia travado.
+- **"Salvando" espera 300 ms,** e o trabalho só começa depois que a tela pintou.
+- **Saíram o efeito elástico, o desfoque na troca de ícone e o anel verde do "Salvo".** O elástico o aparelho já faz sozinho. O desfoque, nenhuma das 6 ferramentas que olhamos usa. O anel e o fundo verde não apareceram em nenhuma das 14 empresas que publicam como confirmam. O pulo da confirmação virou opção, para o que é raro.
+- **Entrou a ficha ao lado da lista,** como extra: é o que Notion, HubSpot, Jira e GitHub fazem onde o nosso cartão crescia.

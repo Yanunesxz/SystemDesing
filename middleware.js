@@ -46,7 +46,7 @@ function lerCookie(request, nome) {
 
 /* Só caminho do próprio site: nunca redireciona para fora. */
 function destinoSeguro(para) {
-  if (typeof para !== "string" || !para.startsWith("/") || para.startsWith("//") || para.includes("\\")) return "/";
+  if (typeof para !== "string" || !/^\/(?!\/)[^\\\x00-\x1f]*$/.test(para)) return "/"; /* tab e quebra de linha somem no navegador: "/<tab>/x.com" vira "//x.com" */
   if (para === ROTA_ENTRAR || para.startsWith(ROTA_ENTRAR + "?")) return "/";
   return para;
 }
@@ -131,7 +131,7 @@ export default async function middleware(request) {
   const url = new URL(request.url);
   if (ABERTOS.includes(url.pathname)) return seguir();
 
-  const senha = process.env.VITRINE_SENHA;
+  const senha = (process.env.VITRINE_SENHA || "").trim(); /* senha colada com espaço ou quebra de linha no fim não fecha o site para todos */
   if (!senha) return tela(503, { semSenha: true });
 
   const certa = await assinatura(senha);
@@ -142,17 +142,17 @@ export default async function middleware(request) {
     let dados;
     try { dados = await request.formData(); } catch (e) { return tela(400, { erro: "Não deu para ler a senha. Tente de novo." }); }
     const para = destinoSeguro(dados.get("para"));
-    const tentativa = dados.get("senha");
-    if (typeof tentativa === "string" && tentativa && igual(await assinatura(tentativa), certa)) return entrar(para, certa, 303);
+    const tentativa = String(dados.get("senha") || "").trim();
+    if (tentativa && igual(await assinatura(tentativa), certa)) return entrar(para, certa, 303);
     return tela(401, { para, erro: "Senha incorreta." });
   }
 
   // Link de acesso: ?chave=SENHA entra e some com a senha do endereço.
-  const chave = url.searchParams.get("chave");
-  if (chave !== null) {
+  const chave = (url.searchParams.get("chave") || "").trim();
+  if (url.searchParams.has("chave")) {
     url.searchParams.delete("chave");
     const limpo = url.pathname + url.search;
-    if (chave && igual(await assinatura(chave), certa)) return entrar(limpo, certa, 302);
+    if (chave && igual(await assinatura(chave), certa)) return entrar(destinoSeguro(limpo), certa, 302);
     return tela(401, { para: destinoSeguro(limpo), erro: "Este link não vale mais. Digite a senha." });
   }
 

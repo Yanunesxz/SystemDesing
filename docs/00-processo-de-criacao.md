@@ -6,7 +6,7 @@ O resto do padrão diz **como** cada coisa é feita: visual, dados, segurança, 
 
 | Fase | O que sai | Portão: só passa quando... |
 |---|---|---|
-| 1. Entender | Problema em uma frase, número de sucesso, perfil, o que fica fora | O dono concorda, por escrito, com o problema, o número e o que fica fora |
+| 1. Entender | Problema em uma frase, número de sucesso, perfil, o que fica fora e [quais extras entram](#base-e-extras) | O dono concorda, por escrito, com o problema, o número e o que fica fora |
 | 2. Desenhar | Tarefas principais, telas com todos os estados, protótipo no modo demonstração | Quem vai usar faz a tarefa principal no celular, sem ajuda |
 | 3. Modelar | Tabelas, status, papéis, RLS, integrações | RLS testada com um usuário de cada papel |
 | 4. Construir | Sistema no padrão, em PRs pequenos | Build e testes verdes; telas conferidas em 375, 768, 1280 e 1920px, claro e escuro |
@@ -37,8 +37,45 @@ Responda por escrito:
 - **O que o dono quer ver no celular** (a [Visão geral](#a-visão-geral-de-cada-sistema)): as três perguntas abaixo.
 - **Como vamos saber que deu certo:** 1 a 3 números medidos antes e depois. Ex.: minutos para lançar um pedido, pedidos com erro por semana, tempo da primeira resposta no SAC.
 - **O que fica fora da primeira versão.** Escrever o que *não* vai ser feito evita a discussão no fim.
+- **Quais extras entram,** com o motivo de cada um ([abaixo](#base-e-extras)).
 
 **Sai:** a seção "Sobre este sistema" do `CLAUDE.md` e o `README.md` preenchidos ([templates/](../templates/)).
+
+### Base e extras
+
+**A base entra em todo projeto, sem perguntar:** login, menu e barra do topo, claro e escuro, uma cor só, lista e ficha, formulário, janela e aviso com Desfazer, os estados da tela, resposta na hora ao clique, Configurações da conta, Visão geral, Diagnóstico e crédito.
+
+**O resto é extra e vem desligado.** Quem cria (pessoa ou IA) lê o pedido, procura o sinal, recomenda com o motivo **daquele projeto** e o dono aprova. Sem sinal, fica de fora. Na dúvida, também: ligar depois é trocar uma linha; tirar depois é explicar para quem já usa.
+
+| Extra | O sinal que pede | Fica de fora quando |
+|---|---|---|
+| Cada pessoa escolhe a cor | O dono quer que cada um deixe com a cara dele, e cada um tem login e passa horas por dia ali | A marca do cliente tem que aparecer igual para todos. É a maioria |
+| Uma cor por empresa ou loja | A mesma pessoa troca de empresa no mesmo dia | Uma empresa só; ou cada um já escolhe a própria cor |
+| Vidro (barra transparente, como a da Apple) | App de celular com foto ou mapa passando atrás das barras | CRM, painel, tabela e formulário |
+| Altura das linhas | Tablet no galpão, na produção ou no caixa; ou centenas de linhas conferidas por dia | Uso comum |
+| Abas embaixo e uso sem internet | Quem usa trabalha na rua | Escritório |
+| Quadro | O trabalho anda por etapas e alguém move o card | O status muda sozinho, ou são mais de 7 etapas |
+| Caixa de mensagens | A equipe responde WhatsApp ou SAC dentro do sistema | Só registra que falou com o cliente |
+| Dinheiro digitado | Alguém escreve valor na tela: meta, preço, desconto, limite | O valor chega pronto de outro sistema |
+| Escolher vários | Marcar mais de uma numa lista de 7 ou mais: lojas, canais, representantes | Até 6 opções: caixas soltas. Só uma: busca com lista |
+| Fotos e arquivos (miniaturas e ver grande) | Alguém manda ou recebe mais de uma foto: devolução, entrega, conversa no WhatsApp | Só entra um documento por vez |
+| Áudio (ouvir e gravar) | O cliente manda áudio, ou a equipe na rua fala mais rápido do que digita | A informação precisa ser achada depois: áudio não aparece na busca |
+| Som (certo, erro, aviso, venda) | Os olhos estão em outro lugar: conferência com leitor de código, balcão esperando pedido | A pessoa trabalha olhando para a tela |
+| Resposta de IA que chega aos pedaços | A tela mostra a IA escrevendo | O texto já chega pronto |
+| Catálogo, quantidade e grade | Alguém monta pedido ou vende | O pedido chega pronto de outro sistema |
+| Ranking e régua de meta | Tem time de vendas com meta combinada | Não tem meta: ranking só expõe as pessoas |
+| Ficha ao lado da lista | Alguém confere um registro atrás do outro, no computador | A pessoa abre um e fica nele, ou a equipe usa mais o celular |
+| Cartão que cresce, foto que se revela | Foto de produto em página de venda; poucos cartões grandes, com foto | Lista de trabalho: o clique abre a ficha direto |
+| Período e linha no tempo | Tem número que depende das datas; alguém pergunta "está subindo ou caindo?" | O número é sempre o de agora: fila, estoque, pendências |
+| Copiar e mandar | Um link, uma senha ou um código sai do sistema para outra pessoa | O próprio sistema manda |
+| Aviso de cookies e rodapé legal | Página aberta ao público (cookies, só com rastreamento) | Sistema com login |
+
+**Dois exemplos, para calibrar:**
+
+- *Central de atendimento de uma marca de cosméticos.* Entra a caixa de mensagens (a equipe responde o WhatsApp ali) e o quadro (cada caso passa por etapas). Ficam de fora o vidro (é tela de mesa, cheia de texto), a cor por pessoa (a marca é uma só) e o ranking (atendente não tem meta de venda).
+- *App de catálogo para representante de moda.* Entram as abas embaixo com uso sem internet, o catálogo com grade de tamanho e cor e o vidro, porque a foto passa atrás das barras. Fica de fora o quadro: o pedido não anda por etapa na mão dele.
+
+O que foi aprovado fica na linha **Extras ligados** do `CLAUDE.md` do projeto. A tabela com o atributo ou a classe de cada um está na seção 0 do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md). O motivo desta separação está na [decisão 0019](../decisoes/0019-base-e-extras.md).
 
 ## 2. Desenhar o fluxo e as telas
 
@@ -86,7 +123,7 @@ O dono aprova ou troca. O combinado vai para a linha "Visão geral" do `CLAUDE.m
 ## 4. Construir
 
 - Stack, pastas e camadas de [05](05-stack-e-projeto.md). Visual só com tokens e componentes `yn-*` ([02](02-visual.md)).
-- **Desde o primeiro PR:** tema claro e escuro, responsivo pelo espaço, aba Diagnóstico e crédito no rodapé.
+- **Desde o primeiro PR:** [login](02-visual.md#login-a-primeira-tela), tema claro e escuro, responsivo pelo espaço, aba Diagnóstico e crédito no rodapé.
 - **Um assunto por branch e por PR.** CI verde antes de mesclar. `ESTADO.md` atualizado em todo PR.
 - Mudança visual global só entra depois de aprovada, na tela rodando ou num vídeo curto.
 

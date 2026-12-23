@@ -9,7 +9,7 @@
  *
  * Uso:
  *   <div id="diagnostico"></div>
- *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js"
+ *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js"
  *           integrity="(o hash da versão, na seção 11 do PADRAO-CPDTECH.md)" crossorigin="anonymous"></script>
  *   <script>
  *     YNDiagnostico.montar(document.getElementById("diagnostico"), {
@@ -155,12 +155,27 @@
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
 
+  function tons(imagem) { return (imagem.match(/(?:rgba?|color|oklab|oklch|hsla?)\([^()]*\)/g) || []).map(cor); }
+
+  /* A luz do acabamento: degradê só de branco ou preto quase transparente. O contraste se mede com a parte mais forte dela;
+     qualquer outra imagem ou degradê devolve null */
+  function luzNeutra(imagem) {
+    if (/url\(|image\(/.test(imagem) || !/gradient\(/.test(imagem)) return null;
+    var t = tons(imagem);
+    return t.length && t.every(function (c) { return c[3] <= 0.2 && (c[3] < 0.02 || Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) <= 12); }) ? t : null;
+  }
+
   /* Fundo efetivo atrás do elemento; null se houver imagem ou degradê (não dá para medir) */
   function fundo(el, win) {
     var camadas = [];
     for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
       var cs = win.getComputedStyle(n);
-      if (cs.backgroundImage && cs.backgroundImage !== "none") return null;
+      if (cs.backgroundImage && cs.backgroundImage !== "none") {
+        var luz = luzNeutra(cs.backgroundImage);
+        if (!luz) return null;
+        luz = luz.reduce(function (a, b) { return b[3] > a[3] ? b : a; });
+        if (luz[3] > 0) camadas.push(luz);
+      }
       var c = cor(cs.backgroundColor);
       if (c[3] > 0) {
         camadas.push(c);
@@ -448,7 +463,7 @@
       if (c.textTransform === "uppercase" && px(c.letterSpacing) >= 0.5 && tam <= 14.5 && !el.closest(".yn-sidebar__brand, .yn-credit, kbd")) s.maiuscula.push(frase(el));
       if (/^0\d(?:\s*[·.\-—–]\s.*)?$/.test(t) && !el.closest("td, th, time, input, option, .yn-columns, .yn-bars")) s.numerada.push(frase(el));
       var familia = c.fontFamily.split(",")[0].replace(/["']/g, "").trim();
-      if (/mono|menlo|consolas|courier/i.test(familia)) { if (!el.closest("code, pre, kbd, samp, .yn-empty__code")) s.numerada.push(frase(el)); }
+      if (/mono|menlo|consolas|courier/i.test(familia)) { if (!el.closest("code, pre, kbd, samp, .yn-empty__code, .yn-copy__code")) s.numerada.push(frase(el)); }
       else if (!/manrope/i.test(familia)) s.fora.push("letra " + familia);
       if (t !== "—" && / · | — |^[·—] |\S\s*[→➜➔]\s*$/.test(" " + direto(el) + " ")) s.ponto.push(frase(el));
       if (!escala.some(function (e) { return Math.abs(e - tam) < 0.6; })) s.fora.push(String(Math.round(tam * 10) / 10).replace(".", ",") + "px em " + frase(el));
@@ -464,7 +479,7 @@
     /* Caixa: moldura visível (borda em 3 lados, sombra ou fundo próprio) com canto arredondado. Controle, menu e janela não contam. */
     var caixas = todos.filter(function (el) {
       if (/^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|PROGRESS|KBD|TR|TD|TH|SUMMARY|DIALOG|PRE)$/.test(el.tagName)) return false;
-      if (el.closest("button, .yn-badge, .yn-chip, .yn-count, .yn-avatar, .yn-segmented, .yn-menu__list, .yn-listbox, .yn-toast, .yn-consent, .yn-skeleton, [popover]")) return false;
+      if (el.closest("button, .yn-badge, .yn-chip, .yn-count, .yn-avatar, .yn-segmented, .yn-menu__list, .yn-listbox, .yn-toast, .yn-consent, .yn-skeleton, .yn-pick, .yn-audio, .yn-copy__line, .yn-gallery, [popover]")) return false;
       var r = caixaDe(el), c = cs(el);
       if (r.width < 120 || r.height < 48 || px(c.borderTopLeftRadius) < 3) return false;
       var bordas = ["Top", "Right", "Bottom", "Left"].filter(function (l) { return c["border" + l + "Style"] !== "none" && px(c["border" + l + "Width"]) > 0 && cor(c["border" + l + "Color"])[3] > 0.05; }).length;
@@ -508,7 +523,8 @@
       if (texto && texto.length < 40 && r.height >= 14 && r.height <= 40 && r.width > r.height * 1.15 && raio >= r.height / 2 - 1 && bg[3] > 0.03 && forcaDaCor(misturar(bg, fundoDe(el.parentElement))) > 8 && !el.matches(".yn-count")) s.pilula.push(frase(el));
       if (bg[3] > 0.9 && naTela(el) && r.width * r.height >= 380 && !/^(INPUT|PROGRESS)$/.test(el.tagName) && (texto || el.querySelector("svg")) &&
         !el.matches(".yn-count, .yn-toast, .yn-avatar, .yn-banner, dialog, .yn-step__dot") && el.parentElement && razao(bg, fundoDe(el.parentElement)) >= 7) cheios.push(frase(el));
-      if (/gradient\(/.test(c.backgroundImage) && r.width * r.height > 1600 && !el.closest('[aria-busy="true"]') &&
+      /* A luz neutra do acabamento só cabe em peça de clicar, nunca em bloco */
+      if (/gradient\(/.test(c.backgroundImage) && r.width * r.height > 1600 && !el.closest('[aria-busy="true"], .yn-wheel, .yn-palette') && !(r.height <= 64 && luzNeutra(c.backgroundImage)) &&
         unicos(c.backgroundImage.match(/(?:rgba?|color|oklab|oklch|hsla?)\([^()]*\)/g) || []).length > 1) s.enfeite.push("degradê em " + descrever(el));
       /* Vidro é das barras e menus que flutuam; em card, tabela ou formulário atrapalha a leitura, e um dentro do outro suja */
       var solta = /fixed|sticky|absolute/.test(c.position) || el.matches("dialog, [popover], .yn-glass, .yn-btn--glass");
@@ -732,8 +748,8 @@
       if (f.clicaveisSemFoco.length >= 8) return;
       if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL|OPTION|HTML|BODY)$/.test(el.tagName)) return;
       if (el.closest("a[href], button, label, summary, [tabindex], select, [contenteditable]")) return;
-      /* Linha ou cartão que abre a ficha com o mouse e tem dentro o link (ou o botão) que o Tab alcança */
-      if ([].some.call(el.querySelectorAll("a[href], button, [tabindex='0']"), function (x) { return !x.matches(".yn-btn--icon") && !x.closest(".yn-menu, .yn-table__actions"); })) return; /* o menu "..." da linha não abre a ficha */
+      /* Linha ou cartão que abre a ficha com o mouse e tem dentro o link (ou o botão) que o Tab alcança; ou controle de arrastar com o campo nativo dentro */
+      if ([].some.call(el.querySelectorAll("a[href], button, [tabindex='0'], input[type='range']"), function (x) { return !x.matches(".yn-btn--icon") && !x.closest(".yn-menu, .yn-table__actions"); })) return; /* o menu "..." da linha não abre a ficha */
       /* Itens de lista, menu, abas e grade andam pelas setas, não pelo Tab */
       if (el.closest('[role="listbox"], [role="menu"], [role="menubar"], [role="tablist"], [role="grid"], [role="tree"], [role="radiogroup"]')) return;
       var cs = win.getComputedStyle(el);
@@ -825,6 +841,7 @@
       vistos.add(el);
       if (!visivel(el, win) || el.closest(':disabled, [aria-disabled="true"], [disabled]')) continue;
       var cs = win.getComputedStyle(el);
+      if (parseFloat(cs.fontSize) < 1) continue; /* 0 = número que virou bolinha no menu recolhido */
       var fg = cor(cs.color);
       var op = opacidade(el, win);
       if (fg[3] * op < 0.05) continue;
@@ -1246,7 +1263,7 @@
     {
       id: 19, titulo: "Acabamento", grupo: "Visual",
       vale: function () { return sim(); },
-      resolver: "Um botão cheio por tela, rótulo em caixa normal, status com sinal e palavra, uma faixa de indicadores no lugar de cartões iguais, só Manrope e só as cores do padrão. Os 18 sinais e o que pôr no lugar: docs/10-acabamento.md.",
+      resolver: "Um botão cheio por tela, rótulo em caixa normal, status com sinal e palavra, uma faixa de indicadores no lugar de cartões iguais, só Manrope e só as cores do padrão. Os 19 sinais e o que pôr no lugar: docs/10-acabamento.md.",
       base: "Padrão CPDTech, docs/10-acabamento.md. Três sinais só o olho pega: só o caminho feliz, número que não bate e coisa 1 a 3px fora do lugar.",
       testar: function (c) {
         var a = [], maximo = 0, quebrou = false;

@@ -107,7 +107,7 @@ Todo sistema pode ser colocado na tela inicial do celular, com ícone próprio, 
 - **O ícone abre a [Visão geral](02-visual.md#visão-geral-a-tela-do-gestor-no-celular) para o gestor.** A rota `/` decide: gestor no celular (ou no app instalado) vai para `/visao-geral`; os outros papéis, para a tela de trabalho deles.
 - **Convite para instalar** na Visão geral e em Configurações, nunca em janela que pula sozinha:
   - Android (Chrome): botão "Instalar", que chama o pedido do navegador (`beforeinstallprompt`);
-  - iPhone (Safari): não existe botão; mostre o caminho "Compartilhar → Adicionar à Tela de Início";
+  - iPhone (Safari): não existe botão; mostre "No Safari: toque em Compartilhar e depois em Adicionar à Tela de Início.";
   - some depois de instalado (`display-mode: standalone`) ou quando a pessoa toca em "Agora não".
 - **Atualização:** modo `prompt`, igual ao resto. Sistema de escritório não guarda dado no aparelho: só os arquivos do app ficam em cache.
 - **Login igual:** o ícone não pula a senha nem estica a sessão.
@@ -160,7 +160,7 @@ Para quem trabalha na rua (representante, entregador, técnico):
    - `npm audit --omit=dev --audit-level=high` (pacote com falha alta ou crítica não vai para produção);
    - gitleaks no histórico (segredo no código);
    - nenhuma variável `VITE_` com nome de chave secreta;
-4. acabamento: [`templates/conferir-padrao.mjs`](../templates/conferir-padrao.mjs) procura cor crua, rótulo em maiúscula espaçada, canto de bolha, itálico, `confirm()` e outros desvios;
+4. acabamento: [`templates/conferir-padrao.mjs`](../templates/conferir-padrao.mjs) procura extra ligado sem o sim do dono (lê a linha "Extras ligados" do `CLAUDE.md`), cor crua, rótulo em maiúscula espaçada, canto de bolha, itálico, `confirm()`, transição que congela a tela e outros desvios;
 5. checagens do projeto (ex.: toda rota de topo tem item no menu; nenhuma migração com versão repetida).
 
 **Sistema antigo entra sem parar tudo:** rode `node scripts/conferir-padrao.mjs --anotar` uma vez. O que já está fora do padrão fica registrado em `padrao-divida.json` e vira teto: o CI só reprova o que **aumenta**. Quem melhora um arquivo roda `--anotar` de novo e o teto desce. Exceção com motivo: comentário `padrao-ok: motivo` na linha.
