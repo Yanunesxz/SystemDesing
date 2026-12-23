@@ -17,7 +17,7 @@
 <meta name="color-scheme" content="light dark">
 <script>
   /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty(["--accent", "--accent-on"][i], c); }); }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

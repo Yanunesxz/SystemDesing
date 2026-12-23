@@ -55,7 +55,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Janela que não perde o que foi escrito:** `data-yn-guard` no `<dialog>` pergunta antes de descartar; `data-yn-close` no × e no Cancelar. Na lista, `data-yn-rest` marca o que falta da página, `data-yn-text` deixa copiar o número sem abrir a ficha, e o evento `yn-select-many` marca mil linhas em React de uma vez.
 - **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer ou Ver e **`YNMovimento.anunciar`** (leitor de tela).
 - **Encerrar com o motivo** ([docs/03](docs/03-dados.md)): `YNMovimento.perguntar` com `motivos` pede o motivo de lista fechada antes de cancelar, recusar, perder ou inativar. Até 6 ficam à vista, mais que isso vira lista, "Outro" pede uma frase, e o banco recebe o código.
-- **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 36.900 peças, com metade do peso: 61 KB no lugar de 132, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
+- **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 36.900 peças, com metade do peso: 61 KB no lugar de 133, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
 - **Conversa que não puxa quem está lendo:** `data-yn-follow` no `.yn-thread__body`. Abre no fim, acompanha, e quem está lá em cima fica onde está e vê "2 novas". Antes cada sistema rolava para o fim a cada mensagem. O campo de escrever cresce com o texto.
 - **Clique duplo não pega o que apareceu no lugar:** a linha arquivada some e a de baixo sobe, a janela abre ou fecha, o passo avança. O segundo clique, em menos de 350 ms, não vale. Funciona sozinho.
 - **Acabamento de movimento** ([decisão 0022](decisoes/0022-acabamento-de-movimento.md)): a tela muda e a pessoa não perde o fio.
@@ -119,6 +119,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   - `conferir-padrao.mjs`: contava o mesmo arquivo uma vez por regra. Ele e o `padrao.d.ts` reprovavam no ESLint recomendado.
 - **No celular, fechar o menu jogava a página para o começo** (de 300 para 0px no Chrome, 50 a 60px no Safari): o foco voltava para o botão da barra presa, e o navegador rolava até onde ela mora. O menu "…" da barra do topo fazia o mesmo. Agora o foco volta com `preventScroll`.
 - No celular, abrir e fechar a conversa jogava o foco no começo da página. Agora vai para o Voltar e, na volta, para a conversa que estava aberta.
+- **Conversa com faixa de aviso, abas ou filtro em cima: o campo de escrever saía da tela** (até 117px). A `.yn-inbox` direta no `.yn-content` agora ocupa o que sobra, e o crédito cabe junto.
+- Vazio alinhado à esquerda (`.yn-empty--start`) começava 16px depois da margem, fora da lista. No celular, a linha das abas parava 4px antes das bordas.
 - Clique duplo em Arquivar no menu "…" abria o menu da linha de baixo.
 - Conversa com o texto para leitor de tela em cada balão deixava mais de uma tela em branco no fim da página.
 - Aviso rápido cobria o botão Salvar e ficava atrás da janela aberta.
@@ -159,6 +161,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`), cada um com o `.yn-kpi__icon` na cor da situação. Mais de 4 números: uma faixa com título para cada assunto |
 | Faixa do modo demonstração (`.yn-banner` sem `data-tone`) | `data-tone="info"` com o ícone `flask-conical`. Em tinta cheia fica só o ambiente de teste que parece o de verdade |
 | Texto da mensagem num `<div>` dentro do balão | `<p>`, com o `.yn-bubble__meta` logo depois: em `<div>`, a hora continua numa linha só dela |
+| Altura própria na `.yn-inbox` direta no `.yn-content` | Nada: ela ocupa o que sobra da tela, com faixa, abas ou filtro em cima |
 | Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
 | Chave `cor` do `localStorage` usada para outra coisa | Outro nome: o `tema.js` lê `cor` como a cor escolhida pela pessoa (`data-accent`) |
 | Ordenar pelo cabeçalho numa tabela que passou para `--list` | A ordem também nos Filtros: no celular a linha vira ficha, sem cabeçalho |

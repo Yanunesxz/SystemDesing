@@ -627,13 +627,18 @@ button.yn-card--action {
   border-block-start: 2px solid var(--color-text);
 }
 
-/* A primeira linha encosta no título; o nome da linha de baixo não encosta no risco (8px, que a margem devolve em cima) */
-:is(.yn-block, .yn-card) > .yn-kpis { border-block-start: 0; margin-block-start: calc(var(--space-2) * -1); }
-:is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi { padding-block-start: var(--space-2); }
+/* A primeira linha encosta no título; o nome da linha de baixo não encosta no risco (8px, que a margem devolve em cima).
+   Vale também com a faixa dentro de um .yn-container: quem abre continua sendo o bloco. O :where não pesa na conta */
+:is(.yn-block, .yn-card) > .yn-kpis,
+:is(.yn-block, .yn-card) > :where(.yn-container) > .yn-kpis { border-block-start: 0; margin-block-start: calc(var(--space-2) * -1); }
+:is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi,
+:is(.yn-block, .yn-card) > :where(.yn-container) > .yn-kpis > .yn-kpi { padding-block-start: var(--space-2); }
 
 @container (max-width: 34rem) {
-  :is(.yn-block, .yn-card) > .yn-kpis { margin-block-start: 0; }
-  :is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi { padding-block-start: 0; }
+  :is(.yn-block, .yn-card) > .yn-kpis,
+  :is(.yn-block, .yn-card) > :where(.yn-container) > .yn-kpis { margin-block-start: 0; }
+  :is(.yn-block, .yn-card) > .yn-kpis > .yn-kpi,
+  :is(.yn-block, .yn-card) > :where(.yn-container) > .yn-kpis > .yn-kpi { padding-block-start: 0; }
 }
 
 .yn-kpis:has(> .yn-kpi--lead:first-child) { grid-template-columns: minmax(0, 1.35fr); }
@@ -2378,7 +2383,7 @@ button.yn-chip {
 }
 
 @media (max-width: 768px) {
-  .yn-content > .yn-tabs { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-3); scroll-padding-inline: var(--space-3); }
+  .yn-content > .yn-tabs { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-3); scroll-padding-inline: var(--space-3); background-position: 0 100%; background-size: 100% 1px; } /* a linha vai de ponta a ponta, como a da barra do topo */
 }
 
 .yn-tab:is([aria-selected="true"], [aria-current="page"]) { color: var(--color-text); }
@@ -2919,6 +2924,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 
 .yn-empty--start { justify-items: start; padding: var(--space-6) var(--space-4); text-align: start; }
 .yn-empty--start p:not(.yn-empty__title) { max-width: 60ch; }
+:is(.yn-content, .yn-block) > .yn-empty--start { padding-inline: 0; } /* fora da moldura de uma lista, começa na margem, com o título */
 
 /* Falha ao carregar: não é vazio. Diz o que houve e oferece "Tentar de novo".
    <div class="yn-empty" data-state="error" role="alert">... */
@@ -3464,11 +3470,15 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   border-radius: var(--radius-lg);
 }
 
-/* A conversa cabe na tela: quem rola é a lista e as mensagens, e a caixa de escrever está sempre à vista */
-.yn-content > .yn-inbox { height: max(420px, calc(100dvh - var(--topbar-height) - 2 * var(--space-6))); }
+/* A conversa cabe na tela: quem rola é a lista e as mensagens, e a caixa de escrever está sempre à vista. Ela fica com o que sobra
+   da tela, então faixa de aviso, abas ou filtro em cima não empurram o campo para fora */
+.yn-content:has(> .yn-inbox) { display: flex; flex: 1 1 0; flex-direction: column; min-height: min(480px, 100dvh); padding-block-end: var(--yn-inbox-foot, var(--space-6)); }
+.yn-content:has(> .yn-inbox) > .yn-segmented { align-self: start; }
+.yn-content > .yn-inbox { flex: 1 1 0; min-height: 0; }
+.yn-main:has(> .yn-content > .yn-inbox):has(> .yn-credit) { --yn-inbox-foot: var(--space-1); --yn-credit-pad: var(--space-1); } /* o crédito cabe na mesma tela sem tirar mensagem */
 
 @media (max-width: 768px) {
-  .yn-content > .yn-inbox { height: calc(100dvh - var(--topbar-height) - var(--yn-sticky-bottom, 0px) - env(safe-area-inset-top, 0px) - 2 * var(--space-4)); min-height: 0; }
+  .yn-content:has(> .yn-inbox) { min-height: 0; padding-block-end: var(--yn-inbox-foot, var(--space-4)); }
 }
 
 .yn-inbox__list {
@@ -5588,7 +5598,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   align-items: center;
   justify-content: center;
   gap: 0 var(--space-1);
-  padding: var(--space-4);
+  padding: var(--yn-credit-pad, var(--space-4)) var(--space-4);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
@@ -5662,6 +5672,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   /* Link sozinho: o texto não cresce, a área de toque sim */
   :is(.yn-btn--link, .yn-breadcrumb a, .yn-legal__links a, .yn-credit a) { position: relative; }
   :is(.yn-btn--link, .yn-breadcrumb a, .yn-legal__links a, .yn-credit a)::after { content: ""; position: absolute; inset: -13px -4px; }
+  .yn-credit a::after { inset-block-end: calc(-1 * min(13px, var(--yn-credit-pad, 13px))); } /* embaixo da conversa, a área do dedo não faz a página rolar */
   .yn-legal__links { row-gap: 26px; padding-block: 13px; }
 }
 
