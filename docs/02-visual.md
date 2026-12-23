@@ -46,7 +46,7 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-CiAoGEpYkW//cg3vrMnNFb223rQEfkh6omMDx3IkyEgCqZqC5t45Jzs1a1GywoQU" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-EH4ftW0AVbDXQnNE7TOJAnO2N9aDshcLCyt3jMRwLNRdXjsuwc5l+35eRKxzPDXN" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-aNysd46DhejFtR4tFr6qp1CPnPlwUANtHR0OiRHz8gmWOJvqEbxeIoyPEMYY2tOk" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```

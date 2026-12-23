@@ -654,7 +654,7 @@ button.yn-card--action {
 
 .yn-kpis > .yn-kpi:first-child { padding-inline-start: 0; } /* quem abre a linha começa na margem da tela */
 .yn-kpis > .yn-kpi > .yn-kpi__value { align-self: end; }
-.yn-kpis > .yn-kpi--lead > .yn-kpi__value:not(.yn-kpi__value--empty) { margin-bottom: -2px; font-size: var(--yn-kpi-lead, var(--text-3xl)); } /* -2px: a mesma linha de base dos vizinhos */
+.yn-kpis > .yn-kpi--lead > .yn-kpi__value:not(.yn-kpi__value--empty) { margin-bottom: calc((var(--text-2xl) - 1em) / 3); font-size: var(--yn-kpi-lead, var(--text-3xl)); } /* a margem é a mesma linha de base dos vizinhos, de 24 a 30px */
 .yn-kpis > button.yn-kpi { width: 100%; font: inherit; text-align: start; cursor: pointer; } /* número que abre uma lista na própria tela */
 .yn-kpis > :is(a, button).yn-kpi:focus-visible { outline-offset: -2px; }
 
@@ -665,9 +665,9 @@ button.yn-card--action {
 /* Passou de 4: quebra em linhas de três ou quatro, com as colunas alinhadas, em vez de espremer um número no outro.
    Melhor ainda é separar por assunto: uma faixa com título para cada pergunta. */
 @container (min-width: 56.01rem) {
-  .yn-kpis:has(> .yn-kpi:nth-child(5)) { --yn-kpi-lead: clamp(var(--text-2xl), 1.66cqi, var(--text-3xl)); grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; } /* colunas iguais e estreitas: o número que manda cresce só até onde R$ 1 milhão cabe */
+  .yn-kpis:has(> .yn-kpi:nth-child(5)) { --yn-kpi-lead: clamp(var(--text-2xl), 2.5cqi, var(--text-3xl)); grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; } /* colunas iguais: o número que manda cresce só até onde R$ 1 milhão cabe */
   .yn-kpis:has(> .yn-kpi:nth-child(5)):not(:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child)) > .yn-kpi:nth-child(4n + 1) { padding-inline-start: 0; }
-  .yn-kpis:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yn-kpis:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) { --yn-kpi-lead: var(--text-3xl); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .yn-kpis:has(> .yn-kpi:nth-child(9):last-child) > .yn-kpi:nth-child(3n + 1) { padding-inline-start: 0; }
   .yn-kpis > .yn-kpi:last-child:is(:nth-child(7), :nth-child(11)) { grid-column: span 2; } /* o último ocupa o resto da linha: sem risco ao lado de um lugar vazio */
   .yn-kpis > .yn-kpi:last-child:nth-child(10) { grid-column: span 3; }
@@ -679,8 +679,8 @@ button.yn-card--action {
 }
 
 @container (min-width: 56.01rem) and (max-width: 75.99rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) > .yn-kpi:nth-child(4) { padding-inline-start: 0; } }
-@container (min-width: 64rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@container (min-width: 76rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@container (min-width: 64rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) { --yn-kpi-lead: clamp(var(--text-2xl), 1.99cqi, var(--text-3xl)); grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container (min-width: 76rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) { --yn-kpi-lead: clamp(var(--text-2xl), 1.66cqi, var(--text-3xl)); grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 /* Coluna apertada (notebook com quatro números, ou cinco e seis lado a lado): o ícone diminui e vai para a linha do nome,
    e o número fica com a coluna inteira */
