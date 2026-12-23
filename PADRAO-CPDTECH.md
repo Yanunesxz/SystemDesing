@@ -221,7 +221,7 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 ## 4. Ícones: Lucide
 
 - **Só Lucide** (https://lucide.dev). Nunca emoji como ícone, Font Awesome, Material Icons ou ícone de outra família.
-- **Traço 1,75.** Tamanho **16px** em botões e campos, **18px** no menu (20px recolhido e nas abas embaixo), **24px** em destaque. O CSS já aplica.
+- **Traço 1,75.** Tamanho **16px** em botões e campos, **18px** no menu (20px recolhido e nas abas embaixo), **20px** no ícone do número (`.yn-kpi__icon`), **24px** em destaque. O CSS já aplica.
 - Cor: a mesma do texto ao lado (`currentColor`).
 - Botão só com ícone sempre tem `aria-label` (ex.: `aria-label="Filtrar"`).
 - Web: `<i data-lucide="search"></i>` + script da seção 5. React (Lovable, v0): `lucide-react`, `<Search size={16} strokeWidth={1.75} />`. App: o pacote Lucide da plataforma.
@@ -243,7 +243,7 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xTDtTNM5jECyybV39HQplWfSKeJYAOKG9xxO6EARh8ECbEP9tInIlxX6HmFICP+S" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-vOsjSncjtGn264SdnRuU5UgkwV7jpCR5sauKqFhDMD/DFok3j/ZaFm2yaIBBAQNE" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
@@ -789,7 +789,7 @@ Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "
 | Bloco de leitura | `<section class="yn-block"><div class="yn-head"><h2>Precisa de você</h2></div>...</section>`: abre com o risco de 2px, sem caixa. Todo título de bloco fica em `.yn-head`, com ação ou sem |
 | Card | `<section class="yn-card">...</section>`: só para o que é um objeto. Nunca card dentro de card |
 | Pilha e linha | `yn-stack` (24px entre blocos) · `yn-stack yn-stack--sm` (12px dentro de um) · `yn-row` (botões lado a lado, quebram sozinhos) |
-| Indicadores | `<div class="yn-kpis"><a class="yn-kpi yn-kpi--lead" href="/pedidos"><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value"><small>R$&nbsp;</small>248.930<small>,50</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a><a class="yn-kpi" href="/atrasados">...</a></div>`: uma faixa, até 4, um `--lead`. Dinheiro em dois pesos, como a assinatura CPDTech: o "R$" e os centavos no `<small>`. Na coluna da ficha 360, a faixa vai dentro de um `<div class="yn-container">`: sem ele, ela mede a tela, não a coluna. Mais de 4 números: um `.yn-block` com título e a faixa dentro para cada assunto ("Quanto custou", "O que trouxe"). Sem base: `yn-kpi__value yn-kpi__value--empty` com "Sem dados" (nunca 0 ou NaN) |
+| Indicadores | `<div class="yn-kpis"><a class="yn-kpi yn-kpi--lead" href="/pedidos"><span class="yn-kpi__icon" data-tone="success"><i data-lucide="chart-column"></i></span><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value"><small>R$&nbsp;</small>248.930<small>,50</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a><a class="yn-kpi" href="/atrasados">...</a></div>`: uma faixa, até 4, um `--lead`. **Ícone colorido em cada número** (`.yn-kpi__icon`, sempre o primeiro de dentro), e a cor diz a situação: `success` entrou ou bateu, `info` está andando, `warning` pede atenção, `danger` atrasou ou perdeu; sem `data-tone`, a cor do sistema (ticket médio, taxa, contagem sem situação). Zerou o que era problema (0 atrasados)? Tire o `data-tone`: vermelho com zero assusta à toa. Nunca sorteie cor para enfeitar. Dinheiro em dois pesos, como a assinatura CPDTech: o "R$" e os centavos no `<small>`. Na coluna da ficha 360, a faixa vai dentro de um `<div class="yn-container">`: sem ele, ela mede a tela, não a coluna. Mais de 4 números: um `.yn-block` com título e a faixa dentro para cada assunto ("Quanto custou", "O que trouxe"). Sem base: `yn-kpi__value yn-kpi__value--empty` com "Sem dados" (nunca 0 ou NaN) |
 | Pendências (a linha inteira é o link) | `<ul class="yn-links"><li><a href="/aprovacoes"><span class="yn-count" data-tone="danger">3</span><span class="yn-links__text">Descontos esperando aprovação</span></a></li></ul>`. Segunda linha: `<span class="yn-hint">` dentro do texto; valor: `<span class="yn-num">` depois dele |
 | Principal e apoio lado a lado | `<div class="yn-cols"><div>blocos</div><aside class="yn-cols__side">resumo</aside></div>`: 24px entre os blocos dos dois lados |
 | Tabela | Lista de trabalho: seção acima. Simples: `<div class="yn-table-wrap"><table class="yn-table yn-table--stack">` com `data-label` em cada `td`; valores com `class="yn-num"`; célula sem dado fica vazia com o `data-label` e mostra "—" sozinha; texto e link na mesma célula vão juntos num `<span>`; total no pé, na coluna dos valores: `<tfoot><tr><th scope="row" colspan="2">Total</th><td class="yn-num">R$&nbsp;3.528,00</td></tr></tfoot>`; grupo com `<tr class="yn-table__group"><th colspan="6" scope="rowgroup">Curitiba <span class="yn-count">12</span></th></tr>` |
@@ -1060,7 +1060,7 @@ Use as tabelas da seção 3 e estas medidas:
 | Tabela | Linha de 40px (48px no dedo), 12px dos lados; cabeçalho 12px Medium, cinza, caixa normal, sem fundo; valor à direita |
 | Lista no celular | Duas linhas de texto por item, 64 a 70px: nome e valor em cima, apoio e status embaixo |
 | Status | Sinal de 9px com forma (○ ◐ ● ✓ ×) e a palavra em 14px, na cor do texto. Sem fundo, sem pílula |
-| Indicadores | Uma faixa que abre com o risco de 2px, com risco fino entre os números: 30px no que manda, 24px nos outros; número em Bold, "R$" e centavos em Regular |
+| Indicadores | Uma faixa que abre com o risco de 2px, com risco fino entre os números: 30px no que manda, 24px nos outros; número em Bold, "R$" e centavos em Regular. Ícone de 20px num quadrado de 40px (36px no celular), canto de 8px, fundo com 12% e fio com 20% da cor da situação |
 | Menu lateral | 240px de largura (64px recolhido, só ícones), fundo secundário; página atual numa placa branca (no escuro, um cinza mais claro) com fio e sombra curta, peso 600. No celular: gaveta que desliza da esquerda (até 300px) ou abas embaixo |
 | Barra do topo | 56px, uma linha: título 18px SemiBold e ações |
 | Abas embaixo | Barra de 64px de ponta a ponta, encostada no pé (no iPhone, mais a folga do traço do sistema), com risco de 1px em cima; 3 a 5 destinos, ícone de 20px e nome de 12px; o atual com fundo próprio, ícone na cor principal e nome em tinta |
@@ -1099,11 +1099,11 @@ Use as tabelas da seção 3 e estas medidas:
 O que denuncia tela feita por IA não é uma cor errada: é a falta de decisão. Antes de entregar, confira:
 
 1. Um bloco cheio por tela: o botão principal. A tela abre com "O que fazer agora" (`.yn-next--lead`)? O cheio é o dele, e o de criar, na barra do topo, fica com contorno.
-2. Indicadores numa faixa (`.yn-kpis`) com um número que manda. Nunca quatro cartões iguais, nem doze números sem título.
+2. Indicadores numa faixa (`.yn-kpis`) com um número que manda e o ícone na cor da situação. Nunca quatro cartões iguais, nem doze números sem título.
 3. Status com sinal e palavra (`.yn-badge`), nunca pílula colorida. Na lista, no máximo uma cor por linha, e só no que atrasou, vence hoje ou deu errado: "Para separar", no prazo, é cinza.
 4. Nenhum rótulo em MAIÚSCULA espaçada, nenhuma linha pequena em cima do título.
 5. Caixa só para lista, janela e item repetido, até 6 à vista. Nunca caixa dentro de caixa: bloco de leitura abre com risco (`.yn-block`), grupo se separa com espaço.
-6. Ícone solto, na altura do texto. Nunca em quadradinho ou círculo.
+6. Ícone solto, na altura do texto. Quadradinho colorido só no número (`.yn-kpi__icon`), com a cor da situação.
 7. Nenhuma faixa colorida num lado só. Sem "A · B · C", sem travessão (—) nem seta (→) no texto, sem "01", sem emoji, sem letra de máquina fora de código.
 8. Texto que explica a tela sai. Nada de "Bem-vindo", "em tempo real", "insights", "clique aqui" ou "Gerencie seus...". Botão diz verbo e objeto ("Salvar pedido"); o aviso repete o verbo ("Pedido salvo.").
 9. Nada anima ao abrir. O mouse em cima acende a peça, nunca muda o lugar nem o tamanho dela. Botão chapado, sem o acabamento da seção 3, é o que vem pronto nos modelos de IA.
@@ -1325,7 +1325,7 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-KAyOvQVhbk/E9aF8b58yVzEJRzgI9GMCWXbZ7l8sTVNbT73bBDicrmE4guidOTcd" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-bQcqJBmfYQ1zO81AUBPwb9vln3XPFFFLT12M3geHio8hX2wrb5J9KOxXD8AbngD/" crossorigin="anonymous" defer></script>
 <script src="/diagnostico-tela.js" defer></script>
 ```
 

@@ -388,7 +388,7 @@
     ["iguais", 1, "cartões iguais em fila", "Junte numa faixa (.yn-kpis) com um número que manda."],
     ["dentro", 1, "caixa dentro de caixa", "Troque a de dentro por um risco ou só espaço."],
     ["pilula", 4, "pílula colorida em todo status", "Use .yn-badge: sinal e palavra, sem fundo."],
-    ["quadradinho", 2, "ícone dentro de quadradinho", "Deixe o ícone solto, da cor do texto."],
+    ["quadradinho", 2, "ícone dentro de quadradinho", "Deixe o ícone solto, da cor do texto. No número, use o .yn-kpi__icon, com a cor da situação."],
     ["numerada", 3, "numeração 01, 02 ou letra de máquina de enfeite", "Dê nome à seção; letra de máquina só em código."],
     ["ponto", 4, "\"A · B · C\", travessão ou seta no texto", "Escreva a frase, ou separe por espaço (.yn-meta)."],
     ["cinza", 1, "texto quase todo cinza", "Tinta no que se lê; cinza só no que apoia."],
@@ -554,7 +554,7 @@
 
     Array.prototype.forEach.call(doc.body.querySelectorAll("svg"), function (v) {
       var p = v.parentElement;
-      if (!p || p.closest("[data-sinal-ok]") || !visivel(v, win) || p.matches("button, a, summary, label, [role=button], .yn-step__dot, .yn-product__media") || p.textContent.trim()) return;
+      if (!p || p.closest("[data-sinal-ok]") || !visivel(v, win) || p.matches("button, a, summary, label, [role=button], .yn-step__dot, .yn-product__media, .yn-kpi__icon") || p.textContent.trim()) return;
       var r = caixaDe(p);
       if (r.width < 24 || r.width > 72 || Math.abs(r.width - r.height) > 3) return;
       var atras = fundoDe(p.parentElement);
@@ -842,6 +842,7 @@
       if (!visivel(el, win) || el.closest(':disabled, [aria-disabled="true"], [disabled]')) continue;
       var cs = win.getComputedStyle(el);
       if (parseFloat(cs.fontSize) < 1) continue; /* 0 = número que virou bolinha no menu recolhido */
+      if (el.closest(".yn-sr-only, .sr-only") || (cs.position === "absolute" && el.offsetWidth < 2 && el.offsetHeight < 2)) continue; /* só para leitor de tela: ninguém vê a cor */
       var fg = cor(cs.color);
       var op = opacidade(el, win);
       if (fg[3] * op < 0.05) continue;

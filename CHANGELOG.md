@@ -37,6 +37,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Adicionado
 
+- **Ícone colorido no número** ([decisão 0023](decisoes/0023-icone-no-numero.md)): `.yn-kpi__icon` dentro de cada `.yn-kpi`, com a cor dizendo a situação (`data-tone`; sem ele, a cor do sistema). Continua uma faixa só, com o número que manda e a comparação embaixo. A regra 19 não conta esse ícone.
 - **Extra: cada pessoa escolhe a cor** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): 15 cores prontas (`data-accent`), uma **cartela** com 19 cores em 9 tons, de clicar (`.yn-palette`), uma **roda** com todas, de arrastar (`.yn-wheel`), a **régua** que escurece até o preto (`.yn-tone`) e o **código**, para colar a cor da marca. Tudo no script [`ui/cor.js`](ui/cor.js), que só o projeto com este extra carrega. Mora em Configurações da conta e vai junto para o outro aparelho. A cor é uma só, igual no claro e no escuro, e a letra do botão se lê em todas. Muda botão, página atual, aba, caixa, chave, etapa, progresso, gráfico e balão de uma vez; status não muda.
 - **A cor do cliente também é uma só nos dois temas.** O gerador da vitrine não cria mais um tom para o escuro: a cor escura ganha contorno e as marcas finas se ajustam sozinhas. Quem já tem dois tons no `tema-cliente.css` pode apagar o segundo; se deixar, continua funcionando.
 - **Extra: vidro no que flutua** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): com `data-glass="on"` no `<html>`, ou só na área com foto ou mapa, as barras do celular, os menus e os avisos deixam ver, desfocado, o que passa por trás. `.yn-glass` é a barra sua; `.yn-btn--glass`, o botão em cima de foto. Legível com qualquer fundo (medido em 5.832 cores) e cheio sozinho em aparelho fraco e para quem pediu menos transparência. Código para app nativo com `expo-glass-effect` em [`docs/extras/vidro.md`](docs/extras/vidro.md).
@@ -54,7 +55,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Janela que não perde o que foi escrito:** `data-yn-guard` no `<dialog>` pergunta antes de descartar; `data-yn-close` no × e no Cancelar. Na lista, `data-yn-rest` marca o que falta da página, `data-yn-text` deixa copiar o número sem abrir a ficha, e o evento `yn-select-many` marca mil linhas em React de uma vez.
 - **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer ou Ver e **`YNMovimento.anunciar`** (leitor de tela).
 - **Encerrar com o motivo** ([docs/03](docs/03-dados.md)): `YNMovimento.perguntar` com `motivos` pede o motivo de lista fechada antes de cancelar, recusar, perder ou inativar. Até 6 ficam à vista, mais que isso vira lista, "Outro" pede uma frase, e o banco recebe o código.
-- **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 36.900 peças, com metade do peso: 60 KB no lugar de 130, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
+- **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 36.900 peças, com metade do peso: 61 KB no lugar de 132, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
 - **Conversa que não puxa quem está lendo:** `data-yn-follow` no `.yn-thread__body`. Abre no fim, acompanha, e quem está lá em cima fica onde está e vê "2 novas". Antes cada sistema rolava para o fim a cada mensagem. O campo de escrever cresce com o texto.
 - **Clique duplo não pega o que apareceu no lugar:** a linha arquivada some e a de baixo sobe, a janela abre ou fecha, o passo avança. O segundo clique, em menos de 350 ms, não vale. Funciona sozinho.
 - **Acabamento de movimento** ([decisão 0022](decisoes/0022-acabamento-de-movimento.md)): a tela muda e a pessoa não perde o fio.
@@ -101,6 +102,19 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Menu que não cabia na tela** (celular deitado, janela baixa) passava do fim, e ninguém chegava nas últimas opções. Agora vai para o lado com mais espaço e rola por dentro.
 - No celular, dois toques rápidos num menu ou filtro abriam a folha e já escolhiam o que apareceu embaixo do dedo.
 - Janela com `data-yn-guard` perguntava "Descartar o que você escreveu?" mesmo depois de tirar o atributo.
+- **A hora da mensagem ocupava uma linha só dela:** numa conversa comprida, cabiam 10 mensagens na tela. Agora ela fica no fim da última linha, como no WhatsApp, e cabem 14; só desce quando não há espaço.
+- Achados ao montar sistemas de verdade com esta versão:
+  - no dedo, o aviso com botão tinha 60px de altura; agora tem 48, com o botão a 32 à vista e 44 de área de toque;
+  - o título do cartão voltava a ser rótulo pequeno e cinza quando tinha uma etiqueta ou um botão ao lado;
+  - a tabela no pé do cartão ficava com linha dupla quando havia uma janela fechada depois dela;
+  - etiqueta esticada por uma grade: o sinal descia para o meio e a palavra ficava em cima;
+  - etapa com número no lugar do ícone: ele saía grande e fora do centro da bolinha;
+  - no celular, o nome da lista ao lado da busca cortava ("Todos os proje…");
+  - tabela dentro da sanfona: a caixa parava em 72 letras, e a última coluna sumia;
+  - tabela que vira ficha no celular: apelido comprido sem espaço alargava a ficha e o fim ficava cortado;
+  - gráfico de barras no celular: nome comum ("Assistente de IA") cortava; agora vai para a segunda linha;
+  - Diagnóstico, regra 10: media a cor de texto que só o leitor de tela lê;
+  - `conferir-padrao.mjs`: contava o mesmo arquivo uma vez por regra. Ele e o `padrao.d.ts` reprovavam no ESLint recomendado.
 - **No celular, fechar o menu jogava a página para o começo** (de 300 para 0px no Chrome, 50 a 60px no Safari): o foco voltava para o botão da barra presa, e o navegador rolava até onde ela mora. O menu "…" da barra do topo fazia o mesmo. Agora o foco volta com `preventScroll`.
 - No celular, abrir e fechar a conversa jogava o foco no começo da página. Agora vai para o Voltar e, na volta, para a conversa que estava aberta.
 - Clique duplo em Arquivar no menu "…" abria o menu da linha de baixo.
@@ -138,7 +152,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | Tabela virada em cartão por CSS próprio | `height: auto` nas células, ou o modo `--list` do padrão |
 | Ação da barra do topo com nome comprido | O pedaço que não cabe no celular em `<span class="yn-only-wide">` |
 | Busca, filtro ou "Ver como" dentro da barra do topo | `yn-only-wide` nele e outro `yn-only-narrow` no começo do conteúdo: a barra fica com uma linha e gruda |
-| Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`). Mais de 4 números: uma faixa com título para cada assunto |
+| Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`), cada um com o `.yn-kpi__icon` na cor da situação. Mais de 4 números: uma faixa com título para cada assunto |
 | Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
 | Função própria de trocar o tema | `data-yn-pref` |
 | `sha256-…` do script do tema na CSP | Nada: o script saiu de dentro da página. Tire da CSP, e do teste que o exige |

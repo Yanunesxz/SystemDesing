@@ -15,7 +15,7 @@ Os componentes `yn-*` já cumprem quase todas. O que sobra é decisão de quem m
 | # | Regra | Medida |
 |---|---|---|
 | 1 | **Um botão cheio por tela e um por janela aberta.** Tela só de ler não precisa de nenhum: use contorno. Menu e escolha de visão marcam com placa, filtro e linha com véu, aba com o risco; sempre com texto em tinta e peso 600, nunca com a cor cheia | até 1 bloco cheio |
-| 2 | **Um número manda.** Indicadores numa faixa (`.yn-kpis`), com um maior (`.yn-kpi--lead`), nunca em cartões iguais. Número em Bold, "R$" e centavos em Regular | 30px no que manda, 24px nos outros (20px no celular) |
+| 2 | **Um número manda.** Indicadores numa faixa (`.yn-kpis`), com um maior (`.yn-kpi--lead`), nunca em cartões iguais. Número em Bold, "R$" e centavos em Regular. O ícone (`.yn-kpi__icon`) ajuda a achar o número, e a cor dele diz a situação ([decisão 0023](../decisoes/0023-icone-no-numero.md)) | 30px no que manda, 24px nos outros (20px no celular) |
 | 3 | **Status se lê.** Sinal com forma e a palavra em tinta (`.yn-badge`). Pílula colorida, nunca | ○ ◐ ● ✓ × |
 | 4 | **Rótulo em caixa normal**, 12 ou 14px, cinza. Maiúscula espaçada só na assinatura "CPDTECH" | 0 rótulo em maiúscula |
 | 5 | **Caixa só para o que é um objeto**: lista, janela, item repetido. Bloco de ler abre com um risco de 2px em tinta (`.yn-block`), sem caixa. Nunca caixa dentro de caixa | até 6 molduras à vista |
@@ -82,7 +82,7 @@ Um sozinho não prova nada. Quatro juntos, e a pessoa sente que ninguém cuidou.
 | 3 | Cartões iguais em fila | Uma faixa (`.yn-kpis`) com um número que manda | 1 fila de 3 |
 | 4 | Caixa dentro de caixa | Um risco ou só espaço | 1 |
 | 5 | Pílula colorida em todo status | `.yn-badge`: sinal e palavra, sem fundo | 4 |
-| 6 | Ícone dentro de quadradinho ou círculo | Ícone solto, da cor do texto | 2 |
+| 6 | Ícone dentro de quadradinho ou círculo | Ícone solto, da cor do texto. Só o ícone do número (`.yn-kpi__icon`) tem fundo, com a cor da situação | 2 |
 | 7 | Numeração 01, 02, 03 e letra de máquina de enfeite | Nome da seção; letra de máquina só em código | 3 |
 | 8 | "A · B · C", travessão e seta colada no texto | Frase, vírgula ou espaço (`.yn-meta`) | 4 |
 | 9 | Texto quase todo cinza | Tinta no que se lê, cinza no que apoia | mais de 60% |
@@ -133,11 +133,11 @@ Antes de aprovar, preencha a tela com o que a vida real traz:
 
 > **Não parecer gerado.** Antes de entregar, confira:
 > 1. Um botão cheio por tela. Menu, filtro e página atual nunca usam a cor cheia. Botão, campo e placa com o acabamento do padrão, nunca chapados.
-> 2. Indicadores numa faixa (`.yn-kpis`) com um número que manda. Nunca quatro cartões iguais, nem doze números sem título.
+> 2. Indicadores numa faixa (`.yn-kpis`) com um número que manda e o ícone na cor da situação. Nunca quatro cartões iguais, nem doze números sem título.
 > 3. Status com sinal e palavra (`.yn-badge`), nunca pílula colorida. Na lista, no máximo uma cor por linha, só no que atrasou, vence hoje ou deu errado.
 > 4. Nenhum rótulo em MAIÚSCULA espaçada, nenhuma linha pequena em cima do título.
 > 5. Caixa só para lista, janela e item repetido, até 6 à vista. Nunca caixa dentro de caixa: bloco de ler abre com risco (`.yn-block`).
-> 6. Ícone solto, na altura do texto. Nunca em quadradinho.
+> 6. Ícone solto, na altura do texto. Quadradinho colorido só no número (`.yn-kpi__icon`), com a cor da situação.
 > 7. Nenhuma faixa colorida num lado só. Sem "A · B · C", sem travessão nem seta no texto, sem "01", sem emoji.
 > 8. Texto que explica a tela sai. Botão diz verbo e objeto; o aviso repete o verbo.
 > 9. Nada anima ao abrir. O mouse em cima acende a peça, nunca muda o lugar nem o tamanho dela.
