@@ -37,6 +37,8 @@
  *                                              (em React a aba é estado: sem o atributo)
  *   .yn-qty e .yn-grade                        entrar no campo já seleciona o número: digitar 12 não vira 212
  *   .yn-field                                  liga a ajuda e o erro ao campo (aria-describedby) quando falta
+ *   <button data-yn-show-password>             dentro de .yn-password: mostra e esconde a senha, e esconde de novo ao enviar;
+ *                                              [data-yn-caps] no mesmo .yn-field aparece com o Caps Lock ligado
  *   <dialog data-yn-guard>                     Esc ou data-yn-close com algo escrito pergunta antes de descartar
  *   data-yn-pref="tema|cor|vidro|densidade"    num botão, opção ou chave: aplica, guarda no aparelho e acompanha as outras abas.
  *                                              data-yn-pref="tema" value="alternar" é o botão de lua e sol
@@ -913,6 +915,36 @@
     if (i.matches && i.matches(".yn-qty input, .yn-grade input")) global.requestAnimationFrame(function () { if (doc.activeElement === i) i.select(); });
   }
 
+  /* Senha à mostra. O revisor de texto fica desligado: o do navegador manda o que está escrito para um servidor. Ao enviar ela volta
+     a se esconder: o navegador só oferece guardar campo de senha, e ninguém lê por cima do ombro enquanto carrega */
+  function mostrarSenha(b, sim) {
+    var caixa = perto(b, ".yn-password"), i = caixa && caixa.querySelector("input");
+    if (!i) return;
+    var de = i.selectionStart, ate = i.selectionEnd;
+    i.spellcheck = false; i.setAttribute("autocapitalize", "none");
+    i.type = sim ? "text" : "password";
+    b.setAttribute("aria-pressed", String(sim));
+    if (doc.activeElement === i && de !== null) i.setSelectionRange(de, ate);
+  }
+
+  function cliqueNaSenha(ev) {
+    var b = perto(ev.target, "[data-yn-show-password]");
+    if (!b) return;
+    if (ev.type === "mousedown") ev.preventDefault(); /* o foco fica no campo e o teclado do celular não desce */
+    else mostrarSenha(b, b.getAttribute("aria-pressed") !== "true");
+  }
+
+  function esconderSenhas(ev) {
+    [].forEach.call(ev.target.querySelectorAll('[data-yn-show-password][aria-pressed="true"]'), function (b) { mostrarSenha(b, false); });
+  }
+
+  function capsLock(ev) {
+    var campo = ev.target.matches && ev.target.matches(".yn-password > input") && perto(ev.target, ".yn-field"), aviso = campo && campo.querySelector("[data-yn-caps]");
+    if (!aviso || (ev.type !== "focusout" && !ev.getModifierState)) return;
+    var ligado = ev.type !== "focusout" && ev.getModifierState("CapsLock");
+    if (aviso.hidden === ligado) aviso.hidden = !ligado;
+  }
+
   /* Aba escolhida à vista, mesmo com quinze; busca com lista inteira à vista, mesmo no pé da tela */
   function mostrarEscolhida(ev) {
     var aba = perto(ev.target, ".yn-tab, .yn-segmented button, .yn-chips > button");
@@ -1281,6 +1313,10 @@
     doc.addEventListener("click", cliqueNaLinha);
     doc.addEventListener("auxclick", cliqueNaLinha);
     doc.addEventListener("focusin", selecionarNumero);
+    doc.addEventListener("mousedown", cliqueNaSenha);
+    doc.addEventListener("click", cliqueNaSenha);
+    doc.addEventListener("submit", esconderSenhas, true);
+    ["keydown", "keyup", "click", "focusout"].forEach(function (t) { doc.addEventListener(t, capsLock); });
     doc.addEventListener("focusin", mostrarEscolhida);
     doc.addEventListener("click", mostrarEscolhida);
     doc.addEventListener("keydown", dica, true);

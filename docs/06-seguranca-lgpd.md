@@ -50,9 +50,34 @@ A aba **Diagnóstico** confere parte disto sozinha (regra 18, em [07](07-diagnos
 - Quem perde o acesso tem a sessão derrubada.
 - **Nunca guardar senha no navegador**, nem em hash. App offline: desbloqueio local por PIN com derivação de chave (PBKDF2 ou Argon2, com *salt*), ou exigir estar online no primeiro acesso do dia.
 - Link compartilhável (convite, vitrine): token aleatório guardado **só como hash** no banco, com validade e, se for convite, uso único.
-- Limite de tentativas no login (ex.: 10 por minuto).
-- "Esqueci a senha" responde igual exista ou não o e-mail: "Se o e-mail estiver cadastrado, mandamos o link". Assim ninguém descobre quem é cliente.
+- Limite de tentativas no login (ex.: 10 por minuto). O Supabase já limita por endereço de internet; confira o valor atual na documentação, porque o escritório inteiro divide o mesmo endereço.
+- **Tamanho no lugar de símbolo:** pelo menos 10 caracteres, sem exigir maiúscula nem símbolo. Onde a senha protege sozinha dado sensível, 15: é o que a NIST pede (SP 800-63B-4), e ela proíbe a regra de "uma maiúscula e um símbolo". Aceite frase com espaço e até 64 caracteres.
+- Colar e gerenciador de senhas sempre liberados. A tela está em [02](02-visual.md#login-a-primeira-tela).
+- "Esqueci a senha" responde igual exista ou não o e-mail: "Se o e-mail estiver cadastrado, o link chega em alguns minutos". Assim ninguém descobre quem é cliente.
+- **O e-mail que vem com o Supabase não serve para isso:** manda 2 por hora no projeto inteiro. Ligue um serviço seu (Resend, por exemplo) antes de pôr "Esqueci a senha" na tela. Cada pessoa pode pedir um link por minuto.
+- **Usuário bloqueado é senha errada.** O Supabase responde `user_banned` antes de conferir a senha: mostrar isso entrega que o e-mail existe. Para dizer "seu acesso está desativado", confira a tabela de usuários do sistema **depois** de a senha passar, e derrube a sessão.
 - API própria com cookie de sessão: `HttpOnly`, `Secure` e `SameSite=Lax`.
+
+Decida pelo código do erro, nunca pela frase em inglês, que muda sem aviso:
+
+```ts
+// src/lib/login.ts: o que a pessoa lê quando o Supabase recusa o login
+export function motivoDoLogin(erro: { name?: string; code?: string; status?: number }): string {
+  if (erro.name === "AuthRetryableFetchError")
+    return erro.status ? "O sistema não respondeu. Tente de novo em instantes." : "Sem internet. Confira a conexão e tente de novo.";
+  if (erro.code === "invalid_credentials" || erro.code === "user_banned") return "E-mail ou senha não conferem.";
+  if (erro.code === "over_request_rate_limit") return "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.";
+  if (erro.code === "email_not_confirmed") return "Confirme o seu e-mail pelo link que mandamos.";
+  return "Não deu para entrar agora. Tente de novo em instantes.";
+}
+
+// Senha nova: supabase.auth.updateUser({ password })
+export function motivoDaSenhaNova(erro: { code?: string }): string {
+  if (erro.code === "same_password") return "Use uma senha diferente da anterior.";
+  if (erro.code === "weak_password") return "Senha curta ou que já vazou em outro site. Use uma frase maior.";
+  return "Não deu para trocar a senha agora. Tente de novo em instantes.";
+}
+```
 
 ## O que vem de fora é texto, nunca código
 

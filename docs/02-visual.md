@@ -46,8 +46,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-ofaj/P87btEOELGuZTeLbS+fHrW8Igr1q2mphi+cLU3Mzp0WJTXcH+pea/0LCGtM" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-z63c97DuQ+yudOKdY9gEjgFrnT8nmsMwJXVYbaILXbxow53Gmt/R3PE5sISNxajR" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Znh2aJwV0omNiVs2bz15pz48auFEgyrW8/e/4OcqYpVFHRhhNNwsrMcBPLJ7536W" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-Rj0B881NYL16gNLVG6nuGyrr4mkWm88homhiHgWypjr5D99itb3fvsx9DF9+w1vg" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
 ```
 
@@ -600,6 +600,45 @@ No Chrome, F12 → ícone de celular (modo dispositivo). Confira cada tela que m
 Em cada uma: **claro e escuro**, sem rolagem lateral, menu abrindo e fechando, nenhum texto cortado sem reticências, botões com 44px no celular. Preencha com o [dado feio](10-acabamento.md#o-teste-do-dado-feio): nome de 60 letras, R$ 1.284.930,20, 0 e 300 itens.
 
 
+## Login: a primeira tela
+
+É o que todo mundo vê primeiro, e a única tela fora da casca ([decisão 0018](../decisoes/0018-login.md)). Antes cada sistema inventava a sua, sempre um cartão no meio da tela. Tela completa para copiar, com os oito momentos funcionando: [`ui/exemplos/entrar.html`](../ui/exemplos/entrar.html).
+
+**À esquerda o que está acontecendo, à direita o que fazer.** A tela abre com o risco de 2px dos blocos, sem caixa. No celular vira uma coluna, com a assinatura na altura da barra do topo: ao entrar, ela não sai do lugar. A altura do começo é fixa, então um aviso de erro não empurra a tela.
+
+| Peça | Classe | O que vai nela |
+|---|---|---|
+| Moldura | `.yn-login` > `.yn-login__box` | A tela inteira; o `<main>` é a `__box` |
+| Assinatura | `.yn-login__head` | A mesma do menu (`.yn-sidebar__brand`) ou o logotipo do cliente, até 32px de altura, e o botão de tema |
+| Esquerda | `.yn-login__intro` | Um `h1` e uma frase: por que a pessoa está aqui. Aviso (`.yn-alert`) entra embaixo |
+| Direita | `.yn-login__form` | Campos, o botão principal (`.yn-btn--block`) e um link |
+| Ajuda | `.yn-login__help` | Quem dá acesso. Fica no pé da esquerda; no celular, depois do formulário |
+| Crédito | `.yn-credit` | No pé da tela |
+
+| Momento | Título | À esquerda | À direita |
+|---|---|---|---|
+| Entrar | Entrar | O que se faz no sistema, em uma frase | E-mail ou usuário, senha, "Esqueci a senha" |
+| Recusado | Entrar | O mesmo | Na senha: "E-mail ou senha não conferem." Nunca diga qual dos dois. O e-mail fica, e o foco volta para a senha já selecionada |
+| Sessão vencida | Entre de novo | "Sua sessão venceu. Depois de entrar, você volta para o pedido 48213." | E-mail preenchido, foco na senha |
+| Primeiro acesso | Crie a sua senha | "A senha é só sua: ninguém da equipe consegue ver." | Um campo só, com mostrar, dizendo quantos caracteres faltam |
+| Esqueci a senha | Crie uma senha nova | "Diga o e-mail que você usa para entrar. Mandamos um link para criar outra." | E-mail já preenchido e "Mandar o link" |
+| Link enviado | Veja o seu e-mail | "Se juliana@... estiver cadastrado, o link chega em alguns minutos. Olhe também o spam." | "Mandar de novo em 60 s" |
+| Segundo fator | Confirme que é você | De onde vem o código | Um campo só (`inputmode="numeric" autocomplete="one-time-code"`), que aceita colar com espaço |
+| Sem internet | Entrar | `.yn-alert` que some quando a conexão volta | O botão continua ligado; ao tentar, o motivo |
+
+Regras:
+
+1. **A recusa não diz qual dos dois está errado**, não apaga o e-mail e devolve o foco para a senha, já selecionada.
+2. **"Esqueci a senha" vem depois do botão.** Entre o e-mail e a senha, o Tab passaria por ele toda vez.
+3. **Um campo de senha, com "mostrar"**, no lugar de pedir para repetir. A senha à mostra some ao enviar: o navegador só oferece guardar campo de senha, e ninguém lê por cima do ombro enquanto carrega.
+4. **Colar e gerenciador de senhas sempre funcionam:** `autocomplete` certo em cada campo, nada de bloquear `paste`. Bloquear reprova na WCAG 2.2 (3.3.8).
+5. **Campo preenchido pelo navegador fica na cor do padrão.** O Chrome pinta de azul e o Firefox de amarelo; o `componentes.css` já cuida.
+6. **O foco começa no primeiro campo vazio** só onde há teclado de verdade. No celular o teclado cobriria a tela antes de a pessoa ler.
+7. **Não entra:** foto ou ilustração ao lado, fundo cinza com cartão, "Bem-vindo de volta", ícone dentro do campo, "Lembrar de mim" que não faz nada, "Ambiente seguro" com cadeado, ano de copyright.
+8. **Campo a mais** (filial, loja, empresa) entra depois da senha, como um `select` que lembra a última escolha.
+
+O que o servidor precisa fazer está em [06](06-seguranca-lgpd.md#login-e-sessão).
+
 ## Visão geral: a tela do gestor no celular
 
 **Todo sistema tem uma tela chamada "Visão geral".** É o que o dono ou o gestor abre no celular, longe da mesa, para responder em 10 segundos: **o que precisa de mim agora** e **como o negócio está**. Não é o sistema inteiro encolhido: é um recorte ([decisão 0014](../decisoes/0014-visao-geral-no-celular.md)).
@@ -688,6 +727,8 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 | `data-yn-pref="tema"`, `"cor"`, `"vidro"` ou `"densidade"` | [Aparência](#aparência-o-que-a-pessoa-escolhe): aplica, guarda e acompanha as outras abas |
 | `data-yn-tabs` na fila de abas | Clique e setas trocam a aba e mostram o painel do `aria-controls`. Em React a aba é estado: não use |
 | `.yn-qty` e `.yn-grade` | Entrar no campo já seleciona o número: digitar 12 não vira 212 |
+| `data-yn-show-password` no botão de dentro do `.yn-password` | Mostra e esconde a senha sem perder o cursor; esconde de novo ao enviar. O revisor de texto do navegador fica desligado: ele manda o que está escrito para um servidor |
+| `data-yn-caps` num `.yn-hint` com `hidden`, no mesmo `.yn-field` | Aparece enquanto o Caps Lock está ligado |
 | `data-yn-expand="id"` num card ou botão | O card cresce até virar o `<dialog id="id">`; `data-yn-collapse` (e Esc) encolhe de volta |
 | `data-yn-copy="texto"` ou `data-yn-copy-from="id"` | Copia, troca o ícone do `.yn-swap` e diz "Copiado" por um instante |
 | `.yn-elastic` | No fim da rolagem, a lista estica um pouco e volta |

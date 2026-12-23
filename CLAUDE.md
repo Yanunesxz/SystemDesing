@@ -17,6 +17,7 @@ Este repositório **é o padrão** da CPDTech — Sistemas & Consultoria. Todos 
   - componente novo → linha na tabela de componentes da seção 5 e card na vitrine;
   - mudou `ui/tailwind.css` → substitua o bloco `@theme` da seção 5 (precisa ficar idêntico ao arquivo);
   - mudou o movimento (tokens de duração e curva, um dos detalhes ou `ui/movimento.js`) → "Movimento" na seção 5, a linha de movimento da seção 6 e `docs/02-visual.md`;
+  - mudou o login (`.yn-login`, `ui/exemplos/entrar.html`) → "Login" na seção 5, `docs/02`, "Login e sessão" em `docs/06` e a tela de senha do `middleware.js`, que repete as medidas porque abre sem carregar o padrão;
   - domínio novo em `docs/dominios/` → link na seção 0 e no README;
   - mudou o acabamento (`docs/10`) → "Não parecer gerado" na seção 7, a regra 19 na seção 11 e a seção "Acabamento" da vitrine;
   - o CSS inteiro **não** entra mais no documento (saiu na v0.10.0): a IA precisa das classes e da marcação, que estão na seção 5;

@@ -43,6 +43,7 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Integrações seguindo [04-integracoes.md](../docs/04-integracoes.md) (webhook rápido, idempotência, retry).
 - [ ] Telas com `ui/tokens.css` + `ui/componentes.css` + `ui/movimento.js` (cópia da tag dentro do site), Manrope e a estrutura de [02-visual.md](../docs/02-visual.md#estrutura-de-um-sistema).
 - [ ] Lista de trabalho no modelo de [02-visual.md](../docs/02-visual.md#lista-de-trabalho); um bloco cheio por tela; status com sinal e palavra.
+- [ ] [Login](../docs/02-visual.md#login-a-primeira-tela) no modelo do padrão, com os oito momentos testados; e-mail próprio ligado no Supabase antes de "Esqueci a senha" ([06](../docs/06-seguranca-lgpd.md#login-e-sessão)).
 - [ ] Nenhum `confirm()`, `alert()` ou `prompt()`: o que volta tem Desfazer, o que não volta tem pergunta com o nome do item.
 - [ ] CNPJ com letras aceito do campo ao banco e em cada integração ([03](../docs/03-dados.md#cpf-e-cnpj)).
 - [ ] Tema claro e escuro: segue o aparelho, botão de trocar no topo, escolha guardada, sem piscar ao abrir.

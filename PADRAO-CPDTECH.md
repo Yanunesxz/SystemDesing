@@ -37,7 +37,7 @@ Todo projeto novo passa por estas fases. Cada uma termina num **portão**: não 
 | 1. Entender | Problema em uma frase, quem usa, perfil, número de sucesso (hoje e meta), o que fica fora | O dono aprova o resumo (modelo 1 da seção 8) |
 | 2. Desenhar | Tarefas principais com o caminho mais curto; telas com carregando, vazio, erro, sem dados e sucesso; **blocos da Visão geral propostos e aprovados**; **protótipo no modo demonstração**, sem banco | Quem vai usar faz a tarefa principal no celular, sem ajuda |
 | 3. Modelar | Tabelas, status, papéis, RLS e integrações (seções 9 e 10) | RLS testada com um usuário de cada papel |
-| 4. Construir | O sistema, em partes pequenas: tema claro e escuro, responsivo, Visão geral instalável no celular, aba Diagnóstico e crédito desde o começo | Build e testes verdes; telas em 375, 768, 1280 e 1920px, claro e escuro |
+| 4. Construir | O sistema, em partes pequenas: login, tema claro e escuro, responsivo, Visão geral instalável no celular, aba Diagnóstico e crédito desde o começo | Build e testes verdes; telas em 375, 768, 1280 e 1920px, claro e escuro |
 | 5. Conferir | Diagnóstico, teste com gente de verdade e teste do que dá errado (sem internet, clique duplo, mais de 1.000 linhas, integração fora) | Checklist da seção 12 completo |
 | 6. Entregar | Publicado, acesso de administrador com o dono, vídeo de até 5 min por papel, canal de suporte | O dono confirma por escrito (modelo 5 da seção 8) |
 | 7. Acompanhar | Número de sucesso medido em 2 e em 4 semanas | Resultado enviado ao dono (modelo 6) |
@@ -196,10 +196,10 @@ Pergunte ao dono na fase 1: **deixa escolher** (mostre o seletor), **fixa uma** 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-ofaj/P87btEOELGuZTeLbS+fHrW8Igr1q2mphi+cLU3Mzp0WJTXcH+pea/0LCGtM" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Znh2aJwV0omNiVs2bz15pz48auFEgyrW8/e/4OcqYpVFHRhhNNwsrMcBPLJ7536W" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-z63c97DuQ+yudOKdY9gEjgFrnT8nmsMwJXVYbaILXbxow53Gmt/R3PE5sISNxajR" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-Rj0B881NYL16gNLVG6nuGyrr4mkWm88homhiHgWypjr5D99itb3fvsx9DF9+w1vg" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -521,6 +521,58 @@ Regras:
 9. **O teclado certo em cada campo:** CNPJ `inputmode="text" autocapitalize="characters"` (tem letras, seção 9); CPF, CEP e quantidade `inputmode="numeric"`; dinheiro `inputmode="decimal"`; `type="tel"`, `type="email"` e `type="search"` nos outros. Nunca bloqueie colar.
 10. **Teste** em 375px, 390–430px, 768px, 1280px e 1920px, no claro e no escuro: sem rolagem lateral, menu abrindo e fechando, botões com 44px no celular, e a tela de trabalho usando o monitor todo. Olhe também em 360px, a largura de muito Android. A aba Diagnóstico (seção 11) testa rolagem lateral, coluna escondida, barra do topo e uso da largura; toque de 44px, menu e barra da seleção você confere no celular.
 
+### Login: a primeira tela
+
+A única tela fora da casca. **À esquerda o que está acontecendo, à direita o que fazer.** No celular vira uma coluna, com a assinatura no lugar em que a barra do topo vai estar: ao entrar, ela não sai do lugar. Abre com o risco de 2px dos blocos. Sem cartão com sombra no meio de um fundo cinza, foto ao lado, "Bem-vindo", ícone dentro do campo nem "Lembrar de mim" que não faz nada. Tela completa, com os 8 momentos funcionando: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/exemplos/entrar.html
+
+```html
+<div class="yn-login">
+  <main class="yn-login__box">
+    <header class="yn-login__head">
+      <div class="yn-sidebar__brand">Nome do Cliente</div>   <!-- a mesma assinatura do menu -->
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+    </header>
+    <div class="yn-login__intro"><h1 id="titulo">Entrar</h1><p>Pedidos, clientes e estoque da Loja Curitiba.</p></div>
+    <form class="yn-login__form" aria-labelledby="titulo" novalidate>
+      <div class="yn-field">
+        <label class="yn-label" for="email">E-mail</label>
+        <input class="yn-input" id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus>
+      </div>
+      <div class="yn-field">
+        <label class="yn-label" for="senha">Senha</label>
+        <div class="yn-password">
+          <input class="yn-input" id="senha" type="password" autocomplete="current-password">
+          <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" type="button" data-yn-show-password aria-label="Mostrar a senha" aria-pressed="false"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button>
+        </div>
+        <span class="yn-hint" data-yn-caps hidden>Caps Lock ligado</span>
+        <span class="yn-error" role="alert" hidden></span>
+      </div>
+      <button class="yn-btn yn-btn--primary yn-btn--block" type="submit">Entrar</button>
+      <a class="yn-btn yn-btn--link" href="/esqueci">Esqueci a senha</a>
+    </form>
+    <p class="yn-login__help">Ainda não tem acesso? Peça para a gestão da loja.</p>
+  </main>
+  <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
+</div>
+```
+
+| Momento | Título | À esquerda | À direita |
+|---|---|---|---|
+| Entrar | Entrar | O que se faz no sistema, em uma frase | E-mail ou usuário, senha, "Esqueci a senha" |
+| Recusado | Entrar | O mesmo | Na senha: "E-mail ou senha não conferem." Nunca diga qual dos dois. O e-mail fica, e o foco volta para a senha já selecionada |
+| Sessão vencida | Entre de novo | "Sua sessão venceu. Depois de entrar, você volta para o pedido 48213." | E-mail preenchido, foco na senha |
+| Primeiro acesso | Crie a sua senha | "A senha é só sua: ninguém da equipe consegue ver." | Um campo só, com mostrar, dizendo quantos caracteres faltam |
+| Esqueci a senha | Crie uma senha nova | "Diga o e-mail que você usa para entrar. Mandamos um link para criar outra." | E-mail já preenchido e "Mandar o link" |
+| Link enviado | Veja o seu e-mail | "Se juliana@... estiver cadastrado, o link chega em alguns minutos. Olhe também o spam." | "Mandar de novo em 60 s" |
+| Segundo fator | Confirme que é você | De onde vem o código | Um campo só (`inputmode="numeric" autocomplete="one-time-code"`), que aceita colar com espaço |
+| Sem internet | Entrar | `.yn-alert` que some quando a conexão volta | O botão continua ligado; ao tentar, o motivo |
+
+1. **O gerenciador de senhas funciona:** `autocomplete` certo (`username`, `current-password`, `new-password`, `one-time-code`) e nunca bloqueie colar (WCAG 2.2, 3.3.8).
+2. **Tamanho no lugar de símbolo:** pelo menos 10 caracteres, sem exigir maiúscula nem símbolo. Onde a senha protege sozinha dado sensível, 15.
+3. **Durante o envio** o botão diz "Entrando" (`aria-busy="true"`); o clique duplo não passa.
+4. **Decida pelo código do erro**, nunca pela frase em inglês, e trate usuário bloqueado como senha errada. Função pronta para o Supabase, limites e e-mail do "Esqueci a senha": seção "Login e sessão" de https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/06-seguranca-lgpd.md
+5. **Celular ou computador de uma pessoa só** pode guardar o e-mail, nunca a senha. Aparelho dividido (balcão, expedição) não guarda nem o nome.
+
 ### Visão geral: a tela do gestor no celular (obrigatória)
 
 **Todo sistema tem uma tela chamada "Visão geral".** É o que o dono ou o gestor abre no celular, longe da mesa, para responder em 10 segundos: **o que precisa de mim agora** e **como o negócio está**. Não é o sistema inteiro encolhido: é um recorte. O conteúdo muda em cada sistema; a estrutura é sempre esta:
@@ -707,6 +759,7 @@ Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "
 | Categoria / contador / fatos lado a lado | `<span class="yn-chip">Atacado</span>` · `<span class="yn-count" data-tone="danger">3</span>` (acima de 99: "99+") · `<p class="yn-meta"><span>Cód. 10482</span><span>38 em estoque</span></p>` |
 | Campo | `<div class="yn-field"><label class="yn-label" for="cnpj">CNPJ</label><input class="yn-input" id="cnpj" inputmode="text" autocapitalize="characters" aria-describedby="cnpj-ajuda"><span class="yn-hint" id="cnpj-ajuda">Aceita letras e números.</span></div>`. Marque o opcional, não o obrigatório: `<span class="yn-muted">(opcional)</span>`. CEP e número: `yn-field--short` |
 | Campo com unidade / com ícone | `<div class="yn-affix"><span>R$</span><input class="yn-input" inputmode="decimal"></div>` · `<div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search"></div>` |
+| Senha | `<div class="yn-password"><input class="yn-input" type="password" autocomplete="current-password"><button data-yn-show-password ...></div>` ("Login", acima): mostra, esconde de novo ao enviar e avisa do Caps Lock |
 | Campo com erro | `<input class="yn-input" aria-invalid="true" aria-describedby="e1"><span class="yn-error" id="e1">Falta o endereço depois do @.</span>` |
 | Caixa, opção única, chave | `<label class="yn-check"><input type="checkbox"> Enviar NF por e-mail</label>` · chave (vale na hora, sem Salvar): `<label class="yn-check"><input type="checkbox" role="switch" class="yn-switch"> Avisar no WhatsApp</label>` |
 | Grupo de caixas | `<fieldset class="yn-fieldset"><legend>O que ficou junto</legend><label class="yn-check"><input type="checkbox"> Capinha</label>...</fieldset>` |
@@ -1244,6 +1297,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 - [ ] Nenhuma cor fora da seção 3; nenhuma cor ou tamanho fixo no código; nenhum componente inventado quando existe um `yn-*` que resolve.
 - [ ] Um botão principal por tela, na cor principal, e nenhum outro bloco cheio.
 - [ ] Lista de trabalho no modelo da seção 5: linha que abre, ordenar, marcar várias, filtros na URL, duas linhas por item no celular.
+- [ ] Login no modelo da seção 5, com senha errada, sessão vencida, primeiro acesso, "Esqueci a senha" e sem internet testados; o gerenciador de senhas do navegador preenche e guarda.
 - [ ] Nenhum `confirm()`, `alert()` ou `prompt()`: o que volta tem Desfazer, o que não volta tem pergunta com o nome do item.
 - [ ] Tema claro e escuro: segue o aparelho, tem botão de trocar, a escolha fica guardada e a tela não pisca ao abrir.
 - [ ] Responsivo: conferido em 360px, 375px, 768px, 1280px e 1920px, sem rolagem lateral nem coluna escondida; tela de trabalho usando a largura toda; menu do celular no modelo certo (gaveta ou abas); 44px de toque.

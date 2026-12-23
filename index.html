@@ -63,6 +63,8 @@
   .sc-tela__barra > a { margin-left: auto; }
   .sc-tela .sc-window { width: 100%; height: 720px; margin-inline: auto; }
   .sc-tela .sc-window[data-celular] { width: min(100%, 375px); }
+  .sc-tela .sc-window.sc-window--login { height: 560px; }
+  .sc-tela .sc-window.sc-window--login[data-celular] { height: 640px; }
   .sc-link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); font-weight: var(--weight-medium); }
   .sc-link svg { width: 14px; height: 14px; }
 
@@ -343,6 +345,7 @@
             <button type="button" aria-pressed="true" data-valor="pedidos">Pedidos</button>
             <button type="button" aria-pressed="false" data-valor="menu-gaveta">Painel</button>
             <button type="button" aria-pressed="false" data-valor="menu-abas">Catálogo</button>
+            <button type="button" aria-pressed="false" data-valor="entrar">Login</button>
           </div>
           <div class="yn-segmented" role="group" aria-label="Tamanho da tela" data-tela>
             <button type="button" aria-pressed="true" data-valor=""><i data-lucide="monitor"></i>Computador</button>
@@ -832,6 +835,7 @@
                 <div class="yn-field yn-field--short"><label class="yn-label" for="c-preco">Preço</label><div class="yn-affix"><span>R$</span><input class="yn-input" id="c-preco" inputmode="decimal" value="189,90"></div><span class="yn-hint">Mínimo de R$&nbsp;172,00.</span></div>
                 <div class="yn-field yn-field--short"><label class="yn-label" for="c-desc">Desconto</label><div class="yn-affix"><input class="yn-input" id="c-desc" inputmode="decimal" value="5"><span>%</span></div><span class="yn-hint">Até 8% sem aprovação.</span></div>
                 <div class="yn-field"><label class="yn-label" for="c-erp">Código no ERP</label><input class="yn-input" id="c-erp" value="ERP-00481" readonly><span class="yn-hint">Vem do ERP. Dá para copiar.</span></div>
+                <div class="yn-field"><label class="yn-label" for="c-senha">Senha</label><div class="yn-password"><input class="yn-input" id="c-senha" type="password" autocomplete="off" value="cafe com leite"><button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" type="button" data-yn-show-password aria-label="Mostrar a senha" aria-pressed="false"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button></div><span class="yn-hint" data-yn-caps hidden>Caps Lock ligado</span></div>
                 <div class="yn-field yn-field--full"><label class="yn-label" for="c-obs">Observações <span class="yn-muted">(opcional)</span></label><textarea class="yn-input" id="c-obs" placeholder="Prazo, frete ou desconto combinado"></textarea></div>
               </div>
               <textarea data-code hidden>
@@ -860,6 +864,16 @@
     <label class="yn-label" for="email">E-mail</label>
     <input class="yn-input" id="email" type="email" aria-invalid="true" aria-describedby="email-erro">
     <span class="yn-error" id="email-erro"><i data-lucide="circle-alert"></i>Falta o endereço depois do @.</span>
+  </div>
+
+  <!-- Senha: mostra, esconde de novo ao enviar e avisa do Caps Lock (movimento.js). Nunca bloqueie o colar -->
+  <div class="yn-field">
+    <label class="yn-label" for="senha">Senha</label>
+    <div class="yn-password">
+      <input class="yn-input" id="senha" type="password" autocomplete="current-password">
+      <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" type="button" data-yn-show-password aria-label="Mostrar a senha" aria-pressed="false"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button>
+    </div>
+    <span class="yn-hint" data-yn-caps hidden>Caps Lock ligado</span>
   </div>
 
   <!-- Marque o opcional, não o obrigatório -->
@@ -1723,6 +1737,69 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
         </div>
         <div class="sc-grid">
 
+          <article class="sc-card sc-card--wide" id="login">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Login</h3><p>A primeira tela de todo sistema. À esquerda o que está acontecendo, à direita o que fazer; no celular, uma coluna. Escreva "errada" na senha para ver a recusa.</p></div>
+              <code class="sc-classe">.yn-login</code>
+            </div>
+            <div class="sc-demo">
+              <figure class="sc-tela" aria-label="Exemplo funcionando: login">
+                <div class="sc-tela__barra">
+                  <div class="yn-chips" role="group" aria-label="Momento do login" data-momentos>
+                    <button class="yn-chip" type="button" aria-pressed="true" data-valor="">Entrar</button>
+                    <button class="yn-chip" type="button" aria-pressed="false" data-valor="erro">Senha errada</button>
+                    <button class="yn-chip" type="button" aria-pressed="false" data-valor="sessao">Sessão vencida</button>
+                    <button class="yn-chip" type="button" aria-pressed="false" data-valor="criar">Primeiro acesso</button>
+                    <button class="yn-chip" type="button" aria-pressed="false" data-valor="esqueci">Esqueci a senha</button>
+                    <button class="yn-chip" type="button" aria-pressed="false" data-valor="enviado">Link enviado</button>
+                    <button class="yn-chip" type="button" aria-pressed="false" data-valor="codigo">Código</button>
+                    <button class="yn-chip" type="button" aria-pressed="false" data-valor="sem-internet">Sem internet</button>
+                  </div>
+                  <div class="yn-segmented" role="group" aria-label="Tamanho da tela" data-tela>
+                    <button type="button" aria-pressed="true" data-valor=""><i data-lucide="monitor"></i>Computador</button>
+                    <button type="button" aria-pressed="false" data-valor="celular"><i data-lucide="smartphone"></i>Celular</button>
+                  </div>
+                  <a class="sc-link" href="ui/exemplos/entrar.html" target="_blank" rel="noopener" data-login-cheia>Abrir em tela cheia<i data-lucide="external-link"></i></a>
+                </div>
+                <div class="sc-window sc-window--login" id="tela-login"><iframe src="ui/exemplos/entrar.html" title="Exemplo: login" loading="lazy"></iframe></div>
+              </figure>
+              <textarea data-code hidden>
+<!-- Única tela fora da casca. À esquerda o que está acontecendo, à direita o que fazer -->
+<div class="yn-login">
+  <main class="yn-login__box">
+    <header class="yn-login__head">
+      <div class="yn-sidebar__brand">Nome do Cliente</div>
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+    </header>
+    <div class="yn-login__intro">
+      <h1 id="titulo">Entrar</h1>
+      <p>Pedidos, clientes e estoque da Loja Curitiba.</p>
+    </div>
+    <form class="yn-login__form" aria-labelledby="titulo" novalidate>
+      <div class="yn-field">
+        <label class="yn-label" for="email">E-mail</label>
+        <input class="yn-input" id="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus>
+      </div>
+      <div class="yn-field">
+        <label class="yn-label" for="senha">Senha</label>
+        <div class="yn-password">
+          <input class="yn-input" id="senha" type="password" autocomplete="current-password">
+          <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" type="button" data-yn-show-password aria-label="Mostrar a senha" aria-pressed="false"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button>
+        </div>
+        <span class="yn-hint" data-yn-caps hidden>Caps Lock ligado</span>
+        <span class="yn-error" role="alert" hidden></span>
+      </div>
+      <button class="yn-btn yn-btn--primary yn-btn--block" type="submit">Entrar</button>
+      <a class="yn-btn yn-btn--link" href="/esqueci">Esqueci a senha</a>
+    </form>
+    <p class="yn-login__help">Ainda não tem acesso? Peça para a gestão da loja.</p>
+  </main>
+  <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
+</div>
+              </textarea>
+            </div>
+          </article>
+
           <article class="sc-card sc-card--wide" data-nocode>
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Menu no celular: dois modelos</h3><p>Gaveta para quem trabalha no escritório. Abas embaixo para quem trabalha na rua.</p></div>
@@ -2469,8 +2546,8 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-ofaj/P87btEOELGuZTeLbS+fHrW8Igr1q2mphi+cLU3Mzp0WJTXcH+pea/0LCGtM" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-z63c97DuQ+yudOKdY9gEjgFrnT8nmsMwJXVYbaILXbxow53Gmt/R3PE5sISNxajR" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Znh2aJwV0omNiVs2bz15pz48auFEgyrW8/e/4OcqYpVFHRhhNNwsrMcBPLJ7536W" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-Rj0B881NYL16gNLVG6nuGyrr4mkWm88homhiHgWypjr5D99itb3fvsx9DF9+w1vg" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/diagnostico.js"></script>
@@ -2586,10 +2663,16 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     var btn = e.currentTarget, links = document.getElementById("links-head").value.trim();
     copyText(links, function () { YNMovimento.confirmar(btn, "Copiado"); }, function () { toast("Não deu para copiar. Os links estão no README do repositório."); });
   });
-  var telaAbertura = document.getElementById("tela-abertura"), quadro = telaAbertura.querySelector("iframe"), botoesTela = document.querySelectorAll("[data-tela] button");
+  var telaAbertura = document.getElementById("tela-abertura"), quadro = telaAbertura.querySelector("iframe"), botoesTela = telaAbertura.parentElement.querySelectorAll("[data-tela] button");
   function marcarUm(b) { b.parentElement.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); }); }
-  function tamanho(b) { marcarUm(b); telaAbertura.toggleAttribute("data-celular", b.dataset.valor === "celular"); }
-  botoesTela.forEach(function (b) { b.addEventListener("click", function () { tamanho(b); }); });
+  function tamanho(b) { marcarUm(b); b.closest(".sc-tela").querySelector(".sc-window").toggleAttribute("data-celular", b.dataset.valor === "celular"); }
+  document.querySelectorAll("[data-tela] button").forEach(function (b) { b.addEventListener("click", function () { tamanho(b); }); });
+  document.querySelectorAll("[data-momentos] button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      marcarUm(b);
+      document.querySelector("#tela-login iframe").src = document.querySelector("[data-login-cheia]").href = "ui/exemplos/entrar.html" + (b.dataset.valor && "?estado=" + b.dataset.valor);
+    });
+  });
   document.querySelectorAll("[data-exemplo] button").forEach(function (b) {
     b.addEventListener("click", function () {
       marcarUm(b);
@@ -2794,7 +2877,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setCurrent(en.target.dataset.navHash); });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    [[".sc-abertura", "#visao-geral"], ["#fundamentos", "#fundamentos"], ["#basicos", "#basicos"], ["#sistema", "#sistema"], ["#telas", "#telas"], ["#movimento", "#movimento"], ["#acabamento", "#acabamento"]].forEach(function (t) {
+    [[".sc-abertura", "#visao-geral"], [".sc-tela", "#visao-geral"], ["#fundamentos", "#fundamentos"], ["#basicos", "#basicos"], ["#sistema", "#sistema"], ["#telas", "#telas"], ["#movimento", "#movimento"], ["#acabamento", "#acabamento"]].forEach(function (t) {
       var el = document.querySelector(t[0]);
       el.dataset.navHash = t[1];
       io.observe(el);
@@ -2891,7 +2974,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
   });
 
   /* Liga/desliga: filtros rápidos e escolhas de visão */
-  document.querySelectorAll("button.yn-chip[aria-pressed]:not([data-filter])").forEach(function (b) {
+  document.querySelectorAll("button.yn-chip[aria-pressed]:not([data-filter], [data-momentos] *)").forEach(function (b) {
     b.addEventListener("click", function () { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); });
   });
   document.querySelectorAll("[data-segmented]").forEach(function (g) {

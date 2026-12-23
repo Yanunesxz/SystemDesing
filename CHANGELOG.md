@@ -39,6 +39,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Janela que não perde o que foi escrito:** `data-yn-guard` no `<dialog>` pergunta antes de descartar; `data-yn-close` no × e no Cancelar. Na lista, `data-yn-rest` marca o que falta da página, `data-yn-text` deixa copiar o número sem abrir a ficha, e o evento `yn-select-many` marca mil linhas em React de uma vez.
 - **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer e **`YNMovimento.anunciar`** (leitor de tela).
 - **`YNMovimento.sugerir`:** a busca com lista pronta (`.yn-combobox`). Setas, Enter e Esc, trecho achado em negrito com ou sem acento, resposta atrasada ignorada e botão de cadastrar quando não acha. Antes cada sistema escrevia a sua.
+- **Login** ([decisão 0018](decisoes/0018-login.md)): a tela que faltava (`.yn-login`). À esquerda o que está acontecendo, à direita o que fazer; no celular, uma coluna com a assinatura no lugar da barra do topo. Oito momentos prontos em [`ui/exemplos/entrar.html`](ui/exemplos/entrar.html): entrar, senha errada, sessão vencida, primeiro acesso, esqueci a senha, link enviado, segundo fator e sem internet. No [docs/06](docs/06-seguranca-lgpd.md#login-e-sessão), a função que traduz a recusa do Supabase.
+- **Senha com "mostrar"** (`.yn-password` com `data-yn-show-password`): não perde o cursor, esconde de novo ao enviar e avisa do Caps Lock. Antes, ou o sistema escrevia o seu, ou a pessoa digitava no escuro.
 - **`data-yn-tabs`:** as abas trocam de painel sozinhas, com clique e teclado.
 - **`.yn-only-wide` e `.yn-only-narrow`:** o que aparece só no computador ou só no celular. Serve para encurtar o nome da ação na barra do topo ("Abrir funil" no celular) e tirar dela a busca ou a escolha de visão. A regra 17 do Diagnóstico avisa quando a barra passa de uma linha no celular.
 - **Densidade:** `data-density="compact"` (computador, linha de 32px) e `data-density="touch"` (tablet na produção, balcão: alvo de 52px).
@@ -51,6 +53,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Corrigido
 
+- Campo que o navegador preenche (senha salva, endereço) ficava azul no Chrome e amarelo no Firefox. Agora fica na cor do padrão.
 - Item escolhido, aviso e conversa atual ficavam mais escuros que o fundo no tema escuro.
 - Contorno de campo com 1,48:1 (o mínimo é 3:1).
 - Menu "…" da última linha saía cortado pela tabela, não fechava no Esc nem ao clicar fora.

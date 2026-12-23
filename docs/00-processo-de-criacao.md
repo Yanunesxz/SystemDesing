@@ -86,7 +86,7 @@ O dono aprova ou troca. O combinado vai para a linha "Visão geral" do `CLAUDE.m
 ## 4. Construir
 
 - Stack, pastas e camadas de [05](05-stack-e-projeto.md). Visual só com tokens e componentes `yn-*` ([02](02-visual.md)).
-- **Desde o primeiro PR:** tema claro e escuro, responsivo pelo espaço, aba Diagnóstico e crédito no rodapé.
+- **Desde o primeiro PR:** [login](02-visual.md#login-a-primeira-tela), tema claro e escuro, responsivo pelo espaço, aba Diagnóstico e crédito no rodapé.
 - **Um assunto por branch e por PR.** CI verde antes de mesclar. `ESTADO.md` atualizado em todo PR.
 - Mudança visual global só entra depois de aprovada, na tela rodando ou num vídeo curto.
 

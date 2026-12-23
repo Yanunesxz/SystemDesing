@@ -43,7 +43,7 @@ Vamos criar um projeto novo no **padrão CPDTech**. O padrão completo está no 
 3. **Fase 3:** proponha as tabelas, os status, os papéis e a RLS antes de criar qualquer coisa no banco.
 4. **Fase 4:**
    - construa só depois que eu aprovar as fases 2 e 3, em partes pequenas;
-   - desde o começo: tema claro e escuro com a tela Aparência, responsivo pelo espaço, Visão geral instalável no celular, aba Diagnóstico e crédito no rodapé.
+   - desde o começo: login no modelo do padrão, tema claro e escuro com a tela Aparência, responsivo pelo espaço, Visão geral instalável no celular, aba Diagnóstico e crédito no rodapé.
 5. **Fase 5:** rode o checklist de entrega (seção 12) e me diga o que falta, sem esconder nada.
 
 Aponte erro e risco no meu pedido, mesmo que seja duro. Português do Brasil, direto.
