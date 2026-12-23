@@ -9,15 +9,25 @@
  *  2. No CSS principal do projeto (ex.: src/index.css), logo depois de @import "tailwindcss";
  *     cole o bloco @theme abaixo. O Tailwind lê o @theme na hora do build: por isso ele é
  *     colado no projeto, não carregado por link.
+ *  3. Quer que a classe do Tailwind ganhe da peça do padrão (hidden num .yn-btn, mt-4 num h2)? Em vez do link, guarde
+ *     os dois CSS no projeto e importe numa camada: @import "./padrao/componentes.css" layer(components);
+ *     Pelo link, o padrão fica fora das camadas e vence a classe.
  *
  * O QUE ELA FAZ
  *  - Apaga a paleta de cores do Tailwind: bg-blue-500, text-slate-900 e afins deixam de existir.
- *    Nenhuma cor fora do padrão consegue entrar no sistema.
+ *    Cor escrita na mão (bg-[#ff0000]) ainda compila: quem acusa é o conferir-padrao.mjs, na CI.
  *  - Cria as cores do padrão com nomes próprios (não colidem com os tokens):
- *      bg-page, bg-panel, bg-raised, border-line, border-line-strong, text-ink, text-muted,
- *      text-decor, bg-primary, bg-primary-hover, bg-primary-subtle, text-on-primary,
- *      text-tone-success|info|warning|danger (e bg-tone-*/10 para fundo suave), outline-ring.
- *  - Fonte Manrope e raios do padrão (rounded-sm 4px, rounded-md 6px, rounded-lg 10px, rounded-full).
+ *      fundo      bg-page, bg-panel, bg-raised, bg-overlay (menu e janela), bg-backdrop (atrás da janela)
+ *      estado     bg-veil (mouse em cima), bg-veil-selected, bg-veil-pressed: véu de tinta, serve em qualquer fundo
+ *      linha      border-line, border-line-strong, border-line-field (tudo que se aperta ou se preenche)
+ *      texto      text-ink, text-muted, text-disabled, text-decor (só enfeite)
+ *      marca      bg-primary, bg-primary-hover, bg-primary-pressed, bg-primary-subtle, text-on-primary
+ *      status     text-tone-success|info|warning|danger, bg-tone-*/10 (fundo suave) e bg-mark-* (sinal, ponto, barra)
+ *      gráfico    fill-chart, fill-chart-previous, fill-chart-open, fill-chart-track, fill-chart-highlight (e stroke-, bg-)
+ *      foco       outline-ring
+ *  - Fonte Manrope e raios do padrão (rounded-sm 4px, rounded-md 6px, rounded-lg 8px, rounded-float 12px, rounded-full).
+ *  - Sombra só shadow-sm e shadow-md, as do padrão, que mudam no escuro. Letra até text-5xl. tracking-tight nos títulos;
+ *    tracking-wide deixa de existir (é o do texto espaçado). Desfoque também: barra que flutua usa a classe .yn-glass.
  *  - Movimento: ease-out e ease-spring passam a ser as curvas do padrão (ease-in e ease-in-out deixam de
  *    existir) e "transition" sozinho dura 120ms na curva padrão. Duração só duration-120, duration-200 ou
  *    duration-400: nada passa de 400ms.
@@ -33,14 +43,22 @@
   --color-page: var(--color-bg);
   --color-panel: var(--color-surface);
   --color-raised: var(--color-surface-raised);
+  --color-overlay: var(--color-surface-overlay);
+  --color-backdrop: var(--color-scrim);
+  --color-veil: var(--color-hover);
+  --color-veil-selected: var(--color-selected);
+  --color-veil-pressed: var(--color-pressed);
   --color-line: var(--color-border);
   --color-line-strong: var(--color-border-strong);
+  --color-line-field: var(--color-border-field);
   --color-ink: var(--color-text);
   --color-muted: var(--color-text-muted);
+  --color-disabled: var(--color-text-disabled);
   --color-decor: var(--color-silver);
 
   --color-primary: var(--color-brand);
   --color-primary-hover: var(--color-brand-hover);
+  --color-primary-pressed: var(--color-brand-pressed);
   --color-primary-subtle: var(--color-brand-subtle);
   --color-on-primary: var(--color-brand-contrast);
 
@@ -48,6 +66,16 @@
   --color-tone-info: var(--color-info);
   --color-tone-warning: var(--color-warning);
   --color-tone-danger: var(--color-danger);
+  --color-mark-success: var(--color-success-mark);
+  --color-mark-info: var(--color-info-mark);
+  --color-mark-warning: var(--color-warning-mark);
+  --color-mark-danger: var(--color-danger-mark);
+
+  --color-chart: var(--chart-base);
+  --color-chart-previous: var(--chart-previous);
+  --color-chart-open: var(--chart-open);
+  --color-chart-track: var(--chart-track);
+  --color-chart-highlight: var(--chart-highlight);
 
   --color-ring: var(--color-focus);
 
@@ -58,8 +86,22 @@
   --radius-*: initial;
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-lg: 8px;
+  --radius-float: 12px;
   --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+
+  --tracking-*: initial;
+  --tracking-tight: var(--tracking-tight);
+  --text-6xl: initial;
+  --text-7xl: initial;
+  --text-8xl: initial;
+  --text-9xl: initial;
 
   --ease-*: initial;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

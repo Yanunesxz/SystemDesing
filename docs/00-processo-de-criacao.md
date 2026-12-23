@@ -88,7 +88,7 @@ O dono aprova ou troca. O combinado vai para a linha "Visão geral" do `CLAUDE.m
 - Stack, pastas e camadas de [05](05-stack-e-projeto.md). Visual só com tokens e componentes `yn-*` ([02](02-visual.md)).
 - **Desde o primeiro PR:** tema claro e escuro, responsivo pelo espaço, aba Diagnóstico e crédito no rodapé.
 - **Um assunto por branch e por PR.** CI verde antes de mesclar. `ESTADO.md` atualizado em todo PR.
-- Mudança visual global só entra depois de aprovada na prévia.
+- Mudança visual global só entra depois de aprovada, na tela rodando ou num vídeo curto.
 
 **Portão:** build e testes verdes; cada tela que mudou conferida em 375, 768, 1280 e 1920px, no claro e no escuro.
 

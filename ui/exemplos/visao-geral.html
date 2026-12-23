@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <title>Exemplo: Visão geral · Padrão CPDTech</title>
 <!--
@@ -17,7 +17,8 @@
 -->
 <meta name="color-scheme" content="light dark">
 <script>
-  try { var t = localStorage.getItem("tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,27 +26,9 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../componentes.css">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<style>
-  /* Só arrumação desta tela, com tokens: uma coluna de blocos e a linha que leva à tela de trabalho. */
-  .vg-stack { display: grid; gap: var(--space-4); }
-  .vg-stack[hidden] { display: none; }
-  .vg-pair { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-  .vg-links { display: grid; margin: 0; padding: 0; list-style: none; }
-  .vg-links a {
-    display: flex; align-items: center; gap: var(--space-3);
-    min-height: var(--touch-min, 44px); padding: var(--space-3) 0;
-    color: var(--color-text); text-decoration: none;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .vg-links li:last-child a { border-bottom: 0; padding-bottom: 0; }
-  .vg-links__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .vg-links a > svg:last-child { color: var(--color-text-muted); }
-  .vg-block-title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); }
-  .vg-block-title a { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text); }
-  .vg-install { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-  .vg-install p { flex: 1 1 200px; margin: 0; }
-</style>
+<script src="../movimento.js" defer></script>
 
+<a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="yn-shell">
   <aside class="yn-sidebar" id="menu" aria-label="Menu">
     <div class="yn-sidebar__head">
@@ -75,78 +58,82 @@
       <button class="yn-btn yn-btn--ghost yn-btn--icon yn-nav-toggle" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       <div>
         <p class="yn-eyebrow" id="atualizado" role="status">Atualizado às 14:32</p>
-        <h1>Visão geral</h1>
+        <h1 tabindex="-1">Visão geral</h1>
       </div>
       <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" id="atualizar" aria-label="Atualizar os números"><i data-lucide="refresh-cw"></i></button>
-      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-alternar-tema aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
     </header>
 
-    <main class="yn-content yn-content--narrow">
-      <div class="vg-stack">
+    <main class="yn-content" id="conteudo">
+      <div class="yn-segmented" role="group" aria-label="Período">
+        <button type="button" aria-pressed="true" data-aba="hoje">Hoje</button>
+        <button type="button" aria-pressed="false" data-aba="mes">Mês</button>
+      </div>
 
-        <div class="yn-segmented" role="group" aria-label="Período">
-          <button type="button" aria-pressed="true" data-aba="hoje">Hoje</button>
-          <button type="button" aria-pressed="false" data-aba="mes">Mês</button>
-        </div>
+      <!-- Hoje: primeiro o que pede decisão, depois o número do dia -->
+      <div class="yn-cols" data-painel="hoje">
+        <section class="yn-block" aria-labelledby="vg-precisa">
+          <div class="yn-head"><h2 id="vg-precisa">Precisa de você</h2></div>
+          <ul class="yn-links">
+            <li><a href="#"><span class="yn-count" data-tone="danger">3</span><span class="yn-links__text">Descontos esperando aprovação</span></a></li>
+            <li><a href="#"><span class="yn-count" data-tone="warning">2</span><span class="yn-links__text">Negócios sem contato há 7 dias</span></a></li>
+            <li><a href="#"><span class="yn-count">2</span><span class="yn-links__text">Contatos novos sem responsável</span></a></li>
+          </ul>
+        </section>
 
-        <!-- Hoje: primeiro o que pede decisão, depois o número do dia -->
-        <div class="vg-stack" data-painel="hoje">
-          <section class="yn-card" aria-labelledby="vg-precisa">
-            <p class="yn-eyebrow" id="vg-precisa">Precisa de você</p>
-            <ul class="vg-links">
-              <li><a href="#"><span class="yn-count" data-tone="danger">3</span><span class="vg-links__text">Descontos esperando aprovação</span><i data-lucide="chevron-right"></i></a></li>
-              <li><a href="#"><span class="yn-count" data-tone="warning">5</span><span class="vg-links__text">Negócios sem contato há 7 dias</span><i data-lucide="chevron-right"></i></a></li>
-              <li><a href="#"><span class="yn-count">2</span><span class="vg-links__text">Contatos novos sem responsável</span><i data-lucide="chevron-right"></i></a></li>
-            </ul>
-          </section>
-
-          <div class="vg-pair">
-            <a class="yn-card yn-kpi" href="#" style="text-decoration: none; color: inherit;"><p class="yn-eyebrow">Ganhas hoje</p><p class="yn-kpi__value">R$ 8.420,00</p><span class="yn-kpi__delta yn-kpi__delta--up">+R$ 1.900,00 vs. ontem</span></a>
-            <a class="yn-card yn-kpi" href="#" style="text-decoration: none; color: inherit;"><p class="yn-eyebrow">Perdidas hoje</p><p class="yn-kpi__value">2</p><span class="yn-kpi__delta">Motivo mais comum: preço</span></a>
+        <div class="yn-cols__side">
+          <div class="yn-kpis">
+            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Ganhas hoje</p><p class="yn-kpi__value"><small>R$&nbsp;</small>8.420<small>,00</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+R$&nbsp;1.900,00</strong> sobre ontem</p></a>
+            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Perdidas hoje</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">Motivo mais comum: preço</p></a>
           </div>
-
-          <section class="yn-card" aria-labelledby="vg-equipe">
-            <div class="vg-block-title"><p class="yn-eyebrow" id="vg-equipe">Tarefas atrasadas da equipe</p><a href="#">Ver todas</a></div>
-            <ul class="vg-links">
-              <li><a href="#"><span class="yn-avatar">CM</span><span class="vg-links__text">Carlos M.</span><span class="yn-deadline" data-state="late"><i data-lucide="clock"></i>4 atrasadas</span></a></li>
-              <li><a href="#"><span class="yn-avatar">PS</span><span class="vg-links__text">Paula S.</span><span class="yn-deadline" data-state="soon"><i data-lucide="clock"></i>1 vence hoje</span></a></li>
+          <section class="yn-block" aria-labelledby="vg-equipe">
+            <div class="yn-head"><h2 id="vg-equipe">Tarefas da equipe</h2><a class="yn-btn yn-btn--link" href="#">Ver todas</a></div>
+            <ul class="yn-links">
+              <li><a href="#"><span class="yn-avatar">CM</span><span class="yn-links__text">Carlos M.</span><span class="yn-deadline" data-state="late">3 atrasadas</span></a></li>
+              <li><a href="#"><span class="yn-avatar">PS</span><span class="yn-links__text">Paula S.</span><span class="yn-deadline" data-state="soon">1 vence hoje</span></a></li>
             </ul>
           </section>
         </div>
+      </div>
 
-        <!-- Mês: como o negócio está em relação à meta -->
-        <div class="vg-stack" data-painel="mes" hidden>
-          <section class="yn-card">
-            <div class="yn-meter" data-state="behind" style="--value: 62; --expected: 70">
-              <div class="yn-meter__head"><p class="yn-label">Meta do mês</p><p class="yn-meter__value">62%</p></div>
-              <div class="yn-meter__track" role="img" aria-label="62% da meta; o esperado para hoje é 70%"><span class="yn-meter__fill"></span><span class="yn-meter__mark"></span></div>
-              <div class="yn-meter__legend"><span>R$ 62.000,00 de R$ 100.000,00</span><span>Esperado hoje: 70%</span></div>
-            </div>
-          </section>
-
-          <div class="vg-pair">
-            <a class="yn-card yn-kpi" href="#" style="text-decoration: none; color: inherit;"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value">R$ 184.300,00</p><span class="yn-kpi__delta">27 oportunidades</span></a>
-            <a class="yn-card yn-kpi" href="#" style="text-decoration: none; color: inherit;"><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><span class="yn-kpi__delta">Precisa de 10 encerradas no mês</span></a>
+      <!-- Mês: como o negócio está em relação à meta -->
+      <div class="yn-cols" data-painel="mes" hidden>
+        <section class="yn-block">
+          <div class="yn-meter" data-state="behind" style="--value: 63; --expected: 71">
+            <div class="yn-meter__head"><h2>Meta do mês</h2><p class="yn-meter__value">63%</p></div>
+            <div class="yn-meter__track" role="img" aria-label="63% da meta; o esperado para hoje é 71%"><span class="yn-meter__fill"></span><span class="yn-meter__mark"></span></div>
+            <div class="yn-meter__legend"><span>R$&nbsp;62.940,00 de R$&nbsp;100.000,00</span><span>Esperado hoje: 71%</span></div>
           </div>
+        </section>
 
-          <section class="yn-card" aria-labelledby="vg-ranking">
-            <div class="vg-block-title"><p class="yn-eyebrow" id="vg-ranking">Quem mais vendeu</p><a href="#">Ver equipe</a></div>
+        <div class="yn-cols__side">
+          <div class="yn-kpis">
+            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value"><small>R$&nbsp;</small>174.950<small>,00</small></p><p class="yn-kpi__delta">7 oportunidades</p></a>
+            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">Faltam 4 encerradas</p></a>
+          </div>
+          <section class="yn-block" aria-labelledby="vg-ranking">
+            <div class="yn-head"><h2 id="vg-ranking">Quem mais vendeu</h2><a class="yn-btn yn-btn--link" href="#">Ver equipe</a></div>
             <ol class="yn-ranking">
-              <li><span class="yn-avatar">CM</span><span class="yn-ranking__name">Carlos M.</span><span class="yn-ranking__value">R$ 24.800,00</span></li>
-              <li><span class="yn-avatar">PS</span><span class="yn-ranking__name">Paula S.</span><span class="yn-ranking__value">R$ 19.150,00</span></li>
-              <li><span class="yn-avatar">RT</span><span class="yn-ranking__name">Rafael T.</span><span class="yn-ranking__value">R$ 18.050,00</span></li>
+              <li><span class="yn-avatar">CM</span><span class="yn-ranking__name">Carlos M.</span><span class="yn-ranking__value">R$&nbsp;25.740,00</span></li>
+              <li><span class="yn-avatar">PS</span><span class="yn-ranking__name">Paula S.</span><span class="yn-ranking__value">R$&nbsp;19.150,00</span></li>
+              <li><span class="yn-avatar">RT</span><span class="yn-ranking__name">Rafael T.</span><span class="yn-ranking__value">R$&nbsp;18.050,00</span></li>
             </ol>
           </section>
         </div>
-
-        <!-- Instalar: no Android o botão chama o navegador; no iPhone, mostra o caminho. Some depois de instalado. -->
-        <section class="yn-card vg-install" id="instalar" aria-labelledby="vg-instalar">
-          <p><strong id="vg-instalar">Deixe a Visão geral na tela do celular</strong><br><span class="yn-muted" id="instalar-como">Abre direto aqui, sem digitar o endereço.</span></p>
-          <button class="yn-btn yn-btn--secondary" type="button" id="instalar-botao"><i data-lucide="smartphone"></i>Instalar</button>
-          <button class="yn-btn yn-btn--ghost" type="button" id="instalar-depois">Agora não</button>
-        </section>
-
       </div>
+
+      <!-- Instalar: no Android o botão chama o navegador; no iPhone, mostra o caminho. Some depois de instalado. -->
+      <section class="yn-next" id="instalar" aria-labelledby="vg-instalar">
+        <span class="yn-next__icon"><i data-lucide="smartphone"></i></span>
+        <div class="yn-next__body">
+          <p class="yn-next__title" id="vg-instalar">Deixe a Visão geral na tela do celular</p>
+          <p class="yn-next__meta" id="instalar-como">Abre direto aqui, sem digitar o endereço.</p>
+        </div>
+        <div class="yn-row">
+          <button class="yn-btn yn-btn--secondary" type="button" id="instalar-botao">Instalar</button>
+          <button class="yn-btn yn-btn--ghost" type="button" id="instalar-depois">Agora não</button>
+        </div>
+      </section>
     </main>
 
     <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
@@ -157,16 +144,6 @@
   addEventListener("DOMContentLoaded", function () {
     if (window.lucide) lucide.createIcons();
 
-    /* Tema: "light", "dark" ou "" (igual ao aparelho), guardado no navegador */
-    var raiz = document.documentElement;
-    function temaEscuroAgora() { return raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
-    function definirTema(valor) {
-      if (valor) raiz.dataset.theme = valor; else delete raiz.dataset.theme;
-      try { if (valor) localStorage.setItem("tema", valor); else localStorage.removeItem("tema"); } catch (e) {}
-    }
-    document.querySelectorAll("[data-alternar-tema]").forEach(function (b) {
-      b.addEventListener("click", function () { definirTema(temaEscuroAgora() ? "light" : "dark"); });
-    });
 
     var shell = document.querySelector(".yn-shell");
     var openBtn = document.querySelector(".yn-nav-toggle");
@@ -217,7 +194,7 @@
     var instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     var dispensado = false;
     try { dispensado = localStorage.getItem("instalar-dispensado") === "1"; } catch (e) {}
-    if (instalado || dispensado) card.hidden = true;
+    if (instalado || dispensado || matchMedia("(hover: hover) and (pointer: fine)").matches) card.hidden = true; /* no computador não ajuda */
     addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); pedido = e; });
     addEventListener("appinstalled", function () { card.hidden = true; });
     document.getElementById("instalar-botao").addEventListener("click", function () {
@@ -228,6 +205,7 @@
     });
     document.getElementById("instalar-depois").addEventListener("click", function () {
       card.hidden = true;
+      document.querySelector("h1").focus({ preventScroll: true }); /* o botão sumiu: o teclado não perde o lugar */
       try { localStorage.setItem("instalar-dispensado", "1"); } catch (e) {}
     });
   });

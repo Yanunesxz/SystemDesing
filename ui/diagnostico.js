@@ -1,15 +1,15 @@
 /*
- * SystemDesing — Diagnóstico v0.9.0
+ * SystemDesing — Diagnóstico v0.10.0
  * CPDTech · Sistemas & Consultoria
  * https://github.com/Yanunesxz/SystemDesing
  *
- * Testa as 18 regras de conformidade do padrão (docs/07-diagnostico-e-conformidade.md)
+ * Testa as 19 regras do padrão (docs/07-diagnostico-e-conformidade.md)
  * nas páginas do próprio sistema, no navegador de quem é administrador.
  * Sem dependência. A aba usa as classes de ui/componentes.css (.yn-audit).
  *
  * Uso:
  *   <div id="diagnostico"></div>
- *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/diagnostico.js"
+ *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js"
  *           integrity="(o hash da versão, na seção 11 do PADRAO-CPDTECH.md)" crossorigin="anonymous"></script>
  *   <script>
  *     YNDiagnostico.montar(document.getElementById("diagnostico"), {
@@ -28,7 +28,7 @@
 (function (global) {
   "use strict";
 
-  var VERSAO = "0.9.0";
+  var VERSAO = "0.10.0";
 
   /* ---------- Ícones (Lucide 1.49, ISC) ---------- */
   var ICONES = {
@@ -86,6 +86,7 @@
   }
 
   function visivel(el, win) {
+    if (el.checkVisibility && !el.checkVisibility()) return false; /* dentro de um <details> fechado, por exemplo */
     if (!el.getClientRects().length) return false;
     var cs = win.getComputedStyle(el);
     return cs.visibility !== "hidden" && cs.display !== "none";
@@ -214,8 +215,9 @@
     [/(últimas|poucas) unidades|só hoje|últimas horas/i, "urgência (é verdade?)"]
   ];
 
-  var SENSIVEIS = /ra[cç]a|cor da pele|etnia|religi|partido|pol[ií]tic|sindica|sa[uú]de|doen[cç]a|alergi|medica[cç]|medicamento|defici[eê]ncia|sexual|gen[eé]tic|biometr|impress[aã]o digital/i;
-  var SO_SE_PRECISAR = /\bcpf\b|\brg\b|identidade|nascimento|\bidade\b|\bsexo\b|g[eê]nero|estado civil|renda|sal[aá]rio|profiss|nome da m[aã]e|nome do pai|selfie|foto do documento/i;
+  /* Só palavra inteira ou começo de palavra: "raca" dentro de "coloracao" e "profiss" dentro de "profissional" não são dado pessoal */
+  var SENSIVEIS = /(?:^|[^a-zà-ú0-9])(?:ra[cç]a(?![a-zà-ú])|cor da pele|etnia|religi|partido(?! em )(?! em$)|pol[ií]tic[ao]s?(?![a-zà-ú]| de | comercia)|sindica|sa[uú]de(?! d[aeo]s? (?:integra|sistema|servi|conta|carteira))|doen[cç]a|alergi|medica[cç][aã]o|medicamento|defici[eê]ncia|orienta[cç][aã]o sexual|gen[eé]tic|biometr|impress[aã]o digital)/i;
+  var SO_SE_PRECISAR = /(?:^|[^a-zà-ú0-9])(?:cpf|rg|identidade|nascimento|idade|sexo|g[eê]nero|estado civil|renda|sal[aá]rio|profiss[aã]o|nome da m[aã]e|nome do pai|selfie|foto do documento)(?![a-zà-ú])/i;
   var DADO_PESSOAL = /\bnome\b|\bname\b|e-?mail|telefone|celular|whats|\bcpf\b|\bcnpj\b|endere[cç]o|\bcep\b|nascimento|\brg\b/i;
   var MARKETING = /novidade|oferta|promo[cç]|marketing|newsletter|cupo[mn]|desconto|lan[cç]amento|receber (conte[uú]do|comunica|mensage)|comunica[cç][oõ]es/i;
 
@@ -363,8 +365,203 @@
     });
   }
 
+  /* ---------- Acabamento: o que faz a tela parecer gerada (docs/10-acabamento.md) ---------- */
+  /* Cada sinal acende com o mínimo de casos ao lado. Exemplo do que não fazer, numa página de documentação: data-sinal-ok no pai. */
+  var SINAIS = [
+    ["maiuscula", 3, "rótulo em maiúscula espaçada", "Use caixa normal."],
+    ["faixa", 1, "faixa colorida num lado só da caixa", "Ícone e frase já dizem o que é."],
+    ["iguais", 1, "cartões iguais em fila", "Junte numa faixa (.yn-kpis) com um número que manda."],
+    ["dentro", 1, "caixa dentro de caixa", "Troque a de dentro por um risco ou só espaço."],
+    ["pilula", 4, "pílula colorida em todo status", "Use .yn-badge: sinal e palavra, sem fundo."],
+    ["quadradinho", 2, "ícone dentro de quadradinho", "Deixe o ícone solto, da cor do texto."],
+    ["numerada", 3, "numeração 01, 02 ou letra de máquina de enfeite", "Dê nome à seção; letra de máquina só em código."],
+    ["ponto", 4, "\"A · B · C\", travessão ou seta no texto", "Escreva a frase, ou separe por espaço (.yn-meta)."],
+    ["cinza", 1, "texto quase todo cinza", "Tinta no que se lê; cinza só no que apoia."],
+    ["cheio", 1, "mais de um bloco cheio", "Um botão principal por tela; o resto com contorno ou véu."],
+    ["caixas", 7, "tudo dentro de caixa", "Separe por espaço e por risco."],
+    ["generico", 1, "texto que serve para qualquer sistema", "Diga o que aconteceu ou o que fazer."],
+    ["mexendo", 1, "coisa se mexendo sozinha", "Só o carregando se mexe; o resto responde ao clique."],
+    ["enfeite", 1, "degradê, brilho, emoji, itálico, canto de bolha ou vidro fora do lugar", "Tire: o padrão é preto, branco e cinza. Vidro só no que flutua por cima do conteúdo."],
+    ["fora", 1, "letra, tamanho ou cor fora do padrão", "Só Manrope, nos tamanhos da escala, com cor de status ou da marca."],
+    ["colado", 2, "título colado no que vem embaixo", "12px dentro do assunto e 24px entre blocos (.yn-stack)."]
+  ];
+  var EMOJI = new RegExp("\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F", "u");
+  var GENERICO = /solu[cç][aã]o (completa|inovadora|inteligente)|revolucion[aá]ri|transforme (seu|sua)|impulsione|eleve (seu|sua)|potencialize|sem complica[cç][aã]o|tudo em um s[oó] lugar|de forma (simples|r[aá]pida|intuitiva|eficiente)|\binsights?\b|bem[- ]vind[oa] (de volta|ao)|clique aqui|^gerencie |em tempo real|opera[cç][aã]o realizada com sucesso|lorem ipsum|john doe|jane doe/i;
+  var ESCALA = [12, 14, 16, 18, 20, 24, 30, 36, 48];
+
+  function temVidro(c) { var f = c.backdropFilter || c.webkitBackdropFilter; return !!f && f !== "none"; }
+
+  function forcaDaCor(c) { return Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]); } /* 0 = cinza */
+
+  function matiz(c) {
+    var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, M = Math.max(r, g, b), d = M - Math.min(r, g, b);
+    if (!d) return -1;
+    var h = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return (h * 60 + 360) % 360;
+  }
+
+  /* Cor com matiz próprio que não vem de status nem da marca. Tom claro de uma cor do padrão tem o mesmo matiz e passa. */
+  function corEstranha(c, permitidos) {
+    if (!c || c[3] < 0.05 || forcaDaCor(c) < 28) return false;
+    var h = matiz(c);
+    return !permitidos.some(function (p) { var d = Math.abs(p - h); return Math.min(d, 360 - d) <= 16; });
+  }
+
+  function hex(c) { return "#" + c.slice(0, 3).map(function (v) { return Math.round(v).toString(16).padStart(2, "0"); }).join("").toUpperCase(); }
+
+  function coletarSinais(doc, win, textos) {
+    var s = {}, alto = win.innerHeight, estilos = new Map();
+    SINAIS.forEach(function (x) { s[x[0]] = []; });
+    function cs(el) { var c = estilos.get(el); if (!c) { c = win.getComputedStyle(el); estilos.set(el, c); } return c; }
+    function px(v) { return parseFloat(v) || 0; }
+    function caixaDe(el) { return el.getBoundingClientRect(); }
+    function naTela(el) { var r = caixaDe(el); return r.top < alto && r.bottom > 0; }
+    function fundoDe(el) { return (el && fundo(el, win)) || [255, 255, 255, 1]; }
+    function frase(el) { return "\"" + curto(el.textContent, 28) + "\""; }
+
+    var todos = Array.prototype.slice.call(doc.body.querySelectorAll("*"), 0, 6000).filter(function (el) {
+      return !el.closest("svg, canvas, video, iframe, script, style, [data-sinal-ok]") && visivel(el, win);
+    });
+    textos = textos.filter(function (el) { return !el.closest("[data-sinal-ok]"); });
+    function direto(el) { return Array.prototype.filter.call(el.childNodes, function (n) { return n.nodeType === 3; }).map(function (n) { return n.nodeValue; }).join(" ").replace(/\s+/g, " "); }
+
+    var sonda = doc.createElement("span");
+    sonda.style.display = "none";
+    doc.body.appendChild(sonda);
+    var permitidos = ["success", "warning", "danger", "info", "success-mark", "warning-mark", "danger-mark", "info-mark", "brand"].map(function (n) {
+      sonda.style.color = ""; sonda.style.color = "var(--color-" + n + ")";
+      return cor(win.getComputedStyle(sonda).color);
+    }).filter(function (c) { return c && matiz(c) >= 0; }).map(matiz);
+    /* Cor de série de gráfico, registrada pelo sistema em --color-series-1 a 8 */
+    for (var serie = 1; serie <= 8; serie++) {
+      var cor1 = win.getComputedStyle(doc.documentElement).getPropertyValue("--color-series-" + serie).trim();
+      if (cor1) { sonda.style.color = ""; sonda.style.color = cor1; permitidos.push(matiz(cor(win.getComputedStyle(sonda).color))); }
+    }
+    var escala = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl"].map(function (n) { sonda.style.fontSize = "var(--text-" + n + ")"; return px(win.getComputedStyle(sonda).fontSize); }).concat(ESCALA);
+    sonda.remove();
+
+    /* Texto */
+    var letras = 0, claras = 0;
+    textos.forEach(function (el) {
+      var c = cs(el), tam = px(c.fontSize), t = direto(el).trim(), q = t.length;
+      if (!q || tam < 1) return;
+      if (c.textTransform === "uppercase" && px(c.letterSpacing) >= 0.5 && tam <= 14.5 && !el.closest(".yn-sidebar__brand, .yn-credit, kbd")) s.maiuscula.push(frase(el));
+      if (/^0\d(?:\s*[·.\-—–]\s.*)?$/.test(t) && !el.closest("td, th, time, input, option, .yn-columns, .yn-bars")) s.numerada.push(frase(el));
+      var familia = c.fontFamily.split(",")[0].replace(/["']/g, "").trim();
+      if (/mono|menlo|consolas|courier/i.test(familia)) { if (!el.closest("code, pre, kbd, samp, .yn-empty__code")) s.numerada.push(frase(el)); }
+      else if (!/manrope/i.test(familia)) s.fora.push("letra " + familia);
+      if (t !== "—" && / · | — |^[·—] |\S\s*[→➜➔]\s*$/.test(" " + direto(el) + " ")) s.ponto.push(frase(el));
+      if (!escala.some(function (e) { return Math.abs(e - tam) < 0.6; })) s.fora.push(String(Math.round(tam * 10) / 10).replace(".", ",") + "px em " + frase(el));
+      if (GENERICO.test(t) && !el.closest("td, option, .yn-bubble, .yn-product")) s.generico.push(frase(el));
+      if (EMOJI.test(t) && el.closest("button, a, h1, h2, h3, h4, label, th, nav, summary, strong, b") && !el.closest("td, .yn-inbox__item, .yn-thread, .yn-timeline, .yn-listbox")) s.enfeite.push("emoji em " + frase(el));
+      if (c.fontStyle === "italic") s.enfeite.push("itálico em " + frase(el));
+      var bg = fundo(el, win), fg = cor(c.color);
+      if (corEstranha(fg, permitidos)) s.fora.push(hex(fg) + " em " + frase(el));
+      if (bg) { letras += q; if (razao(misturar(fg, bg), bg) < 7) claras += q; }
+    });
+    if (letras > 200 && claras / letras > 0.6) s.cinza.push(Math.round(100 * claras / letras) + "% do texto abaixo de 7:1");
+
+    /* Caixa: moldura visível (borda em 3 lados, sombra ou fundo próprio) com canto arredondado. Controle, menu e janela não contam. */
+    var caixas = todos.filter(function (el) {
+      if (/^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|PROGRESS|KBD|TR|TD|TH|SUMMARY|DIALOG|PRE)$/.test(el.tagName)) return false;
+      if (el.closest("button, .yn-badge, .yn-chip, .yn-count, .yn-avatar, .yn-segmented, .yn-menu__list, .yn-listbox, .yn-toast, .yn-consent, .yn-skeleton, [popover]")) return false;
+      var r = caixaDe(el), c = cs(el);
+      if (r.width < 120 || r.height < 48 || px(c.borderTopLeftRadius) < 3) return false;
+      var bordas = ["Top", "Right", "Bottom", "Left"].filter(function (l) { return c["border" + l + "Style"] !== "none" && px(c["border" + l + "Width"]) > 0 && cor(c["border" + l + "Color"])[3] > 0.05; }).length;
+      var bg = cor(c.backgroundColor);
+      return bordas >= 3 || /rgb|color|okl/.test(c.boxShadow) || (bg[3] > 0.5 && razao(misturar(bg, fundoDe(el.parentElement)), fundoDe(el.parentElement)) > 1.04);
+    });
+    var conjunto = new Set(caixas);
+    /* Título sem respiro: a moldura, ou o primeiro texto, de baixo começa a menos de 6px dele. Subtítulo encosta de propósito. */
+    todos.forEach(function (h) {
+      if (!/^H[23]$/.test(h.tagName) || h.closest("dialog, details")) return;
+      var b = h.closest(".yn-head") || h, n = b.nextElementSibling;
+      while (n && !visivel(n, win)) n = n.nextElementSibling;
+      if (!n || n.matches("p, small, span, .yn-eyebrow, .yn-hint")) return;
+      var alvo = conjunto.has(n) || n.querySelector(":scope > table") ? n : textos.filter(function (x) { return n.contains(x); })[0];
+      var vao = alvo ? caixaDe(alvo).top - caixaDe(b).bottom : 99;
+      if (vao > -4 && vao < 6) s.colado.push(frase(h));
+    });
+    caixas.forEach(function (el) {
+      if (naTela(el) && !el.matches("article, li, a")) s.caixas.push(descrever(el));
+      if (el.matches(".yn-kanban__card, .yn-kanban__empty, .yn-bubble, .yn-dropzone, .yn-choice, .yn-alert")) return;
+      for (var p = el.parentElement; p; p = p.parentElement) if (conjunto.has(p)) { s.dentro.push(descrever(el) + " em " + descrever(p)); break; }
+    });
+    new Set(caixas.map(function (el) { return el.parentElement; })).forEach(function (pai) {
+      if (!pai || pai.matches("ul, ol, .yn-catalog, .yn-kanban, .yn-kanban__col, [role=list]")) return; /* item repetido de coleção: ali o cartão está certo */
+      var f = Array.prototype.filter.call(pai.children, function (x) { return conjunto.has(x) && !x.matches("article, li"); });
+      if (f.length < 3) return;
+      var a = f.map(caixaDe), partes = f.map(function (x) { return Array.prototype.filter.call(x.querySelectorAll("*"), function (e) { return !e.parentElement.closest("svg"); }).length; });
+      if (unicos(a.map(function (r) { return Math.round(r.left); })).length < 2) return; /* um embaixo do outro é lista */
+      if (a.every(function (r) { return r.width >= 100 && r.height >= 60 && Math.abs(r.width - a[0].width) <= 2 && Math.abs(r.height - a[0].height) <= 2; }) &&
+        partes.every(function (n) { return Math.abs(n - partes[0]) <= 3; })) s.iguais.push(f.length + " " + descrever(f[0]));
+    });
+
+    /* O resto, elemento por elemento */
+    var cheios = [], entradas = 0;
+    todos.forEach(function (el) {
+      var c = cs(el), r = caixaDe(el), bg = cor(c.backgroundColor), raio = px(c.borderTopLeftRadius), texto = el.textContent.trim();
+      if (r.width >= 40 && r.height >= 20 && raio >= 4 && !/^(HR|KBD)$/.test(el.tagName) && el.getAttribute("role") !== "tab") {
+        var L = ["Top", "Right", "Bottom", "Left"].map(function (l) { return c["border" + l + "Style"] === "none" || cor(c["border" + l + "Color"])[3] < 0.3 ? 0 : px(c["border" + l + "Width"]); });
+        if (L.some(function (w, i) { return w >= 2 && L.every(function (o, j) { return i === j || w >= o + 1; }); })) s.faixa.push(descrever(el));
+      }
+      if (texto && texto.length < 40 && r.height >= 14 && r.height <= 40 && r.width > r.height * 1.15 && raio >= r.height / 2 - 1 && bg[3] > 0.03 && forcaDaCor(misturar(bg, fundoDe(el.parentElement))) > 8 && !el.matches(".yn-count")) s.pilula.push(frase(el));
+      if (bg[3] > 0.9 && naTela(el) && r.width * r.height >= 380 && !/^(INPUT|PROGRESS)$/.test(el.tagName) && (texto || el.querySelector("svg")) &&
+        !el.matches(".yn-count, .yn-toast, .yn-avatar, .yn-banner, dialog, .yn-step__dot") && el.parentElement && razao(bg, fundoDe(el.parentElement)) >= 7) cheios.push(frase(el));
+      if (/gradient\(/.test(c.backgroundImage) && r.width * r.height > 1600 && !el.closest('[aria-busy="true"]') &&
+        unicos(c.backgroundImage.match(/(?:rgba?|color|oklab|oklch|hsla?)\([^()]*\)/g) || []).length > 1) s.enfeite.push("degradê em " + descrever(el));
+      /* Vidro é das barras e menus que flutuam; em card, tabela ou formulário atrapalha a leitura, e um dentro do outro suja */
+      var solta = /fixed|sticky|absolute/.test(c.position) || el.matches("dialog, [popover], .yn-glass, .yn-btn--glass");
+      var vidro = temVidro(c);
+      if (vidro && (!solta || el.matches(".yn-card, .yn-data, .yn-table-wrap, .yn-sidebar, .yn-kpis, table"))) s.enfeite.push("vidro em " + descrever(el) + ", que não flutua");
+      if (vidro) for (var fora = el.parentElement; fora; fora = fora.parentElement) if (temVidro(cs(fora))) { s.enfeite.push("vidro dentro de vidro em " + descrever(el)); break; }
+      if (c.boxShadow !== "none") c.boxShadow.split(/,(?![^(]*\))/).forEach(function (b) {
+        var m = b.replace(/(?:rgba?|color|oklab|oklch)\([^()]*\)/, "").match(/-?[\d.]+px/g) || [], k = b.match(/(?:rgba?|color|oklab|oklch)\([^()]*\)/), sopro = px(m[2]);
+        if (sopro > 30 || (sopro >= 15 && k && forcaDaCor(cor(k[0])) > 40)) s.enfeite.push("sombra pesada em " + descrever(el));
+      });
+      if (r.width >= 8 && !/%/.test(c.borderTopLeftRadius) && raio > (solta ? 12.5 : 10.5) && raio < Math.min(r.width, r.height) / 2 - 1) s.enfeite.push("canto de " + Math.round(raio) + "px em " + descrever(el));
+      if (r.width >= 8 && r.height >= 8 && !(el.style.backgroundColor && r.width <= 32 && r.height <= 32) && !el.matches(".yn-swatch > input") && corEstranha(bg, permitidos)) s.fora.push(hex(bg) + " no fundo de " + descrever(el));
+      if (c.animationName !== "none" && !el.closest('[aria-busy="true"], progress')) {
+        if (/infinite/.test(c.animationIterationCount)) { if (!/spin|pulse|load|skeleton|shimmer/i.test(c.animationName + descrever(el))) s.mexendo.push(descrever(el) + " sem parar"); }
+        else entradas++;
+      }
+      c.transitionDuration.split(",").forEach(function (d) { if (parseFloat(d) > 0.41 && c.transitionProperty !== "none") s.mexendo.push(descrever(el) + " leva " + d.trim().replace(".", ",")); });
+    });
+    if (entradas >= 4) s.mexendo.push(entradas + " peças entram animadas");
+    var principais = Array.prototype.filter.call(doc.querySelectorAll(".yn-btn--primary"), function (b) {
+      return visivel(b, win) && !b.closest("dialog, [popover], .yn-menu__list, .yn-dialog__footer, [data-sinal-ok]") && !(b.tagName === "SUMMARY" && b.closest(".yn-btn-group"));
+    });
+    var decisoes = principais.filter(function (b) { return b.closest(".yn-decision"); });
+    if (decisoes.length > 1) principais = principais.filter(function (b) { return decisoes.indexOf(b) < 1; }); /* fila de aprovação: um Aprovar por item vale por um */
+    if (principais.length > 1) s.cheio = principais.map(frase);
+    else if (cheios.length > 2) s.cheio = cheios;
+
+    Array.prototype.forEach.call(doc.body.querySelectorAll("svg"), function (v) {
+      var p = v.parentElement;
+      if (!p || p.closest("[data-sinal-ok]") || !visivel(v, win) || p.matches("button, a, summary, label, [role=button], .yn-step__dot, .yn-product__media") || p.textContent.trim()) return;
+      var r = caixaDe(p);
+      if (r.width < 24 || r.width > 72 || Math.abs(r.width - r.height) > 3) return;
+      var atras = fundoDe(p.parentElement);
+      if (razao(misturar(cor(cs(p).backgroundColor), atras), atras) > 1.04 || px(cs(p).borderTopWidth) > 0) s.quadradinho.push(descrever(p));
+    });
+
+    SINAIS.forEach(function (x) { s[x[0]] = unicos(s[x[0]]).length >= x[1] || s[x[0]].length >= x[1] ? unicos(s[x[0]]) : []; });
+    return s;
+  }
+
+  /* Número que quebrou em duas linhas: preço, total, indicador */
+  function numerosQuebrados(doc, win) {
+    var achados = [];
+    Array.prototype.forEach.call(doc.querySelectorAll(".yn-kpi__value, .yn-product__price, .yn-num"), function (el) {
+      if (el.children.length || !/\d/.test(el.textContent) || !visivel(el, win)) return;
+      var alvo = doc.createRange(); alvo.selectNodeContents(el);
+      if (unicos(Array.prototype.map.call(alvo.getClientRects(), function (q) { return Math.round(q.top / 8); })).length > 1) achados.push(curto(el.textContent, 24));
+    });
+    return unicos(achados);
+  }
+
   /* ---------- Leitura de uma página ---------- */
-  function coletar(doc, win, largura, url, completo) {
+  function coletar(doc, win, largura, url, completo, comSinais) {
     var f = { url: url, largura: largura, titulo: doc.title || "" };
     var raiz = doc.documentElement;
 
@@ -386,6 +583,23 @@
         .sort(function (a, b) { return b.getBoundingClientRect().width - a.getBoundingClientRect().width; })
         .slice(0, 3).map(function (el) { return descrever(el) + " com " + Math.round(el.getBoundingClientRect().width) + "px"; });
     }
+    /* Barra do topo no celular: ela fica presa, então só serve com uma linha. Aponta a peça mais larga, que é quem empurra */
+    f.barra = null;
+    var barra = doc.querySelector(".yn-topbar");
+    if (barra && largura <= 768) {
+      var pecas = Array.prototype.filter.call(barra.children, function (el) { return el.getClientRects().length > 0; });
+      var pe = pecas.length ? pecas[0].getBoundingClientRect().bottom - 4 : 0;
+      if (pecas.some(function (el) { return el.getBoundingClientRect().top >= pe; })) {
+        var larga = pecas.filter(function (el) { return !el.querySelector("h1"); })
+          .sort(function (a, b) { return b.getBoundingClientRect().width - a.getBoundingClientRect().width; })[0];
+        f.barra = larga ? "\"" + curto(larga.getAttribute("aria-label") || larga.textContent, 40) + "\" tem " + Math.round(larga.getBoundingClientRect().width) + "px" : "não coube";
+      }
+    }
+    /* Lista mais larga que a área: ela rola de lado e o que some é o valor e o "…" */
+    f.lista = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll(".yn-table-wrap:not(.yn-table-wrap--pin) > .yn-table--list"), function (t) {
+      if (visivel(t, win)) f.lista = Math.max(f.lista, t.offsetWidth - t.parentElement.clientWidth);
+    });
     f.espaco = null;
     var area = doc.querySelector(".yn-content") || doc.querySelector("main");
     if (area && largura >= 1200) {
@@ -456,9 +670,11 @@
       vistos.add(p);
       if (visivel(p, win)) textos.push(p);
     }
-    f.textoPequeno = unicos(textos.filter(function (el) { return parseFloat(win.getComputedStyle(el).fontSize) < 11.5; })
+    f.textoPequeno = unicos(textos.filter(function (el) { var tam = parseFloat(win.getComputedStyle(el).fontSize); return tam >= 1 && tam < 11.5; }) /* 0 = botão que virou só ícone */
       .map(function (el) { return curto(el.textContent, 30) + " (" + Math.round(parseFloat(win.getComputedStyle(el).fontSize)) + "px)"; })).slice(0, 6);
 
+    f.numeroQuebrado = numerosQuebrados(doc, win);
+    if (comSinais) f.sinais = coletarSinais(doc, win, textos);
     if (!completo) return f;
 
     f.lang = (raiz.getAttribute("lang") || "").trim();
@@ -516,6 +732,8 @@
       if (f.clicaveisSemFoco.length >= 8) return;
       if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL|OPTION|HTML|BODY)$/.test(el.tagName)) return;
       if (el.closest("a[href], button, label, summary, [tabindex], select, [contenteditable]")) return;
+      /* Linha ou cartão que abre a ficha com o mouse e tem dentro o link (ou o botão) que o Tab alcança */
+      if ([].some.call(el.querySelectorAll("a[href], button, [tabindex='0']"), function (x) { return !x.matches(".yn-btn--icon") && !x.closest(".yn-menu, .yn-table__actions"); })) return; /* o menu "..." da linha não abre a ficha */
       /* Itens de lista, menu, abas e grade andam pelas setas, não pelo Tab */
       if (el.closest('[role="listbox"], [role="menu"], [role="menubar"], [role="tablist"], [role="grid"], [role="tree"], [role="radiogroup"]')) return;
       var cs = win.getComputedStyle(el);
@@ -580,7 +798,7 @@
     /* Dados da empresa */
     var t = f.texto;
     f.empresa = {
-      cnpj: /\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/.test(t),
+      cnpj: /\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b|\b[\dA-Z]{2}\.[\dA-Z]{3}\.[\dA-Z]{3}\/[\dA-Z]{4}-\d{2}\b/.test(t), /* com ou sem letra */
       cep: /\b\d{5}-?\d{3}\b/.test(t),
       email: /[\w.+-]+@[\w-]+\.[\w.]+/.test(t),
       telefone: /\(?\b\d{2}\)?\s?9?\d{4}-?\d{4}\b/.test(t),
@@ -622,6 +840,18 @@
     return { falhas: falhas, medidos: medidos, semMedida: semMedida };
   }
 
+  /* Sem animação enquanto mede: no meio da troca de tema o texto já é claro e o fundo ainda é branco */
+  function parar(doc, win) {
+    var css = "*, *::before, *::after { transition: none !important; animation-duration: 0.001s !important; animation-delay: 0s !important; }";
+    try {
+      var folha = new win.CSSStyleSheet(); /* não depende de a CSP liberar <style> */
+      folha.replaceSync(css);
+      doc.adoptedStyleSheets = Array.prototype.slice.call(doc.adoptedStyleSheets).concat(folha);
+    } catch (e) {
+      var st = doc.createElement("style"); st.textContent = css; doc.documentElement.appendChild(st);
+    }
+  }
+
   /* ---------- Abrir páginas ---------- */
   function abrir(url, largura, esperar) {
     return new Promise(function (resolve) {
@@ -645,6 +875,9 @@
           terminar("Não deu para abrir dentro do sistema. Se o servidor manda X-Frame-Options: DENY, troque para SAMEORIGIN (templates/vercel.json).");
           return;
         }
+        /* Endereço errado na lista não pode passar por página boa */
+        var nav = fr.contentWindow.performance.getEntriesByType("navigation")[0];
+        if (nav && nav.responseStatus >= 400) { terminar("O endereço respondeu " + nav.responseStatus + ". Confira a lista de páginas."); return; }
         Promise.resolve(doc.fonts ? doc.fonts.ready : null).then(function () { return espera(esperar); }).then(function () { terminar(null); });
       });
       fr.src = url;
@@ -652,7 +885,7 @@
     });
   }
 
-  /* ---------- As 18 regras ---------- */
+  /* ---------- As 19 regras ---------- */
   function sim(v) { return { aplica: true, motivo: v || "" }; }
   function emLista(xs) { return xs.length > 1 ? xs.slice(0, -1).join(", ") + " e " + xs[xs.length - 1] : String(xs[0] || ""); }
   function nao(v) { return { aplica: false, motivo: v }; }
@@ -811,10 +1044,10 @@
         var a = [];
         if (f.length) {
           var grupos = {};
-          f.forEach(function (x) { var k = x.tema + "|" + x.onde; if (!grupos[k]) grupos[k] = x; });
+          f.forEach(function (x) { var k = x.tema + "|" + x.onde; if (!grupos[k]) { grupos[k] = x; x.vezes = 0; } grupos[k].vezes++; });
           Object.keys(grupos).slice(0, 8).forEach(function (k) {
             var x = grupos[k];
-            a.push("Tema " + x.tema + ", " + x.pagina + ": \"" + x.texto + "\" em " + x.onde + ": " + x.razao.toFixed(1).replace(".", ",") + ":1 (mínimo " + String(x.minimo).replace(".", ",") + ":1).");
+            a.push("Tema " + x.tema + ", " + x.pagina + ": \"" + x.texto + "\" em " + x.onde + ": " + x.razao.toFixed(1).replace(".", ",") + ":1 (mínimo " + String(x.minimo).replace(".", ",") + ":1)" + (x.vezes > 1 ? ", e mais " + (x.vezes - 1) + " no mesmo lugar" : "") + ".");
           });
         } else a.push(c.contraste.medidos + " textos medidos" + (c.contraste.semTroca ? "" : " no tema claro e no escuro") + ", todos acima do mínimo.");
         if (c.contraste.semMedida) a.push(c.contraste.semMedida + " texto(s) em cima de imagem ou degradê: confira na mão.");
@@ -928,12 +1161,14 @@
     {
       id: 17, titulo: "Responsivo ao espaço disponível", grupo: "Responsivo",
       vale: function () { return sim(); },
-      resolver: "Nada de rolagem lateral na página. Tela de trabalho (lista, quadro, tabela, mensagens) usa a largura toda (.yn-content) e nunca tem a largura travada: tire max-width fixo, var(--content-max), container, mx-auto e max-w-* dela e do que está em volta. Formulário e texto usam .yn-content--narrow. Componente que mora em painel estreito fica dentro de .yn-container para se ajustar ao espaço dele.",
+      resolver: "Nada de rolagem lateral na página. Tela de trabalho (lista, quadro, tabela, mensagens) usa a largura toda (.yn-content) e nunca tem a largura travada: tire max-width fixo, var(--content-max), container, mx-auto e max-w-* dela e do que está em volta. Formulário e texto usam .yn-content--narrow. Componente que mora em painel estreito fica dentro de .yn-container para se ajustar ao espaço dele. Barra do topo com uma linha no celular: o pedaço comprido do nome da ação vai em .yn-only-wide.",
       base: "Padrão CPDTech, docs/02-visual.md (Responsivo); WCAG 2.2, critério 1.4.10 (refluxo).",
       risco: "Tela que corta no celular ou desperdiça metade do monitor: retrabalho e reclamação de quem usa.",
       testar: function (c) {
         var a = [], s = "ok";
         c.snapshots.forEach(function (p) {
+          if (p.barra) { s = pior([s, "warn"]); a.push(p.url + " em " + p.largura + "px: a barra do topo passou de uma linha (" + p.barra + "). Encurte o nome com <span class=\"yn-only-wide\"> ou desça a peça para o conteúdo."); }
+          if (p.lista > 1) { s = pior([s, "warn"]); a.push(p.url + " em " + p.largura + "px: a lista passa " + p.lista + "px da área e esconde as últimas colunas. Diminua as larguras do <colgroup> ou marque coluna de apoio com data-col=\"support\"."); }
           if (p.overflow) { s = "fail"; a.push(p.url + " em " + p.largura + "px: a página rola de lado" + (p.culpados.length ? " (" + p.culpados.join(", ") + ")" : "") + "."); }
           if (p.espaco && p.espaco.trava) {
             s = "fail";
@@ -1007,6 +1242,26 @@
         a.push("A aba não testa o servidor: RLS por papel e por dono, funções e webhooks são conferidos pela API (docs/06).");
         return { status: st, achados: a };
       }
+    },
+    {
+      id: 19, titulo: "Acabamento", grupo: "Visual",
+      vale: function () { return sim(); },
+      resolver: "Um botão cheio por tela, rótulo em caixa normal, status com sinal e palavra, uma faixa de indicadores no lugar de cartões iguais, só Manrope e só as cores do padrão. Os 18 sinais e o que pôr no lugar: docs/10-acabamento.md.",
+      base: "Padrão CPDTech, docs/10-acabamento.md. Três sinais só o olho pega: só o caminho feliz, número que não bate e coisa 1 a 3px fora do lugar.",
+      testar: function (c) {
+        var a = [], maximo = 0, quebrou = false;
+        function lista(xs) { return xs.slice(0, 3).join(", ") + (xs.length > 3 ? " e mais " + (xs.length - 3) : ""); }
+        c.snapshots.forEach(function (p) {
+          if (p.numeroQuebrado.length) { quebrou = true; a.push(p.url + " em " + p.largura + "px: número quebrado em duas linhas: " + lista(p.numeroQuebrado) + "."); }
+          if (!p.sinais) return;
+          var acesos = SINAIS.filter(function (x) { return p.sinais[x[0]].length; });
+          maximo = Math.max(maximo, acesos.length);
+          acesos.forEach(function (x) { a.push(p.url + ": " + x[2] + " (" + lista(p.sinais[x[0]]) + "). " + x[3]); });
+          if (acesos.length > 1) a.push(p.url + " acendeu " + acesos.length + " sinais. Até 1 passa, 2 ou 3 pede atenção, 4 ou mais reprova.");
+        });
+        if (!a.length) return { status: "ok", achados: ["Nenhum dos " + SINAIS.length + " sinais de tela gerada nas páginas testadas."] };
+        return { status: maximo >= 4 ? "fail" : maximo >= 2 || quebrou ? "warn" : "ok", achados: a };
+      }
     }
   ];
 
@@ -1028,6 +1283,7 @@
     var esperar = opcoes.esperar == null ? 1500 : opcoes.esperar;
     var aviso = opcoes.onProgresso || function () {};
     var maior = larguras[larguras.length - 1];
+    var doAcabamento = larguras.filter(function (l) { return l >= 1200; })[0] || maior; /* a tela de computador mais comum */
     var snapshots = [], completos = [], erros = [], contraste = { falhas: [], medidos: 0, semMedida: 0 };
     var inicio = new Date();
 
@@ -1036,15 +1292,18 @@
 
     return fila.reduce(function (p, item, i) {
       return p.then(function () {
-        var url = item[0], largura = item[1], completo = largura === maior;
+        var url = item[0], largura = item[1], completo = largura === maior, quadro;
         aviso("Abrindo " + url + " em " + largura + "px (" + (i + 1) + " de " + fila.length + ")");
         return abrir(url, largura, esperar).then(function (r) {
+          quadro = r.frame;
           if (r.erro) { erros.push(url + ": " + r.erro); r.frame.remove(); return; }
           var doc = r.frame.contentDocument, win = r.frame.contentWindow;
-          var f = coletar(doc, win, largura, url, completo);
+          if (!doc) throw new Error("A página foi para outro endereço, como a tela de entrar. Entre no sistema nesta aba e rode de novo.");
+          var f = coletar(doc, win, largura, url, completo, largura === doAcabamento);
           snapshots.push(f);
           if (!completo) { r.frame.remove(); return; }
           completos.push(f);
+          parar(doc, win);
           var raiz = doc.documentElement;
           var antes = raiz.getAttribute("data-theme");
           var escuro = antes ? antes === "dark" : win.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -1064,7 +1323,7 @@
             });
             r.frame.remove();
           });
-        }).catch(function (e) { erros.push(url + ": " + (e && e.message ? e.message : e)); });
+        }).catch(function (e) { if (quadro) quadro.remove(); erros.push(url + ": " + (e && e.message ? e.message : e)); });
       });
     }, Promise.resolve()).then(function () {
       aviso("Conferindo a segurança");
@@ -1097,14 +1356,14 @@
       var r16 = resultados[15];
       r16.status = riscos.length ? pior(riscos.map(function (r) { return r.status; })) : "ok";
       r16.achados = riscos.length
-        ? riscos.map(function (r) { return (r.status === "fail" ? "Alto" : "Médio") + " · " + r.id + ". " + r.titulo + ": " + r.risco; })
+        ? riscos.map(function (r) { return "Risco " + (r.status === "fail" ? "alto" : "médio") + ", regra " + r.id + " (" + r.titulo + "): " + r.risco; })
         : ["Nenhum risco aberto nos itens testados automaticamente. Os itens \"Conferir\" ainda dependem de você."];
       r16.achados.push("Alerta técnico, não é parecer jurídico.");
       var contagem = { fail: 0, warn: 0, manual: 0, ok: 0, na: 0 };
       resultados.forEach(function (r) { contagem[r.status]++; });
       return {
         versao: VERSAO, data: inicio, perfil: perfil, paginas: paginas, larguras: larguras,
-        erros: erros, contagem: contagem, resultados: resultados,
+        erros: unicos(erros), contagem: contagem, resultados: resultados,
         sistema: document.title
       };
     });
@@ -1115,11 +1374,11 @@
 
   function relatorio(r) {
     var l = [];
-    l.push("Diagnóstico — Padrão CPDTech v" + r.versao);
-    l.push((r.sistema || "Sistema") + " · " + r.data.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }));
-    l.push("Perfil: página pública " + sn(r.perfil.publico) + " · vende online " + sn(r.perfil.vende) + " · rastreamento " + sn(r.perfil.rastreamento) + " · dados pessoais " + sn(r.perfil.dadosPessoais));
-    l.push("Páginas: " + r.paginas.join(", ") + " · larguras: " + r.larguras.join(", ") + "px");
-    l.push("Resumo: " + r.contagem.fail + " falhou · " + r.contagem.warn + " atenção · " + r.contagem.manual + " conferir · " + r.contagem.ok + " ok · " + r.contagem.na + " não se aplica");
+    l.push("Diagnóstico do Padrão CPDTech v" + r.versao);
+    l.push((r.sistema || "Sistema") + ", " + r.data.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }));
+    l.push("Perfil: página pública " + sn(r.perfil.publico) + ", vende online " + sn(r.perfil.vende) + ", rastreamento " + sn(r.perfil.rastreamento) + ", dados pessoais " + sn(r.perfil.dadosPessoais));
+    l.push("Páginas: " + r.paginas.join(", ") + "; larguras: " + r.larguras.join(", ") + "px");
+    l.push("Resumo: " + r.contagem.fail + " falhou, " + r.contagem.warn + " atenção, " + r.contagem.manual + " conferir, " + r.contagem.ok + " ok, " + r.contagem.na + " não se aplica");
     if (r.erros.length) l.push("Páginas com erro: " + r.erros.join(" | "));
     l.push("");
     r.resultados.forEach(function (x) {
@@ -1138,7 +1397,7 @@
     el.classList.add("yn-audit");
     el.innerHTML =
       '<div class="yn-audit__head">' +
-        '<div><p class="yn-eyebrow">Diagnóstico · padrão v' + VERSAO + '</p>' +
+        '<div><p class="yn-eyebrow">Padrão v' + VERSAO + '</p>' +
         '<p class="yn-audit__when" data-quando>Ainda não rodou. Leva alguns segundos por página.</p>' +
         '<div class="yn-audit__profile">' +
           '<span class="yn-chip">Página pública: ' + sn(perfil.publico) + '</span>' +
@@ -1161,10 +1420,10 @@
     function desenhar(r) {
       ultimo = r;
       el.querySelector("[data-quando]").textContent = "Rodou em " + r.data.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }) +
-        " · " + r.paginas.length + " página(s) · " + emLista(r.larguras) + "px" + (r.erros.length ? " · " + r.erros.length + " com erro" : "");
+        ", " + (r.paginas.length === 1 ? "em 1 página" : "em " + r.paginas.length + " páginas") + ", com " + emLista(r.larguras) + "px de largura" + (r.erros.length ? ". " + r.erros.length + (r.erros.length === 1 ? " não abriu" : " não abriram") : "") + ".";
       resumo.hidden = false;
       resumo.innerHTML = ["fail", "warn", "manual", "ok", "na"].map(function (s) {
-        return '<div class="yn-audit__count" data-status="' + s + '"><strong>' + r.contagem[s] + "</strong>" + STATUS[s].rotulo + "</div>";
+        return '<div class="yn-audit__count" data-status="' + s + '"' + (r.contagem[s] ? "" : " data-zero") + '><strong>' + r.contagem[s] + "</strong>" + STATUS[s].rotulo + "</div>";
       }).join("");
       var ordem = r.resultados.slice().sort(function (a, b) { return STATUS[b.status].peso - STATUS[a.status].peso || a.id - b.id; });
       var abertos = 0;
@@ -1188,8 +1447,9 @@
     }
 
     bRodar.addEventListener("click", function () {
-      bRodar.disabled = true;
-      bRodar.setAttribute("aria-busy", "true");
+      if (bRodar.getAttribute("aria-busy") === "true") return;
+      bRodar.setAttribute("aria-busy", "true"); /* sem disabled: o foco do teclado continua no botão */
+      bRodar.lastChild.textContent = "Rodando";
       prog.hidden = false;
       rodar(Object.assign({}, opcoes, {
         perfil: perfil,
@@ -1200,8 +1460,8 @@
       }).catch(function (e) {
         lista.innerHTML = '<li><div class="yn-alert" data-tone="danger" role="alert"><div><strong class="yn-alert__title">O diagnóstico não terminou</strong>' + esc(e && e.message ? e.message : e) + "</div></div></li>";
       }).then(function () {
-        bRodar.disabled = false;
         bRodar.removeAttribute("aria-busy");
+        bRodar.lastChild.textContent = "Rodar de novo";
         prog.hidden = true;
       });
     });

@@ -3,6 +3,102 @@
 Todas as mudanças relevantes do padrão ficam registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.10.0] - 2026-12-22
+
+### Mudado
+
+- **Visual de ferramenta** ([decisão 0016](decisoes/0016-visual-de-ferramenta.md)). Quem troca os links recebe a cara nova sem mudar código. **Avise quem usa antes de subir:** a tela muda.
+  - Um bloco cheio por tela, o botão principal. Menu, filtro, aba, paginação e quadrado da empresa marcam com véu de tinta.
+  - Status é sinal com forma (○ ◐ ● ✓ ×) e palavra em tinta. A pílula saiu.
+  - Rótulo em caixa normal: `.yn-eyebrow`, cabeçalho de tabela e grupo do menu perderam a maiúscula espaçada.
+  - Texto em `#141414`. Tema escuro em quatro degraus (página, menu, card, o que flutua): nenhuma peça fica mais escura que o fundo onde está.
+  - Alturas por token: botão e campo com 36px (eram 40), pequeno com 28px (eram 32), linha de tabela com 40px (chegava a 65), barra do topo com 56px (eram 89; no celular, 121). No dedo tudo continua com 44px.
+  - Raio de card e janela: 8px (eram 10).
+  - **Bloco de ler abre com um risco de 2px em tinta, sem caixa** (`.yn-block` e `.yn-kpis`). Caixa é para o que é um objeto (cliente, pedido, produto); moldura, para a lista de trabalho.
+  - **Dinheiro em dois pesos**, como a assinatura CPDTech: o número em Bold, "R$" e centavos em Regular (`<small>` dentro de `.yn-kpi__value`).
+  - **O que fazer agora abre a tela** em tamanho de título (`.yn-next--lead`), no Painel e na ficha.
+  - Próximo passo, decisão, aviso e vazio sem laje, tarja lateral nem ícone em quadradinho.
+  - No celular, a barra do topo fica presa, com o contexto (loja, código do pedido) embaixo do título.
+- **Vidro no que flutua** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): barra do topo e abas embaixo no celular, ações presas no pé, menu aberto, busca com lista, aviso rápido e botão flutuante deixam ver, desfocado, o que passa por trás. Já vem nas peças do padrão, legível com qualquer fundo (medido em 5.832 cores), e desliga sozinho em aparelho fraco e para quem pediu menos transparência. Até a v0.9.0 vidro era proibido; em card, tabela, formulário e menu lateral continua sendo.
+- As abas embaixo viram uma barra solta, a 8px das bordas.
+- **Botão principal reage ao mouse** se afastando da cor do texto: o preto clareia, o da marca escurece. Em 5.832 cores, nenhuma fica com texto abaixo de 4,5:1 (antes, 31% ficavam).
+- **`ui/movimento.js` também cuida das ações:** teclado nos menus, clique duplo, atalhos, seleção em lote, pergunta e aviso. Carregue em todo sistema.
+- **O `PADRAO-CPDTECH.md` não traz mais o CSS inteiro** (era 55% do documento). Quem usava o Anexo baixa os arquivos da tag, com o comando que está no fim dele. O workflow `conferir.yml` acompanha.
+- `ui/tailwind.css`: raio `lg` com 8px e classes novas (`bg-overlay`, `bg-backdrop`, `bg-veil*`, `border-line-field`, `text-disabled`, `bg-primary-pressed`, `bg-mark-*`, `fill-chart*`). Troque o bloco `@theme` inteiro.
+  - **Param de funcionar, sem erro no build:** `shadow` sozinho, `shadow-xs` e de `shadow-lg` a `shadow-2xl`, `drop-shadow-*`, `blur-*`, `backdrop-blur-*`, `tracking-*` (menos `tracking-tight`) e de `text-6xl` para cima. É de propósito: são os enfeites que a tela gerada mais usa. Procure por elas antes de subir.
+- Visão geral se abre em dois lados no monitor (`.yn-cols`), em vez de parar em 960px.
+
+### Adicionado
+
+- **Cor escolhida pela pessoa** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): seis cores medidas nos dois temas (`data-accent`: tinta, marinho, petróleo, oliva, terracota, ameixa). Muda botão, página atual, aba, caixa, chave, etapa, progresso, gráfico, balão e vidro de uma vez; status não muda. O dono pode fixar uma ou não oferecer.
+- **Aparência** com tema, cor, vidro e altura das linhas, sem código no sistema: `data-yn-pref` num botão, opção ou chave. O `ui/movimento.js` aplica, guarda no aparelho e acompanha as outras abas (`YNMovimento.preferir`). O botão de lua e sol é `data-yn-pref="tema" value="alternar"`. [`templates/tema.js`](templates/tema.js) traz o script do `<head>` pronto.
+- **`.yn-glass`** (barra sua que flutua) e **`.yn-btn--glass`** (botão em cima de foto ou mapa). Código para app nativo com `expo-glass-effect` e plano B na seção 6 do `PADRAO-CPDTECH.md`.
+- **Lista de trabalho** (`.yn-data`): barra com filtros, ordenar com estado, marcar várias linhas (Shift marca o intervalo, Esc limpa), ações em lote sem empurrar a lista, linha que abre a ficha, rodapé com total. No celular, `--list` mostra cada item em duas linhas de texto (64px, eram 223). Tela pronta em [`ui/exemplos/pedidos.html`](ui/exemplos/pedidos.html).
+- **Componentes:** `.yn-kpis` (faixa de indicadores, com `.yn-kpi--lead`; passou de 4 números, quebra em linhas alinhadas), `.yn-btn-group` (colado ou dividido), `.yn-btn--link`, `.yn-btn--danger-solid`, botão que liga e desliga (`aria-pressed`), `.yn-filter` (filtro com valor), `.yn-head`, `.yn-links`, `.yn-cols`, `.yn-meta`, `.yn-affix`, `.yn-choice`, `.yn-field--short`, `.yn-table--fixed`, `.yn-table-wrap--pin`, `.yn-empty--start`, `.yn-skip`, `.yn-swatches`, `.yn-block`, `.yn-next--lead`.
+- **Vão sem inventar classe:** `.yn-stack` (24px entre blocos), `.yn-stack--sm` (12px dentro do assunto) e `.yn-row` (botões lado a lado).
+- **Janela que não perde o que foi escrito:** `data-yn-guard` no `<dialog>` pergunta antes de descartar; `data-yn-close` no × e no Cancelar. Na lista, `data-yn-rest` marca o que falta da página, `data-yn-text` deixa copiar o número sem abrir a ficha, e o evento `yn-select-many` marca mil linhas em React de uma vez.
+- **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer e **`YNMovimento.anunciar`** (leitor de tela).
+- **`YNMovimento.sugerir`:** a busca com lista pronta (`.yn-combobox`). Setas, Enter e Esc, trecho achado em negrito com ou sem acento, resposta atrasada ignorada e botão de cadastrar quando não acha. Antes cada sistema escrevia a sua.
+- **`data-yn-tabs`:** as abas trocam de painel sozinhas, com clique e teclado.
+- **`.yn-only-wide` e `.yn-only-narrow`:** o que aparece só no computador ou só no celular. Serve para encurtar o nome da ação na barra do topo ("Abrir funil" no celular) e tirar dela a busca ou a escolha de visão. A regra 17 do Diagnóstico avisa quando a barra passa de uma linha no celular.
+- **Densidade:** `data-density="compact"` (computador, linha de 32px) e `data-density="touch"` (tablet na produção, balcão: alvo de 52px).
+- **Tokens:** `--color-surface-overlay`, `--color-scrim`, `--color-border-field`, `--color-text-disabled`, `--color-fill`, `--color-hover`, `--color-selected`, `--color-pressed`, `--color-brand-pressed`, `--color-brand-mark`, `--color-*-mark`, `--chart-*`, `--control-md`, `--control-sm`, `--row-height`, `--radius-float`, `--glass-*`, `--accent-light`, `--accent-dark`.
+- **[docs/10-acabamento.md](docs/10-acabamento.md):** 15 regras com medida, 19 sinais de tela gerada, as quatro telas de toda lista e o teste do dado feio.
+- **Regra 19 do Diagnóstico (Acabamento):** conta 16 sinais sozinha; até 1 passa, 4 ou mais reprova. Um CRM interno passa a ter 11 regras, uma loja, 19.
+- **[`templates/conferir-padrao.mjs`](templates/conferir-padrao.mjs):** roda no CI do sistema e barra cor crua, maiúscula espaçada, canto de bolha, `confirm()` e outros desvios novos. O que já existe fica anotado e só pode diminuir.
+- **CNPJ com letras** ([docs/03](docs/03-dados.md#cpf-e-cnpj)): a Receita emite desde 31/07/2026. Regra, código testado e onde costuma quebrar.
+- Qual botão usar em cada situação, teclado de cada campo e texto de cada tipo de vazio ([docs/02](docs/02-visual.md)).
+
+### Corrigido
+
+- Item escolhido, aviso e conversa atual ficavam mais escuros que o fundo no tema escuro.
+- Contorno de campo com 1,48:1 (o mínimo é 3:1).
+- Menu "…" da última linha saía cortado pela tabela, não fechava no Esc nem ao clicar fora.
+- Aviso rápido cobria o botão Salvar e ficava atrás da janela aberta.
+- Campo ao lado de um com erro descia até 29px; "Cancelar" andava 46px ao clicar em "Salvar".
+- Página inteira rolava de lado por causa de tabela dentro de card, dica na borda e texto só para leitor de tela.
+- Anel de foco cortado em abas, escolha de visão, quantidade e conversas.
+- Mesma peça com tamanhos diferentes com e sem o reset do Tailwind.
+- Gaveta aberta deixava o Tab passear pela tela escondida.
+- Cor de cliente clara demais (amarelo no branco) ou escura demais (marinho no preto) sumia no ícone da página atual, na caixa e na chave. Agora a claridade fica presa numa faixa com 3:1.
+- Caixa e opção única são as mesmas no Windows, no Android e no iPhone, na cor do sistema.
+- A imagem que aparece ao compartilhar a vitrine ainda trazia o nome antigo e a v0.1, e a tela de senha usava as cores antigas.
+- Tela impressa por quem usa o tema escuro saía com letra clara no papel branco.
+- No celular, o nome e a data do histórico ficavam cada um numa linha, separados da frase.
+- **`YNMovimento.salvar` e `naHora` mostravam "Salvo" quando o Supabase recusava a gravação:** ele devolve `{ error }` em vez de falhar. Agora isso conta como erro, e `fetch` com `ok: false` também. A regra para o código do sistema está em [docs/03](docs/03-dados.md).
+- **Diagnóstico acusava errado:** "raça" dentro de "coloração" e "profissão" dentro de "profissional" (regra 6), contraste medido no meio da transição (regra 10), linha com link dentro tratada como clicável sem teclado (regra 11).
+
+### Para atualizar um sistema
+
+1. Troque os links (ou a cópia local) **e** o bloco `@theme` no mesmo PR: o bloco também mudou (raio de 8px, classes novas). Carregue o `movimento.js` e o `public/tema.js` novo. Troque junto a cópia do `PADRAO-CPDTECH.md` na raiz e a versão escrita no `CLAUDE.md` e no README: a IA segue o que está no repositório.
+   - **Usa o CDN? A versão também está na CSP do `vercel.json`** (`script-src` e `style-src`). Troque lá no mesmo PR: no computador funciona, mas em produção o navegador barra o endereço novo e a tela abre sem estilo.
+2. Procure o que contava com o visual antigo:
+
+| Procure | Troque por |
+|---|---|
+| Altura escrita na mão (`40px`, `88px`, `calc(100dvh - 220px)`) | `var(--control-md)`, `var(--topbar-height)` |
+| `text-on-primary` ou `bg-primary` em item de menu, filtro ou aba | Nada: a página atual não tem mais fundo cheio. O texto ali é `text-ink` |
+| `text-primary` em cima de `bg-primary-subtle` | `text-ink` |
+| `.yn-badge` sem tom que não é status ("Você", "Do sistema", "1") | `.yn-chip` ou `.yn-count`: sem tom, ele desenha o sinal ○ |
+| Seta própria no `select` (`appearance-none` com ícone) | Só `.yn-input`: a seta já vem |
+| Recuo próprio da barra do topo com `safe-area-inset-top` | Nada: a casca cobre a área do relógio |
+| Tabela virada em cartão por CSS próprio | `height: auto` nas células, ou o modo `--list` do padrão |
+| Ação da barra do topo com nome comprido | O pedaço que não cabe no celular em `<span class="yn-only-wide">` |
+| Busca, filtro ou "Ver como" dentro da barra do topo | `yn-only-wide` nele e outro `yn-only-narrow` no começo do conteúdo: a barra fica com uma linha e gruda |
+| Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`). Mais de 4 números: uma faixa com título para cada assunto |
+| Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
+| Função própria de trocar tema ou cor | `data-yn-pref` |
+| `catch` que já mostra o erro do `YNMovimento.salvar` | Passe `{ falhou: false }`: agora o script avisa sozinho |
+| Seletor próprio com `:has()` que mira botão, linha ou `*` | Ponha a variável no pai e leia no filho: esse seletor recalcula a página a cada clique |
+| `theme-color` escuro `#000000` | `#0A0A0A` |
+| `shadow-lg`, `backdrop-blur-*`, `tracking-wide`, `text-6xl` e as outras da lista acima | `shadow-md` ou nada; vidro só com `.yn-glass`; rótulo em `.yn-eyebrow` |
+| Cartão `.yn-card` em volta de texto, gráfico ou atalhos | `.yn-block` |
+
+3. Confira as telas em 375, 1280 e 1920px, claro e escuro, e rode o Diagnóstico. No iPhone com o app instalado, olhe o topo e o pé da tela.
+4. Copie o `conferir-padrao.mjs` para `scripts/`, rode com `--anotar` e ponha no CI.
+5. Tela por tela, troque os cartões iguais por `.yn-kpis`, a caixa em volta de bloco de leitura por `.yn-block` e as listas por `.yn-data`.
+6. Ponha a tela Aparência em Configurações.
+
 ## [0.9.0] - 2026-12-19
 
 ### Mudado

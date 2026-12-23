@@ -10,8 +10,8 @@
 ## Onde você está
 
 Você vai trabalhar no **NOME-DO-SISTEMA**, da CPDTech — Sistemas & Consultoria.
-- O que é: UMA FRASE (ex.: central de atendimento por WhatsApp para uma marca de cosméticos).
-- Para quem: QUEM USA (ex.: 5 atendentes e 1 coordenadora).
+- O que é: UMA FRASE (ex.: central de pedidos por WhatsApp para uma distribuidora de alimentos).
+- Para quem: QUEM USA (ex.: 8 vendedores e 1 gerente).
 - Stack: React + Vite + TypeScript + Tailwind 4 + Supabase (padrão CPDTech).
 - Repositório: OWNER/REPO. Produção: URL.
 
@@ -45,8 +45,8 @@ Siga o processo de criação (seção 0 do padrão) a partir da fase que está n
 
 - Português do Brasil, direto, sem enrolação. Aponte erro e risco, mesmo que seja duro.
 - Uma branch e um PR por assunto. Nunca push direto na `main`.
-- Mudança visual global só entra depois de eu aprovar no preview.
-- Tela nova passa pelas 8 perguntas das leis de UX (seção 7 do padrão) antes de eu aprovar.
+- Mudança visual global só entra depois de eu aprovar, vendo a tela rodando ou um vídeo curto.
+- Tela nova passa pelas 8 perguntas das leis de UX e pela lista "Não parecer gerado" (seção 7 do padrão) antes de eu aprovar.
 - Texto de aviso, e-mail ou mensagem ao cliente segue a seção 8 do padrão.
 - "Mesclar sem aplicar não é mesclar": se o PR tem migração, ela precisa estar aplicada.
 

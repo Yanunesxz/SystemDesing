@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <title>Exemplo: abas embaixo · Padrão CPDTech</title>
 <!--
@@ -12,7 +12,8 @@
 -->
 <meta name="color-scheme" content="light dark">
 <script>
-  try { var t = localStorage.getItem("tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +21,12 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../componentes.css">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
+<script src="../movimento.js" defer></script>
 
+<a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="yn-shell yn-shell--tabs">
   <aside class="yn-sidebar" aria-label="Menu">
-    <div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">Sales</span></div>
+    <div class="yn-sidebar__head"><div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">Sales</span></div></div>
     <nav class="yn-nav" aria-label="Menu principal">
       <a href="#"><i data-lucide="house"></i>Início</a>
       <a href="#"><i data-lucide="users"></i>Clientes</a>
@@ -39,66 +42,111 @@
   <div class="yn-main">
     <div class="yn-banner" data-tone="warning" role="status">
       <i data-lucide="wifi-off"></i>
-      <p>Sem internet. Os pedidos ficam guardados no aparelho e sobem quando a conexão voltar.</p>
+      <p>Sem internet. O pedido fica guardado e sobe quando a conexão voltar.</p>
     </div>
 
     <header class="yn-topbar">
       <div>
-        <p class="yn-eyebrow">Pedido para Mercado São Jorge</p>
+        <p class="yn-eyebrow">Loja Girassol</p>
         <h1>Catálogo</h1>
       </div>
-      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-alternar-tema aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
     </header>
 
-    <main class="yn-content">
-      <div class="yn-input-wrap">
-        <i data-lucide="search"></i>
-        <input class="yn-input" type="search" placeholder="Produto, código ou marca" aria-label="Buscar produto">
+    <main class="yn-content" id="conteudo">
+      <div class="yn-toolbar">
+        <div class="yn-input-wrap">
+          <i data-lucide="search"></i>
+          <input class="yn-input" type="search" placeholder="Produto, referência ou cor" aria-label="Buscar produto">
+        </div>
       </div>
 
       <div class="yn-chips" role="group" aria-label="Categorias">
         <button class="yn-chip" type="button" aria-pressed="true">Todos</button>
-        <button class="yn-chip" type="button" aria-pressed="false">Mercearia</button>
-        <button class="yn-chip" type="button" aria-pressed="false">Limpeza</button>
-        <button class="yn-chip" type="button" aria-pressed="false">Bebidas</button>
+        <button class="yn-chip" type="button" aria-pressed="false">Básicas</button>
+        <button class="yn-chip" type="button" aria-pressed="false">Oversized</button>
+        <button class="yn-chip" type="button" aria-pressed="false">Lançamentos</button>
+        <button class="yn-chip" type="button" aria-pressed="false">Promoção</button>
       </div>
 
       <div class="yn-catalog">
         <article class="yn-product">
-          <div class="yn-product__media"><i data-lucide="package" class="yn-icon-24"></i></div>
+          <div class="yn-product__media"><img src="fotos/camiseta-vinho.svg" alt="Camiseta básica algodão vinho" width="200" height="200" data-origem="propria"></div>
           <div class="yn-product__body">
-            <p class="yn-product__name">Arroz tipo 1, fardo 6 × 5 kg</p>
-            <p class="yn-product__meta">Cód. 10482 · 38 em estoque</p>
-            <p class="yn-product__price">R$ 142,80</p>
-            <div class="yn-qty"><button type="button" aria-label="Diminuir">−</button><input inputmode="numeric" value="2" aria-label="Quantidade de arroz"><button type="button" aria-label="Aumentar">+</button></div>
+            <p class="yn-product__name">Camiseta básica algodão vinho</p>
+            <p class="yn-product__meta">Ref. 2031<br>184 em estoque</p>
+            <p class="yn-product__price">R$&nbsp;54,90</p>
+            <div class="yn-qty" data-preco="5490"><button type="button" aria-label="Diminuir">−</button><input inputmode="numeric" value="2" aria-label="Quantidade de camiseta básica algodão vinho"><button type="button" aria-label="Aumentar">+</button></div>
           </div>
         </article>
         <article class="yn-product">
-          <div class="yn-product__media"><i data-lucide="package" class="yn-icon-24"></i></div>
+          <div class="yn-product__media"><img src="fotos/camiseta-azul.svg" alt="Camiseta gola V azul" width="200" height="200" data-origem="propria"></div>
           <div class="yn-product__body">
-            <p class="yn-product__name">Feijão carioca, fardo 10 × 1 kg</p>
-            <p class="yn-product__meta">Cód. 10511 · 12 em estoque</p>
-            <p class="yn-product__price">R$ 79,90 <s>R$ 86,00</s></p>
-            <div class="yn-qty"><button type="button" aria-label="Diminuir" disabled>−</button><input inputmode="numeric" value="0" aria-label="Quantidade de feijão"><button type="button" aria-label="Aumentar">+</button></div>
+            <p class="yn-product__name">Camiseta gola V azul</p>
+            <p class="yn-product__meta">Ref. 2047<br>96 em estoque</p>
+            <p class="yn-product__price">R$&nbsp;59,90 <s>R$&nbsp;64,90</s></p>
+            <div class="yn-qty" data-preco="5990"><button type="button" aria-label="Diminuir" aria-disabled="true">−</button><input inputmode="numeric" value="0" aria-label="Quantidade de camiseta gola v azul"><button type="button" aria-label="Aumentar">+</button></div>
           </div>
         </article>
         <article class="yn-product" data-stock="out">
-          <div class="yn-product__media"><i data-lucide="package" class="yn-icon-24"></i></div>
+          <div class="yn-product__media"><img src="fotos/camiseta-mostarda.svg" alt="Camiseta estonada mostarda" width="200" height="200" data-origem="propria"></div>
           <div class="yn-product__body">
-            <p class="yn-product__name">Óleo de soja, caixa 20 × 900 ml</p>
-            <p class="yn-product__meta">Cód. 10620</p>
-            <span class="yn-badge" data-tone="danger">Sem estoque</span>
+            <p class="yn-product__name">Camiseta estonada mostarda</p>
+            <p class="yn-product__meta">Ref. 2052<br>Sem estoque</p>
+            <p class="yn-product__price">R$&nbsp;59,90</p>
           </div>
         </article>
         <article class="yn-product">
-          <div class="yn-product__media"><i data-lucide="package" class="yn-icon-24"></i></div>
+          <div class="yn-product__media"><img src="fotos/camiseta-preta.svg" alt="Camiseta básica algodão preta" width="200" height="200" data-origem="propria"></div>
           <div class="yn-product__body">
-            <p class="yn-product__name">Café torrado, fardo 10 × 500 g</p>
-            <p class="yn-product__meta">Cód. 10733 · 64 em estoque</p>
-            <p class="yn-product__price">R$ 189,50</p>
-            <div class="yn-qty"><button type="button" aria-label="Diminuir">−</button><input inputmode="numeric" value="1" aria-label="Quantidade de café"><button type="button" aria-label="Aumentar">+</button></div>
+            <p class="yn-product__name">Camiseta básica algodão preta</p>
+            <p class="yn-product__meta">Ref. 2032<br>212 em estoque</p>
+            <p class="yn-product__price">R$&nbsp;54,90</p>
+            <div class="yn-qty" data-preco="5490"><button type="button" aria-label="Diminuir">−</button><input inputmode="numeric" value="1" aria-label="Quantidade de camiseta básica algodão preta"><button type="button" aria-label="Aumentar">+</button></div>
           </div>
         </article>
+        <article class="yn-product">
+          <div class="yn-product__media"><img src="fotos/camiseta-verde.svg" alt="Camiseta raglan verde" width="200" height="200" data-origem="propria"></div>
+          <div class="yn-product__body">
+            <p class="yn-product__name">Camiseta raglan verde</p>
+            <p class="yn-product__meta">Ref. 2060<br>41 em estoque</p>
+            <p class="yn-product__price">R$&nbsp;62,90</p>
+            <div class="yn-qty" data-preco="6290"><button type="button" aria-label="Diminuir" aria-disabled="true">−</button><input inputmode="numeric" value="0" aria-label="Quantidade de camiseta raglan verde"><button type="button" aria-label="Aumentar">+</button></div>
+          </div>
+        </article>
+        <article class="yn-product">
+          <div class="yn-product__media"><img src="fotos/camiseta-tijolo.svg" alt="Camiseta canelada tijolo" width="200" height="200" data-origem="propria"></div>
+          <div class="yn-product__body">
+            <p class="yn-product__name">Camiseta canelada tijolo</p>
+            <p class="yn-product__meta">Ref. 2071<br>58 em estoque</p>
+            <p class="yn-product__price">R$&nbsp;69,90</p>
+            <div class="yn-qty" data-preco="6990"><button type="button" aria-label="Diminuir">−</button><input inputmode="numeric" value="3" aria-label="Quantidade de camiseta canelada tijolo"><button type="button" aria-label="Aumentar">+</button></div>
+          </div>
+        </article>
+        <article class="yn-product">
+          <div class="yn-product__media"><img src="fotos/camiseta-cru.svg" alt="Camiseta oversized cru" width="200" height="200" data-origem="propria"></div>
+          <div class="yn-product__body">
+            <p class="yn-product__name">Camiseta oversized cru</p>
+            <p class="yn-product__meta">Ref. 2085<br>37 em estoque</p>
+            <p class="yn-product__price">R$&nbsp;74,90</p>
+            <div class="yn-qty" data-preco="7490"><button type="button" aria-label="Diminuir" aria-disabled="true">−</button><input inputmode="numeric" value="0" aria-label="Quantidade de camiseta oversized cru"><button type="button" aria-label="Aumentar">+</button></div>
+          </div>
+        </article>
+        <article class="yn-product">
+          <div class="yn-product__media"><img src="fotos/camiseta-ameixa.svg" alt="Camiseta oversized ameixa" width="200" height="200" data-origem="propria"></div>
+          <div class="yn-product__body">
+            <p class="yn-product__name">Camiseta oversized ameixa</p>
+            <p class="yn-product__meta">Ref. 2086<br>29 em estoque</p>
+            <p class="yn-product__price">R$&nbsp;74,90</p>
+            <div class="yn-qty" data-preco="7490"><button type="button" aria-label="Diminuir" aria-disabled="true">−</button><input inputmode="numeric" value="0" aria-label="Quantidade de camiseta oversized ameixa"><button type="button" aria-label="Aumentar">+</button></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- O pedido sempre à vista: quantos itens, quanto deu e o próximo passo, no alcance do polegar -->
+      <div class="yn-form-footer">
+        <p class="yn-form-footer__status" role="status" style="margin-block: 0"><span data-itens></span><strong data-total style="color: var(--color-text)"></strong></p>
+        <button class="yn-btn yn-btn--primary" type="button">Ver pedido</button>
       </div>
     </main>
 
@@ -114,19 +162,29 @@
   </nav>
 </div>
 
-<a class="yn-fab" href="#"><i data-lucide="shopping-cart"></i>Carrinho <span class="yn-count">3</span></a>
-
 <dialog class="yn-sheet" aria-labelledby="mais-titulo">
   <div class="yn-dialog__header">
     <h2 id="mais-titulo">Mais</h2>
     <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-close><i data-lucide="x"></i></button>
   </div>
+  <!-- Aparência: vale na hora, sem Salvar. O ui/movimento.js guarda no aparelho -->
   <div class="yn-field" style="margin-bottom: var(--space-4)">
     <span class="yn-label" id="tema-rotulo">Tema</span>
-    <div class="yn-segmented" role="group" aria-labelledby="tema-rotulo" data-tema>
-      <button type="button" data-valor="" aria-pressed="true"><i data-lucide="monitor"></i>Aparelho</button>
-      <button type="button" data-valor="light" aria-pressed="false"><i data-lucide="sun"></i>Claro</button>
-      <button type="button" data-valor="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
+    <div class="yn-segmented" role="group" aria-labelledby="tema-rotulo">
+      <button type="button" data-yn-pref="tema" value="" aria-pressed="true"><i data-lucide="monitor"></i>Aparelho</button>
+      <button type="button" data-yn-pref="tema" value="light" aria-pressed="false"><i data-lucide="sun"></i>Claro</button>
+      <button type="button" data-yn-pref="tema" value="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
+    </div>
+  </div>
+  <div class="yn-field" style="margin-bottom: var(--space-3)">
+    <span class="yn-label" id="cor-rotulo">Cor</span>
+    <div class="yn-swatches" role="radiogroup" aria-labelledby="cor-rotulo">
+      <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
+      <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
+      <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
+      <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
+      <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
+      <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
     </div>
   </div>
   <div class="yn-sheet__actions">
@@ -141,35 +199,35 @@
   addEventListener("DOMContentLoaded", function () {
     if (window.lucide) lucide.createIcons();
 
-    /* Tema: "light", "dark" ou "" (igual ao aparelho), guardado no navegador */
-    var raiz = document.documentElement;
-    function temaEscuroAgora() { return raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
-    function definirTema(valor) {
-      if (valor) raiz.dataset.theme = valor; else delete raiz.dataset.theme;
-      try { if (valor) localStorage.setItem("tema", valor); else localStorage.removeItem("tema"); } catch (e) {}
-      document.querySelectorAll("[data-tema] button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.valor === (valor || ""))); });
-    }
-    document.querySelectorAll("[data-alternar-tema]").forEach(function (b) {
-      b.addEventListener("click", function () { definirTema(temaEscuroAgora() ? "light" : "dark"); });
-    });
-    document.querySelectorAll("[data-tema] button").forEach(function (b) {
-      b.addEventListener("click", function () { definirTema(b.dataset.valor); });
-    });
-    definirTema(raiz.dataset.theme || "");
+    /* Botão de lua e sol: troca para o tema que não está valendo */
 
     var sheet = document.querySelector(".yn-sheet");
     document.querySelector("[data-open-sheet]").addEventListener("click", function () { sheet.showModal(); });
     sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-close]")) sheet.close(); });
 
-    /* Quantidade: − e + mudam o número; o − trava no zero */
-    document.querySelectorAll(".yn-qty").forEach(function (q) {
+    /* Quantidade: − e + mudam o número, o − trava no zero e o total acompanha */
+    var dinheiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    var qtds = Array.from(document.querySelectorAll(".yn-qty"));
+    function somar() {
+      var itens = 0, total = 0; /* em centavos */
+      qtds.forEach(function (q) {
+        var n = Math.max(0, parseInt(q.querySelector("input").value, 10) || 0);
+        q.querySelector("button").setAttribute("aria-disabled", String(n === 0)); /* desligado sem perder o foco do teclado */
+        itens += n; total += n * q.dataset.preco;
+      });
+      document.querySelector("[data-itens]").textContent = itens === 1 ? "1 item" : itens + " itens";
+      document.querySelector("[data-total]").textContent = dinheiro.format(total / 100);
+    }
+    qtds.forEach(function (q) {
       var input = q.querySelector("input"), minus = q.querySelector("button");
       q.addEventListener("click", function (e) {
         var b = e.target.closest("button"); if (!b) return;
-        var n = Math.max(0, (parseInt(input.value, 10) || 0) + (b === minus ? -1 : 1));
-        input.value = n; minus.disabled = n === 0;
+        input.value = Math.max(0, (parseInt(input.value, 10) || 0) + (b === minus ? -1 : 1));
+        somar();
       });
+      input.addEventListener("input", somar);
     });
+    somar();
 
     document.querySelectorAll("button.yn-chip").forEach(function (b) {
       b.addEventListener("click", function () {

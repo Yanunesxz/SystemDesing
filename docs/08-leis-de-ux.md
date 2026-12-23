@@ -80,7 +80,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 7. Efeito Von Restorff
 - **O que diz:** o que é diferente do resto é o que a pessoa lembra.
-- **Regra:** só uma coisa se destaca por tela. A cor da marca vai só na ação principal, no item ativo do menu e na seleção. Cor de status só quando pede atenção. Nada piscando. Quando uma janela, gaveta ou folha abre, o resto da tela escurece (o `componentes.css` já faz): o destaque passa a ser ela.
+- **Regra:** só uma coisa se destaca por tela. A cor cheia vai só na ação principal: menu, filtro e página atual marcam com véu. Um número manda na faixa de indicadores (`.yn-kpi--lead`). Status é sinal e palavra; cor no texto só quando pede atenção. Nada piscando. Quando uma janela, gaveta ou folha abre, o resto da tela escurece (o `componentes.css` já faz): o destaque passa a ser ela.
 - **Exemplo:** na lista de pedidos, só "Atrasado" fica em vermelho; o resto fica neutro. Ao confirmar o cancelamento de um pedido, a lista atrás escurece e sobra só a pergunta.
 
 ### 8. Lei de Fitts (distância)
@@ -129,7 +129,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 ### 14. Lei de Postel
 - **O que diz:** aceite o que a pessoa digitar do jeito que ela digitar, e devolva sempre no formato certo.
 - **Regra:**
-  - aceitar CPF com ou sem ponto, telefone com ou sem 55 e DDD, valor com vírgula ou ponto, texto colado com espaços sobrando;
+  - aceitar CPF com ou sem ponto, CNPJ com letra minúscula, telefone com ou sem 55 e DDD, valor com vírgula ou ponto, texto colado com espaços sobrando;
   - guardar padronizado ([03](03-dados.md));
   - o erro diz o formato certo, com exemplo, e nunca apaga o que foi digitado.
 - **Exemplo:** colar "(11) 9 8765-4321" no campo de WhatsApp funciona e grava `5511987654321`.
@@ -141,14 +141,14 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
   - clique duplo: botão trava enquanto grava;
   - dado faltando: "A cadastrar", nunca inventado;
   - integração parada: faixa no topo;
-  - excluir: confirmação com o nome do item e, quando der, "Desfazer";
+  - volta atrás (arquivar, mover, separar)? Faz na hora e oferece "Desfazer" (`YNMovimento.avisar`). Não volta (excluir)? Pergunta com o nome do item (`YNMovimento.perguntar`);
   - backup testado.
 - **Exemplo:** se o ERP cair, o pedido fica na fila com status "Aguardando ERP" e ninguém perde venda.
 
 ### 16. Lei da semelhança
 - **O que diz:** coisas parecidas parecem ter a mesma função.
 - **Regra:** mesma ação, mesmo visual, em todo o sistema (componentes `yn-*`). Nunca dois visuais para a mesma ação, nem o mesmo visual para ações diferentes. Um link nunca parece botão de perigo.
-- **Exemplo:** "Pago" é a mesma etiqueta verde na lista, na ficha e no relatório.
+- **Exemplo:** "Pago" tem o mesmo sinal (◐) na lista, na ficha e no relatório.
 
 ### 17. Conectividade uniforme
 - **O que diz:** coisas ligadas por linha ou dentro da mesma caixa parecem relacionadas, mais até do que coisas só próximas.
@@ -192,3 +192,5 @@ Antes de mandar uma tela para aprovação, responda:
 6. Como fica quando dá errado, quando demora e quando dá certo? (6, 10, 15)
 7. A pessoa sabe o que falta e até quando? (11, 18, 20)
 8. O mais importante está no começo do menu e no topo da lista? (9)
+
+Depois passe pelos [19 sinais de tela gerada](10-acabamento.md#os-19-sinais-de-tela-gerada) e pelo [teste do dado feio](10-acabamento.md#o-teste-do-dado-feio).

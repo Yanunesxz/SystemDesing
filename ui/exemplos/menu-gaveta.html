@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <title>Exemplo: menu gaveta · Padrão CPDTech</title>
 <!--
@@ -12,7 +12,8 @@
 -->
 <meta name="color-scheme" content="light dark">
 <script>
-  try { var t = localStorage.getItem("tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +21,9 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../componentes.css">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
+<script src="../movimento.js" defer></script>
 
+<a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="yn-shell">
   <aside class="yn-sidebar" id="menu" aria-label="Menu">
     <div class="yn-sidebar__head">
@@ -58,6 +61,7 @@
         <summary class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" aria-label="Opções da conta"><i data-lucide="ellipsis-vertical"></i></summary>
         <div class="yn-menu__list yn-menu__list--up">
           <button type="button"><i data-lucide="user"></i>Meu perfil</button>
+          <button type="button" data-aparencia><i data-lucide="palette"></i>Aparência</button>
           <button type="button"><i data-lucide="log-out"></i>Sair</button>
         </div>
       </details>
@@ -69,70 +73,105 @@
     <header class="yn-topbar">
       <button class="yn-btn yn-btn--ghost yn-btn--icon yn-nav-toggle" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       <div>
-        <p class="yn-eyebrow">Vendas</p>
+        <p class="yn-eyebrow">Acme Matriz</p>
         <h1>Painel</h1>
       </div>
       <button class="yn-btn yn-btn--primary" type="button"><i data-lucide="plus"></i>Nova oportunidade</button>
-      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-alternar-tema aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
     </header>
 
-    <main class="yn-content">
-      <div class="yn-next">
-        <span class="yn-next__icon"><i data-lucide="phone"></i></span>
+    <main class="yn-content" id="conteudo">
+      <!-- A primeira coisa que se lê é o que fazer agora: em tamanho de título, sem caixa -->
+      <div class="yn-next yn-next--lead">
         <div class="yn-next__body">
           <p class="yn-next__title">Ligar para Mercado São Jorge</p>
-          <p class="yn-next__meta">Hoje, 14:00 · retorno da proposta de setembro</p>
+          <p class="yn-next__meta">Hoje às 14:00, retorno da proposta de setembro</p>
         </div>
-        <button class="yn-btn yn-btn--secondary" type="button">Registrar ligação</button>
+        <button class="yn-btn yn-btn--secondary" type="button" data-registrar>Registrar</button>
       </div>
 
-      <div style="display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));">
-        <div class="yn-card yn-kpi"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value">R$ 184.300,00</p><span class="yn-kpi__delta">27 oportunidades</span></div>
-        <div class="yn-card yn-kpi"><p class="yn-eyebrow">Ganhas no mês</p><p class="yn-kpi__value">R$ 62.940,00</p><span class="yn-kpi__delta yn-kpi__delta--up">+8 vs. mês anterior</span></div>
-        <div class="yn-card yn-kpi"><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><span class="yn-kpi__delta">Precisa de 10 encerradas no mês</span></div>
+      <div class="yn-kpis">
+        <a class="yn-kpi yn-kpi--lead" href="#"><p class="yn-eyebrow">Ganhas em dezembro</p><p class="yn-kpi__value"><small>R$&nbsp;</small>62.940<small>,00</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+14,6%</strong> sobre R$&nbsp;54.920,00 até 22/nov</p></a>
+        <a class="yn-kpi" href="#"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value"><small>R$&nbsp;</small>174.950<small>,00</small></p><p class="yn-kpi__delta">7 oportunidades</p></a>
+        <a class="yn-kpi" href="#"><p class="yn-eyebrow">Fecham esta semana</p><p class="yn-kpi__value">3</p><p class="yn-kpi__delta">R$&nbsp;70.250,00</p></a>
+        <div class="yn-kpi"><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">Faltam 4 encerradas</p></div>
       </div>
 
-      <div class="yn-chips" role="group" aria-label="Filtros rápidos">
-        <button class="yn-chip" type="button" aria-pressed="true">Minhas <span class="yn-count">14</span></button>
-        <button class="yn-chip" type="button" aria-pressed="false">Sem contato há 7 dias <span class="yn-count">5</span></button>
-        <button class="yn-chip" type="button" aria-pressed="false">Fecham este mês <span class="yn-count">9</span></button>
-      </div>
-
-      <div class="yn-table-wrap">
-        <table class="yn-table">
-          <thead><tr><th>Oportunidade</th><th>Etapa</th><th>Próximo contato</th><th class="yn-num">Valor</th></tr></thead>
-          <tbody>
-            <tr><td>Mercado São Jorge</td><td><span class="yn-badge" data-tone="info">Proposta</span></td><td><span class="yn-deadline" data-state="soon"><i data-lucide="clock"></i>Hoje 14:00</span></td><td class="yn-num">R$ 18.400,00</td></tr>
-            <tr><td>Distribuidora Paraná</td><td><span class="yn-badge" data-tone="warning">Negociação</span></td><td><span class="yn-deadline" data-state="late"><i data-lucide="clock"></i>Atrasado 2 dias</span></td><td class="yn-num">R$ 42.000,00</td></tr>
-            <tr><td>Rede Supernova</td><td><span class="yn-badge">Contato</span></td><td><span class="yn-deadline"><i data-lucide="clock"></i>Sex 10:30</span></td><td class="yn-num">R$ 9.850,00</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <section class="yn-data" aria-label="Oportunidades">
+        <div class="yn-toolbar">
+          <div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search" placeholder="Cliente ou responsável" aria-label="Buscar oportunidade" aria-keyshortcuts="/" enterkeyhint="search" data-busca><kbd class="yn-kbd" aria-hidden="true">/</kbd></div>
+          <div class="yn-chips" role="group" aria-label="Filtros rápidos">
+            <button class="yn-chip" type="button" aria-pressed="false" data-filtro="minhas">Minhas</button>
+            <button class="yn-chip" type="button" aria-pressed="false" data-filtro="parada">Sem contato há 7 dias <span class="yn-count">2</span></button>
+            <button class="yn-chip" type="button" aria-pressed="false" data-filtro="semana">Fecham esta semana <span class="yn-count">3</span></button>
+          </div>
+        </div>
+        <div class="yn-table-wrap">
+          <table class="yn-table yn-table--list">
+            <thead><tr><th scope="col">Cliente</th><th scope="col">Etapa</th><th scope="col">Próximo contato</th><th scope="col" data-col="support">Responsável</th><th scope="col" data-col="extra">Veio de</th><th scope="col" data-col="extra">Fecha em</th><th scope="col" class="yn-num">Valor</th></tr></thead>
+            <tbody>
+              <tr data-filtro="minhas semana"><td class="yn-table__main" data-cell="title"><a href="#cliente">Mercado São Jorge</a></td><td data-cell="meta">Proposta</td><td data-cell="status"><span class="yn-deadline" data-state="soon">Hoje 14:00</span></td><td data-col="support">Juliana R.</td><td data-col="extra">Indicação</td><td data-col="extra">24/12</td><td class="yn-num" data-cell="value">R$&nbsp;18.400,00</td></tr>
+              <tr data-filtro="parada semana"><td class="yn-table__main" data-cell="title"><a href="#cliente">Distribuidora Paraná</a></td><td data-cell="meta">Negociação</td><td data-cell="status"><span class="yn-deadline" data-state="late">Atrasado 2 dias</span></td><td data-col="support">Carlos M.</td><td data-col="extra">WhatsApp</td><td data-col="extra">23/12</td><td class="yn-num" data-cell="value">R$&nbsp;42.000,00</td></tr>
+              <tr data-filtro="minhas semana"><td class="yn-table__main" data-cell="title"><a href="#cliente">Rede Supernova</a></td><td data-cell="meta">Contato</td><td data-cell="status"><span class="yn-deadline">Sex 10:30</span></td><td data-col="support">Juliana R.</td><td data-col="extra">Instagram</td><td data-col="extra">26/12</td><td class="yn-num" data-cell="value">R$&nbsp;9.850,00</td></tr>
+              <tr data-filtro=""><td class="yn-table__main" data-cell="title"><a href="#cliente">Atacado Boa Vista</a></td><td data-cell="meta">Proposta</td><td data-cell="status"><span class="yn-deadline">Seg 09:00</span></td><td data-col="support">Paula S.</td><td data-col="extra">Feira</td><td data-col="extra">08/01</td><td class="yn-num" data-cell="value">R$&nbsp;27.300,00</td></tr>
+              <tr data-filtro="parada"><td class="yn-table__main" data-cell="title"><a href="#cliente">Papelaria Central</a></td><td data-cell="meta">Contato</td><td data-cell="status"><span class="yn-deadline" data-state="late">Atrasado 5 dias</span></td><td data-col="support">Paula S.</td><td data-col="extra">Site</td><td data-col="extra">12/01</td><td class="yn-num" data-cell="value">R$&nbsp;3.120,00</td></tr>
+              <tr data-filtro=""><td class="yn-table__main" data-cell="title"><a href="#cliente">Farmácias Horizonte</a></td><td data-cell="meta">Negociação</td><td data-cell="status"><span class="yn-deadline">Ter 15:00</span></td><td data-col="support">Carlos M.</td><td data-col="extra">Indicação</td><td data-col="extra">15/01</td><td class="yn-num" data-cell="value">R$&nbsp;61.500,00</td></tr>
+              <tr data-filtro="minhas"><td class="yn-table__main" data-cell="title"><a href="#cliente">Casa &amp; Lar Comércio</a></td><td data-cell="meta">Proposta</td><td data-cell="status"><span class="yn-deadline">29/12</span></td><td data-col="support">Juliana R.</td><td data-col="extra">Instagram</td><td data-col="extra">05/01</td><td class="yn-num" data-cell="value">R$&nbsp;12.780,00</td></tr>
+            </tbody>
+          </table>
+          <div class="yn-empty yn-empty--start" data-vazio hidden>
+            <p class="yn-empty__title">Nenhuma oportunidade com esse filtro</p>
+            <p>Desligue um filtro ou busque por outra parte do nome.</p>
+            <button class="yn-btn yn-btn--secondary" type="button" data-limpar>Limpar filtros</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
   </div>
 </div>
 
+<!-- Aparência: a pessoa escolhe e vale na hora, sem Salvar. O ui/movimento.js guarda no aparelho e acompanha as outras abas -->
+<dialog class="yn-modal" id="aparencia" aria-labelledby="aparencia-t">
+  <div class="yn-dialog__header"><h2 id="aparencia-t">Aparência</h2><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-yn-close><i data-lucide="x"></i></button></div>
+  <div class="yn-form-grid" style="grid-template-columns: minmax(0, 1fr)">
+    <div class="yn-field">
+      <span class="yn-label" id="ap-tema">Tema</span>
+      <div class="yn-segmented" role="group" aria-labelledby="ap-tema">
+        <button type="button" data-yn-pref="tema" value="" aria-pressed="true"><i data-lucide="monitor"></i>Aparelho</button>
+        <button type="button" data-yn-pref="tema" value="light" aria-pressed="false"><i data-lucide="sun"></i>Claro</button>
+        <button type="button" data-yn-pref="tema" value="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
+      </div>
+    </div>
+    <div class="yn-field">
+      <span class="yn-label" id="ap-cor">Cor</span>
+      <div class="yn-swatches" role="radiogroup" aria-labelledby="ap-cor">
+      <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
+      <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
+      <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
+      <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
+      <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
+      <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
+      </div>
+    </div>
+    <div class="yn-field">
+      <span class="yn-label" id="ap-linha">Altura das linhas</span>
+      <div class="yn-segmented" role="group" aria-labelledby="ap-linha">
+        <button type="button" data-yn-pref="densidade" value="" aria-pressed="true">Normal</button>
+        <button type="button" data-yn-pref="densidade" value="compact" aria-pressed="false">Compacta</button>
+        <button type="button" data-yn-pref="densidade" value="touch" aria-pressed="false">Toque grande</button>
+      </div>
+    </div>
+    <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Barras e menus transparentes</label>
+  </div>
+</dialog>
+
 <script>
   addEventListener("DOMContentLoaded", function () {
     if (window.lucide) lucide.createIcons();
 
-    /* Tema: "light", "dark" ou "" (igual ao aparelho), guardado no navegador */
-    var raiz = document.documentElement;
-    function temaEscuroAgora() { return raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
-    function definirTema(valor) {
-      if (valor) raiz.dataset.theme = valor; else delete raiz.dataset.theme;
-      try { if (valor) localStorage.setItem("tema", valor); else localStorage.removeItem("tema"); } catch (e) {}
-      document.querySelectorAll("[data-tema] button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.valor === (valor || ""))); });
-    }
-    document.querySelectorAll("[data-alternar-tema]").forEach(function (b) {
-      b.addEventListener("click", function () { definirTema(temaEscuroAgora() ? "light" : "dark"); });
-    });
-    document.querySelectorAll("[data-tema] button").forEach(function (b) {
-      b.addEventListener("click", function () { definirTema(b.dataset.valor); });
-    });
-    definirTema(raiz.dataset.theme || "");
+    document.querySelector("[data-aparencia]").addEventListener("click", function () { document.getElementById("aparencia").showModal(); });
 
     var shell = document.querySelector(".yn-shell");
     var openBtn = document.querySelector(".yn-nav-toggle");
@@ -161,9 +200,27 @@
     try { if (localStorage.getItem("menu-recolhido")) setCollapsed(true); } catch (e) {}
     collapseBtn.addEventListener("click", function () { setCollapsed(shell.dataset.sidebar !== "collapsed"); });
 
-    /* Filtros rápidos liga/desliga */
-    document.querySelectorAll("button.yn-chip").forEach(function (b) {
-      b.addEventListener("click", function () { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); });
+    /* Busca (sem acento) e filtros rápidos: os ligados se somam */
+    var linhas = Array.from(document.querySelectorAll("tbody tr")), busca = document.querySelector("[data-busca]"), vazio = document.querySelector("[data-vazio]");
+    var chips = Array.from(document.querySelectorAll("button.yn-chip"));
+    function semAcento(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function filtrar() {
+      var q = semAcento(busca.value.trim()), ligados = chips.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; });
+      linhas.forEach(function (l) {
+        l.hidden = !((!q || semAcento(l.textContent).includes(q)) && ligados.every(function (c) { return l.dataset.filtro.split(" ").includes(c.dataset.filtro); }));
+      });
+      var tem = linhas.some(function (l) { return !l.hidden; });
+      document.querySelector("tbody").hidden = !tem; vazio.hidden = tem;
+    }
+    busca.addEventListener("input", filtrar);
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () { c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); filtrar(); });
+    });
+    document.querySelector("[data-limpar]").addEventListener("click", function () {
+      busca.value = ""; chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); filtrar(); busca.focus();
+    });
+    document.querySelector("[data-registrar]").addEventListener("click", function (e) {
+      YNMovimento.salvar(e.currentTarget, function () { return new Promise(function (ok) { setTimeout(ok, 600); }); }, { salvando: "Gravando", salvo: "Feito" });
     });
   });
 </script>

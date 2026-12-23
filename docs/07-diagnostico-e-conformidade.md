@@ -1,6 +1,6 @@
 # 07 — Diagnóstico e conformidade
 
-Todo sistema da CPDTech tem a aba **Diagnóstico**. Ela testa 18 regras de lei, acessibilidade, responsivo e segurança nas páginas do próprio sistema e diz o que está certo, o que falhou e o que precisa ser conferido por uma pessoa.
+Todo sistema da CPDTech tem a aba **Diagnóstico**. Ela testa 19 regras de lei, acessibilidade, responsivo, segurança e acabamento nas páginas do próprio sistema e diz o que está certo, o que falhou e o que precisa ser conferido por uma pessoa.
 
 **Cada sistema segue só o que faz sentido para ele.** Quatro perguntas (o perfil) decidem quais regras valem. Um CRM interno não precisa de aviso de cookies nem de política de reembolso; uma loja virtual precisa de tudo. A regra que não vale aparece como **Não se aplica**, com o motivo.
 
@@ -39,10 +39,11 @@ O perfil fica no `CLAUDE.md` do sistema e no código da aba. Mudou o sistema (ab
 | 16 | Riscos jurídicos | Sempre (resumo) | Sim | Sim | Sim | Sim |
 | 17 | Responsivo ao espaço disponível | Sempre | Sim | Sim | Sim | Sim |
 | 18 | Segurança no navegador | Sempre | Sim | Sim | Sim | Sim |
+| 19 | Acabamento | Sempre | Sim | Sim | Sim | Sim |
 
-Um CRM interno fica com 10 regras; uma loja virtual, com as 18.
+Um CRM interno fica com 11 regras; uma loja virtual, com as 19.
 
-## As 18 regras
+## As 19 regras
 
 Cada regra diz o que é o certo e como a aba testa: **automático** (a aba confere sozinha), **conferir** (uma pessoa confirma) ou os dois.
 
@@ -160,8 +161,10 @@ Lista para conferir (registre onde está cada item no `ESTADO.md` do sistema):
 - **Tela de trabalho** (lista, quadro, tabela, painel, mensagens) usa toda a largura do monitor (`.yn-content`). Tela de formulário ou de leitura usa `.yn-content--narrow` (960px).
 - **Tela de trabalho nunca tem a largura travada:** nada de `max-width` fixo, `var(--content-max)`, `container`, `mx-auto` ou `max-w-*` nela e em volta dela.
 - Componente que mora num espaço menor que a tela (painel lateral, metade da tela) fica dentro de `.yn-container`. Assim ele se ajusta à largura de onde está, não só ao tamanho do aparelho. Ver [02-visual.md](02-visual.md#responsivo).
+- **Barra do topo com uma linha no celular:** ela fica presa, e duas linhas comem a tela. O pedaço comprido do nome da ação vai em `.yn-only-wide`; busca e escolha de visão descem para o conteúdo.
 - **Teste:** automático:
   - rolagem lateral em cada largura, apontando o elemento que causa;
+  - **Atenção** quando a barra do topo passa de uma linha no celular, com o nome e a largura da peça que empurra;
   - **Falhou** quando um elemento trava a largura da tela de trabalho com `max-width`, apontando qual (com as classes `max-w-*`, `container` ou `mx-auto`, se tiver);
   - tela de trabalho que usa menos de 80% do espaço;
   - quadro ou tabela que rola de lado com espaço sobrando, ou dentro de `.yn-content--narrow`.
@@ -186,6 +189,18 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 - **Achou chave secreta:** revogue no painel da plataforma e gere outra **antes** de tirar do código. Ela já foi publicada; apagar não desfaz.
 - **Base:** LGPD, art. 46 (medidas de segurança) e art. 48 (comunicação de incidente).
 
+### 19. Acabamento
+Mede se a tela parece ter sido decidida por alguém ou montada de molde. Regras, medidas e o que fazer no lugar em [10-acabamento.md](10-acabamento.md).
+- **Teste:** automático, em 1.280px, na página inteira (só "tudo dentro de caixa" e os blocos cheios olham a primeira tela). Conta 16 sinais:
+  - rótulo em maiúscula espaçada, faixa colorida num lado só, cartões iguais em fila, caixa dentro de caixa, pílula colorida em todo status;
+  - ícone em quadradinho, numeração 01/02/03, "A · B · C", texto quase todo cinza, mais de um bloco cheio;
+  - tudo dentro de caixa, título colado no que vem embaixo, texto que serve para qualquer sistema, coisa se mexendo sozinha, enfeite (degradê, brilho, emoji, itálico, vidro fora do que flutua), letra, tamanho ou cor fora do padrão.
+- **0 ou 1 sinal passa; 2 ou 3 é Atenção; 4 ou mais é Falhou.** O resultado diz quais sinais e onde estão. Número quebrado em duas linhas também vira Atenção.
+- Exemplo do que não fazer, numa página de documentação: `data-sinal-ok="motivo"` no elemento em volta tira o trecho da conta. Não use para passar no teste.
+- Cor de série de gráfico registrada em `--color-series-1` a `--color-series-8` é aceita.
+- **Conferir no olho:** só o caminho feliz (faltam vazio, erro e carregando), número que não bate, coisa 1 a 3px fora do lugar.
+- **Base:** padrão CPDTech. Não entra no resumo de riscos jurídicos.
+
 ## A aba Diagnóstico
 
 **Onde fica:** endereço `/diagnostico`, no grupo **Sistema** do menu, com o ícone `stethoscope`.
@@ -199,14 +214,17 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.9.0/ui/diagnostico.js" integrity="sha384-EgwMaGHZ7WFPHYTxKik64b1pE98NMmYu8fMUEI7G57wt5EMjMhrjSqmMEAA8/5cU" crossorigin="anonymous"></script>
-<script>
-  YNDiagnostico.montar(document.getElementById("diagnostico"), {
-    perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
-    paginas: ["/", "/clientes", "/pedidos", "/configuracoes"],
-    larguras: [375, 1280, 1920]
-  });
-</script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-IZy8yY5fQPgS/nQ2Wa1G+B6w1nIQsvpjrHFoSTJrMyJkrS5n1F4ESlyUEoKE9IRf" crossorigin="anonymous" defer></script>
+<script src="/diagnostico-tela.js" defer></script>
+```
+
+```js
+// diagnostico-tela.js: num arquivo próprio, porque a CSP bloqueia script escrito dentro do HTML
+YNDiagnostico.montar(document.getElementById("diagnostico"), {
+  perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
+  paginas: ["/", "/clientes", "/pedidos", "/configuracoes"],
+  larguras: [375, 1280, 1920]
+});
 ```
 
 O `integrity` muda a cada versão: copie a linha da seção 11 do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md) da versão que o sistema segue.
@@ -258,6 +276,8 @@ Os itens **Conferir** confirmados vão para o `ESTADO.md` com data e quem confer
 | `data-origem` no `<img>` | Toda foto ou ilustração de página pública |
 | `.yn-content` / `.yn-content--narrow` / `.yn-container` | Telas de trabalho, formulário e texto, áreas menores |
 | `data-theme` no `<html>` | Tema claro e escuro |
+| `data-sinal-ok="motivo"` | Exemplo do que não fazer, em página de documentação |
+| `--color-series-1` a `--color-series-8` | Cores de série de gráfico registradas pelo sistema |
 
 ## Páginas legais: modelos
 

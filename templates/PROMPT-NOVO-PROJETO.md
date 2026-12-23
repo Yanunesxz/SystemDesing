@@ -17,6 +17,7 @@ Vamos criar um projeto novo no **padrão CPDTech**. O padrão completo está no 
 - **Problema:** PROBLEMA EM UMA FRASE (ex.: o representante perde 40 min por dia digitando pedido no WhatsApp)
 - **Quem usa:** PAPÉIS, QUANTAS PESSOAS, ONDE TRABALHAM (escritório ou rua)
 - **Produto CPDTech ou de cliente:** QUAL (se de cliente, a cor principal em #RRGGBB)
+- **Cada pessoa pode escolher a cor do sistema?** SIM (da lista do padrão) / NÃO
 - **Tipo de negócio:** REPRESENTANTES / CRM / ATENDIMENTO / LOJA / OUTRO
 - **Perfil:**
   - tem página aberta ao público? SIM/NÃO
@@ -37,12 +38,12 @@ Vamos criar um projeto novo no **padrão CPDTech**. O padrão completo está no 
    - liste as tarefas principais e o caminho mais curto de cada uma;
    - desenhe as telas com todos os estados (carregando, vazio, erro, sem dados, sucesso);
    - proponha os blocos da tela **Visão geral** (o que eu vejo no celular): de 3 a 6 para "Hoje" e de 3 a 6 para o período, com o motivo de cada um, para onde leva e o que ficou de fora. Se eu não disse o que quero ver, pergunte e sugira o que você colocaria;
-   - confira com as leis de UX (seção 7);
+   - confira com as leis de UX e com a lista "Não parecer gerado" (seção 7);
    - entregue o **protótipo no modo demonstração**, com dados de exemplo e sem banco.
 3. **Fase 3:** proponha as tabelas, os status, os papéis e a RLS antes de criar qualquer coisa no banco.
 4. **Fase 4:**
    - construa só depois que eu aprovar as fases 2 e 3, em partes pequenas;
-   - desde o começo: tema claro e escuro, responsivo pelo espaço, Visão geral instalável no celular, aba Diagnóstico e crédito no rodapé.
+   - desde o começo: tema claro e escuro com a tela Aparência, responsivo pelo espaço, Visão geral instalável no celular, aba Diagnóstico e crédito no rodapé.
 5. **Fase 5:** rode o checklist de entrega (seção 12) e me diga o que falta, sem esconder nada.
 
 Aponte erro e risco no meu pedido, mesmo que seja duro. Português do Brasil, direto.

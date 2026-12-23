@@ -1,7 +1,10 @@
 # Confere o que é fácil de esquecer ao mudar o padrão (ver CLAUDE.md):
 # - o integrity (SRI) de cada arquivo do padrão bate com o arquivo;
 # - todo link do jsDelivr aponta para a versão atual;
-# - o Anexo e o bloco @theme do PADRAO-CPDTECH.md são idênticos aos arquivos de ui/.
+# - o bloco @theme do PADRAO-CPDTECH.md é idêntico ao de ui/tailwind.css;
+# - toda classe e todo token citado na documentação existe no CSS;
+# - nenhuma regra com :has() mira peça que se repete por linha (deixa a página lenta);
+# - os scripts não têm erro de sintaxe.
 name: Conferir
 
 on:
@@ -39,21 +42,58 @@ jobs:
           outras=$(grep -rnoE 'SystemDesing@v[0-9]+\.[0-9]+\.[0-9]+' --include='*.md' --include='*.html' --include='*.js' --include='*.json' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -v "@v$v\$" || true)
           if [ -n "$outras" ]; then echo "Versão atual é v$v, mas estes links apontam para outra:"; echo "$outras"; exit 1; fi
 
-      - name: Anexo e @theme do PADRAO-CPDTECH.md iguais aos arquivos
+      - name: Bloco @theme do PADRAO-CPDTECH.md igual ao de ui/tailwind.css
         run: |
           python3 - <<'PY'
           import re, sys
           padrao = open("PADRAO-CPDTECH.md", encoding="utf-8").read()
-          erro = False
-          for arq in ("ui/tokens.css", "ui/componentes.css"):
-              m = re.search(r"### " + re.escape(arq) + r"\n\n```css\n(.*?)\n```", padrao, re.S)
-              real = open(arq, encoding="utf-8").read().rstrip("\n")
-              if not m or m.group(1).rstrip("\n") != real:
-                  print(f"O Anexo do PADRAO-CPDTECH.md não está igual a {arq}. Cole o conteúdo novo do arquivo.")
-                  erro = True
           tema = lambda t: (re.search(r"@theme inline \{.*?\n\}", t, re.S) or [None])[0]
           if tema(padrao) is None or tema(padrao) != tema(open("ui/tailwind.css", encoding="utf-8").read()):
               print("O bloco @theme da seção 5 do PADRAO-CPDTECH.md não está igual ao de ui/tailwind.css.")
-              erro = True
-          sys.exit(1 if erro else 0)
+              sys.exit(1)
           PY
+
+      # Token citado na documentação que não existe no CSS vira instrução errada para a IA
+      - name: Tokens e classes citados existem no CSS
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          css = "".join(open(f, encoding="utf-8").read() for f in ("ui/tokens.css", "ui/componentes.css", "ui/diagnostico.js", "ui/movimento.js"))
+          erro = 0
+          for arq in ["PADRAO-CPDTECH.md", "README.md", *glob.glob("docs/**/*.md", recursive=True)]:
+              for n, linha in enumerate(open(arq, encoding="utf-8"), 1):
+                  for c in re.findall(r"\.(yn-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*)", linha):
+                      if c not in css:
+                          print(f"{arq}:{n}: a classe .{c} não existe no CSS"); erro = 1
+                  for t in re.findall(r"`(--(?:color|control|row|chart|space|text|duration|ease|radius|touch|glass|accent)-[a-z0-9-]+)`", linha):
+                      if t + ":" not in css and not t.startswith(("--color-series-", "--color-page", "--color-panel")):
+                          print(f"{arq}:{n}: o token {t} não existe"); erro = 1
+          sys.exit(erro)
+          PY
+
+      # .yn-x:has(...) > .yn-btn faz qualquer clique recalcular todos os botões da página. O :has() escreve uma
+      # variável na própria peça e o filho lê: .yn-x:has(...) { --yn-y: none; }  .yn-x > .yn-btn { display: var(--yn-y, inline-flex); }
+      - name: Regra com :has() não mira peça que se repete por linha
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), open("ui/componentes.css", encoding="utf-8").read(), flags=re.S)
+          def partes(s, onde):  # corta só fora de parênteses
+              n, a, saida = 0, "", []
+              for c in s:
+                  n += (c in "([") - (c in ")]")
+                  if n == 0 and c in onde: saida.append(a); a = ""
+                  else: a += c
+              return [x.strip() for x in saida + [a] if x.strip()]
+          repete = re.compile(r"^(?:\*|:not|(?:tr|td|th|a|li|button|input|summary|label|span|svg)\b)|\.yn-(?:btn|num|badge|check|menu|count|chip|avatar)(?![\w-])")
+          erro = 0
+          for m in re.finditer(r"([^{};]+)\{", css):
+              for sel in ([] if m[1].strip().startswith("@") else partes(m[1], ",")):
+                  p = partes(sel, " >+~\n")
+                  if any(":has(" in x for x in p[:-1]) and repete.search(p[-1]):
+                      print(f"ui/componentes.css:{css.count(chr(10), 0, m.end()) + 1}: {' '.join(sel.split())}"); erro = 1
+          sys.exit(erro)
+          PY
+
+      - name: Scripts sem erro de sintaxe
+        run: for f in ui/*.js templates/*.mjs templates/*.js middleware.js; do node --check "$f" || exit 1; done

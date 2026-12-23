@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <title>Exemplo: aba Diagnóstico · Padrão CPDTech</title>
 <!--
   Tela de exemplo do padrão CPDTech: a aba Diagnóstico, obrigatória em todo sistema.
   Fica em /diagnostico, no grupo "Sistema" do menu, e só o administrador vê.
-  O ui/diagnostico.js abre as páginas listadas escondidas, em cada largura, e testa as 18 regras
+  O ui/diagnostico.js abre as páginas listadas escondidas, em cada largura, e testa as 19 regras
   de docs/07-diagnostico-e-conformidade.md. Aqui dá para trocar entre dois perfis e ver que
   cada sistema só recebe as regras que fazem sentido para ele.
 -->
 <meta name="color-scheme" content="light dark">
 <script>
-  try { var t = localStorage.getItem("tema"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +22,10 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../componentes.css">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
+<script src="../movimento.js" defer></script>
 <script src="../diagnostico.js" defer></script>
 
+<a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="yn-shell">
   <aside class="yn-sidebar" id="menu" aria-label="Menu">
     <div class="yn-sidebar__head">
@@ -48,13 +51,13 @@
     <header class="yn-topbar">
       <button class="yn-btn yn-btn--ghost yn-btn--icon yn-nav-toggle" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><i data-lucide="menu"></i></button>
       <div>
-        <p class="yn-eyebrow">Sistema</p>
+        <p class="yn-eyebrow">Só o administrador vê</p>
         <h1>Diagnóstico</h1>
       </div>
-      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-alternar-tema aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
     </header>
 
-    <main class="yn-content">
+    <main class="yn-content" id="conteudo">
       <div class="yn-field">
         <span class="yn-label" id="perfil-rotulo">Testar como</span>
         <div class="yn-segmented" role="group" aria-labelledby="perfil-rotulo" data-perfis>
@@ -103,7 +106,7 @@
     usar("interno");
 
     /* Casca: gaveta, recolher e tema (o mesmo script do PADRAO-CPDTECH.md) */
-    var raiz = document.documentElement, casca = document.querySelector(".yn-shell");
+    var casca = document.querySelector(".yn-shell");
     var abrirMenu = document.querySelector(".yn-nav-toggle"), recolher = document.querySelector(".yn-sidebar__toggle");
     function definirGaveta(aberta) {
       if (aberta) casca.dataset.nav = "open"; else delete casca.dataset.nav;
@@ -118,11 +121,6 @@
       if (sim) casca.dataset.sidebar = "collapsed"; else delete casca.dataset.sidebar;
       recolher.setAttribute("aria-expanded", String(!sim));
       recolher.setAttribute("aria-label", sim ? "Abrir menu" : "Recolher menu");
-    });
-    document.querySelector("[data-alternar-tema]").addEventListener("click", function () {
-      var escuro = raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-      raiz.dataset.theme = escuro ? "light" : "dark";
-      try { localStorage.setItem("tema", raiz.dataset.theme); } catch (e) {}
     });
   });
 </script>
