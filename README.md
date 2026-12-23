@@ -59,7 +59,7 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [decisoes/](decisoes/) | Registro de decisões: o que foi decidido e por quê |
 | [checklists/novo-sistema.md](checklists/novo-sistema.md) | Passo a passo para começar um sistema já no padrão |
 
-**Ver o visual funcionando:** **https://systemdesing.vercel.app** — a vitrine do design system: fundamentos, componentes básicos, componentes de sistema, movimento (dez detalhes funcionando) e telas completas, cada um funcionando, com o código para copiar e o gerador de tema do cliente. O arquivo é o [`index.html`](index.html) da raiz; abra no navegador para ver sem internet. A vitrine publicada pede uma senha (uma só, sem login): quem cuida disso é o [`middleware.js`](middleware.js) da raiz, e a senha fica na variável `VITRINE_SENHA` da Vercel, nunca no repositório.
+**Ver o visual funcionando:** **https://systemdesing.vercel.app** — a vitrine do design system: fundamentos, componentes básicos, componentes de sistema, movimento e acabamento, extras e telas completas, cada peça funcionando, com o código para copiar e o gerador de tema do cliente. O arquivo é o [`index.html`](index.html) da raiz; abra no navegador para ver sem internet. A vitrine publicada pede uma senha (uma só, sem login): quem cuida disso é o [`middleware.js`](middleware.js) da raiz, e a senha fica na variável `VITRINE_SENHA` da Vercel, nunca no repositório.
 
 ## Como um sistema "segue" este padrão
 
@@ -70,8 +70,8 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro 
 
    ```html
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-Omlwh01qtv/RCux1Rh+iewZiWyChorsnW3D16wEp6OlFJ5lVw+MOVjD85I18Wazz" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-CiAoGEpYkW//cg3vrMnNFb223rQEfkh6omMDx3IkyEgCqZqC5t45Jzs1a1GywoQU" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-aNysd46DhejFtR4tFr6qp1CPnPlwUANtHR0OiRHz8gmWOJvqEbxeIoyPEMYY2tOk" crossorigin="anonymous" defer></script>
    ```
 
    Os links são da versão leve ([`ui/min/`](ui/min/)), gerada dos arquivos de [`ui/`](ui/), que têm os comentários: metade do peso, o mesmo desenho.

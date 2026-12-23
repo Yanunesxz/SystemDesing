@@ -11,8 +11,8 @@ O ícone ajuda de verdade: numa faixa com quatro números, a pessoa acha "Atrasa
 
 ## Decisão
 
-1. **Cada número da faixa leva um ícone** (`.yn-kpi__icon`), num quadrado de 40px (36px no celular) com o fundo a 12% da cor.
-2. **A cor diz a situação** (`data-tone`): verde entrou ou bateu, azul está andando, âmbar pede atenção, vermelho atrasou ou perdeu. Número sem situação (ticket médio, taxa, contagem) fica sem `data-tone`, na cor do sistema. O que era problema e zerou (0 atrasados) também: vermelho com zero assusta à toa.
+1. **Cada número da faixa leva um ícone** (`.yn-kpi__icon`), num quadrado de 40px (36px no celular; 28px, na linha do nome, quando a coluna aperta) com o fundo a 12% da cor.
+2. **A cor diz a situação** (`data-tone`): verde entrou ou bateu, azul está andando, âmbar pede atenção, vermelho atrasou ou perdeu. Número sem situação (ticket médio, taxa, contagem) fica sem `data-tone`, em tinta. Não na cor do cliente nem na da pessoa: numa marca vermelha, "Ticket médio" parecia atrasado. O que era problema e zerou (0 atrasados) também: vermelho com zero assusta à toa.
 3. **Continua uma faixa só,** aberta com o risco de 2px, com um número que manda. Quatro cartões iguais seguem fora.
 4. **É o único ícone com fundo.** Em menu, título, aviso e lista, o ícone é solto. A regra 19 do Diagnóstico não conta o `.yn-kpi__icon` e segue contando os outros.
 

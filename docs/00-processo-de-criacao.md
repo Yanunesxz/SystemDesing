@@ -157,7 +157,7 @@ O dono aprova ou troca. O combinado vai para a linha "Visão geral" do `CLAUDE.m
 
 - Meça o número de sucesso da fase 1 em **2 e em 4 semanas** e mande o resultado para o dono.
 - Pedido de mudança vira item em "Próximos passos" do `ESTADO.md`, com um PR por assunto. Pedido fora do combinado é escopo novo e vira proposta nova (sem preço neste repositório).
-- Versão nova do padrão: atualize quando fizer sentido, com o prompt de atualização.
+- Versão nova do padrão: atualize quando fizer sentido, pela parte "Para atualizar um sistema" do [CHANGELOG](../CHANGELOG.md).
 - Aprendeu algo que vale para todos os sistemas? Volta para o SystemDesing, de forma **genérica**.
 
 ## Regras do processo

@@ -37,7 +37,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Adicionado
 
-- **Ícone colorido no número** ([decisão 0023](decisoes/0023-icone-no-numero.md)): `.yn-kpi__icon` dentro de cada `.yn-kpi`, com a cor dizendo a situação (`data-tone`; sem ele, a cor do sistema). Continua uma faixa só, com o número que manda e a comparação embaixo. A regra 19 não conta esse ícone.
+- **Ícone colorido no número** ([decisão 0023](decisoes/0023-icone-no-numero.md)): `.yn-kpi__icon` dentro de cada `.yn-kpi`, com a cor dizendo a situação (`data-tone`; sem ele, em tinta). Continua uma faixa só, com o número que manda e a comparação embaixo. A regra 19 não conta esse ícone.
 - **Extra: cada pessoa escolhe a cor** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): 15 cores prontas (`data-accent`), uma **cartela** com 19 cores em 9 tons, de clicar (`.yn-palette`), uma **roda** com todas, de arrastar (`.yn-wheel`), a **régua** que escurece até o preto (`.yn-tone`) e o **código**, para colar a cor da marca. Tudo no script [`ui/cor.js`](ui/cor.js), que só o projeto com este extra carrega. Mora em Configurações da conta e vai junto para o outro aparelho. A cor é uma só, igual no claro e no escuro, e a letra do botão se lê em todas. Muda botão, página atual, aba, caixa, chave, etapa, progresso, gráfico e balão de uma vez; status não muda.
 - **A cor do cliente também é uma só nos dois temas.** O gerador da vitrine não cria mais um tom para o escuro: a cor escura ganha contorno e as marcas finas se ajustam sozinhas. Quem já tem dois tons no `tema-cliente.css` pode apagar o segundo; se deixar, continua funcionando.
 - **Extra: vidro no que flutua** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): com `data-glass="on"` no `<html>`, ou só na área com foto ou mapa, as barras do celular, os menus e os avisos deixam ver, desfocado, o que passa por trás. `.yn-glass` é a barra sua; `.yn-btn--glass`, o botão em cima de foto. Legível com qualquer fundo (medido em 5.832 cores) e cheio sozinho em aparelho fraco e para quem pediu menos transparência. Código para app nativo com `expo-glass-effect` em [`docs/extras/vidro.md`](docs/extras/vidro.md).
@@ -137,6 +137,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Para atualizar um sistema
 
+**Vem de antes da 0.9.0?** Leia também o que mudou na 0.3.0 (a tela usa a largura toda; formulário e texto levam `.yn-content--narrow`), na 0.6.0 (assinatura e crédito CPDTech) e na 0.9.0 (o documento da raiz mudou de nome: apague o `PADRAO-YAN-NUNES.md` e troque a linha `@` do `CLAUDE.md`).
+
 1. Troque os links (ou a cópia local) **e** o bloco `@theme` no mesmo PR: o bloco também mudou (raio de 8px, classes novas). Carregue o `movimento.js` e o `public/tema.js` novo. Troque junto a cópia do `PADRAO-CPDTECH.md` na raiz e a versão escrita no `CLAUDE.md` e no README: a IA segue o que está no repositório.
    - **Usa o CDN? A versão também está na CSP do `vercel.json`** (`script-src` e `style-src`). Troque lá no mesmo PR: no computador funciona, mas em produção o navegador barra o endereço novo e a tela abre sem estilo.
 2. Procure o que contava com o visual antigo:
@@ -155,6 +157,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | Ação da barra do topo com nome comprido | O pedaço que não cabe no celular em `<span class="yn-only-wide">` |
 | Busca, filtro ou "Ver como" dentro da barra do topo | `yn-only-wide` nele e outro `yn-only-narrow` no começo do conteúdo: a barra fica com uma linha e gruda |
 | Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`), cada um com o `.yn-kpi__icon` na cor da situação. Mais de 4 números: uma faixa com título para cada assunto |
+| Faixa do modo demonstração (`.yn-banner` sem `data-tone`) | `data-tone="info"` com o ícone `flask-conical`. Em tinta cheia fica só o ambiente de teste que parece o de verdade |
+| Texto da mensagem num `<div>` dentro do balão | `<p>`, com o `.yn-bubble__meta` logo depois: em `<div>`, a hora continua numa linha só dela |
 | Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
 | Chave `cor` do `localStorage` usada para outra coisa | Outro nome: o `tema.js` lê `cor` como a cor escolhida pela pessoa (`data-accent`) |
 | Ordenar pelo cabeçalho numa tabela que passou para `--list` | A ordem também nos Filtros: no celular a linha vira ficha, sem cabeçalho |

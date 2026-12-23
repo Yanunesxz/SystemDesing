@@ -46,8 +46,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-Omlwh01qtv/RCux1Rh+iewZiWyChorsnW3D16wEp6OlFJ5lVw+MOVjD85I18Wazz" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-CiAoGEpYkW//cg3vrMnNFb223rQEfkh6omMDx3IkyEgCqZqC5t45Jzs1a1GywoQU" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-aNysd46DhejFtR4tFr6qp1CPnPlwUANtHR0OiRHz8gmWOJvqEbxeIoyPEMYY2tOk" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
@@ -258,7 +258,7 @@ As únicas cores fora do preto e branco, iguais em todo sistema. **O sinal muda 
 - **A cor do cliente ou da pessoa nunca mexe no status.** Ela pode ser um verde ou um vermelho igual ao dele, e é por isso que status é sempre sinal e palavra. Excluir nunca fica cheio na cor da pessoa. E cor de status não separa categoria: categoria é etiqueta cinza (`.yn-chip`).
 - **Na lista, cor só no que atrasou, vence hoje ou deu errado,** uma por linha. "Pago", "Enviado", "Entregue", "Cancelado" e "Aguardando pagamento" (quem espera é o comprador) saem com o mesmo sinal, em cinza: já vem no CSS da `.yn-table`. A cor sobra para "Vence hoje" e "Atrasado".
 - Na tela, use `.yn-badge` com `data-status` (status de pedido) ou `data-tone="success|info|warning|danger"` (qualquer outro): o CSS desenha o sinal e a palavra fica em tinta. **Sem pílula e sem fundo:** cinquenta fundos coloridos não destacam nenhum.
-- A cor de texto (`--color-*`) tem contraste de 4,5:1. A cor do sinal (`--color-*-mark`) é mais viva, só para sinal, ponto e barra.
+- A cor de texto (`--color-*`) tem contraste de 4,5:1. A cor do sinal (`--color-*-mark`) é mais viva, só para sinal, ponto, barra e ícone do número.
 - **Etapa de funil não é status,** é posição: na lista, texto simples; no quadro, a coluna já diz.
 - Prazo é `.yn-deadline`: aqui o texto ganha a cor, porque é ele que pede ação ("Atrasado 1 dia").
 
@@ -293,7 +293,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | Sistema | Layout de painel | `.yn-shell` (`--tabs`, `data-nav`, `data-sidebar`) > `.yn-sidebar` + `.yn-scrim` + `.yn-main` > `.yn-topbar` + `.yn-content`; `.yn-nav-toggle`, `.yn-tabbar` |
 | | Menu lateral | `.yn-sidebar__head`, `.yn-sidebar__brand` + `.yn-sidebar__product`, `.yn-sidebar__toggle`, `.yn-context`, `.yn-nav__label`, `.yn-sidebar__user` |
 | | Bloco | `.yn-block` (de ler: abre com risco de 2px, sem caixa), `.yn-card` (um objeto), `.yn-card--action` (card que se abre), `.yn-head` (título e ação na mesma linha), `.yn-links` (pendências: a linha inteira é o link), `.yn-cols` + `__side` (principal e apoio lado a lado), `.yn-stack` (blocos com 24px; `--sm`, 12px), `.yn-row` (botões lado a lado); ver [Bloco, caixa ou moldura](#bloco-caixa-ou-moldura) |
-| | Indicadores | `.yn-kpis` (a faixa, que abre com o risco de 2px) > `.yn-kpi` (`--lead` é o número que manda), `.yn-kpi__icon` (o ícone, na cor da situação por `data-tone`; sem ele, a cor do sistema), `.yn-kpi__value` (o "R$" e os centavos no `<small>`: dois pesos, como a assinatura CPD\|TECH; `--empty` para "Sem dados"), `.yn-kpi__delta--up/--down` |
+| | Indicadores | `.yn-kpis` (a faixa, que abre com o risco de 2px) > `.yn-kpi` (`--lead` é o número que manda), `.yn-kpi__icon` (o ícone, na cor da situação por `data-tone`; sem ele, em tinta), `.yn-kpi__value` (o "R$" e os centavos no `<small>`: dois pesos, como a assinatura CPD\|TECH; `--empty` para "Sem dados"), `.yn-kpi__delta--up/--down` |
 | | Lista de trabalho | `.yn-data` > `.yn-toolbar` + `.yn-filters` + `.yn-table-wrap` + `.yn-bulk` + `.yn-data__foot`; `.yn-filter[data-applied]`; ver [Lista de trabalho](#lista-de-trabalho) |
 | | Tabela | `.yn-table` com `--list` (duas linhas por item no celular), `--stack` (ficha no celular), `--fixed` (larguras decididas) e `.yn-table-wrap--pin` (tabela larga com a primeira coluna parada); `.yn-table__main`, `__sub`, `__sort`, `__check`, `__actions`, `__group`; números com `.yn-num` |
 | | Ficha de dados | `.yn-dl` (`--rows` um por linha); `dd` vazio mostra "—" |
@@ -490,7 +490,7 @@ O menu muda pelo tamanho do **aparelho** (corte de 768px). O resto muda pelo **e
 |---|---|
 | Principal e apoio lado a lado (`.yn-cols`) | 960px |
 | Ficha 360 (`.yn-split`) | 896px |
-| Faixa de indicadores (`.yn-kpis`) | 896px: dois por linha; 544px: lista |
+| Faixa de indicadores (`.yn-kpis`) | 1.136px, com quatro números: o ícone diminui e vai para a linha do nome; 896px: dois por linha; 544px: lista |
 | Tabela `--list` | 768px |
 | Formulário longo e caixa de mensagens | 720px |
 | Tabela `--stack` | 640px |
@@ -911,7 +911,7 @@ YNMovimento.naHora({
 ## Ícones: Lucide
 
 - Biblioteca única: **[Lucide](https://lucide.dev)** (gratuita, mesmo traço em todos os ícones). Nunca emoji, Font Awesome ou ícone de outra família.
-- **Traço 1,75.** Tamanhos: **16px** em botões e campos, **18px** no menu (20px recolhido e nas abas embaixo), **24px** em destaque.
+- **Traço 1,75.** Tamanhos: **16px** em botões e campos, **18px** no menu (20px recolhido e nas abas embaixo), **20px** no ícone do número (`.yn-kpi__icon`), **24px** em destaque.
 - Web: `<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>`, `<i data-lucide="search"></i>` e `lucide.createIcons()` no fim da página. O `componentes.css` já força o traço e o tamanho.
 - React (Lovable, v0): pacote `lucide-react` com `strokeWidth={1.75}` e `size={16}`.
 - Botão só com ícone sempre tem `aria-label`.

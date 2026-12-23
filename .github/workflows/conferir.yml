@@ -166,6 +166,22 @@ jobs:
         run: |
           if grep -nE '(openBtn|abrirMenu|botao|gatilho\(menu\)|links\[0\]|\.yn-nav a"\))\??\.focus\(\)' index.html ui/movimento.js ui/exemplos/*.html PADRAO-CPDTECH.md docs/*.md; then echo "Use focus({ preventScroll: true })"; exit 1; fi
 
+      # Duas funções com o mesmo nome no mesmo script: a de baixo apaga a de cima sem erro nenhum, e um efeito morre calado
+      - name: Nenhum nome repetido no mesmo script
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          ruim = 0
+          for f in sorted(glob.glob("ui/*.js")):
+              visto = {}
+              for n, l in enumerate(open(f, encoding="utf-8"), 1):
+                  m = re.match(r"  (?:async function|function|var|let|const) ([\w$]+)", l)
+                  if m: visto.setdefault(m.group(1), []).append(n)
+              for nome, ls in visto.items():
+                  if len(ls) > 1: ruim = 1; print(f"{f}: {nome} aparece {len(ls)} vezes (linhas {', '.join(map(str, ls))})")
+          sys.exit(ruim)
+          PY
+
       # A vitrine traz os desenhos dos ícones dentro dela. Ícone usado e não incluído vira um botão em branco
       - name: Todo ícone da vitrine tem desenho
         run: |

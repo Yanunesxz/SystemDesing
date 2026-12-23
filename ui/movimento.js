@@ -1550,8 +1550,8 @@
   }
 
   function abrindo(d) { return d.tagName === "DIALOG" && (abertas.indexOf(d) < 0 || Date.now() - d._ynEm < 100); } /* a janela feita com <div> (Radix, Headless UI) não diz quando abriu */
-  function medir(d) { d._ynTam = d.matches(".yn-drawer") ? d.offsetWidth : d.matches(".yn-sheet") && global.innerWidth <= 768 ? d.offsetHeight : 0; }
-  var cresce = global.ResizeObserver && new ResizeObserver(function (l) { l.forEach(function (x) { if (x.target.open) medir(x.target); }); }); /* aqui a página já está medida: não custa */
+  function guardarTamanho(d) { d._ynTam = d.matches(".yn-drawer") ? d.offsetWidth : d.matches(".yn-sheet") && global.innerWidth <= 768 ? d.offsetHeight : 0; }
+  var cresce = global.ResizeObserver && new ResizeObserver(function (l) { l.forEach(function (x) { if (x.target.open) guardarTamanho(x.target); }); }); /* aqui a página já está medida: não custa */
   function nasceu(d) {
     var vale = toque && global.performance.now() - toque.em < 1000; /* depois de 1 s ela abriu sozinha: vem do meio */
     if (vale) toque.mudou = true;
@@ -1562,7 +1562,7 @@
     if (fotoQueEspera && d.contains(fotoQueEspera[1])) crescer(fotoQueEspera[0], fotoQueEspera[1]);
     if (!d.matches(JANELA)) return;
     /* O painel e a folha do celular saem por onde entraram: guarda o tamanho. O showModal acabou de medir a página, sai de graça */
-    medir(d);
+    guardarTamanho(d);
     if (cresce) cresce.observe(d); /* a lista chegou depois, ou a pessoa girou o aparelho: sai do tamanho que está na tela */
     d.style.transformOrigin = vale && !d.hasAttribute("data-expanded") ? "calc(50% + " + Math.round(toque.x - global.innerWidth / 2) + "px) calc(50% + " + Math.round(toque.y - global.innerHeight / 2) + "px)" : "";
   }
