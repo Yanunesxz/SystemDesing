@@ -8,7 +8,7 @@ Vale para **todo** sistema: CRM, vendas, produção, loja. Regras específicas d
 
 | Dado | Formato | Exemplo | Por quê |
 |---|---|---|---|
-| Dinheiro | Inteiro em **centavos** (`bigint`), campo terminando em `_cents` | `12990` = R$ 129,90 | Número decimal (float) erra conta: `0.1 + 0.2 = 0.30000000000000004` |
+| Dinheiro | Inteiro em **centavos** (`bigint`), campo terminando em `_cents` | `12990` = R$ 129,90 | Número decimal (float) erra conta: `0.1 + 0.2 = 0.30000000000000004`. O valor que a pessoa digita passa pelo [`data-yn-money`](extras/campos.md): apagar os pontos e trocar a vírgula faz "1250.50", colado da planilha, virar R$ 125.050,00 |
 | Data e hora | `timestamptz`, ISO 8601 com fuso; exibir **sempre** com `timeZone: "America/Sao_Paulo"` explícito | `2026-10-01T14:30:00Z` | Sem `timeZone`, a tela usa o fuso do computador da pessoa |
 | Só data | `date`, `AAAA-MM-DD`; ler como data **local** (nunca `new Date("2026-10-01")`, que vira 21h do dia anterior) | `2026-10-01` | Ordena certo e não "volta um dia" |
 | Mês de referência | `date` com dia 1 | `2026-10-01` | Competência, meta do mês |

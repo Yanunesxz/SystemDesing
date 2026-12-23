@@ -46,8 +46,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xBmv5xFrjod4XM/lhV9UxrojqKsqwcjGtbP8lgUToPTsF6uVEEAmTnoMhW9Myb4f" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-iDXFA4WtQfIzTdzp2+TcGEnNmX02/8fQEsvxJ021yauSC/U7Z1bjzUq7Dnlkol1U" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-1VUJwkkh1x3HpO3p5NttV11OaQdyrUgcEDwtufqAyxbuHTFcNByegp7896yxw2+V" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-TBH540uFzyAzTJtyn5REzsnxMhiaVBLMhL58+K8Bc0NKQUiGy3tzXhK4TJ681UIm" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
@@ -268,6 +268,10 @@ As únicas cores fora do preto e branco, iguais em todo sistema. **O sinal muda 
 - Destaque ("você", o mês atual): `aria-current="true"` na barra. Ela vai para a cor do cliente e as outras para o cinza.
 - Mais de uma série com cor própria (canal, marca): registre `--color-series-1` a `--color-series-8` no sistema, com a decisão escrita. A regra 19 do Diagnóstico aceita essas cores.
 - Todo gráfico tem "Ver como tabela" (`.yn-as-table`).
+- **Comparar nomes:** barras (`.yn-bars`, `.yn-columns`). **Subindo ou caindo:** linha no tempo (`.yn-lines`). **De que é feito o total:** partes (`.yn-parts`), nunca pizza. **Um número só:** indicador.
+- O período de antes é cinza e fino; o de agora, na cor da marca. Sem comparação, a linha fica em tinta.
+- O mês que ainda corre compara com os mesmos dias do mês passado: 23 dias contra 30 sempre parecem queda.
+- O dia que não chegou não é zero: a linha para. O dia sem medida também não: a linha abre um buraco.
 
 ## Componentes
 
@@ -277,8 +281,10 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 |---|---|---|
 | Básicos | Botões | `.yn-btn` + `--primary` (um por tela), `--secondary`, `--ghost`, `--link`, `--danger`, `--danger-solid` (só na janela que confirma), `--icon`, `--sm`, `--block`; `--glass` (em cima de foto ou mapa); `.yn-btn-group` (colados, ou dividido com menu); ver [Qual botão usar](#qual-botão-usar) |
 | | Campos | `.yn-field` (a ajuda e o erro se ligam ao campo sozinhos; escreva `aria-describedby` quando puder) (`--short` para CEP e número, `--full` para a linha toda), `.yn-label`, `.yn-input` (também em `textarea` e `select`), `.yn-hint`, `.yn-error` + `aria-invalid="true"`, `.yn-input-wrap` (ícone dentro), `.yn-affix` (unidade: R$, %, kg). `textarea` cresce com o texto; com `rows="10"` abre com 10 linhas |
+| | Dinheiro digitado (extra) | `data-yn-money` no `.yn-input` dentro do `.yn-affix`. A linha `.yn-money__note` ("Fica R$ 50.000,00") é do `ui/campos.js`. Ver [campos](extras/campos.md) |
 | | Busca com lista | `.yn-combobox` > `input[role="combobox"]` + `.yn-listbox[role="listbox"]` com `[role="option"]`, `.yn-listbox__meta`, `.yn-listbox__empty` |
 | | Seleção | `.yn-check` (caixa e opção única), `.yn-choice` (opção com explicação), `.yn-fieldset`, `.yn-switch` (vale na hora), `.yn-range`, `.yn-segmented` (2 a 4 opções: tema, lista ou quadro), `.yn-color` > `.yn-swatches`, `.yn-palette`, `.yn-wheel`, `.yn-tone` e `.yn-color__now` (extra: [cor por pessoa](extras/cor-por-pessoa.md); `--dots` só com as bolinhas) |
+| | Escolher vários (extra) | `.yn-pick[data-yn-pick]` > `.yn-pick__head` (busca e "Marcar todas"), `.yn-pick__list` com `.yn-pick__group` e `.yn-check` (o que fica à direita é `.yn-pick__meta`), `.yn-pick__foot` (a conta em `[role="status"]`, Limpar e, no filtro, Aplicar). No menu: `.yn-menu__list.yn-pick`. Ver [campos](extras/campos.md) |
 | | Pessoas e etiquetas | `.yn-avatar`, `.yn-avatar-group`, `.yn-chip` (categoria), `.yn-badge[data-status]` ou `[data-tone]` (status), `.yn-count` (contador), `.yn-meta` (fatos curtos lado a lado) |
 | | Prazo | `.yn-deadline[data-state="soon/late/done/paused"]` |
 | | Navegação | `.yn-breadcrumb`, `.yn-tabs` + `.yn-tab` (`data-yn-tabs` liga clique e setas), `.yn-pagination`, `.yn-skip` (ir direto para o conteúdo) |
@@ -293,14 +299,21 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | | Ficha de dados | `.yn-dl` (`--rows` um por linha); `dd` vazio mostra "—" |
 | | Etapas e histórico | `.yn-steps` > `.yn-step[data-state]`; `.yn-timeline` > `.yn-timeline__item[data-tone]` |
 | | Quadro | `.yn-kanban` > `.yn-kanban__col` (`data-lane="won/lost"`) > `.yn-kanban__card`, mover com `.yn-kanban__actions` |
-| | Mensagens | `.yn-inbox` > `.yn-inbox__list` + `.yn-thread` > `.yn-bubble[data-from="them/me/note/system"]` + `.yn-composer` |
+| | Mensagens | `.yn-inbox` > `.yn-inbox__list` + `.yn-thread` > `.yn-thread__body[data-yn-follow]` > `.yn-bubble[data-from="them/me/note/system"]` + `.yn-composer` |
 | | Catálogo e pedido | `.yn-catalog` > `.yn-product`, `.yn-qty`, `.yn-grade`, `.yn-fab` |
 | | Decisão | `.yn-decision` (fatos + aprovar/reprovar; reprovar pede motivo) |
 | | Gráficos | `.yn-bars`, `.yn-columns` (com `--value` de 0 a 100 e, em `.yn-columns__col`, `data-value="22"` para o número em cima; `aria-current="true"` destaca uma), `.yn-as-table` (ver como tabela) |
+| | Período (extra) | `.yn-period[data-yn-period]`, vazio no HTML; desenhado por `ui/painel.js`. Ver [painel](extras/painel.md) |
+| | Linha no tempo (extra) | `.yn-lines` > `.yn-lines__plot` (vazio) + `.yn-as-table` com a tabela, que é a fonte. Ver [painel](extras/painel.md) |
+| | Partes de um todo | `.yn-parts` > `.yn-parts__bar` (`--value` em cada parte) + `.yn-parts__legend` + `.yn-as-table` |
+| | Copiar e mandar (extra) | `.yn-copy` > `.yn-copy__line` (campo ou `.yn-copy__code`, e o botão), `.yn-copy__after`, `--inline` dentro da ficha. Ver [painel](extras/painel.md) |
 | | Metas | `.yn-ranking`, `.yn-meter` (`--value`, `--expected`, `data-state`) |
 | | Ficha 360 e próximo passo | `.yn-split` > `.yn-split__aside`; `.yn-next--lead` (abre a tela em tamanho de título, um por tela), `.yn-next` (no meio dela), `data-state="late"` |
 | | Formulário longo | `.yn-form-section`, `.yn-form-grid`, `.yn-field--full`, `.yn-form-footer` |
 | | Arquivos | `.yn-dropzone`, `.yn-file` (`data-state="error"` no erro) |
+| | Miniaturas (extra) | `.yn-gallery` > `li` > `.yn-gallery__item` (`--file` para PDF e planilha, com `.yn-gallery__name` e `.yn-gallery__meta`), `.yn-gallery__badge` (tempo do vídeo), `.yn-gallery__remove`, `.yn-gallery__state`; `data-state="sending"` e `"error"` no `li`; `data-limit`. Ver [fotos e áudio](extras/fotos-e-audio.md) |
+| | Ver grande (extra) | `data-yn-view` no link; a janela `.yn-viewer` é do `ui/midia.js`. Ver [fotos e áudio](extras/fotos-e-audio.md) |
+| | Ouvir e gravar (extra) | `.yn-audio` com um `<audio>` dentro, ou vazia com `data-yn-record`. Ver [fotos e áudio](extras/fotos-e-audio.md) |
 | | Vazio e erro | `.yn-empty` (`--start` encosta à esquerda, dentro de bloco); `.yn-empty[data-state="error"]` + `.yn-empty__code`; as quatro situações em [10](10-acabamento.md#quatro-telas-não-uma) |
 | | Diagnóstico | `.yn-audit` (desenhado por [`ui/diagnostico.js`](../ui/diagnostico.js); ver [07](07-diagnostico-e-conformidade.md)) |
 | | Página pública | `.yn-legal` (rodapé com links legais e dados da empresa), `.yn-consent` (aviso de cookies) |
@@ -532,7 +545,7 @@ Os cortes estão em `rem`: quem usa a letra do navegador maior recebe a versão 
 |---|---|
 | CNPJ | `inputmode="text" autocapitalize="characters" autocomplete="off"` (tem letras: [03](03-dados.md#cpf-e-cnpj)) |
 | CPF, CEP, quantidade, código só de número | `inputmode="numeric"` (CEP com `autocomplete="postal-code"`) |
-| Dinheiro, peso | `inputmode="decimal"` dentro de `.yn-affix` |
+| Dinheiro, peso | `inputmode="decimal"` dentro de `.yn-affix`. O `data-yn-money` já põe sozinho; onde a ajuda fala em "50 mil", `inputmode="text"` |
 | Telefone | `type="tel" autocomplete="tel"` |
 | E-mail | `type="email" autocomplete="email" autocapitalize="none"` |
 | Busca | `type="search" enterkeyhint="search"` |
@@ -540,6 +553,10 @@ Os cortes estão em `rem`: quem usa a letra do navegador maior recebe a versão 
 | Senha | `type="password" autocomplete="current-password"` (ou `new-password`), com botão de mostrar |
 
 Nunca bloqueie colar em campo nenhum, nem em senha.
+
+- **Valor escrito nunca é apagado nem adivinhado.** O sistema diz o que entendeu ("Fica R$ 50.000,00") ou pergunta como escrever.
+- **Escolher vários diz o que acontece com nenhuma marcada:** "ninguém recebe" ou "mostra todos". São opostos, e a caixa vazia sozinha não conta qual é.
+- **"Marcar todas" vale para o que está à vista,** e com a busca escrita diz quantas são: "Marcar as 3 achadas".
 
 ### Como testar
 
@@ -656,6 +673,8 @@ O padrão já faz os quatro: o primeiro no `componentes.css`, os outros no `YNMo
 | **Página comprida desenha só o que está à vista** | Trocar o tema ou abrir uma janela recalcula milhares de peças | `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada card, dia ou coluna, a partir de umas mil peças na tela; antes disso não muda nada. Em linha de tabela não ajuda: pagine de 50 em 50. No React, `useDeferredValue` na lista filtrada |
 | **Leia tudo, depois escreva** | Medir e mudar peça por peça, num laço, refaz a conta a cada volta | Um laço que lê, outro que escreve |
 | **Arrastar mexe só na peça** | Arrastar, digitar e escolher cor ficam pesados | A tela inteira muda quando a mão para (80 a 150 ms) ou solta |
+| **Peça que se arrasta com o dedo barra o `touchmove`** | O Chrome do celular engole o toque dado até um segundo depois de um arrasto rápido: a pessoa troca de foto, toca em Fechar e nada acontece | `touchmove` com `passive: false` e `preventDefault()` enquanto o gesto é da peça, além do `touch-action`. As do padrão já são assim |
+| **Nada de espera de propósito** | A tela parada um segundo e meio "para dar tempo de ver que salvou", ou um "digitando" de mentira, custa o mesmo que lentidão de verdade | Vá para a próxima tela na hora: o `avisar` continua aparecendo nela |
 
 **Como conferir:** no Chrome, aba Performance com a CPU 4 vezes mais lenta. Clique nas cinco ações que a equipe mais usa. Passou de 200 ms do clique até a tela mudar, conserte. `YNMovimento.vigiar()` avisa no console o que passou disso. A régua do Chrome para tela pesada: um clique não gasta mais de 40 ms refazendo mais de 100 peças no layout ou 300 no estilo.
 
@@ -731,6 +750,8 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 |---|---|
 | `<details class="yn-menu">` | Com o mouse, abre no aperto; setas, Home, End e Esc; um menu por vez; fecha ao clicar fora; abre por cima de tudo (a tabela não corta) e, no celular, sobe de baixo |
 | `aria-busy` ou `aria-disabled` num `.yn-btn` | O clique não passa, mas o foco fica. No dedo, o `data-tooltip` do botão desligado vira aviso com o motivo |
+| Clique duplo numa lista | A pessoa arquiva o pedido, a linha some e a de baixo sobe para o mesmo lugar. O segundo clique, no mesmo ponto e em menos de 350 ms, não vale para ela. O mesmo se o primeiro abriu a ficha e o segundo cairia num botão dela. O [governo britânico](https://design-system.service.gov.uk/components/button/) segura o segundo clique do botão por 1 segundo |
+| `data-yn-follow` no `.yn-thread__body` | A conversa abre no fim e acompanha. Quem está lendo lá em cima fica onde está e vê "2 novas", que leva à primeira que não viu; mensagem antiga que entra em cima não tira a leitura do lugar; mandou pela caixa de escrever, vai para o fim. É como WhatsApp e [Stream](https://getstream.io/chat/docs/sdk/react-native/ui-components/scroll-to-bottom-button/) fazem. Não escreva `scrollIntoView` a cada mensagem |
 | `aria-keyshortcuts="n"` ou `"/"` | O atalho escrito no botão ou no campo funciona, menos enquanto se digita. `<html data-shortcuts="off">` desliga |
 | `data-yn-select` numa lista, com `data-yn-row`, `data-yn-all` e `data-yn-clear` nas caixas | Marca várias linhas: Shift marca o intervalo, Esc limpa e a barra `.yn-bulk` aparece com a contagem |
 | `<td class="yn-table__main"><a href>` | A linha inteira abre a ficha; Ctrl ou o botão do meio abre em outra aba |

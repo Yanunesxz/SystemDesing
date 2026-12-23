@@ -36,6 +36,12 @@ const EXTRAS = [
   [/\byn-(?:catalog|grade|qty)\b/, /catalogo|grade|quantidade/],
   [/\byn-(?:ranking|meter)\b/, /ranking|meta/],
   [/\byn-shell--tabs\b/, /abas/],
+  [/\bdata-yn-money\b/, /dinheiro/],
+  [/\bdata-yn-pick=/, /escolher varios/],
+  [/\byn-gallery\b|\bdata-yn-view\b/, /fotos|arquivos|miniaturas/],
+  [/\byn-audio\b|\bdata-yn-record\b/, /audio/],
+  [/\bdata-yn-period\b|\byn-lines\b/, /periodo|linha no tempo/],
+  [/(?<!data-)\byn-copy\b/, /copiar|mandar/],
 ];
 
 const REGRAS = [

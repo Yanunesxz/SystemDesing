@@ -422,10 +422,15 @@
             <div><dt><a href="#dois-modelos">Abas embaixo</a></dt><dd>Quem usa trabalha na rua</dd></div>
             <div><dt><a href="#quadro">Quadro</a></dt><dd>O trabalho anda por etapas</dd></div>
             <div><dt><a href="#mensagens">Caixa de mensagens</a></dt><dd>Atende WhatsApp no sistema</dd></div>
+            <div><dt><a href="#miniaturas">Fotos, arquivos e áudio</a></dt><dd>Devolução, entrega, WhatsApp</dd></div>
             <div><dt><a href="#catalogo">Catálogo e grade</a></dt><dd>Alguém monta pedido ou vende</dd></div>
             <div><dt><a href="#ranking">Ranking e meta</a></dt><dd>Time de vendas com meta</dd></div>
             <div><dt><a href="#altura">Linha alta para o dedo</a></dt><dd>Tablet no galpão ou no caixa</dd></div>
             <div><dt><a href="#ficha-ao-lado">Ficha ao lado da lista</a></dt><dd>Confere um atrás do outro</dd></div>
+            <div><dt><a href="#dinheiro">Dinheiro digitado</a></dt><dd>“50 mil” vira R$&nbsp;50.000,00</dd></div>
+            <div><dt><a href="#escolher-varios">Escolher vários</a></dt><dd>Marcar lojas, canais, pessoas</dd></div>
+            <div><dt><a href="#periodo">Período e linha no tempo</a></dt><dd>Está subindo ou caindo?</dd></div>
+            <div><dt><a href="#copiar-e-mandar">Copiar e mandar</a></dt><dd>Link ou senha para outra pessoa</dd></div>
             <div><dt><a href="#expandir">Cartão que cresce, foto que se revela</a></dt><dd>Vitrine com foto grande</dd></div>
             <div><dt><a href="#rodape-legal">Cookies e rodapé legal</a></dt><dd>Página aberta ao público</dd></div>
           </dl>
@@ -1536,7 +1541,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="graficos">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Gráficos sem biblioteca</h3><p>Barras em HTML e CSS, com os mesmos números em tabela.</p></div>
             </div>
@@ -1582,6 +1587,48 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
               </details>
             </div>
           </article>
+
+          <!-- Período, linha no tempo, copiar e mandar (ui/painel.js), 2 -->
+          <article class="sc-card sc-card--wide" id="partes">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Partes de um todo</h3><p>De onde veio a venda, como o cliente pagou. Uma barra só, do maior para o menor, e o número ao lado do nome: ninguém compara fatia de pizza a olho.</p></div>
+              <code class="sc-classe">.yn-parts</code>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-cols">
+                <figure class="yn-parts" aria-label="Vendas por canal">
+                  <figcaption class="yn-eyebrow">Vendas por canal</figcaption>
+                  <div class="yn-parts__bar" aria-hidden="true"><span style="--value: 46"></span><span style="--value: 28"></span><span style="--value: 17"></span><span style="--value: 9"></span></div>
+                  <ul class="yn-parts__legend"><li><span>Mercado Livre</span><strong>46%</strong> <span>R$&nbsp;38.760</span></li><li><span>Shopee</span><strong>28%</strong> <span>R$&nbsp;23.593</span></li><li><span>Loja virtual</span><strong>17%</strong> <span>R$&nbsp;14.324</span></li><li><span>WhatsApp</span><strong>9%</strong> <span>R$&nbsp;7.583</span></li></ul>
+                  <details class="yn-as-table"><summary>Ver como tabela</summary><div class="yn-table-wrap"><table class="yn-table"><thead><tr><th scope="col">Canal</th><th scope="col" class="yn-num">Parte</th><th scope="col" class="yn-num">Vendas</th></tr></thead><tbody><tr><td>Mercado Livre</td><td class="yn-num">46%</td><td class="yn-num">R$&nbsp;38.760</td></tr><tr><td>Shopee</td><td class="yn-num">28%</td><td class="yn-num">R$&nbsp;23.593</td></tr><tr><td>Loja virtual</td><td class="yn-num">17%</td><td class="yn-num">R$&nbsp;14.324</td></tr><tr><td>WhatsApp</td><td class="yn-num">9%</td><td class="yn-num">R$&nbsp;7.583</td></tr></tbody></table></div></details>
+                </figure>
+                <figure class="yn-parts" aria-label="Pedidos por prazo de envio">
+                  <figcaption class="yn-eyebrow">Pedidos por prazo de envio</figcaption>
+                  <div class="yn-parts__bar" aria-hidden="true"><span style="--value: 96" data-tone="success"></span><span style="--value: 21" data-tone="warning"></span><span style="--value: 7" data-tone="danger"></span></div>
+                  <ul class="yn-parts__legend"><li data-tone="success"><span>No prazo</span><strong>96</strong> <span>pedidos</span></li><li data-tone="warning"><span>Vence hoje</span><strong>21</strong> <span>pedidos</span></li><li data-tone="danger"><span>Atrasado</span><strong>7</strong> <span>pedidos</span></li></ul>
+                  <details class="yn-as-table"><summary>Ver como tabela</summary><div class="yn-table-wrap"><table class="yn-table"><thead><tr><th scope="col">Prazo</th><th scope="col" class="yn-num">Pedidos</th></tr></thead><tbody><tr><td>No prazo</td><td class="yn-num">96</td></tr><tr><td>Vence hoje</td><td class="yn-num">21</td></tr><tr><td>Atrasado</td><td class="yn-num">7</td></tr></tbody></table></div></details>
+                </figure>
+              </div>
+              <p class="yn-hint sc-mercado"><a href="https://www.carbondesignsystem.com/building-blocks/data-visualization/simple-charts" target="_blank" rel="noopener">IBM</a> divide a mesma barra para mostrar o que ocupa o disco. <a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/" target="_blank" rel="noopener">Governo britânico</a>: na pizza, partes parecidas não se distinguem.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- --value em qualquer medida: a barra divide a conta. Do maior para o menor, até seis -->
+              <figure class="yn-parts" aria-label="Vendas por canal">
+                <div class="yn-parts__bar" aria-hidden="true">
+                  <span style="--value: 46"></span><span style="--value: 28"></span><span style="--value: 26"></span>
+                </div>
+                <ul class="yn-parts__legend">
+                  <li><span>Mercado Livre</span><strong>46%</strong> <span>R$&nbsp;38.760</span></li>
+                  <li><span>Shopee</span><strong>28%</strong> <span>R$&nbsp;23.593</span></li>
+                  <li><span>Outros</span><strong>26%</strong> <span>R$&nbsp;21.907</span></li>
+                </ul>
+                <details class="yn-as-table"><summary>Ver como tabela</summary>...</details>
+              </figure>
+
+              <!-- Quando a parte é um status, o tom vai na barra e na lista: data-tone="success", "warning", "danger" -->
+            </textarea>
+          </article>
+          <!-- fim: Período, linha no tempo, copiar e mandar (ui/painel.js), 2 -->
 
           <article class="sc-card sc-card--wide" id="ranking" data-extra>
             <div class="sc-card__head">
@@ -1933,6 +1980,251 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
+          <!-- Fotos, arquivos e áudio (ui/midia.js) -->
+          <article class="sc-card sc-card--wide" id="miniaturas" data-extra>
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Miniaturas <span class="yn-chip">Só quando pede</span></h3><p>Foto, vídeo e arquivo do mesmo tamanho, com o grande a um clique. O que está indo e o que não foi aparece em cima da própria foto.</p></div>
+              <code class="sc-classe">.yn-gallery</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Chega mais de uma foto por vez: devolução da loja virtual, conferência de entrega, conversa no WhatsApp.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>É um documento só e o nome dele importa: use a linha de arquivo, que mostra o nome inteiro.</dd></div>
+              </dl>
+              <div class="sc-cols">
+                <div class="yn-stack yn-stack--sm">
+                  <p class="yn-label" id="demo-devolucao">Devolução do pedido 4821, da Shopee</p>
+                  <ul class="yn-gallery" aria-labelledby="demo-devolucao" data-limit="6">
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/caixa.webp" data-yn-view data-name="caixa-amassada.jpg"><img src="ui/exemplos/fotos/caixa-p.webp" alt="Caixa de papelão com o canto amassado" width="320" height="320" data-origem="propria"></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/etiqueta.webp" data-yn-view data-name="etiqueta.jpg"><img src="ui/exemplos/fotos/etiqueta-p.webp" alt="Etiqueta de envio colada na caixa" width="320" height="320" data-origem="propria"></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/caixa-por-todos-os-lados.mp4" data-yn-view="video" data-name="caixa-por-todos-os-lados.mp4"><img src="ui/exemplos/fotos/caixa-por-todos-os-lados-p.webp" alt="Vídeo de uma caixa girando" width="320" height="320" data-origem="propria"><span class="yn-gallery__badge"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>0:04</span></a></li>
+                    <li><a class="yn-gallery__item yn-gallery__item--file" href="ui/exemplos/fotos/nota-fiscal-18204.pdf" target="_blank" rel="noopener"><i data-lucide="file-text"></i><span class="yn-gallery__name">Nota fiscal 18204.pdf</span><span class="yn-gallery__meta">PDF, 47 KB</span></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/caneca.webp" data-yn-view data-name="caneca-lascada.jpg"><img src="ui/exemplos/fotos/caneca-p.webp" alt="Caneca branca com a borda lascada" width="320" height="320" data-origem="propria"></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/frasco.webp" data-yn-view data-name="frasco-vazando.jpg"><img src="ui/exemplos/fotos/frasco-p.webp" alt="Frasco vazando pela tampa" width="320" height="320" data-origem="propria"></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/dobradas.webp" data-yn-view data-name="camisetas.jpg"><img src="ui/exemplos/fotos/dobradas-p.webp" alt="Camisetas dobradas" width="320" height="320" data-origem="propria"></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/pilha.webp" data-yn-view data-name="tres-caixas.jpg"><img src="ui/exemplos/fotos/pilha-p.webp" alt="Três caixas empilhadas" width="320" height="320" data-origem="propria"></a></li>
+                  </ul>
+                  <p class="yn-hint">Até seis à vista. O resto fica atrás de "mais 3", e a que não enviou nunca se esconde.</p>
+                </div>
+                <div class="yn-stack yn-stack--sm">
+                  <p class="yn-label" id="demo-enviando-nome">Fotos que você está mandando</p>
+                  <ul class="yn-gallery" aria-labelledby="demo-enviando-nome" id="demo-enviando">
+                    <li data-state="sending"><span class="yn-gallery__item"><img src="ui/exemplos/fotos/caneca-p.webp" alt="Caneca branca com a borda lascada" width="320" height="320" data-origem="propria"></span><progress class="yn-progress" value="62" max="100" aria-label="Enviando caneca-lascada.jpg">62%</progress><button class="yn-btn yn-btn--secondary yn-btn--icon yn-gallery__remove" type="button" data-yn-remove aria-label="Cancelar o envio de caneca-lascada.jpg"><i data-lucide="x"></i></button></li>
+                    <li data-state="sending"><span class="yn-gallery__item yn-gallery__item--file"><i data-lucide="file-spreadsheet"></i><span class="yn-gallery__name">Itens do pedido.xlsx</span><span class="yn-gallery__meta">Planilha, 48 KB</span></span><progress class="yn-progress" value="20" max="100" aria-label="Enviando Itens do pedido.xlsx">20%</progress><button class="yn-btn yn-btn--secondary yn-btn--icon yn-gallery__remove" type="button" data-yn-remove aria-label="Cancelar o envio de Itens do pedido.xlsx"><i data-lucide="x"></i></button></li>
+                    <li data-state="error"><button class="yn-gallery__item" type="button" data-yn-retry data-name="etiqueta.jpg"><img src="ui/exemplos/fotos/etiqueta-p.webp" alt="Etiqueta de envio colada na caixa" width="320" height="320" data-origem="propria"><span class="yn-gallery__state"><strong>Não enviou</strong>Tentar de novo</span></button><button class="yn-btn yn-btn--secondary yn-btn--icon yn-gallery__remove" type="button" data-yn-remove aria-label="Tirar etiqueta.jpg"><i data-lucide="x"></i></button></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/frasco.webp" data-yn-view data-name="frasco-vazando.jpg"><img src="ui/exemplos/fotos/frasco-p.webp" alt="Frasco vazando pela tampa" width="320" height="320" data-origem="propria"></a><button class="yn-btn yn-btn--secondary yn-btn--icon yn-gallery__remove" type="button" data-yn-remove aria-label="Tirar frasco-vazando.jpg"><i data-lucide="x"></i></button></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/dobradas.webp" data-yn-view data-name="camisetas.jpg"><img src="ui/exemplos/fotos/dobradas-p.webp" alt="Camisetas dobradas" width="320" height="320" data-origem="propria"></a><button class="yn-btn yn-btn--secondary yn-btn--icon yn-gallery__remove" type="button" data-yn-remove aria-label="Tirar camisetas.jpg"><i data-lucide="x"></i></button></li>
+                  </ul>
+                  <p class="yn-hint">Tirar some na hora e deixa Desfazer. Quem apaga de verdade é o seu sistema, avisado pelo evento <code>yn-remove</code>.</p>
+                </div>
+              </div>
+              <p class="yn-hint sc-mercado"><a href="https://slack.com/help/articles/201330736-Add-files-to-Slack" target="_blank" rel="noopener">Slack</a>: a prévia do arquivo vai na própria mensagem, até dez de uma vez. <a href="https://help.shopify.com/en/manual/products/product-media/add-media" target="_blank" rel="noopener">Shopify</a>: foto e vídeo do produto juntos, e o botão de apagar aparece com o mouse em cima.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <ul class="yn-gallery" aria-label="Fotos da devolução" data-limit="6">
+                <!-- Foto: o link é a foto grande, e a imagem é a pequena -->
+                <li>
+                  <a class="yn-gallery__item" href="caixa.jpg" data-yn-view data-name="caixa.jpg"><img src="caixa-p.jpg" alt="Caixa com o canto amassado" loading="lazy"></a>
+                  <button class="yn-btn yn-btn--secondary yn-btn--icon yn-gallery__remove" type="button" data-yn-remove aria-label="Tirar caixa.jpg"><i data-lucide="x"></i></button>
+                </li>
+
+                <!-- Vídeo: com o tempo no canto -->
+                <li><a class="yn-gallery__item" href="caixa.mp4" data-yn-view="video" data-name="caixa.mp4"><img src="caixa-p.jpg" alt="Vídeo da caixa girando"><span class="yn-gallery__badge"><i data-lucide="play"></i>0:04</span></a></li>
+
+                <!-- PDF, planilha e o que não tem foto -->
+                <li><a class="yn-gallery__item yn-gallery__item--file" href="nota.pdf" target="_blank" rel="noopener"><i data-lucide="file-text"></i><span class="yn-gallery__name">Nota fiscal 18204.pdf</span><span class="yn-gallery__meta">PDF, 47 KB</span></a></li>
+
+                <!-- Enviando: sem link, com a barra -->
+                <li data-state="sending"><span class="yn-gallery__item"><img src="caneca-p.jpg" alt="caneca.jpg"></span><progress class="yn-progress" value="62" max="100" aria-label="Enviando caneca.jpg">62%</progress></li>
+
+                <!-- Não enviou: a miniatura inteira é o botão de tentar de novo -->
+                <li data-state="error"><button class="yn-gallery__item" type="button" data-yn-retry data-name="etiqueta.jpg"><img src="etiqueta-p.jpg" alt="etiqueta.jpg"><span class="yn-gallery__state"><strong>Não enviou</strong>Tentar de novo</span></button></li>
+              </ul>
+
+              <script>
+                var fotos = document.querySelector(".yn-gallery");
+                fotos.addEventListener("yn-remove", function (ev) {
+                  apagarNoServidor(ev.detail.name);
+                  ev.detail.undo = function () { return devolverNoServidor(ev.detail.name); }; // o que o Desfazer faz
+                });
+                fotos.addEventListener("yn-retry", function (ev) { enviarDeNovo(ev.detail.name); });
+              </script>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="ver-grande" data-extra>
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Ver grande <span class="yn-chip">Só quando pede</span></h3><p>A foto na tela inteira, com as outras do mesmo grupo a um toque. Quando fecha, a pessoa volta para a miniatura que estava vendo.</p></div>
+              <code class="sc-classe">data-yn-view</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>O detalhe da foto decide alguma coisa: o canto amassado, o número da etiqueta, a cor que veio trocada.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>A foto só ajuda a achar o item na lista, ou é documento de várias páginas: PDF abre em outra aba.</dd></div>
+              </dl>
+              <div class="sc-cols">
+                <div class="yn-stack yn-stack--sm">
+                  <p class="yn-label" id="demo-grande">Fotos da conferência</p>
+                  <ul class="yn-gallery" aria-labelledby="demo-grande">
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/caneca.webp" data-yn-view data-name="caneca-lascada.jpg"><img src="ui/exemplos/fotos/caneca-p.webp" alt="Caneca branca com a borda lascada" width="320" height="320" data-origem="propria"></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/frasco.webp" data-yn-view data-name="frasco-vazando.jpg"><img src="ui/exemplos/fotos/frasco-p.webp" alt="Frasco vazando pela tampa" width="320" height="320" data-origem="propria"></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/etiqueta.webp" data-yn-view data-name="etiqueta.jpg"><img src="ui/exemplos/fotos/etiqueta-p.webp" alt="Etiqueta de envio colada na caixa" width="320" height="320" data-origem="propria"></a></li>
+                    <li><a class="yn-gallery__item" href="ui/exemplos/fotos/caixa-por-todos-os-lados.mp4" data-yn-view="video" data-name="caixa-por-todos-os-lados.mp4"><img src="ui/exemplos/fotos/caixa-por-todos-os-lados-p.webp" alt="Vídeo de uma caixa girando" width="320" height="320" data-origem="propria"><span class="yn-gallery__badge"><svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>0:04</span></a></li>
+                  </ul>
+                  <p class="yn-hint">Abra uma e passe para a do lado. A próxima já está carregada antes de a pessoa pedir.</p>
+                </div>
+                <div>
+                  <div class="yn-table-wrap">
+                    <table class="yn-table yn-table--stack">
+                      <thead><tr><th scope="col">Para</th><th scope="col">No computador</th><th scope="col">No celular</th></tr></thead>
+                      <tbody>
+                        <tr><td>Trocar de foto</td><td data-label="No computador">Setas do teclado ou da tela</td><td data-label="No celular">Deslizar para o lado</td></tr>
+                        <tr><td>Ampliar</td><td data-label="No computador">Clique na foto</td><td data-label="No celular">Dois toques</td></tr>
+                        <tr><td>Fechar</td><td data-label="No computador">Esc ou clique no preto</td><td data-label="No celular">Arrastar para baixo</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <p class="yn-hint sc-mercado"><a href="https://support.apple.com/guide/iphone/view-photos-iph3d267610/ios" target="_blank" rel="noopener">Apple</a>: no app Fotos, deslizar em cima da foto passa para a do lado. <a href="https://photoswipe.com/options/" target="_blank" rel="noopener">PhotoSwipe</a>, visor de código aberto: carrega as vizinhas antes, fecha arrastando para baixo e devolve o foco. Nele também o <a href="https://photoswipe.com/click-and-tap-actions/" target="_blank" rel="noopener">clique amplia</a>, e no celular, dois toques.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Todo link com data-yn-view abre por cima da tela. Dentro de uma .yn-gallery, as fotos passam de uma para a outra -->
+              <a href="caneca.jpg" data-yn-view data-name="caneca.jpg"><img src="caneca-p.jpg" alt="Caneca branca com a borda lascada"></a>
+
+              <!-- A conversa inteira numa sequência só -->
+              <div class="yn-thread__body" data-yn-view-group>...</div>
+
+              <!-- Botão que abre uma foto que não está na tela -->
+              <button class="yn-btn yn-btn--secondary" type="button" data-yn-view data-full="comprovante.jpg" data-name="comprovante.jpg">Ver comprovante</button>
+
+              <!-- Arquivo guardado em outro endereço (Supabase): baixa com o nome certo, em vez de abrir por cima do sistema -->
+              <a class="yn-btn yn-btn--secondary" href="https://..." download="nota-18204.pdf" data-yn-download>Baixar nota</a>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="ouvir" data-extra>
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Ouvir áudio <span class="yn-chip">Só quando pede</span></h3><p>O recado de voz igual em todo navegador: tocar, andar pelo áudio e escolher a velocidade. Toca um por vez.</p></div>
+              <code class="sc-classe">.yn-audio</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>O cliente manda áudio pelo WhatsApp, ou a equipe deixa recado falado no pedido, no chamado ou na ficha.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>O áudio é longo e tem título, como aula e reunião gravada: use o player do serviço que guarda o arquivo.</dd></div>
+              </dl>
+              <div class="sc-cols">
+                <div class="yn-card" style="padding: 0; overflow: hidden"><div class="yn-thread__body" role="log" aria-label="Conversa com áudios" tabindex="0">
+                  <div class="yn-bubble"><span class="yn-sr-only">Cliente:</span><div class="yn-audio"><audio src="ui/exemplos/fotos/recado.m4a" controls preload="none" data-seconds="8.6" data-peaks="0376665876787566576543222867769868975665765432211876768766897421" data-name="recado da cliente"></audio></div><div class="yn-bubble__meta">14:32</div></div>
+                  <div class="yn-bubble" data-from="me"><span class="yn-sr-only">Você:</span><div class="yn-audio"><audio src="ui/exemplos/fotos/recado.m4a" controls preload="none" data-seconds="8.6" data-peaks="1475689765443210368876544568876654310024678865432123568876532100" data-name="sua resposta"></audio></div><div class="yn-bubble__meta">14:35</div></div>
+                </div></div>
+                <div class="yn-stack">
+                  <div class="yn-stack yn-stack--sm"><p class="yn-label">Recado da expedição</p><div class="yn-audio"><audio src="ui/exemplos/fotos/recado.m4a" controls preload="none" data-seconds="8.6" data-name="recado da expedição"></audio></div></div>
+                  <div class="yn-stack yn-stack--sm"><p class="yn-label">Formato que este aparelho não toca</p><div class="yn-audio"><audio src="data:audio/x-antigo;base64,AAAA" controls data-name="recado-antigo.amr"></audio></div></div>
+                </div>
+              </div>
+              <p class="yn-hint">O áudio daqui é um som de teste. A velocidade vale para todos: quem ouve a 1,5x ouve a fila inteira assim.</p>
+              <p class="yn-hint sc-mercado"><a href="https://blog.whatsapp.com/making-voice-messages-better" target="_blank" rel="noopener">WhatsApp</a>: o desenho do som ajuda a achar o trecho, e o áudio toca em 1x, 1,5x ou 2x. Na <a href="https://faq.whatsapp.com/1165411581043811/?cms_platform=web" target="_blank" rel="noopener">ajuda</a> dele, o ponto se arrasta para voltar ou adiantar.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- data-seconds: quanto dura, para aparecer sem baixar nada. data-peaks: o desenho do som, que a gravação entrega -->
+              <div class="yn-audio">
+                <audio src="recado.m4a" controls preload="none" data-seconds="42" data-peaks="0376665876787566576543222867769868975665765432211876768766897421" data-name="recado da cliente"></audio>
+              </div>
+
+              <!-- Sem saber nada do arquivo também serve -->
+              <div class="yn-audio"><audio src="recado.m4a" controls></audio></div>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="gravar" data-extra>
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Gravar áudio <span class="yn-chip">Só quando pede</span></h3><p>Grava, deixa ouvir e só então manda. O microfone é solto sempre: ao parar, ao cancelar e ao sair da tela.</p></div>
+              <code class="sc-classe">data-yn-record</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Falar é mais rápido que escrever: o representante na rua, a expedição de luva, a resposta do WhatsApp.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>A informação precisa ser achada depois. Quem procura em áudio não acha: peça por escrito, em campo.</dd></div>
+              </dl>
+              <div class="sc-cols">
+                <div class="yn-stack yn-stack--sm">
+                  <p class="yn-label">Recado para a expedição</p>
+                  <div class="yn-audio" data-yn-record data-max="60" id="demo-recado"></div>
+                  <p class="yn-hint">Aqui até 1 minuto. Nos últimos 10 segundos ele conta quanto falta, e no fim guarda o que foi gravado.</p>
+                </div>
+                <div class="yn-card yn-thread" id="demo-conversa" style="padding: 0; overflow: hidden">
+                  <div class="yn-thread__body" role="log" aria-label="Conversa de exemplo" tabindex="0"><div class="yn-bubble"><span class="yn-sr-only">Cliente:</span><p>Prefere me mandar um áudio explicando?</p><div class="yn-bubble__meta">14:32</div></div></div>
+                  <div class="yn-composer">
+                    <textarea class="yn-input" rows="1" aria-label="Mensagem" placeholder="Escreva a mensagem"></textarea>
+                    <div class="yn-audio" data-yn-record data-max="60"></div>
+                    <button class="yn-btn yn-btn--secondary yn-btn--icon" type="button" aria-label="Enviar"><i data-lucide="send"></i></button>
+                  </div>
+                </div>
+              </div>
+              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Nada daqui sai do seu navegador. O microfone só abre em endereço https (ou localhost) e com <code>microphone=(self)</code> no <code>vercel.json</code>.</span></p>
+              <p class="yn-hint sc-mercado"><a href="https://blog.whatsapp.com/making-voice-messages-better" target="_blank" rel="noopener">WhatsApp</a>: dá para ouvir o recado antes de mandar. <a href="https://slack.com/help/articles/4406235165587-Create-audio-and-video-clips-in-Slack" target="_blank" rel="noopener">Slack</a>: grava até 5 minutos, que aqui é o limite quando você não diz outro.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Vazia: quem desenha é o script. data-max é o limite em segundos -->
+              <div class="yn-audio" data-yn-record data-max="120" id="recado"></div>
+
+              <script>
+                var recado = document.getElementById("recado");
+
+                // Parou de gravar. O arquivo está pronto, e a pessoa ainda pode ouvir ou descartar
+                recado.addEventListener("yn-recorded", function (ev) {
+                  audio = ev.detail; // file (o arquivo), seconds (quanto dura) e peaks (o desenho do som): guarde os três
+                });
+                recado.addEventListener("yn-discarded", function () { audio = null; });
+
+                // No Enviar: entrega o arquivo mesmo se a pessoa ainda estiver gravando
+                YNPecas.pararAudio(recado).then(function (audio) {
+                  if (!audio) return;
+                  enviar(audio.file, audio.seconds, audio.peaks).then(function () { YNPecas.limparAudio(recado); });
+                });
+              </script>
+            </textarea>
+          </article>
+
+          <script>
+            /* Demonstração das peças de foto e áudio: o envio daqui é de mentira, e nada sai do navegador */
+            addEventListener("DOMContentLoaded", function () {
+              /* "Tentar de novo": vira envio, anda e chega */
+              document.getElementById("demo-enviando").addEventListener("yn-retry", function (ev) {
+                var li = ev.detail.item, img = li.querySelector("img"), barra = document.createElement("progress"), casa = document.createElement("span"), i = 0;
+                casa.className = "yn-gallery__item"; casa.appendChild(img);
+                barra.className = "yn-progress"; barra.max = 100; barra.value = 4; barra.setAttribute("aria-label", "Enviando " + ev.detail.name);
+                li.querySelector(".yn-gallery__item").replaceWith(casa); casa.after(barra); li.dataset.state = "sending";
+                (function anda() {
+                  barra.value = Math.min(100, barra.value + 12);
+                  if (barra.value < 100) return setTimeout(anda, 160);
+                  var a = document.createElement("a");
+                  a.className = "yn-gallery__item"; a.href = "ui/exemplos/fotos/etiqueta.webp"; a.dataset.ynView = ""; a.dataset.name = ev.detail.name; a.appendChild(img);
+                  casa.replaceWith(a); barra.remove(); li.removeAttribute("data-state");
+                })();
+              });
+
+              /* Enviar: o áudio, ou o texto, vira um balão */
+              var conversa = document.getElementById("demo-conversa"), gravador = conversa.querySelector("[data-yn-record]"), texto = conversa.querySelector("textarea"), corpo = conversa.querySelector(".yn-thread__body");
+              function enviar() {
+                YNPecas.pararAudio(gravador).then(function (audio) {
+                  if (!audio && !texto.value.trim()) return texto.focus();
+                  var b = document.createElement("div");
+                  b.className = "yn-bubble"; b.dataset.from = "me";
+                  b.innerHTML = '<span class="yn-sr-only">Você:</span>' + (audio ? '<div class="yn-audio"><audio controls data-name="seu recado"></audio></div>' : "<p></p>") + '<div class="yn-bubble__meta"></div>';
+                  if (audio) { var a = b.querySelector("audio"); a.dataset.seconds = audio.seconds; a.dataset.peaks = audio.peaks; a.src = URL.createObjectURL(audio.file); YNPecas.limparAudio(gravador); }
+                  else { b.querySelector("p").textContent = texto.value.trim(); texto.value = ""; }
+                  b.querySelector(".yn-bubble__meta").textContent = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+                  corpo.appendChild(b); corpo.scrollTop = corpo.scrollHeight;
+                });
+              }
+              conversa.querySelector('[aria-label="Enviar"]').addEventListener("click", enviar);
+              texto.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); enviar(); } });
+            });
+          </script>
+          <!-- fim: Fotos, arquivos e áudio (ui/midia.js) -->
+
           <article class="sc-card sc-card--wide" id="mensagens" data-extra>
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Caixa de mensagens <span class="yn-chip">Só quando pede</span></h3><p>WhatsApp e SAC: conversas à esquerda, conversa aberta à direita. No celular, uma coisa por vez.</p></div>
@@ -1952,10 +2244,15 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                     <div class="yn-thread__title"><p class="yn-label">Mercado São Jorge</p><p class="yn-hint">WhatsApp, caso SAC-0042</p></div>
                     <span class="yn-deadline" data-state="soon"><i data-lucide="clock"></i>Responder em 12 min</span>
                   </div>
-                  <div class="yn-thread__body" role="log" aria-label="Conversa com Mercado São Jorge" tabindex="0">
+                  <div class="yn-thread__body" role="log" aria-label="Conversa com Mercado São Jorge" tabindex="0" data-yn-follow>
+                    <span class="yn-thread__day">Ontem</span>
+                    <div class="yn-bubble"><span class="yn-sr-only">Cliente:</span><p>Boa tarde! Queria repetir o pedido do mês passado.</p><div class="yn-bubble__meta">16:02</div></div>
+                    <div class="yn-bubble" data-from="me"><span class="yn-sr-only">Você:</span><p>Boa tarde! Repito com as mesmas quantidades?</p><div class="yn-bubble__meta">16:05 <i data-lucide="check-check"></i><span class="yn-sr-only">Lida</span></div></div>
+                    <div class="yn-bubble"><span class="yn-sr-only">Cliente:</span><p>Isso, só troca a garrafa preta pela azul.</p><div class="yn-bubble__meta">16:06</div></div>
+                    <div class="yn-bubble" data-from="me"><span class="yn-sr-only">Você:</span><p>Feito: pedido 4821. Sai amanhã cedo.</p><div class="yn-bubble__meta">16:11 <i data-lucide="check-check"></i><span class="yn-sr-only">Lida</span></div></div>
                     <span class="yn-thread__day">Hoje</span>
                     <div class="yn-bubble"><span class="yn-sr-only">Cliente:</span><p>Bom dia! O pedido 4821 já saiu?</p><div class="yn-bubble__meta">09:12</div></div>
-                    <div class="yn-bubble" data-from="me"><span class="yn-sr-only">Você:</span><p>Bom dia! Saiu ontem à tarde, chega até quinta.</p><div class="yn-bubble__meta">09:20 <i data-lucide="check-check"></i><span class="yn-sr-only">Lida</span></div></div>
+                    <div class="yn-bubble" data-from="me"><span class="yn-sr-only">Você:</span><p>Bom dia! Saiu agora cedo, chega até quinta.</p><div class="yn-bubble__meta">09:20 <i data-lucide="check-check"></i><span class="yn-sr-only">Lida</span></div></div>
                     <div class="yn-bubble" data-from="system">Caso transferido de Renata S. para Juliana R. às 13:00</div>
                     <div class="yn-bubble" data-from="note"><span class="yn-bubble__author"><i data-lucide="lock"></i>Nota interna de Juliana R.</span><p>Cliente pediu entrega no sábado. Confirmar com a expedição antes de responder.</p></div>
                     <div class="yn-bubble"><span class="yn-sr-only">Cliente:</span><p>Vocês entregam sábado?</p><div class="yn-bubble__meta">14:32</div></div>
@@ -1969,6 +2266,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                 </section>
               </div>
               <p class="yn-hint">Nota interna nunca vai para o cliente e tem borda tracejada. Mensagem que falhou diz que falhou.</p>
+              <div class="yn-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-chega>Chega uma mensagem</button><span class="yn-hint">Suba a conversa e aperte: ela não puxa você para o fim, só avisa. É como WhatsApp e <a href="https://getstream.io/chat/docs/sdk/react-native/ui-components/scroll-to-bottom-button/" rel="noopener" target="_blank">Stream</a> fazem.</span></div>
             </div>
           </article>
 
@@ -2113,7 +2411,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
               <div class="sc-window"><iframe src="ui/exemplos/diagnostico.html" title="Exemplo: aba Diagnóstico" loading="lazy"></iframe></div>
               <p class="yn-hint">Escolha "Sistema interno" ou "Loja pública" e clique em Rodar diagnóstico: no sistema interno, 8 das 19 regras não se aplicam. <a href="ui/exemplos/diagnostico.html" target="_blank" rel="noopener">Abrir a tela inteira</a></p>
               <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico" aria-label="Diagnóstico"&gt;&lt;/section&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-dxxjN3yEajld09BfotLOp5HiogdWcVQN8zkQ0ZV2UGZqNQUI9QHiitO17DlGuHuS" crossorigin="anonymous" defer&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-KAyOvQVhbk/E9aF8b58yVzEJRzgI9GMCWXbZ7l8sTVNbT73bBDicrmE4guidOTcd" crossorigin="anonymous" defer&gt;&lt;/script&gt;
 &lt;script src="/diagnostico-tela.js" defer&gt;&lt;/script&gt;
 
 // diagnostico-tela.js: num arquivo próprio, porque a CSP bloqueia script escrito dentro do HTML
@@ -2610,7 +2908,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
           <div>
             <h2 id="ext-title">Extras</h2>
             <p>Vêm desligados. Cada um entra no projeto que tem o motivo; sem motivo, fica de fora.</p>
-            <p>Seis moram junto das outras telas e peças: <a href="#dois-modelos">Abas embaixo</a>, <a href="#quadro">Quadro</a>, <a href="#mensagens">Caixa de mensagens</a>, <a href="#catalogo">Catálogo e grade</a>, <a href="#ranking">Ranking e meta</a>, <a href="#rodape-legal">Cookies e rodapé legal</a>.</p>
+            <p>Sete moram junto das outras telas e peças: <a href="#dois-modelos">Abas embaixo</a>, <a href="#quadro">Quadro</a>, <a href="#mensagens">Caixa de mensagens</a>, <a href="#miniaturas">Fotos, arquivos e áudio</a>, <a href="#catalogo">Catálogo e grade</a>, <a href="#ranking">Ranking e meta</a>, <a href="#rodape-legal">Cookies e rodapé legal</a>.</p>
           </div>
         </div>
         <div class="sc-grid">
@@ -2667,7 +2965,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
               <p class="yn-hint sc-mercado"><a href="https://slack.com/help/articles/205166337-Change-your-Slack-theme" target="_blank" rel="noopener">Slack</a>: cada pessoa monta as cores dela, e só ela vê.</p>
               <textarea data-code hidden>
 <!-- Em Configurações da conta > Aparência. Precisa do ui/cor.js, que só entra no projeto que usa este extra -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/cor.js" integrity="sha384-ayTjmNXFLRFQ+fYl8wY0mF1+72bU4shi/n0HcEchcRzyzU13ByfX83D+XdwB2YAt" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/cor.js" integrity="sha384-RE3NTN0rgP6ljcdu9iBZYDnIXXEhf6vWgeYxlP2j2FxFrChHhUSdpxt5WZAiX1uW" crossorigin="anonymous" defer></script>
 
 <div class="yn-color">
   <div class="yn-swatches" role="radiogroup" aria-label="Cor do sistema">
@@ -2956,6 +3254,440 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
             </textarea>
           </article>
 
+          <!-- Dinheiro digitado e escolher vários (ui/campos.js) -->
+          <article class="sc-card sc-card--wide" id="dinheiro">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Dinheiro digitado</h3><p>A pessoa escreve do jeito dela, e o campo diz na hora quanto ficou. Na dúvida ele pergunta, e nunca apaga o que ela escreveu.</p></div>
+              <code class="sc-classe">data-yn-money</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Alguém escreve valor na tela: meta, preço, desconto, limite, verba de anúncio.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>O valor chega pronto de outro sistema.</dd></div>
+              </dl>
+              <div class="sc-cols">
+                <div class="yn-stack">
+                  <div class="yn-field">
+                    <label class="yn-label" for="dinheiro-meta">Meta do mês</label>
+                    <div class="yn-affix"><span>R$</span><input class="yn-input" id="dinheiro-meta" data-yn-money="goal_cents" inputmode="text" placeholder="0,00"></div>
+                    <span class="yn-hint">Pode escrever 50 mil, 50.000 ou 50000,00.</span>
+                  </div>
+                  <div class="yn-field">
+                    <label class="yn-label" for="dinheiro-minimo">Pedido mínimo do representante</label>
+                    <div class="yn-affix"><span>R$</span><input class="yn-input" id="dinheiro-minimo" data-yn-money="min_order_cents" data-cents="30000" data-min="10000" data-max="500000"></div>
+                    <span class="yn-hint">De R$&nbsp;100,00 a R$&nbsp;5.000,00.</span>
+                  </div>
+                  <div class="yn-field">
+                    <label class="yn-label" for="dinheiro-ajuste">Ajuste no repasse da Shopee</label>
+                    <div class="yn-affix"><span>R$</span><input class="yn-input" id="dinheiro-ajuste" data-yn-money="adjustment_cents" data-negative placeholder="0,00"></div>
+                    <span class="yn-hint">Pode ser negativo: -35,90.</span>
+                  </div>
+                </div>
+                <div>
+                  <table class="yn-table">
+                    <thead><tr><th>Escreveu ou colou</th><th class="yn-num">Fica</th></tr></thead>
+                    <tbody>
+                      <tr><td>50 mil</td><td class="yn-num">R$&nbsp;50.000,00</td></tr>
+                      <tr><td>1,5 mi</td><td class="yn-num">R$&nbsp;1.500.000,00</td></tr>
+                      <tr><td>1.250</td><td class="yn-num">R$&nbsp;1.250,00</td></tr>
+                      <tr><td>1250.50</td><td class="yn-num">R$&nbsp;1.250,50</td></tr>
+                      <tr><td>*R$ 1.250,5*</td><td class="yn-num">R$&nbsp;1.250,50</td></tr>
+                      <tr><td>12,345</td><td class="yn-num yn-muted">12.345,00 ou 12,34?</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p class="yn-hint">O servidor recebe centavos inteiros, <code>5000000</code>, num campo escondido. Vazio vai vazio, nunca zero. O que não deu para ler segura o envio, com o recado embaixo do campo.</p>
+              <p class="yn-hint sc-mercado"><a href="https://docs.oracle.com/en/cloud/saas/planning-budgeting-cloud/pfusu/entering_data_quickly_using_commands.html" target="_blank" rel="noopener">Oracle</a>: escrever 5K vale 5.000. <a href="https://design-system.service.gov.uk/components/text-input/" target="_blank" rel="noopener">Governo britânico</a>: a pessoa cola e escreve do jeito dela, com espaço e vírgula. <a href="https://react-aria.adobe.com/NumberField" target="_blank" rel="noopener">Adobe</a> manda ao servidor o número puro, não o texto arrumado. <a href="https://shopify.dev/docs/api/app-home/latest/web-components/forms/money-field" target="_blank" rel="noopener">Shopify</a>: o erro diz qual é o limite.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <div class="yn-field">
+                <label class="yn-label" for="meta">Meta do mês</label>
+                <div class="yn-affix"><span>R$</span><input class="yn-input" id="meta" data-yn-money="goal_cents" inputmode="text"></div>
+                <span class="yn-hint">Pode escrever 50 mil, 50.000 ou 50000,00.</span>
+              </div>
+              <!-- O formulário envia goal_cents=5000000. inputmode="text" só onde a ajuda fala em "50 mil": no celular, o teclado de número não tem letra -->
+              <!-- data-cents="30000" é o valor de agora. data-min e data-max também são em centavos. data-negative aceita negativo -->
+
+              <!-- Em React, o estado guarda centavos. Sem value: quem cuida do texto é o campo -->
+              <input className="yn-input" id="meta" data-yn-money="" data-cents={meta ?? ""}
+                onChange={e => setMeta(YNPecas.lerDinheiro(e.target.value))} />
+              <strong>{YNPecas.mostrarDinheiro(meta)}</strong>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="escolher-varios">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Escolher vários</h3><p>De 5 a 2.000 opções. A busca não liga para acento, o Shift marca a faixa inteira, e o pé diz quantas foram e o que acontece com nenhuma.</p></div>
+              <code class="sc-classe">.yn-pick</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Marcar mais de uma numa lista de 7 ou mais: lojas, canais, representantes.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>São até 6 opções (caixas soltas) ou só uma (busca com lista).</dd></div>
+              </dl>
+              <div class="sc-cols">
+                <fieldset class="yn-fieldset">
+                  <legend>Lojas que recebem o aviso de estoque</legend>
+                  <div class="yn-pick" data-yn-pick="a loja|as lojas" data-empty="Nenhuma marcada: ninguém recebe">
+                    <div class="yn-pick__head">
+                      <div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search" aria-label="Buscar loja" placeholder="Buscar loja"></div>
+                      <button class="yn-btn yn-btn--ghost yn-btn--sm" type="button" data-yn-pick-all>Marcar todas</button>
+                    </div>
+                    <div class="yn-pick__list">
+                      <p class="yn-pick__group">Capital</p>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="1" checked>Loja Centro<span class="yn-pick__meta">38 no estoque</span></label>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="2">Loja Água Verde<span class="yn-pick__meta">12 no estoque</span></label>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="3">Loja Batel<span class="yn-pick__meta">4 no estoque</span></label>
+                      <p class="yn-pick__group">Interior</p>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="4" checked>Loja Maringá<span class="yn-pick__meta">21 no estoque</span></label>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="5">Loja Londrina<span class="yn-pick__meta">9 no estoque</span></label>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="6">Loja Ponta Grossa<span class="yn-pick__meta">17 no estoque</span></label>
+                      <p class="yn-pick__group">Na internet</p>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="7">Loja virtual<span class="yn-pick__meta">64 no estoque</span></label>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="8">Mercado Livre<span class="yn-pick__meta">30 no estoque</span></label>
+                      <label class="yn-check"><input type="checkbox" name="loja" value="9">Shopee<span class="yn-pick__meta">26 no estoque</span></label>
+                    </div>
+                    <div class="yn-pick__foot"><span role="status"></span><button class="yn-btn yn-btn--ghost yn-btn--sm" type="button" data-yn-pick-none>Limpar</button></div>
+                  </div>
+                </fieldset>
+                <div class="yn-stack">
+                  <div>
+                    <details class="yn-menu">
+                      <summary class="yn-btn yn-btn--secondary">Canais<span class="yn-count" data-yn-pick-count></span><i data-lucide="chevron-down"></i></summary>
+                      <div class="yn-menu__list yn-pick" data-title="Canais" data-yn-pick="o canal|os canais" data-empty="Nenhum marcado: mostra todos">
+                        <div class="yn-pick__head">
+                          <div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search" aria-label="Buscar canal" placeholder="Buscar canal"></div>
+                          <button class="yn-btn yn-btn--ghost yn-btn--sm" type="button" data-yn-pick-all>Marcar todos</button>
+                        </div>
+                        <div class="yn-pick__list">
+                          <label class="yn-check"><input type="checkbox" value="mercado_livre">Mercado Livre<span class="yn-pick__meta">128</span></label>
+                          <label class="yn-check"><input type="checkbox" value="shopee">Shopee<span class="yn-pick__meta">96</span></label>
+                          <label class="yn-check"><input type="checkbox" value="whatsapp">WhatsApp<span class="yn-pick__meta">41</span></label>
+                          <label class="yn-check"><input type="checkbox" value="loja_virtual">Loja virtual<span class="yn-pick__meta">37</span></label>
+                          <label class="yn-check"><input type="checkbox" value="representante">Representante<span class="yn-pick__meta">22</span></label>
+                          <label class="yn-check"><input type="checkbox" value="balcao">Balcão<span class="yn-pick__meta">14</span></label>
+                          <label class="yn-check"><input type="checkbox" value="telefone">Telefone<span class="yn-pick__meta">3</span></label>
+                        </div>
+                        <div class="yn-pick__foot"><span role="status"></span><button class="yn-btn yn-btn--ghost" type="button" data-yn-pick-none>Limpar</button><button class="yn-btn yn-btn--primary" type="button" data-yn-pick-apply>Aplicar</button></div>
+                      </div>
+                    </details>
+                  </div>
+                  <p class="yn-hint">A mesma peça dentro do menu de filtro. No celular ela sobe de baixo. Só vale com Aplicar: Esc ou clique fora deixam como estava.</p>
+                  <dl class="yn-dl yn-dl--rows">
+                    <div><dt>Digitar e Enter</dt><dd>marca a primeira achada, e a próxima palavra já entra no lugar</dd></div>
+                    <div><dt>Shift e clique</dt><dd>marca tudo entre o último clique e este</dd></div>
+                    <div><dt>Setas, Home, End</dt><dd>andam na lista. Tab sai dela de uma vez</dd></div>
+                    <div><dt>Buscar "interior"</dt><dd>traz o grupo inteiro, e "Marcar as 3 achadas" marca o grupo</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <p class="yn-hint sc-mercado"><a href="https://primer.style/product/components/select-panel/" target="_blank" rel="noopener">GitHub</a>: "marcar todos" vale para os que estão à vista, e a palavra troca para "desmarcar". Na <a href="https://primer.style/product/components/select-panel/guidelines/" target="_blank" rel="noopener">janela deles</a>, sair sem Salvar não muda nada. <a href="https://support.microsoft.com/en-us/excel/use-autofilter-to-filter-your-data" target="_blank" rel="noopener">Excel</a>: busca dentro do filtro, e só vale com OK. <a href="https://www.fastmail.com/blog/new-feature-use-shift-key-to-select-range-of-emails/" target="_blank" rel="noopener">Fastmail</a>: Shift e clique marcam a faixa.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- No formulário. O artigo ("a loja") acerta "achadas" e "marcada". data-empty diz o que acontece com nenhuma -->
+              <fieldset class="yn-fieldset">
+                <legend>Lojas que recebem o aviso de estoque</legend>
+                <div class="yn-pick" data-yn-pick="a loja|as lojas" data-empty="Nenhuma marcada: ninguém recebe">
+                  <div class="yn-pick__head">
+                    <div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search" aria-label="Buscar loja" placeholder="Buscar loja"></div>
+                    <button class="yn-btn yn-btn--ghost yn-btn--sm" type="button" data-yn-pick-all>Marcar todas</button>
+                  </div>
+                  <div class="yn-pick__list">
+                    <p class="yn-pick__group">Capital</p>
+                    <label class="yn-check"><input type="checkbox" name="loja" value="1" checked>Loja Centro<span class="yn-pick__meta">38 no estoque</span></label>
+                    ...
+                  </div>
+                  <div class="yn-pick__foot"><span role="status"></span><button class="yn-btn yn-btn--ghost yn-btn--sm" type="button" data-yn-pick-none>Limpar</button></div>
+                </div>
+              </fieldset>
+
+              <!-- No filtro: a peça é a própria lista do menu, com Limpar e Aplicar no pé. Na barra .yn-filters, ponha dentro de um .yn-field e com yn-menu--block no details: fica do tamanho dos selects -->
+              <details class="yn-menu">
+                <summary class="yn-btn yn-btn--secondary">Canais<span class="yn-count" data-yn-pick-count></span><i data-lucide="chevron-down"></i></summary>
+                <div class="yn-menu__list yn-pick" data-title="Canais" data-yn-pick="o canal|os canais" data-empty="Nenhum marcado: mostra todos">
+                  ... o mesmo __head e a mesma __list ...
+                  <div class="yn-pick__foot"><span role="status"></span>
+                    <button class="yn-btn yn-btn--ghost" type="button" data-yn-pick-none>Limpar</button>
+                    <button class="yn-btn yn-btn--primary" type="button" data-yn-pick-apply>Aplicar</button></div>
+                </div>
+              </details>
+              <script>
+                document.addEventListener("yn-pick-apply", ev => filtrar(ev.detail.valores));   // ["shopee", "whatsapp"]
+              </script>
+
+              <!-- Em React, as marcas ficam no estado (um Set). data-yn-picked avisa a conta. Com mais de 100 opções, ouça também yn-pick-many -->
+              <div className="yn-pick" data-yn-pick="a loja|as lojas" data-yn-picked={marcadas.size}>
+                ...
+                {lojas.map(l => <label className="yn-check" key={l.id}><input type="checkbox" value={l.id} checked={marcadas.has(l.id)}
+                  onChange={e => marcar([l.id], e.target.checked)} />{l.nome}</label>)}
+              </div>
+            </textarea>
+          </article>
+          <!-- fim: Dinheiro digitado e escolher vários (ui/campos.js) -->
+
+          <!-- Período, linha no tempo, copiar e mandar (ui/painel.js) -->
+          <article class="sc-card sc-card--wide" id="periodo">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Período</h3><p>De quando a quando são os números da tela. As setas andam um período do mesmo tamanho e param em hoje. “Este mês” compara com os mesmos dias do mês passado, porque 23 dias contra 30 sempre parecem queda.</p></div>
+              <code class="sc-classe">.yn-period</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Tem número que depende das datas: vendas, anúncios, financeiro.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>O número é sempre o de agora: fila, estoque, pendências.</dd></div>
+              </dl>
+              <div class="yn-head">
+                <h4>Vendas da loja</h4>
+                <div class="yn-period" data-yn-period="mes" data-yn-compare data-yn-options="hoje ontem 7-dias 30-dias mes mes-passado ano" data-yn-url="off" id="demo-periodo"></div>
+              </div>
+              <div class="yn-kpis" id="demo-periodo-kpis" aria-live="polite">
+                <div class="yn-kpi yn-kpi--lead"><p class="yn-eyebrow">Vendas</p><p class="yn-kpi__value"><small>R$&nbsp;</small><span>84.260</span></p><p class="yn-kpi__delta"></p></div>
+                <div class="yn-kpi"><p class="yn-eyebrow">Pedidos</p><p class="yn-kpi__value">112</p><p class="yn-kpi__delta"></p></div>
+                <div class="yn-kpi"><p class="yn-eyebrow">Ticket médio</p><p class="yn-kpi__value"><small>R$&nbsp;</small><span>752</span></p><p class="yn-kpi__delta"></p></div>
+              </div>
+              <p class="yn-hint sc-mercado"><a href="https://docs.stripe.com/payments/checkout-studio/analytics" target="_blank" rel="noopener">Stripe</a> põe o período de antes, do mesmo tamanho, por cima do de agora. O <a href="https://docs.cloud.google.com/looker/docs/period-over-period" target="_blank" rel="noopener">Looker</a>, do Google, compara só até onde o período de agora chegou. A <a href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/custom-reports/time-ranges" target="_blank" rel="noopener">Shopify</a> traz os nomes prontos e as datas livres.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Vazio no HTML: quem desenha é o ui/painel.js. Guarda no endereço: ?periodo=mes, ou ?de=2026-12-01&ate=2026-12-15 -->
+              <div class="yn-period" data-yn-period="mes" data-yn-compare></div>
+
+              <script>
+                async function buscar(p) {
+                  // inicio e fim já vêm no dia de São Paulo: paid_at >= inicio e paid_at < fim
+                  const agora = await api.vendas(p.inicio, p.fim);
+                  const antes = p.comparar && await api.vendas(p.antes.inicio, p.antes.fim);
+                  mostrar(p.rotulo, agora, antes);
+                }
+                document.querySelector(".yn-period").addEventListener("yn-period", e => buscar(e.detail));
+                addEventListener("DOMContentLoaded", () => buscar(YNPecas.lerPeriodo("mes"))); // o do endereço, ou este mês
+              </script>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="linha-no-tempo">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Linha no tempo</h3><p>A tabela é a fonte e o desenho sai dela. A linha para no último dia que já aconteceu, abre um buraco onde faltou medida e compara com o mês passado em cinza. Passe o mouse, arraste o dedo ou use as setas do teclado.</p></div>
+              <code class="sc-classe">.yn-lines</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Alguém pergunta “está subindo ou caindo?”.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>É para comparar nomes, como vendedor ou produto: ali, barras.</dd></div>
+              </dl>
+              <div class="yn-head">
+                <h4 id="demo-linha-nome">Vendas acumuladas</h4>
+                <div class="yn-segmented" role="group" aria-label="Situação" id="demo-linha-casos"><button type="button" aria-pressed="true" value="mes">Este mês</button><button type="button" aria-pressed="false" value="falha">Com falha</button><button type="button" aria-pressed="false" value="caixa">Saldo do caixa</button><button type="button" aria-pressed="false" value="ano">Ano inteiro</button></div>
+              </div>
+              <figure class="yn-lines" id="demo-linha" aria-labelledby="demo-linha-nome" data-goal="11000000" data-unit="cents">
+                <div class="yn-lines__plot"></div>
+                <details class="yn-as-table">
+                  <summary>Ver como tabela</summary>
+                  <div class="yn-table-wrap"><table class="yn-table">
+                    <thead><tr><th scope="col">Dia</th><th scope="col" class="yn-num" data-line="previous">Mês passado</th><th scope="col" class="yn-num">Este mês</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td class="yn-num" data-value="172679">R$&nbsp;1.726,79</td><td class="yn-num" data-value="345632">R$&nbsp;3.456,32</td></tr>
+                      <tr><td>2</td><td class="yn-num" data-value="605496">R$&nbsp;6.054,96</td><td class="yn-num" data-value="678308">R$&nbsp;6.783,08</td></tr>
+                      <tr><td>3</td><td class="yn-num" data-value="859881">R$&nbsp;8.598,81</td><td class="yn-num" data-value="1187352">R$&nbsp;11.873,52</td></tr>
+                      <tr><td>4</td><td class="yn-num" data-value="1092034">R$&nbsp;10.920,34</td><td class="yn-num" data-value="1518926">R$&nbsp;15.189,26</td></tr>
+                      <tr><td>5</td><td class="yn-num" data-value="1470775">R$&nbsp;14.707,75</td><td class="yn-num" data-value="1787347">R$&nbsp;17.873,47</td></tr>
+                      <tr><td>6</td><td class="yn-num" data-value="1674657">R$&nbsp;16.746,57</td><td class="yn-num" data-value="1958353">R$&nbsp;19.583,53</td></tr>
+                      <tr><td>7</td><td class="yn-num" data-value="1821070">R$&nbsp;18.210,70</td><td class="yn-num" data-value="2175343">R$&nbsp;21.753,43</td></tr>
+                      <tr><td>8</td><td class="yn-num" data-value="2206219">R$&nbsp;22.062,19</td><td class="yn-num" data-value="2493780">R$&nbsp;24.937,80</td></tr>
+                      <tr><td>9</td><td class="yn-num" data-value="2592222">R$&nbsp;25.922,22</td><td class="yn-num" data-value="3038004">R$&nbsp;30.380,04</td></tr>
+                      <tr><td>10</td><td class="yn-num" data-value="2918263">R$&nbsp;29.182,63</td><td class="yn-num" data-value="3448703">R$&nbsp;34.487,03</td></tr>
+                      <tr><td>11</td><td class="yn-num" data-value="3284330">R$&nbsp;32.843,30</td><td class="yn-num" data-value="3919823">R$&nbsp;39.198,23</td></tr>
+                      <tr><td>12</td><td class="yn-num" data-value="3636665">R$&nbsp;36.366,65</td><td class="yn-num" data-value="4443166">R$&nbsp;44.431,66</td></tr>
+                      <tr><td>13</td><td class="yn-num" data-value="3920801">R$&nbsp;39.208,01</td><td class="yn-num" data-value="4530162">R$&nbsp;45.301,62</td></tr>
+                      <tr><td>14</td><td class="yn-num" data-value="4042546">R$&nbsp;40.425,46</td><td class="yn-num" data-value="4692680">R$&nbsp;46.926,80</td></tr>
+                      <tr><td>15</td><td class="yn-num" data-value="4320945">R$&nbsp;43.209,45</td><td class="yn-num" data-value="5104525">R$&nbsp;51.045,25</td></tr>
+                      <tr><td>16</td><td class="yn-num" data-value="4693620">R$&nbsp;46.936,20</td><td class="yn-num" data-value="5498153">R$&nbsp;54.981,53</td></tr>
+                      <tr><td>17</td><td class="yn-num" data-value="5063510">R$&nbsp;50.635,10</td><td class="yn-num" data-value="5861076">R$&nbsp;58.610,76</td></tr>
+                      <tr><td>18</td><td class="yn-num" data-value="5251399">R$&nbsp;52.513,99</td><td class="yn-num" data-value="6143688">R$&nbsp;61.436,88</td></tr>
+                      <tr><td>19</td><td class="yn-num" data-value="5727172">R$&nbsp;57.271,72</td><td class="yn-num" data-value="6814655">R$&nbsp;68.146,55</td></tr>
+                      <tr><td>20</td><td class="yn-num" data-value="6022617">R$&nbsp;60.226,17</td><td class="yn-num" data-value="7037022">R$&nbsp;70.370,22</td></tr>
+                      <tr><td>21</td><td class="yn-num" data-value="6446479">R$&nbsp;64.464,79</td><td class="yn-num" data-value="7368554">R$&nbsp;73.685,54</td></tr>
+                      <tr><td>22</td><td class="yn-num" data-value="6957146">R$&nbsp;69.571,46</td><td class="yn-num" data-value="7840988">R$&nbsp;78.409,88</td></tr>
+                      <tr><td>23</td><td class="yn-num" data-value="7274393">R$&nbsp;72.743,93</td><td class="yn-num" data-value="8426001">R$&nbsp;84.260,01</td></tr>
+                      <tr><td>24</td><td class="yn-num" data-value="7701893">R$&nbsp;77.018,93</td><td class="yn-num"></td></tr>
+                      <tr><td>25</td><td class="yn-num" data-value="8135389">R$&nbsp;81.353,89</td><td class="yn-num"></td></tr>
+                      <tr><td>26</td><td class="yn-num" data-value="8502582">R$&nbsp;85.025,82</td><td class="yn-num"></td></tr>
+                      <tr><td>27</td><td class="yn-num" data-value="8737838">R$&nbsp;87.378,38</td><td class="yn-num"></td></tr>
+                      <tr><td>28</td><td class="yn-num" data-value="8954355">R$&nbsp;89.543,55</td><td class="yn-num"></td></tr>
+                      <tr><td>29</td><td class="yn-num" data-value="9384695">R$&nbsp;93.846,95</td><td class="yn-num"></td></tr>
+                      <tr><td>30</td><td class="yn-num" data-value="9814000">R$&nbsp;98.140,00</td><td class="yn-num"></td></tr>
+                      <tr><td>31</td><td class="yn-num"></td><td class="yn-num"></td></tr>
+                    </tbody>
+                  </table></div>
+                </details>
+              </figure>
+              <p class="yn-hint sc-mercado"><a href="https://developer.apple.com/design/human-interface-guidelines/charts" target="_blank" rel="noopener">Apple</a>: a área inteira do gráfico responde ao dedo, as setas andam pelos valores e nada importante fica só na dica. <a href="https://www.datawrapper.de/docs/missing-data-in-line-charts" target="_blank" rel="noopener">Datawrapper</a>: onde faltou dado, o buraco fica. <a href="https://www.carbondesignsystem.com/building-blocks/foundations/accessibility/developers" target="_blank" rel="noopener">IBM</a>: a tabela junto do desenho.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- A tabela é a fonte: mudou a tabela, o desenho muda. Vazia no fim, a linha para; vazia no meio, buraco -->
+              <figure class="yn-lines" aria-label="Vendas acumuladas" data-goal="110000" data-unit="money">
+                <div class="yn-lines__plot"></div>
+                <details class="yn-as-table">
+                  <summary>Ver como tabela</summary>
+                  <div class="yn-table-wrap"><table class="yn-table">
+                    <thead><tr><th>Dia</th><th class="yn-num" data-line="previous">Mês passado</th><th class="yn-num">Este mês</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td class="yn-num" data-value="2100">R$&nbsp;2.100,00</td><td class="yn-num" data-value="3200">R$&nbsp;3.200,00</td></tr>
+                      <tr><td>2</td><td class="yn-num" data-value="6480">R$&nbsp;6.480,00</td><td class="yn-num" data-value="6910">R$&nbsp;6.910,00</td></tr>
+                      <tr><td>3</td><td class="yn-num" data-value="9030">R$&nbsp;9.030,00</td><td class="yn-num"></td></tr>
+                    </tbody>
+                  </table></div>
+                </details>
+              </figure>
+
+              <!-- Os valores em centavos: data-unit="cents". Preço e peso: data-zero="off" solta o eixo do zero -->
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="copiar-e-mandar">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Copiar e mandar</h3><p>O que sai do sistema para outra pessoa: o link do orçamento, a senha provisória, o código de rastreio. Se o navegador não deixa copiar, o texto fica marcado e a tela diz o que fazer.</p></div>
+              <code class="sc-classe">.yn-copy</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Um link, uma senha ou um código sai do sistema para outra pessoa.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>O próprio sistema manda.</dd></div>
+              </dl>
+              <div class="sc-cols">
+                <section class="yn-copy" aria-label="Link do orçamento">
+                  <div class="yn-head"><h4>Link do orçamento</h4><span class="yn-deadline">Vale até sexta, 18h</span></div>
+                  <div class="yn-copy__line"><input class="yn-input" id="demo-link" readonly aria-label="Link do orçamento" value="https://loja.exemplo/orcamento/7f3k9q2mxd"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-yn-copy-from="demo-link" aria-label="Copiar o link">Copiar</button></div>
+                  <div class="yn-row"><a class="yn-btn yn-btn--primary" href="https://wa.me/?text=Oi%2C%20Marina!%20O%20or%C3%A7amento%20das%2040%20camisetas%20est%C3%A1%20aqui%3A%20https%3A%2F%2Floja.exemplo%2Forcamento%2F7f3k9q2mxd" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="yn-btn yn-btn--ghost" type="button" data-yn-copy="Oi, Marina! O orçamento das 40 camisetas está aqui: https://loja.exemplo/orcamento/7f3k9q2mxd">Copiar a mensagem</button></div>
+                </section>
+                <section class="yn-copy" aria-label="Senha provisória" data-yn-hide="120" id="demo-senha">
+                  <div class="yn-head"><h4>Senha provisória da Marina</h4><span class="yn-deadline">Fica 2 minutos na tela</span></div>
+                  <div class="yn-copy__line"><span class="yn-copy__code" id="demo-senha-texto">K7M4-TQ9R-2HXD</span><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-yn-copy-from="demo-senha-texto" aria-label="Copiar a senha">Copiar</button></div>
+                  <p class="yn-hint">Ela troca no primeiro acesso. Entregue em mãos ou por ligação.</p>
+                  <div class="yn-copy__after"><span>A senha saiu da tela.</span><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" id="demo-senha-outra">Gerar outra</button></div>
+                </section>
+              </div>
+              <dl class="yn-dl">
+                <div><dt>Pedido</dt><dd>4821</dd></div>
+                <div><dt>Transportadora</dt><dd>Correios</dd></div>
+                <div><dt>Rastreio</dt><dd><span class="yn-copy yn-copy--inline"><span id="demo-rastreio">BR123456789BR</span><button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" type="button" data-yn-copy-from="demo-rastreio" aria-label="Copiar o código de rastreio"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span></button></span></dd></div>
+                <div><dt>Previsão</dt><dd>28/12/2026</dd></div>
+              </dl>
+              <p class="yn-hint sc-mercado"><a href="https://faq.whatsapp.com/5913398998672934/" target="_blank" rel="noopener">WhatsApp</a>: o link leva o número com o país, sem zero na frente, parêntese ou traço. <a href="https://vercel.com/geist/snippet" target="_blank" rel="noopener">Vercel</a>: o botão de copiar mora dentro da caixa. <a href="https://bitwarden.com/help/generator/" target="_blank" rel="noopener">Bitwarden</a>: senha sem os sinais que se confundem.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Link com prazo. O botão copia o campo; o WhatsApp abre com o texto pronto -->
+              <section class="yn-copy" aria-label="Link do orçamento" data-yn-until="2026-12-25T18:00">
+                <div class="yn-copy__line">
+                  <input class="yn-input" id="link" readonly aria-label="Link do orçamento" value="https://loja.exemplo/orcamento/7f3k9q2mxd">
+                  <button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-yn-copy-from="link" aria-label="Copiar o link">Copiar</button>
+                </div>
+                <a class="yn-btn yn-btn--primary" id="zap" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+                <p class="yn-copy__after">O link venceu. Gere outro no orçamento.</p>
+              </section>
+
+              <!-- Senha provisória: sai da página em 120 segundos -->
+              <section class="yn-copy" aria-label="Senha provisória" data-yn-hide="120">
+                <div class="yn-copy__line">
+                  <span class="yn-copy__code" id="senha">K7M4-TQ9R-2HXD</span>
+                  <button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-yn-copy-from="senha" aria-label="Copiar a senha">Copiar</button>
+                </div>
+                <p class="yn-copy__after">A senha saiu da tela.</p>
+              </section>
+
+              <!-- Código dentro da ficha -->
+              <span class="yn-copy yn-copy--inline">
+                <span id="rastreio">BR123456789BR</span>
+                <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" type="button" data-yn-copy-from="rastreio" aria-label="Copiar o código de rastreio"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span></button>
+              </span>
+
+              <script>
+                addEventListener("DOMContentLoaded", () => {
+                  zap.href = YNPecas.whatsapp("(41) 99876-5432", "Oi, Marina! O orçamento está aqui: " + link.value);
+                  senha.textContent = YNPecas.senhaProvisoria(); // sem 0, O, 1, I e L
+                });
+              </script>
+            </textarea>
+          </article>
+
+          <script>
+            /* Os exemplos da vitrine: números de mentira, sempre os mesmos para o mesmo dia. Num sistema, aqui entra a busca no banco. */
+            addEventListener("DOMContentLoaded", function () { /* o ui/painel.js vem com defer: aqui ele já rodou */
+              "use strict";
+              var DIA = 864e5;
+              function n(dia) { return Date.parse(dia + "T00:00:00Z") / DIA; }
+              function acaso(x) { var s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); }
+
+              /* Os três cartões contam a mesma loja: o dia a dia deste mês e do mês passado sai da tabela do gráfico */
+              var figura = document.getElementById("demo-linha"), corpo = figura.querySelector("tbody"), diario = {};
+              var esteMes = n(YNPecas.periodo("mes").de), mesPassado = n(YNPecas.periodo("mes-passado").de);
+              function valor(i, coluna) { return i < 0 ? 0 : +corpo.rows[i].cells[coluna].getAttribute("data-value") / 100; }
+              for (var i = 0; i < corpo.rows.length; i++) {
+                if (valor(i, 1) && mesPassado + i < esteMes) diario[mesPassado + i] = valor(i, 1) - valor(i - 1, 1);
+                if (valor(i, 2)) diario[esteMes + i] = valor(i, 2) - valor(i - 1, 2);
+              }
+
+              function inventada(d) { var s = (d + 4) % 7; return Math.round((2300 + acaso(d) * 2100) * (s === 0 ? 0.35 : s === 6 ? 0.7 : 1) * (1 + (d - 20600) / 4000)); }
+              function vendas(d) { return diario[d] || inventada(d); }
+              function somar(de, ate) { var t = 0, q = 0; for (var d = n(de); d <= n(ate); d++) { t += vendas(d); q += Math.round(vendas(d) / 640) || 1; } return { total: Math.round(t), pedidos: q, ticket: Math.round(t / q) }; }
+              function reais(v) { return v.toLocaleString("pt-BR"); }
+
+              var periodo = document.getElementById("demo-periodo"), kpis = document.getElementById("demo-periodo-kpis");
+              function mostrar(p) {
+                var a = somar(p.de, p.ate), b = somar(p.antes.de, p.antes.ate);
+                [["total", true], ["pedidos", false], ["ticket", true]].forEach(function (c, i) {
+                  var k = kpis.children[i], v = k.querySelector(".yn-kpi__value"), d = k.querySelector(".yn-kpi__delta"), x = Math.round((a[c[0]] / b[c[0]] - 1) * 1000) / 10, f = document.createElement("strong");
+                  if (c[1]) v.querySelector("span").textContent = reais(a[c[0]]); else v.textContent = reais(a[c[0]]);
+                  d.hidden = !p.comparar;
+                  d.className = "yn-kpi__delta" + (x ? " yn-kpi__delta--" + (x < 0 ? "down" : "up") : "");
+                  f.textContent = x ? (x < 0 ? "−" : "+") + Math.abs(x).toLocaleString("pt-BR", { minimumFractionDigits: 1 }) + "%" : "0%";
+                  d.textContent = "";
+                  d.append(f, " sobre " + (c[1] ? "R$\u00a0" : "") + reais(b[c[0]]) + (i ? "" : ", de " + p.antes.datas));
+                });
+              }
+              periodo.addEventListener("yn-period", function (e) { mostrar(e.detail); });
+              mostrar(YNPecas.lerPeriodo("mes", { busca: "" })); /* a vitrine não guarda no endereço (data-yn-url="off"). No sistema: YNPecas.lerPeriodo("mes") */
+
+              /* Linha no tempo: trocar as linhas da tabela é tudo o que o sistema faz. O desenho acompanha sozinho */
+              var cab = figura.querySelector("thead tr"), nome = document.getElementById("demo-linha-nome"), original = { corpo: corpo.innerHTML, cab: cab.innerHTML };
+              function celula(v) { var c = document.createElement("td"); c.className = "yn-num"; if (v != null) { c.setAttribute("data-value", v); c.textContent = (v < 0 ? "−" : "") + "R$\u00a0" + (Math.abs(v) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 }); } return c; }
+              function linha(x, valores, dia) { var l = document.createElement("tr"), c = l.insertCell(), h; if (dia) { h = document.createElement("time"); h.dateTime = dia; h.textContent = x; c.append(h); } else c.textContent = x; valores.forEach(function (v) { l.append(celula(v)); }); return l; }
+              function caso(qual) {
+                figura.setAttribute("data-goal", qual === "mes" || qual === "falha" ? "11000000" : "");
+                cab.innerHTML = original.cab;
+                nome.textContent = { mes: "Vendas acumuladas", falha: "Vendas acumuladas", caixa: "Saldo do caixa", ano: "Vendas por dia, média de 7 dias" }[qual];
+                if (qual === "mes" || qual === "falha") {
+                  corpo.innerHTML = original.corpo;
+                  if (qual === "falha") [8, 9, 10, 12, 13].forEach(function (i) { var c = corpo.rows[i].cells[2]; c.removeAttribute("data-value"); c.textContent = ""; });
+                  return;
+                }
+                corpo.textContent = "";
+                if (qual === "caixa") {
+                  cab.cells[1].remove(); cab.cells[1].textContent = "Saldo";
+                  var s = 1240000;
+                  for (var i = 0; i < 31; i++) { s += Math.round((acaso(i + 3) - 0.5) * 900000) - (i === 4 || i === 19 ? 1900000 : 0) + (i === 9 || i === 24 ? 1500000 : 0); corpo.append(linha(String(i + 1), [i < 23 ? s : null])); }
+                  return;
+                }
+                cab.cells[1].textContent = "2025"; cab.cells[2].textContent = "2026";
+                /* Um ano dia a dia vira serrote (todo domingo cai): a média dos 7 dias mostra para onde a venda vai */
+                function media(d, cresce) { for (var t = 0, i = 0; i < 7; i++) t += diario[d - i] || inventada(d - i) * (1 + Math.sin((d - i) / 41) * 0.16 + ((d - i) % 364 > 320 ? 0.35 : 0)) * cresce; return Math.round(t / 7 * 100); }
+                for (var d = n("2026-01-01"); d <= n("2026-12-31"); d++) { var t = new Date(d * DIA), iso = t.toISOString().slice(0, 10); corpo.append(linha(iso.slice(8) + "/" + iso.slice(5, 7), [media(d - 364, 1), d <= n("2026-12-23") ? media(d, 1.14) : null], iso)); }
+              }
+              document.getElementById("demo-linha-casos").addEventListener("click", function (ev) {
+                var b = ev.target.closest("button");
+                if (!b) return;
+                [].forEach.call(this.children, function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+                caso(b.value);
+              });
+
+              document.getElementById("demo-senha-outra").addEventListener("click", function () {
+                document.getElementById("demo-senha-texto").textContent = YNPecas.senhaProvisoria();
+                document.querySelector("#demo-senha [data-yn-copy-from]").focus();
+              });
+            });
+          </script>
+          <!-- fim: Período, linha no tempo, copiar e mandar (ui/painel.js) -->
+
         </div>
       </section>
 
@@ -2980,14 +3712,17 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xBmv5xFrjod4XM/lhV9UxrojqKsqwcjGtbP8lgUToPTsF6uVEEAmTnoMhW9Myb4f" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-1VUJwkkh1x3HpO3p5NttV11OaQdyrUgcEDwtufqAyxbuHTFcNByegp7896yxw2+V" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-iDXFA4WtQfIzTdzp2+TcGEnNmX02/8fQEsvxJ021yauSC/U7Z1bjzUq7Dnlkol1U" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-TBH540uFzyAzTJtyn5REzsnxMhiaVBLMhL58+K8Bc0NKQUiGy3tzXhK4TJ681UIm" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/movimento.js"></script>
 <script src="ui/cor.js"></script>
+<script src="ui/campos.js"></script>
+<script src="ui/midia.js"></script>
+<script src="ui/painel.js"></script>
 <script>
 (function () {
   "use strict";
@@ -3533,9 +4268,16 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
       var texto = escrever.value.trim(), hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), balao = document.createElement("div");
       escrever.focus(); if (!texto) return;
       balao.className = "yn-bubble"; balao.dataset.from = "me"; balao.innerHTML = '<span class="yn-sr-only">Você:</span><p></p><div class="yn-bubble__meta"></div>';
-      balao.querySelector("p").textContent = texto; saiu(balao, hora); corpo.append(balao); corpo.scrollTop = corpo.scrollHeight; escrever.value = "";
+      balao.querySelector("p").textContent = texto; saiu(balao, hora); corpo.append(balao); escrever.value = "";
       aberta.querySelector(".yn-inbox__preview").textContent = "Você: " + texto; aberta.querySelector(".yn-inbox__time").textContent = hora;
       if (aberta === primeira) prazo.remove(); /* respondeu: o prazo acabou */
+    });
+    /* Chega mensagem: quem está lendo lá em cima só vê "1 nova" (data-yn-follow) */
+    var chega = box.parentElement.querySelector("[data-chega]"), falas = ["Se der no sábado de manhã, melhor.", "Pode ser até as 11h.", "E manda a nota junto, por favor."], fala = 0;
+    if (chega) chega.addEventListener("click", function () {
+      var texto = falas[fala++ % falas.length], hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), balao = document.createElement("div");
+      balao.className = "yn-bubble"; balao.innerHTML = '<span class="yn-sr-only">Cliente:</span><p>' + texto + '</p><div class="yn-bubble__meta">' + hora + "</div>";
+      corpo.append(balao); aberta.querySelector(".yn-inbox__preview").textContent = texto; aberta.querySelector(".yn-inbox__time").textContent = hora;
     });
     corpo.addEventListener("click", function (e) {
       if (!e.target.closest("[data-toast]")) return;

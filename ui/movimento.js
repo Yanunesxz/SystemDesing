@@ -40,6 +40,9 @@
  *   <button data-yn-show-password>             dentro de .yn-password: mostra e esconde a senha, e esconde de novo ao enviar;
  *                                              [data-yn-caps] no mesmo .yn-field aparece com o Caps Lock ligado
  *   <dialog data-yn-guard>                     Esc ou data-yn-close com algo escrito pergunta antes de descartar
+ *   <div class="yn-thread__body" data-yn-follow>   a conversa abre no fim e acompanha; quem está lendo lá em cima fica onde está
+ *                                              e vê "2 novas"
+ *   clique duplo                               a linha arquivada some e a de baixo sobe: o segundo clique não vale para ela
  *   data-yn-pref="tema|cor|vidro|densidade"    num botão, opção ou chave: aplica, guarda no aparelho e acompanha as outras abas.
  *                                              data-yn-pref="tema" value="alternar" é o botão de lua e sol
  *
@@ -354,7 +357,8 @@
   function aoCarregar(ev) {
     var t = ev.target;
     if (!t || t.tagName !== "IMG" || !t.closest) return;
-    var alvo = t.closest(".yn-reveal");
+    var alvo = t.closest(".yn-reveal"), conversa = t.closest("[data-yn-follow]");
+    if (conversa && conversa._ynLendo && conversa._ynLendo.fim) irAoFim(conversa); /* a foto abriu espaço: o fim desceu */
     if (!alvo || alvo.getAttribute("data-reveal")) return;
     alvo.setAttribute("data-reveal", ev.type === "error" || parado(alvo) ? "done" : "in");
   }
@@ -418,6 +422,22 @@
     /* No dedo não existe passar o mouse: tocar no botão indisponível diz o porquê */
     var motivo = b.getAttribute("aria-busy") !== "true" && b.getAttribute("data-tooltip");
     if (motivo && !global.matchMedia("(hover: hover)").matches) avisar(motivo);
+  }
+
+  /* Clique duplo: a pessoa arquiva o pedido, a linha some e a de baixo sobe para o mesmo lugar. O segundo clique, no mesmo ponto e
+     em menos de 350 ms, cairia no pedido errado (ou num botão da ficha que acabou de abrir): ninguém leu nada nesse tempo */
+  var SOME = "tbody > tr, .yn-kanban__card, .yn-decision, .yn-inbox__item, a[href]", DUPLO = 350, primeiro = null;
+  function quemE(el) { return (el.querySelector(".yn-table__main, .yn-kanban__card-title, .yn-decision__title") || el).textContent; }
+  function cliqueDuplo(ev) {
+    var u = primeiro, el = perto(ev.target, SOME);
+    if (!ev.isTrusted || !ev.detail) return; /* veio do teclado ou do próprio sistema */
+    primeiro = el && { el: el, quem: quemE(el), x: ev.clientX, y: ev.clientY, em: ev.timeStamp };
+    if (!u || ev.timeStamp - u.em > DUPLO || Math.abs(ev.clientX - u.x) + Math.abs(ev.clientY - u.y) > 8) return;
+    if (u.el.isConnected && u.el.getClientRects().length) return; /* continua na tela: dois cliques de verdade */
+    if (el && quemE(el) === u.quem) return; /* é a mesma linha, desenhada de novo */
+    primeiro = null;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
   }
 
   /* ---------- 12. Menu de ações ---------- */
@@ -907,10 +927,11 @@
      Ctrl+Z aperta o Desfazer do aviso mais novo; dentro de um campo, continua sendo do texto. */
   function atalho(ev) {
     var altGr = !!ev.getModifierState && ev.getModifierState("AltGraph"); /* em muito notebook ABNT2 a barra é AltGr+Q */
-    if (!ev.key || ev.defaultPrevented || ev.repeat || ev.isComposing || (ev.altKey && !altGr) || doc.querySelector(".yn-menu[open]")) return;
+    if (!ev.key || ev.defaultPrevented || ev.repeat || ev.isComposing || (ev.altKey && !altGr)) return;
     var mod = (ev.ctrlKey || ev.metaKey) && !altGr, combo = (mod ? "control+" : "") + ev.key.toLowerCase();
     var digita = perto(ev.composedPath()[0], "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]"); /* também dentro de um widget com shadow DOM */
     if (mod ? ev.shiftKey || (digita && combo === "control+z") : digita || perto(ev.target, '[data-shortcuts="off"], [role="listbox"], [role="menu"], [role="textbox"], [role="combobox"]')) return; /* ali a letra procura o item */
+    if (doc.querySelector(".yn-menu[open]")) return;
     var janela = janelaDeCima() || janelaPropria();
     if (janela && !mod) return;
     var alvo = [].filter.call(doc.querySelectorAll("[aria-keyshortcuts]"), function (e) {
@@ -973,11 +994,13 @@
       });
     });
     varrer();
+    conferirConversas([], true);
     if (global.MutationObserver) new MutationObserver(function (m) {
       /* Estes dois não esperam a varredura: o aviso que chegou desvia do rodapé, e a tela Aparência já nasce com a opção certa marcada */
       function chegou(s) { return m.some(function (x) { return [].some.call(x.addedNodes, function (n) { return n.matches && (n.matches(s) || n.querySelector(s)); }); }); }
       if (chegou(".yn-toast")) desviar();
       if (chegou("[data-yn-pref], [data-yn-palette], [data-yn-wheel]")) refletir();
+      conferirConversas(m, chegou("[data-yn-follow]"));
       if (!varredura) varredura = setTimeout(varrer, 200);
     })
       .observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
@@ -1401,6 +1424,63 @@
     return function () { fechar(); ouve.forEach(function (x) { x[0].removeEventListener(x[1], x[2]); }); };
   }
 
+  /* ---------- 23. A conversa não puxa quem está lendo ---------- */
+  /* <div class="yn-thread__body" role="log" tabindex="0" data-yn-follow>. Abre no fim. Chegou mensagem e a pessoa está no fim: acompanha.
+     Está lendo lá em cima: fica onde está, e "2 novas" leva à primeira que ela não viu. Mensagem antiga que entra em cima não tira a
+     leitura do lugar. Mandou pela caixa de escrever: vai para o fim. */
+  var conversas = [];
+  function noFim(c) { return c.scrollHeight - c.scrollTop - c.clientHeight < 48; }
+  function irAoFim(c) { c.scrollTop = c.scrollHeight; }
+  function semNovas(v) { v.novas = []; if (v.casa) v.casa.remove(); v.casa = null; }
+  function leu(c) {
+    var v = c._ynLendo;
+    v.topo = c.scrollTop; v.altura = c.scrollHeight; v.fim = noFim(c);
+    if (v.fim) semNovas(v);
+  }
+  function contarNovas(c, v) {
+    var n = v.novas.length, b = v.casa && v.casa.firstChild;
+    if (!b) {
+      v.casa = doc.createElement("div");
+      v.casa.className = "yn-thread__new";
+      v.casa.innerHTML = '<button class="yn-btn yn-btn--secondary yn-btn--sm" type="button"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span></span></button>';
+      b = v.casa.firstChild;
+      b.addEventListener("click", function () {
+        var p = v.novas[0];
+        if (p && p.isConnected) c.scrollTop += p.getBoundingClientRect().top - c.getBoundingClientRect().top - 16; else irAoFim(c);
+        semNovas(v);
+        if (c.tabIndex >= 0) c.focus({ preventScroll: true });
+      });
+      c.after(v.casa);
+    }
+    b.lastChild.textContent = n + (n > 1 ? " novas" : " nova");
+    b.setAttribute("aria-label", n + (n > 1 ? " novas mensagens" : " nova mensagem") + ". Ir para ela" + (n > 1 ? "s" : ""));
+  }
+  function acompanhar(c) {
+    var b = [].slice.call(c.querySelectorAll(".yn-bubble")), v = c._ynLendo, i, novas, ultima = b[b.length - 1];
+    if (!v) {
+      v = c._ynLendo = { fim: true, novas: [], baloes: [] };
+      conversas.push(c);
+      c.addEventListener("scroll", function () { leu(c); }, { passive: true });
+      if (global.ResizeObserver) new ResizeObserver(function () { if (v.fim) irAoFim(c); }).observe(c); /* a caixa de escrever cresceu, o teclado subiu */
+    }
+    for (i = v.baloes.length - 1; i >= 0 && !c.contains(v.baloes[i]); i--); /* a última que continua aqui */
+    if (i < 0) { v.fim = true; semNovas(v); } /* abriu, ou é outra conversa */
+    else {
+      novas = b.slice(b.indexOf(v.baloes[i]) + 1).filter(function (m) { return v.baloes.indexOf(m) < 0; });
+      if (novas.length && ultima.getAttribute("data-from") === "me" && (perto(apertouEm, ".yn-composer") || perto(doc.activeElement, ".yn-composer"))) { v.fim = true; semNovas(v); }
+      if (!v.fim && b[0] !== v.baloes[0] && c.contains(v.baloes[0])) c.scrollTop = v.topo + c.scrollHeight - v.altura; /* entraram antigas em cima */
+      if (!v.fim && novas.length) { v.novas = v.novas.concat(novas); contarNovas(c, v); }
+    }
+    if (v.fim) irAoFim(c);
+    v.baloes = b; v.topo = c.scrollTop; v.altura = c.scrollHeight;
+  }
+  function conferirConversas(m, todas) {
+    conversas = conversas.filter(function (c) { if (c.isConnected) return true; semNovas(c._ynLendo); return false; });
+    var vistas = todas ? [].slice.call(doc.querySelectorAll("[data-yn-follow]")) : [];
+    if (conversas.length) m.forEach(function (x) { var c = perto(x.target, "[data-yn-follow]"); if (c && vistas.indexOf(c) < 0) vistas.push(c); });
+    vistas.forEach(acompanhar);
+  }
+
   /* ---------- Liga sozinho pelo atributo ---------- */
   function aoClicar(ev) {
     var t = ev.target;
@@ -1465,6 +1545,7 @@
     doc.addEventListener("error", aoCarregar, true);
     global.addEventListener("click", engolir, true); /* na janela: antes de qualquer outro */
     global.addEventListener("mousedown", engolir, true);
+    global.addEventListener("click", cliqueDuplo, true);
     doc.addEventListener("click", barrar, true);
     doc.addEventListener("pointerdown", apertou, true);
     doc.addEventListener("pointerup", soltou, true);

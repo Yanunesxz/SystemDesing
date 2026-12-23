@@ -27,7 +27,7 @@ O dono travou a cor depois de já ter deixado escolher? A linha fica em Configur
 - **O código:** quem tem a cor da marca cola ali, com ou sem `#`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/cor.js" integrity="sha384-ayTjmNXFLRFQ+fYl8wY0mF1+72bU4shi/n0HcEchcRzyzU13ByfX83D+XdwB2YAt" crossorigin="anonymous" defer></script> <!-- só no projeto que tem este extra -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/cor.js" integrity="sha384-RE3NTN0rgP6ljcdu9iBZYDnIXXEhf6vWgeYxlP2j2FxFrChHhUSdpxt5WZAiX1uW" crossorigin="anonymous" defer></script> <!-- só no projeto que tem este extra -->
 
 <section class="yn-form-section">
   <div class="yn-form-section__intro"><h2 id="cor">Cor do sistema</h2><p>Só você vê, e vale na hora.</p></div>

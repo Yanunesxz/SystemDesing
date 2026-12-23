@@ -184,7 +184,19 @@
     return r.querySelectorAll("input");
   }
 
+  /* Arrastar rápido e tocar logo depois: o Chrome do celular acha que a página ainda está no embalo e engole o toque por até um segundo.
+     Enquanto o dedo é da peça, a página não recebe o gesto; para cima e para baixo ela continua rolando, e dois dedos dão zoom */
+  function semEmbalo(el, todoLado) {
+    var x = 0, y = 0;
+    el.addEventListener("touchstart", function (ev) { x = ev.touches[0].clientX; y = ev.touches[0].clientY; }, { passive: true });
+    el.addEventListener("touchmove", function (ev) {
+      var t = ev.touches[0];
+      if (ev.cancelable && ev.touches.length === 1 && (todoLado || Math.abs(t.clientX - x) > Math.abs(t.clientY - y))) ev.preventDefault();
+    }, { passive: false });
+  }
+
   function ligarCartela(g, r) {
+    semEmbalo(r);
     r._ynCampos = camposDe(r, [["Cor", 18, 1], ["Tom", 8, 1]]);
     r._ynCampos[1].tabIndex = -1; /* um Tab só: as quatro setas andam a partir do primeiro */
     r._ynCasa = [5, 6];
@@ -233,6 +245,7 @@
   }
 
   function ligarRoda(g, r) {
+    semEmbalo(r, true);
     r._ynCampos = camposDe(r, [["Cor", 355, 5], ["Força da cor", 100, 5]]);
     if (!r.hasAttribute("role")) { r.setAttribute("role", "group"); r.setAttribute("aria-label", "Roda de cores"); }
     r.style.setProperty("--yn-hues", "conic-gradient(" + BORDA.concat([BORDA[0]]).map(function (c, k) { return hexa(c) + " " + k * 15 + "deg"; }).join(", ") + ")");
@@ -268,7 +281,7 @@
     r.addEventListener("input", function (ev) { ev.stopPropagation(); var c = r._ynCampos; noTeclado(+c[0].value, ev.target === c[0] && !g._yn.forca ? 1 : c[1].value / 100); }); /* no branco, mudar a cor já mostra a cor */
   }
 
-  function ligarRegua(g, r) {
+  function ligarRegua(g, r) { /* sem semEmbalo: quem anda com o dedo aqui é o próprio navegador, e segurar o gesto trava a bolinha */
     r.type = "range"; r.min = 0; r.max = 100; r.step = 1;
     if (!r.hasAttribute("aria-label") && !r.id) r.setAttribute("aria-label", "Escurecer a cor");
     r.addEventListener("pointerdown", function () { comecar(g); });

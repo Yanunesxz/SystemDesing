@@ -463,7 +463,7 @@
       if (c.textTransform === "uppercase" && px(c.letterSpacing) >= 0.5 && tam <= 14.5 && !el.closest(".yn-sidebar__brand, .yn-credit, kbd")) s.maiuscula.push(frase(el));
       if (/^0\d(?:\s*[·.\-—–]\s.*)?$/.test(t) && !el.closest("td, th, time, input, option, .yn-columns, .yn-bars")) s.numerada.push(frase(el));
       var familia = c.fontFamily.split(",")[0].replace(/["']/g, "").trim();
-      if (/mono|menlo|consolas|courier/i.test(familia)) { if (!el.closest("code, pre, kbd, samp, .yn-empty__code")) s.numerada.push(frase(el)); }
+      if (/mono|menlo|consolas|courier/i.test(familia)) { if (!el.closest("code, pre, kbd, samp, .yn-empty__code, .yn-copy__code")) s.numerada.push(frase(el)); }
       else if (!/manrope/i.test(familia)) s.fora.push("letra " + familia);
       if (t !== "—" && / · | — |^[·—] |\S\s*[→➜➔]\s*$/.test(" " + direto(el) + " ")) s.ponto.push(frase(el));
       if (!escala.some(function (e) { return Math.abs(e - tam) < 0.6; })) s.fora.push(String(Math.round(tam * 10) / 10).replace(".", ",") + "px em " + frase(el));
@@ -479,7 +479,7 @@
     /* Caixa: moldura visível (borda em 3 lados, sombra ou fundo próprio) com canto arredondado. Controle, menu e janela não contam. */
     var caixas = todos.filter(function (el) {
       if (/^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|PROGRESS|KBD|TR|TD|TH|SUMMARY|DIALOG|PRE)$/.test(el.tagName)) return false;
-      if (el.closest("button, .yn-badge, .yn-chip, .yn-count, .yn-avatar, .yn-segmented, .yn-menu__list, .yn-listbox, .yn-toast, .yn-consent, .yn-skeleton, [popover]")) return false;
+      if (el.closest("button, .yn-badge, .yn-chip, .yn-count, .yn-avatar, .yn-segmented, .yn-menu__list, .yn-listbox, .yn-toast, .yn-consent, .yn-skeleton, .yn-pick, .yn-audio, .yn-copy__line, .yn-gallery, [popover]")) return false;
       var r = caixaDe(el), c = cs(el);
       if (r.width < 120 || r.height < 48 || px(c.borderTopLeftRadius) < 3) return false;
       var bordas = ["Top", "Right", "Bottom", "Left"].filter(function (l) { return c["border" + l + "Style"] !== "none" && px(c["border" + l + "Width"]) > 0 && cor(c["border" + l + "Color"])[3] > 0.05; }).length;

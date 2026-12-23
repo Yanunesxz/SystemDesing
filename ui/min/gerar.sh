@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")/.."
 ESBUILD="${ESBUILD:-npx --yes esbuild@0.25.12}"
 V=$(grep -oE 'var VERSAO = "[0-9.]+"' movimento.js | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
-for f in tokens.css componentes.css movimento.js cor.js diagnostico.js; do
+for f in tokens.css componentes.css movimento.js cor.js campos.js midia.js painel.js diagnostico.js; do
   t="${f##*.}"
   $ESBUILD "$f" --minify --target=esnext --charset=utf8 --legal-comments=none --log-level=warning \
     --banner:$t="/* SystemDesing v$V, CPDTech. Com comentários: github.com/Yanunesxz/SystemDesing/blob/v$V/ui/$f */" --outfile="${SAIDA:-min}/$f" --allow-overwrite

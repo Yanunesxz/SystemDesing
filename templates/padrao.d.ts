@@ -33,6 +33,54 @@ declare global {
   };
   /** Só no projeto com o extra "cada pessoa escolhe a cor" (ui/cor.js). */
   var YNCor: { por(peca: Element, cor?: string, nome?: string): void; refletir(): void };
+  interface YNPecas {
+    /** "50 mil" e "R$ 1.250,5" viram centavos inteiros. Vazio, dúvida ("12,345") e negativo sem `negativo: true` dão null. */
+    lerDinheiro(texto: string | number | null | undefined, opcoes?: { negativo?: boolean }): number | null;
+    /** 5000000 vira "R$ 50.000,00". Sem o símbolo: `false`. Sem valor: texto vazio. */
+    mostrarDinheiro(centavos: number | string | null | undefined, simbolo?: boolean): string;
+    /** Marcou por código, sem clique: conta de novo. Sem nada, todas as peças da página. */
+    recontar(peca?: Element | null): void;
+  }
+  interface HTMLElementEventMap {
+    "yn-money": CustomEvent<{ cents: number | null; ok: boolean }>;
+    "yn-pick": CustomEvent<{ total: number; valores: string[] }>;
+    "yn-pick-many": CustomEvent<{ marcar: boolean; caixas: HTMLInputElement[] }>;
+    "yn-pick-apply": CustomEvent<{ total: number; valores: string[] }>;
+  }
+  /** O que a gravação entrega: guarde os três. */
+  interface YNGravacao { file: File; seconds: number; peaks: string }
+  interface YNPecas {
+    /** Abre o ver grande na foto deste link. */
+    ver(alvo: Element | null): void;
+    /** Para o Enviar: se está gravando, para e entrega; sem gravação, null. */
+    pararAudio(alvo: Element | null): Promise<YNGravacao | null>;
+    /** Depois de mandar: volta ao botão de gravar, sem perguntar. Gravando, solta o microfone e joga fora. */
+    limparAudio(alvo: Element | null): void;
+  }
+  interface HTMLElementEventMap {
+    "yn-remove": CustomEvent<{ name: string; index: number; item: HTMLLIElement; undo?: () => unknown }>;
+    "yn-retry": CustomEvent<{ name: string; index: number; item: HTMLLIElement }>;
+    "yn-recorded": CustomEvent<YNGravacao>;
+    "yn-discarded": CustomEvent<null>;
+  }
+  /** Um período. `nome` volta igual no data-yn-period e no endereço. Campo com hora: >= inicio e < fim. */
+  interface YNPeriodo { nome: string; de: string; ate: string; dias: number; rotulo: string; datas: string; inicio: string; fim: string; antes: { de: string; ate: string; datas: string; inicio: string; fim: string }; anterior: string; proximo: string | null }
+  type YNPeriodoLido = YNPeriodo & { comparar: boolean };
+  interface YNPecas {
+    /** O dia de hoje em São Paulo, "2026-12-23", esteja o computador onde estiver. */
+    hoje(instante?: Date | string | number): string;
+    periodo(nome: "hoje" | "ontem" | "mes" | "mes-passado" | "ano", hoje?: string | Date): YNPeriodo;
+    /** null quando o nome ou as datas não existem. */
+    periodo(nome: string | { de: string; ate: string }, hoje?: string | Date): YNPeriodo | null;
+    /** O período que está no endereço, ou o padrão. É o valor inicial do useState. */
+    lerPeriodo(padrao: string, o?: { busca?: string | URLSearchParams; nome?: string; hoje?: string; comparar?: boolean }): YNPeriodoLido;
+    /** O endereço que abre a conversa com o texto pronto. */
+    whatsapp(telefone: string | null | undefined, texto?: string): string;
+    senhaProvisoria(): string;
+  }
+  /** Só no projeto que carrega o arquivo de um extra: ui/campos.js, ui/midia.js ou ui/painel.js. */
+  var YNPecas: YNPecas;
+  interface HTMLElementEventMap { "yn-period": CustomEvent<YNPeriodoLido>; "yn-copy-end": CustomEvent<{ motivo: "sumiu" | "venceu" }> }
   var YNDiagnostico: { montar(area: HTMLElement | null, o: { perfil: { publico: boolean; vende: boolean; rastreamento: boolean; dadosPessoais: boolean }; paginas: string[]; larguras?: number[]; esperar?: number }): unknown };
   interface HTMLElementEventMap {
     "yn-select": CustomEvent<{ total: number }>;

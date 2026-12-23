@@ -56,10 +56,16 @@ Responda por escrito:
 | Abas embaixo e uso sem internet | Quem usa trabalha na rua | Escritório |
 | Quadro | O trabalho anda por etapas e alguém move o card | O status muda sozinho, ou são mais de 7 etapas |
 | Caixa de mensagens | A equipe responde WhatsApp ou SAC dentro do sistema | Só registra que falou com o cliente |
+| Dinheiro digitado | Alguém escreve valor na tela: meta, preço, desconto, limite | O valor chega pronto de outro sistema |
+| Escolher vários | Marcar mais de uma numa lista de 7 ou mais: lojas, canais, representantes | Até 6 opções: caixas soltas. Só uma: busca com lista |
+| Fotos e arquivos (miniaturas e ver grande) | Alguém manda ou recebe mais de uma foto: devolução, entrega, conversa no WhatsApp | Só entra um documento por vez |
+| Áudio (ouvir e gravar) | O cliente manda áudio, ou a equipe na rua fala mais rápido do que digita | A informação precisa ser achada depois: áudio não aparece na busca |
 | Catálogo, quantidade e grade | Alguém monta pedido ou vende | O pedido chega pronto de outro sistema |
 | Ranking e régua de meta | Tem time de vendas com meta combinada | Não tem meta: ranking só expõe as pessoas |
 | Ficha ao lado da lista | Alguém confere um registro atrás do outro, no computador | A pessoa abre um e fica nele, ou a equipe usa mais o celular |
 | Cartão que cresce, foto que se revela | Foto de produto em página de venda; poucos cartões grandes, com foto | Lista de trabalho: o clique abre a ficha direto |
+| Período e linha no tempo | Tem número que depende das datas; alguém pergunta "está subindo ou caindo?" | O número é sempre o de agora: fila, estoque, pendências |
+| Copiar e mandar | Um link, uma senha ou um código sai do sistema para outra pessoa | O próprio sistema manda |
 | Aviso de cookies e rodapé legal | Página aberta ao público (cookies, só com rastreamento) | Sistema com login |
 
 **Dois exemplos, para calibrar:**
