@@ -7356,21 +7356,16 @@ video.yn-viewer__media {
 @keyframes yn-put-away { from { transform: none; } } /* daqui até onde a peça fica guardada, fora da tela */
 
 /* Fechou: a janela some na hora e a tela já responde. O que clareia é este véu, que não se clica. Ele mora na página e liga por
-   visibility: por display, o navegador refazia as medidas da página. No celular, o painel e a folha ainda saem por onde entraram,
-   numa placa vazia: o conteúdo já foi embora. */
-[data-yn-veil] {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  overflow: hidden;
-  visibility: hidden;
-  background: var(--color-scrim);
-  pointer-events: none;
-}
+   visibility: por display, o navegador refazia as medidas da página. O painel, e a folha no celular, ainda saem por onde entraram,
+   numa placa vazia (::after): o conteúdo já foi embora. Ela sai firme, enquanto o escuro (::before) clareia. */
+[data-yn-veil] { position: fixed; inset: 0; z-index: 70; overflow: hidden; visibility: hidden; pointer-events: none; }
+[data-yn-veil][data-on] { visibility: visible; }
+[data-yn-veil]::before { content: ""; position: absolute; inset: 0; background: var(--color-scrim); }
+[data-yn-veil][data-on]::before { animation: yn-leave var(--duration-fast) var(--ease-out) forwards; }
+[data-yn-veil][data-on="photo"]::before { background: var(--yn-black); }
 
-[data-yn-veil][data-on] { visibility: visible; animation: yn-leave var(--duration-fast) var(--ease-out) forwards; }
-
-[data-yn-veil]:is([data-on="side"], [data-on="down"])::before {
+[data-yn-veil][data-on="side"]::after,
+[data-yn-veil][data-on="down"]::after {
   content: "";
   position: absolute;
   inset: 0 0 0 auto;
@@ -7380,15 +7375,13 @@ video.yn-viewer__media {
   animation: yn-put-away var(--duration-fast) var(--ease-out);
 }
 
-[data-yn-veil][data-on="down"]::before {
+[data-yn-veil][data-on="down"]::after {
   inset: auto 0 0;
   width: auto;
   height: var(--yn-size);
   border-radius: var(--radius-float) var(--radius-float) 0 0;
   transform: translateY(100%);
 }
-
-[data-yn-veil][data-on="photo"] { background: var(--yn-black); }
 
 .yn-toast[data-out] { pointer-events: none; animation: yn-leave var(--duration-fast) var(--ease-out) forwards; }
 

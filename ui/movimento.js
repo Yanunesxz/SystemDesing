@@ -1189,8 +1189,8 @@
     if (global.MutationObserver) new MutationObserver(function (m) {
       if (m.some(function (x) { return x.attributeName === "data-nav"; })) gaveta();
       if (m.some(function (x) { return x.target.tagName === "DIALOG"; })) { conferirJanelas(); if (avisos && avisos.firstChild) casaDosAvisos(); } /* janela abriu ou fechou */
-      m.forEach(function (x) { if (x.attributeName === "data-view") virou(x.target); });
-    }).observe(raiz, { subtree: true, attributes: true, attributeFilter: ["data-nav", "open", "data-view"] });
+      m.forEach(function (x) { if (x.attributeName === "data-view" && x.oldValue !== x.target.getAttribute("data-view")) virou(x.target); });
+    }).observe(raiz, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["data-nav", "open", "data-view"] });
     global.addEventListener("resize", gaveta);
   }
 
@@ -1530,6 +1530,7 @@
     antes.forEach(function (d) { if (abertas.indexOf(d) < 0) fechou(d); });
   }
 
+  function abrindo(d) { return abertas.indexOf(d) < 0 || Date.now() - d._ynEm < 100; }
   function nasceu(d) {
     var vale = toque && global.performance.now() - toque.em < 1000; /* depois de 1 s ela abriu sozinha: vem do meio */
     if (vale) toque.mudou = true;
@@ -1538,9 +1539,8 @@
     d._ynEm = Date.now();
     if (fotoQueEspera && d.contains(fotoQueEspera[1])) crescer(fotoQueEspera[0], fotoQueEspera[1]);
     if (!d.matches(JANELA)) return;
-    /* No celular, o painel e a folha saem por onde entraram: guarda o tamanho. O showModal acabou de medir a página, sai de graça. No
-       computador só a luz volta: a placa passando em 2560px deixava o fechar 16% mais caro */
-    d._ynTam = global.innerWidth > 768 ? 0 : d.matches(".yn-drawer") ? d.offsetWidth : d.matches(".yn-sheet") ? d.offsetHeight : 0;
+    /* O painel e a folha do celular saem por onde entraram: guarda o tamanho. O showModal acabou de medir a página, sai de graça */
+    d._ynTam = d.matches(".yn-drawer") ? d.offsetWidth : d.matches(".yn-sheet") && global.innerWidth <= 768 ? d.offsetHeight : 0;
     d.style.transformOrigin = vale && !d.hasAttribute("data-expanded") ? "calc(50% + " + Math.round(toque.x - global.innerWidth / 2) + "px) calc(50% + " + Math.round(toque.y - global.innerHeight / 2) + "px)" : "";
   }
 
@@ -1562,7 +1562,7 @@
       veu = doc.createElement("div");
       veu.setAttribute("data-yn-veil", "");
       veu.setAttribute("aria-hidden", "true");
-      veu.addEventListener("animationend", function (ev) { if (ev.target === veu && !ev.pseudoElement) veu.removeAttribute("data-on"); });
+      veu.addEventListener("animationend", function (ev) { if (ev.pseudoElement === "::before") veu.removeAttribute("data-on"); });
       doc.body.appendChild(veu);
     }
     veu.style.opacity = forca || "";
@@ -1618,6 +1618,7 @@
 
   /* Já à vista, nada rola. Fora da vista, só a caixa que precisou rolar põe a linha no meio: a página em volta fica quieta. Com topo, a
      linha volta para a mesma altura da tela em que estava */
+  function rolar(caixa, quanto) { caixa.scrollBy({ top: quanto, behavior: "instant" }); } /* o sistema pode ter scroll-behavior: smooth */
   function trazer(e, topo) {
     var caixas = [], p;
     tabelas(); /* a tabela que acabou de chegar muda de altura quando cabe: mede já */
@@ -1625,8 +1626,8 @@
     e.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
     caixas.forEach(function (c) {
       var r = e.getBoundingClientRect(), b = c[0] === doc.scrollingElement ? { top: 0, height: global.innerHeight } : c[0].getBoundingClientRect();
-      if (topo != null) c[0].scrollTop += r.top - topo;
-      else if (c[0].scrollTop !== c[1]) c[0].scrollTop += r.top + r.height / 2 - b.top - b.height / 2;
+      if (topo != null) rolar(c[0], r.top - topo);
+      else if (c[0].scrollTop !== c[1]) rolar(c[0], r.top + r.height / 2 - b.top - b.height / 2);
     });
   }
 
@@ -1657,12 +1658,13 @@
     lembrar(g);
   }
 
-  function chegou() { /* outra página, ou o roteador trocou o endereço */
+  function chegou(soAnota) { /* outra página, ou o roteador trocou o endereço */
     var g = lembrar(), agora = semHash(global.location.href), l = (g.listas || {})[global.location.pathname];
     aqui = global.location.href;
     if (g.aqui === agora) return; /* recarregou, ou só mudou o # */
     g.antes = g.aqui; g.aqui = agora;
     lembrar(g);
+    if (soAnota === true) return;
     volta = l && g.antes ? { de: g.antes, l: l, ate: Date.now() + 5000 } : null;
     tentarVoltar();
   }
@@ -1682,7 +1684,7 @@
     } else if (Date.now() > v.ate) {
       volta = null;
       /* Aprovou e o pedido saiu da lista: o seguinte está no lugar dele. Em lista que só desenha o que se vê, a linha aparece agora */
-      if (v.viu && !v.rolou && eDa(v.de, v.l.ficha)) { volta = v; v.rolou = true; v.ate = Date.now() + 300; global.scrollTo(0, v.l.y); setTimeout(tentarVoltar, 320); }
+      if (v.viu && !v.rolou && eDa(v.de, v.l.ficha)) { volta = v; v.rolou = true; v.ate = Date.now() + 300; rolar(global, v.l.y - global.pageYOffset); setTimeout(tentarVoltar, 320); }
     } else if (links.length && !v.viu) {
       v.viu = true; v.ate = Date.now() + 300;
       setTimeout(tentarVoltar, 320);
@@ -1691,6 +1693,7 @@
 
   /* Muito roteador sobe a página para o topo logo depois de trocar a tela. Por 200 ms, a linha volta para a altura dela antes de aparecer */
   function assentar(linha, topo) {
+    if (segura) soltar();
     apontar(linha, { topo: topo });
     segura = function () { trazer(linha, topo); };
     global.addEventListener("scroll", segura, true);
@@ -1698,7 +1701,7 @@
   }
   function soltar() { global.removeEventListener("scroll", segura, true); segura = null; }
   function desistir() { /* a pessoa mexeu: quem manda é ela */
-    if (global.location.href !== aqui) chegou(); /* de um pedido para o vizinho o React só troca o texto, e ninguém viu passar */
+    if (global.location.href !== aqui) chegou(true); /* de um pedido para o vizinho o React só troca o texto, e ninguém viu passar */
     volta = null;
     if (segura) soltar();
   }
@@ -1713,7 +1716,7 @@
     u = a.origin + a.pathname + l.busca; n = global.navigation; e = n && n.currentEntry && n.entries()[n.currentEntry.index - 1];
     /* A página anterior é a própria lista: o Voltar do navegador devolve tudo como estava, até o que não está no endereço */
     if (n ? e && e.url && semHash(e.url) === u : g.antes === u && global.history.length > 1) { ev.preventDefault(); global.history.back(); }
-    else if (!a.search) a.href = u;
+    else if (!a.search || a._ynVolta) { a.href = u; a._ynVolta = true; }
   }
 
   /* ---------- 27. Um passo empurra o outro ---------- */
@@ -1729,19 +1732,19 @@
   }
   function passos(m) {
     var entra = [], sai = [], pai = null, casa = false;
+    function guardar(lista) { return function (n) { if (n.nodeType === 1 && !n.hidden && n.matches("[data-step], [data-momento]")) lista.push(n); }; } /* o aviso de erro que trocou não é passo */
     m.forEach(function (x) {
-      var atributo = x.type === "attributes", p = atributo ? x.target.parentNode : x.target;
+      var t = x.target, atributo = x.type === "attributes", p = atributo ? t.parentNode : t;
       if (p !== pai) { pai = p; casa = !!p && !!p.matches && p.matches(FLUXO); }
       if (!casa) return;
-      if (!atributo) {
-        [].forEach.call(x.addedNodes, function (n) { if (n.nodeType === 1 && !n.hidden) entra.push(n); });
-        [].forEach.call(x.removedNodes, function (n) { if (n.nodeType === 1 && !n.hidden) sai.push(n); });
-      } else if ((x.oldValue === null) === x.target.hidden) (x.target.hidden ? sai : entra).push(x.target); /* esconder o que já estava escondido não é passo */
+      if (!atributo) { [].forEach.call(x.addedNodes, guardar(entra)); [].forEach.call(x.removedNodes, guardar(sai)); }
+      else if (t.matches(".yn-flow > *, [data-momento]") && (x.oldValue === null) === !!t.hidden) (t.hidden ? sai : entra).push(t); /* esconder o que já estava escondido não é passo */
     });
+    entra = entra.filter(function (e) { return e.isConnected; });
     if (!entra.length || !sai.length) return;
     var a = entra[0], b = sai[0], na = a.getAttribute("data-step"), nb = b.getAttribute("data-step"), agora = Date.now(), d = perto(a, JANELA);
     var lado = (na && nb ? +na < +nb : b.isConnected && !(b.compareDocumentPosition(a) & 4)) ? "prev" : "next", caixa = a.parentNode;
-    if (d && (abertas.indexOf(d) < 0 || agora - d._ynEm < 100)) return; /* a janela está abrindo de novo no passo 1: ninguém avançou */
+    if (d && abrindo(d)) return; /* a janela está abrindo de novo no passo 1: ninguém avançou */
     if (toque) toque.mudou = true; /* clique duplo em Continuar avança um passo só */
     focarPasso(entra, sai);
     limparPassos(caixa);
@@ -1794,10 +1797,10 @@
   function voar(pequena, grande, jeito, espera) {
     var a = visivel(pequena, grande), b = visivel(voando && jeito === "out" ? voando : grande, pequena), de = grande.complete && grande.naturalWidth ? grande : pequena, c, s;
     if (voando) voando._ynFim(); /* fechou no meio: a volta sai de onde a foto estava */
-    if (foraDaTela(a) || foraDaTela(b)) return;
+    if (foraDaTela(a) || foraDaTela(b) || (jeito === "in" && !grande.showPopover)) return; /* iPhone parado no 16 não põe a cópia por cima da janela: abre direto */
     s = Math.max(a.w / b.w, a.h / b.h);
     c = voando = doc.createElement("img");
-    c.src = de.currentSrc || de.src; c.alt = ""; c.decoding = "sync";
+    c.decoding = "sync"; c.alt = ""; c.src = de.currentSrc || de.src;
     c.setAttribute("data-yn-photo", jeito); c.setAttribute("aria-hidden", "true");
     c.style.cssText = "left:" + (b.x - b.w / 2) + "px;top:" + (b.y - b.h / 2) + "px;width:" + b.w + "px;height:" + b.h + "px";
     c.style.setProperty("--yn-from", "translate(" + (a.x - b.x) + "px, " + (a.y - b.y) + "px) scale(" + s + ")");
@@ -1809,7 +1812,7 @@
       global.requestAnimationFrame(function () { global.requestAnimationFrame(function () { c.remove(); }); }); /* a de verdade pinta antes de a cópia sair: sem piscar */
     };
     doc.body.appendChild(c);
-    if (c.showPopover && (jeito === "in" || perto(pequena, "dialog"))) { c.setAttribute("popover", "manual"); c.showPopover(); } /* por cima da janela */
+    if (jeito === "in" || (c.showPopover && perto(pequena, "dialog"))) { c.setAttribute("popover", "manual"); c.showPopover(); } /* por cima da janela */
     aoFim(c, c._ynFim);
     return true;
   }
@@ -1819,7 +1822,7 @@
     fotoQueEspera = null;
     if (!f || !g || parado(para)) return;
     if (sumiu(para)) { fotoQueEspera = [de, para]; return; }
-    if ((d = perto(para, JANELA))) d.style.animationName = "yn-fade"; /* quem cresce é a foto: a janela em volta só clareia */
+    if ((d = perto(para, JANELA)) && abrindo(d)) d.style.animationName = "yn-fade"; /* quem cresce é a foto: a janela em volta só clareia */
     return voar(f, g, "in", para);
   }
   function encolher(de, para) {

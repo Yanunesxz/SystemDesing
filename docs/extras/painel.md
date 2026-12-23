@@ -3,8 +3,16 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto que tem número por data ou que manda link, senha e código para fora. Pede o `ui/painel.js`, carregado depois do `ui/movimento.js` e antes do seu `main.tsx`. As partes de um todo (`.yn-parts`) são só CSS: servem em qualquer projeto.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/painel.js" integrity="sha384-Q8gAUDdg+zP1iHkYOBStiMB/+gRgagknj6PsYVOi/vzRhky02E6zrsZhCiL5u9kk" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/painel.js" integrity="sha384-GTqQ/wYRa+qn+WMQh3e0osNEMMkUt3yVEqIFwShtwLmB8GJfkmpfbQqzE59xvklY" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
+
+**Em React, prefira a cópia dentro do projeto.** Copie o arquivo da tag, sem editar, para `src/padrao/painel.js` e ponha na primeira linha do `main.tsx`, no lugar do `<script>`:
+
+```tsx
+import "./padrao/painel.js";
+```
+
+Os componentes chamam o `YNPecas` na hora de desenhar: com o `<script>` do CDN, uma rede que bloqueia o endereço deixa a tela inteira em branco. O `ui/movimento.js` continua no `<head>`.
 
 ## Período
 
@@ -244,7 +252,12 @@ O link do WhatsApp é um `<a>` comum: `<a className="yn-btn yn-btn--primary" hre
 
 ## Página que chega pronta do servidor
 
-No projeto de sempre (React + Vite) não precisa de nada. Com HTML do servidor (Next.js), diga ao React para não olhar dentro das duas casas vazias, `.yn-period` e `.yn-lines__plot`: `suppressHydrationWarning dangerouslySetInnerHTML={{ __html: "" }}`.
+No projeto de sempre (React + Vite) não precisa de nada. Com HTML do servidor (Next.js):
+
+- **Diga ao React para não olhar dentro das duas casas vazias,** `.yn-period` e `.yn-lines__plot`: `suppressHydrationWarning dangerouslySetInnerHTML={VAZIO}`, com `const VAZIO = { __html: "" };` escrito uma vez, **fora** do componente. Escrito ali dentro é um objeto novo a cada desenho: o React 19 esvazia a casa de novo, e o período e o gráfico somem.
+- **O `YNPecas` também tem que existir no servidor:** no lugar do `<script>`, ponha `import "./padrao/painel.js"` no topo do arquivo que usa a conta.
+- **O servidor não vê o endereço da página.** Passe o que o Next entrega: `YNPecas.lerPeriodo("mes", { busca })`, com `busca` do `useSearchParams()`. Sem isso, quem abre o link de outro período recebe a tela desenhada duas vezes.
+- **Sobrou "some attributes didn't match" no console?** Só aparece no computador de quem programa: é o `ui/movimento.js` medindo a tabela e ligando a ajuda ao campo. `suppressHydrationWarning` no `.yn-table-wrap` e no `.yn-hint` cala.
 
 ## De onde veio
 

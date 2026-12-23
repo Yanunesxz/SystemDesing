@@ -3,8 +3,16 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto em que alguém escreve valor na tela ou marca muitas opções de uma vez. Pede o `ui/campos.js`, carregado depois do `ui/movimento.js` e antes do seu `main.tsx`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/campos.js" integrity="sha384-d+ZsR7GH7gZ3DUlMBCxzuva3TQbqinVMJb9NWG6e2ISZUyP4qlb7E5NQ1t48a7Vk" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/campos.js" integrity="sha384-VeTpv+uW9gLjTZ91KyxHwAuLPL/k4Fgntfn2ljz8+H+p0ImPSag/8pBXnrngx+24" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
+
+**Em React, prefira a cópia dentro do projeto.** Copie o arquivo da tag, sem editar, para `src/padrao/campos.js` e ponha na primeira linha do `main.tsx`, no lugar do `<script>`:
+
+```tsx
+import "./padrao/campos.js";
+```
+
+Os componentes chamam o `YNPecas` na hora de desenhar: com o `<script>` do CDN, uma rede que bloqueia o endereço deixa a tela inteira em branco. O `ui/movimento.js` continua no `<head>`.
 
 ## Dinheiro digitado
 
@@ -60,16 +68,17 @@ mostrarDinheiro(null);                       // "": vazio não é zero
 
 ```tsx
 // src/components/CampoDinheiro.tsx
-import { useId } from "react";
+import { useId, type Ref } from "react";
 
-/** cents e aoMudar em centavos; null é vazio. nome: só se quem envia é um formulário. */
-export function CampoDinheiro({ rotulo, cents, aoMudar, nome = "", ajuda, min, max, negativo }: { rotulo: string; cents: number | null; aoMudar?: (cents: number | null) => void; nome?: string; ajuda?: string; min?: number; max?: number; negativo?: boolean }) {
+/** cents e aoMudar em centavos; null é vazio, ou o que ainda não dá para ler. nome: só se quem envia é um formulário. campo: o ref, para o
+ *  botão que fica fora do <form> perguntar campo.current.reportValidity() antes de gravar. */
+export function CampoDinheiro({ rotulo, cents, aoMudar, nome = "", ajuda, min, max, negativo, campo }: { rotulo: string; cents: number | null; aoMudar?: (cents: number | null) => void; nome?: string; ajuda?: string; min?: number; max?: number; negativo?: boolean; campo?: Ref<HTMLInputElement> }) {
   const id = useId();
   return (
     <div className="yn-field">
       <label className="yn-label" htmlFor={id}>{rotulo}</label>
       <div className="yn-affix"><span>R$</span>
-        <input className="yn-input" id={id} data-yn-money={nome} data-cents={cents ?? ""} data-min={min} data-max={max} data-negative={negativo}
+        <input className="yn-input" id={id} ref={campo} data-yn-money={nome} data-cents={cents ?? ""} data-min={min} data-max={max} data-negative={negativo}
           onChange={(e) => aoMudar?.(YNPecas.lerDinheiro(e.target.value, { negativo }))} />
       </div>
       {ajuda && <span className="yn-hint">{ajuda}</span>}
@@ -85,6 +94,17 @@ const [meta, setMeta] = useState<number | null>(5000000); // centavos
 <CampoDinheiro rotulo="Meta do mês" cents={meta} aoMudar={setMeta} />
 <p>{YNPecas.mostrarDinheiro(meta) || "Sem meta"}</p>
 ```
+
+**Salvar por botão, sem `<form>`: pergunte ao campo antes de gravar.** Com "12,345" na tela o estado é `null`, e gravar `null` apagaria o valor de antes:
+
+```tsx
+const campo = useRef<HTMLInputElement>(null);
+
+<CampoDinheiro rotulo="Meta do mês" cents={meta} aoMudar={setMeta} campo={campo} />
+<button className="yn-btn yn-btn--primary" type="button" onClick={() => { if (!campo.current?.reportValidity()) return; salvar(meta); }}>Salvar</button>
+```
+
+**Limpar por botão: troque também a `key` do campo.** Com um texto que não deu para ler o estado já é `null`: `setMeta(null)` não muda nada, e o texto fica na tela.
 
 Não ponha `value`: quem cuida do texto é o campo, e o estado guarda só o número. Num formulário nem precisa de estado: `<CampoDinheiro rotulo="Meta do mês" nome="goal_cents" cents={meta} />` e `new FormData(form).get("goal_cents")`.
 

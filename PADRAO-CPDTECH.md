@@ -242,10 +242,10 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-HhDftP583JnB1UixwFLMxVYuJk6vgaRLL3D0y9W1L3aUpncAcHKgeO+tYBqUeSUd" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-+N8gyTsT1iA30LyWjVt5N3npc2+usCcmovB53ztaqPAxdmr7K/NhLK3flh8vtyvY" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-sKFKxL4Ahct3nS8hgcuckMk5FuDZF90v+GV1g4/rrE7IN9HpXnUSMWfD0y8YirD0" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-+ErbsTVfN3JDNcOnUYLzL9W8AXdCEGG+YdFNFOTSjcZ/4HTVXmc4L9nRyuxj1hQr" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -845,7 +845,7 @@ Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "
 | Miniaturas (extra) | `<ul class="yn-gallery" aria-label="Fotos da devolução" data-limit="6"><li><a class="yn-gallery__item" href="caixa.jpg" data-yn-view data-name="caixa.jpg"><img src="caixa-p.jpg" alt="Caixa com o canto amassado"></a><button class="yn-btn yn-btn--secondary yn-btn--icon yn-gallery__remove" type="button" data-yn-remove aria-label="Tirar caixa.jpg"><i data-lucide="x"></i></button></li></ul>`. PDF: `yn-gallery__item--file` com `.yn-gallery__name` e `.yn-gallery__meta`. Vídeo: `data-yn-view="video"` e o tempo em `.yn-gallery__badge`. Enviando: `<li data-state="sending">` e `<progress class="yn-progress">`. Não enviou: `<li data-state="error">` e a miniatura vira botão com `data-yn-retry`. Avisa por `yn-remove` e `yn-retry` |
 | Ver grande (extra) | `data-yn-view` no link da foto; nada mais. As da mesma `.yn-gallery`, ou de uma área com `data-yn-view-group`, passam de uma para a outra. Foto que não está na tela: `<button data-yn-view data-full="comprovante.jpg">`. Por código: `YNPecas.ver(el)` |
 | Ouvir (extra) | `<div class="yn-audio"><audio src="recado.m4a" controls preload="none" data-seconds="42" data-name="recado da cliente"></audio></div>`. Os botões são do `ui/midia.js`. `data-peaks` desenha o som |
-| Gravar (extra) | `<div class="yn-audio" data-yn-record data-max="120"></div>`, vazia. O arquivo chega no evento `yn-recorded`: `ev.detail.file`, `seconds` e `peaks`. No Enviar: `YNPecas.pararAudio(el)`; depois de mandar: `YNPecas.limparAudio(el)`. Pede `microphone=(self)` no `vercel.json` |
+| Gravar (extra) | `<div class="yn-audio" data-yn-record data-max="120"></div>`, vazia. O arquivo chega no evento `yn-recorded`: `ev.detail.file`, `seconds` e `peaks`. No Enviar: `YNPecas.pararAudio(el)`; depois de mandar: `YNPecas.limparAudio(el, audio)`, que limpa só o que foi. Pede `microphone=(self)` no `vercel.json` |
 | Baixar de outro endereço | `<a href="https://..." download="nota.pdf" data-yn-download>`: arquivo do Supabase baixa com o nome certo, em vez de abrir por cima do sistema. Está no `ui/midia.js` |
 | Copiar | `<button class="yn-btn yn-btn--secondary yn-btn--icon" aria-label="Copiar rastreio" data-yn-copy="BR123456789BR"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span></button>` |
 | Extras com HTML próprio | Ficha ao lado (`data-yn-peek`), cartão que cresce (`data-yn-expand`), foto que se revela (`.yn-reveal`): no arquivo de cada um (seção 0) |

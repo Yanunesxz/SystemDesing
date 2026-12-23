@@ -2198,7 +2198,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                 // No Enviar: entrega o arquivo mesmo se a pessoa ainda estiver gravando
                 YNPecas.pararAudio(recado).then(function (audio) {
                   if (!audio) return;
-                  enviar(audio.file, audio.seconds, audio.peaks).then(function () { YNPecas.limparAudio(recado); });
+                  enviar(audio.file, audio.seconds, audio.peaks).then(function () { YNPecas.limparAudio(recado, audio); });
                 });
               </script>
             </textarea>
@@ -2230,7 +2230,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   var b = document.createElement("div");
                   b.className = "yn-bubble"; b.dataset.from = "me";
                   b.innerHTML = '<span class="yn-sr-only">Você:</span>' + (audio ? '<div class="yn-audio"><audio controls data-name="seu recado"></audio></div>' : "<p></p>") + '<div class="yn-bubble__meta"></div>';
-                  if (audio) { var a = b.querySelector("audio"); a.dataset.seconds = audio.seconds; a.dataset.peaks = audio.peaks; a.src = URL.createObjectURL(audio.file); YNPecas.limparAudio(gravador); }
+                  if (audio) { var a = b.querySelector("audio"); a.dataset.seconds = audio.seconds; a.dataset.peaks = audio.peaks; a.src = URL.createObjectURL(audio.file); YNPecas.limparAudio(gravador, audio); }
                   else { b.querySelector("p").textContent = texto.value.trim(); texto.value = ""; }
                   b.querySelector(".yn-bubble__meta").textContent = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
                   corpo.appendChild(b); corpo.scrollTop = corpo.scrollHeight;
@@ -3633,6 +3633,12 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 
 
 
+
+
+
+
+
+
           <!-- Dinheiro digitado e escolher vários (ui/campos.js) -->
           <article class="sc-card sc-card--wide" id="dinheiro">
             <div class="sc-card__head">
@@ -4168,10 +4174,10 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-HhDftP583JnB1UixwFLMxVYuJk6vgaRLL3D0y9W1L3aUpncAcHKgeO+tYBqUeSUd" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-+N8gyTsT1iA30LyWjVt5N3npc2+usCcmovB53ztaqPAxdmr7K/NhLK3flh8vtyvY" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-sKFKxL4Ahct3nS8hgcuckMk5FuDZF90v+GV1g4/rrE7IN9HpXnUSMWfD0y8YirD0" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-+ErbsTVfN3JDNcOnUYLzL9W8AXdCEGG+YdFNFOTSjcZ/4HTVXmc4L9nRyuxj1hQr" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/movimento.js"></script>

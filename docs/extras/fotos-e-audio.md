@@ -3,8 +3,16 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto em que alguém manda ou recebe foto, arquivo e áudio. Pede o `ui/midia.js`, carregado depois do `ui/movimento.js` e antes do seu `main.tsx`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/midia.js" integrity="sha384-yVH4hXM9T9f57yZ89lyPz8r8TOhsrt5lbrZVd5dXMuRFVp74/O7hflJAIIbdwcWj" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/midia.js" integrity="sha384-mbpar3SuQSa1IFUlLCOqDrAX1NsaF56uvZhY/G/zUnV83BsuQfAK/WwJNXSNVXcj" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
+
+**Em React, prefira a cópia dentro do projeto.** Copie o arquivo da tag, sem editar, para `src/padrao/midia.js` e ponha na primeira linha do `main.tsx`, no lugar do `<script>`:
+
+```tsx
+import "./padrao/midia.js";
+```
+
+Os componentes chamam o `YNPecas` na hora de desenhar: com o `<script>` do CDN, uma rede que bloqueia o endereço deixa a tela inteira em branco. O `ui/movimento.js` continua no `<head>`.
 
 ## Miniaturas
 
@@ -79,7 +87,7 @@ Parado é um botão: "Gravar áudio", ou só o microfone dentro da `.yn-composer
 | Escolher o formato | `data-type="audio/ogg;codecs=opus"`. Vale se o navegador souber gravar assim |
 | Saber que gravou | `yn-recorded`: `ev.detail.file`, `ev.detail.seconds`, `ev.detail.peaks`. Descartou: `yn-discarded`. Desfez o descarte: `yn-recorded` de novo |
 | O botão Enviar | `await YNPecas.pararAudio(el)`: se ainda está gravando, para e entrega; se já gravou, entrega; se não tem nada, `null` |
-| Depois de mandar | `YNPecas.limparAudio(el)` |
+| Depois de mandar | `YNPecas.limparAudio(el, audio)`: limpa só o que foi. Se a pessoa já começou outro, ele fica |
 
 **Onde funciona.** O navegador só abre o microfone em https (ou `localhost`). O modelo de [`vercel.json`](../../templates/vercel.json) vem com ele fechado: no projeto que grava, troque `microphone=()` por `microphone=(self)`, que libera só para o próprio site. Com `microphone=()`, a pessoa lê "O microfone está desligado neste sistema" e o console diz o que trocar.
 
@@ -196,9 +204,12 @@ export function CaixaDeEscrever({ aoEnviar }: { aoEnviar: (texto: string, audio:
     try {
       const audio = await YNPecas.pararAudio(gravador.current); // ainda gravando? para e entrega
       if (!audio && !texto.trim()) return;
-      await aoEnviar(texto.trim(), audio);                      // deu errado? o áudio e o texto continuam aqui
-      YNPecas.limparAudio(gravador.current);
-      setTexto("");
+      await aoEnviar(texto.trim(), audio);
+      YNPecas.limparAudio(gravador.current, audio);             // só este: a próxima pode já estar gravando
+      setTexto((agora) => (agora === texto ? "" : agora));      // já começou a próxima enquanto esta ia? fica
+    } catch (erro) {
+      console.error(erro);
+      YNMovimento.avisar("Não deu para enviar. O texto e o áudio continuam aqui.");
     } finally { setIndo(false); }
   }
   return (

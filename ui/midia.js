@@ -30,9 +30,19 @@
   function cada(s, f) { if (doc) [].forEach.call(doc.querySelectorAll(s), f); }
 
   /* Liga cada peça uma vez: as que já estão na página e as que aparecerem depois (React, busca, janela) */
-  var nascem = [], ligado = false;
-  function aoSurgir(s, f) { nascem.push([s, f, "_ynmidia" + nascem.length]); if (ligado) olhar(); }
-  function olhar() { nascem.forEach(function (n) { cada(n[0], function (e) { if (!e[n[2]]) { e[n[2]] = true; n[1](e); } }); }); }
+  var nascem = [], atributos = [], ligado = false;
+  function aoSurgir(s, f) {
+    nascem.push([s, f, "_ynmidia" + nascem.length]);
+    s.replace(/\[(data-[a-z-]+)/g, function (tudo, a) { atributos.push(a); }); /* o atributo pode chegar depois do elemento: limite={celular ? 4 : undefined} */
+    if (ligado) olhar();
+  }
+  function olhar() {
+    nascem.forEach(function (n) { cada(n[0], function (e) {
+      if (e[n[2]]) return;
+      e[n[2]] = true;
+      try { n[1](e); } catch (erro) { setTimeout(function () { throw erro; }, 0); } /* uma peça com defeito não desliga as outras. O erro continua no console */
+    }); });
+  }
 
   /* ---------- Foto, arquivo e áudio ---------- */
   /* Miniaturas (.yn-gallery), ver grande (.yn-viewer), ouvir (.yn-audio) e gravar (data-yn-record). Moram juntas porque dividem três
@@ -1137,7 +1147,8 @@
 
     /* Para o sistema: depois de mandar, limpa sem perguntar; e quem aperta Enviar no meio da gravação recebe o arquivo quando ele fechar */
     function gravadorDe(el) { return el && el._ynG; }
-    P.limparAudio = function (el) { var g = gravadorDe(el); if (!g) return; if (g.estado === "opening") return encerrar(g); if (g.rec) abandonar(g); var a = g.c.querySelector("audio"); if (a) a.pause(); repouso(g); };
+    /* Com a gravação junto, limpa só ela: enquanto a mensagem ia, a pessoa pode ter começado a gravar a próxima */
+    P.limparAudio = function (el, qual) { var g = gravadorDe(el); if (!g || (qual !== undefined && (!qual || g.arq !== qual))) return; if (g.estado === "opening") return encerrar(g); if (g.rec) abandonar(g); var a = g.c.querySelector("audio"); if (a) a.pause(); repouso(g); };
     P.pararAudio = function (el) {
       var g = gravadorDe(el);
       return new Promise(function (ok) {
@@ -1188,7 +1199,6 @@
       if ((e = t.closest("a[data-yn-download]"))) { if (deFora(e)) { ev.preventDefault(); baixar(e); } return; }
       if (!(e = t.closest("[data-yn-view]")) || !global.HTMLDialogElement) return;
       ev.preventDefault();
-      if (segundo(ev)) return;
       anotarClique(ev);
       ver(e);
     });
@@ -1210,8 +1220,8 @@
     ligado = true;
     olhar();
     if (global.MutationObserver) new MutationObserver(function (m) {
-      if (m.some(function (x) { return [].some.call(x.addedNodes, function (n) { return n.nodeType === 1; }); })) olhar();
-    }).observe(doc.body, { childList: true, subtree: true });
+      if (m.some(function (x) { return x.attributeName || [].some.call(x.addedNodes, function (n) { return n.nodeType === 1; }); })) olhar();
+    }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: atributos });
   }
   if (!doc) return; /* no servidor só valem as contas */
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", comecar); else comecar();

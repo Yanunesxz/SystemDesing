@@ -28,9 +28,19 @@
   function cada(s, f) { if (doc) [].forEach.call(doc.querySelectorAll(s), f); }
 
   /* Liga cada peça uma vez: as que já estão na página e as que aparecerem depois (React, busca, janela) */
-  var nascem = [], ligado = false;
-  function aoSurgir(s, f) { nascem.push([s, f, "_yncampos" + nascem.length]); if (ligado) olhar(); }
-  function olhar() { nascem.forEach(function (n) { cada(n[0], function (e) { if (!e[n[2]]) { e[n[2]] = true; n[1](e); } }); }); }
+  var nascem = [], atributos = [], ligado = false;
+  function aoSurgir(s, f) {
+    nascem.push([s, f, "_yncampos" + nascem.length]);
+    s.replace(/\[(data-[a-z-]+)/g, function (tudo, a) { atributos.push(a); }); /* o atributo pode chegar depois do elemento: limite={celular ? 4 : undefined} */
+    if (ligado) olhar();
+  }
+  function olhar() {
+    nascem.forEach(function (n) { cada(n[0], function (e) {
+      if (e[n[2]]) return;
+      e[n[2]] = true;
+      try { n[1](e); } catch (erro) { setTimeout(function () { throw erro; }, 0); } /* uma peça com defeito não desliga as outras. O erro continua no console */
+    }); });
+  }
 
   /* ========== Dinheiro digitado ========== */
   /* As três contas não usam a página nem número quebrado: o texto vira dígitos, e os dígitos viram centavos. Rodam igual no
@@ -172,20 +182,34 @@
       return { cents: n, erro: min != null && n < min ? "O mínimo é " + mostrarDinheiro(min) + "." : max != null && n > max ? "O máximo é " + mostrarDinheiro(max) + "." : "" };
     }
 
+    /* O escondido é do formulário do campo, e dito pelo atributo form: assim o Chrome e o Safari não o contam na hora de reconhecer
+       o formulário. Contando, para eles é outro, e quem volta para a página perde o que escreveu em todos os campos */
+    var formularios = 0;
+    function doFormulario(e, c) {
+      var f = c.form;
+      if (!e._ynMeu) return e;
+      if (f && !(e.form === f && e.hasAttribute("form"))) {
+        if (!f.getAttribute("id")) f.setAttribute("id", "yn-form-" + ++formularios);
+        e.setAttribute("form", f.getAttribute("id"));
+      }
+      if (e.form !== f) e.removeAttribute("form"); /* id repetido na página: vale o lugar em que ele está */
+      return e;
+    }
+
     /* Os centavos vão num campo escondido com o nome do atributo. Se o sistema já pôs um ao lado, é ele */
     function escondido(c) {
       var nome = atributo(c, "data-yn-money"), e = c._ynEscondido;
       if (!nome || !c.parentNode) return null; /* o React já trocou este campo por outro */
-      if (e && e.isConnected && (e.name === nome || e._ynMeu)) { e.name = nome; return e; }
-      if (c.name === nome) c.removeAttribute("name"); /* os dois com o mesmo nome: o formulário entregaria "50.000,00" no lugar dos centavos */
+      if (c.name === nome) c.removeAttribute("name"); /* os dois com o mesmo nome: o formulário entregaria "50.000,00" no lugar dos centavos. O React 19 põe o name de volta a cada desenho */
+      if (e && e.isConnected && (e.name === nome || e._ynMeu)) { e.name = nome; return doFormulario(e, c); }
       e = [].find.call((perto(c, ".yn-field") || c.parentNode).querySelectorAll('input[type="hidden"]'), function (h) { return h.name === nome && !(h._ynDono && h._ynDono.isConnected); });
       if (!e) {
         e = doc.createElement("input");
         e.type = "hidden";
         e.name = nome;
         e._ynMeu = true;
-        if (c.hasAttribute("form")) e.setAttribute("form", c.getAttribute("form"));
         c.parentNode.insertBefore(e, c.nextSibling);
+        doFormulario(e, c);
       }
       e._ynDono = c;
       return (c._ynEscondido = e);
@@ -312,16 +336,21 @@
 
     function dinheiros(form) { return [].filter.call(form.elements || [], function (c) { return c.matches(DINHEIRO); }); }
 
+    /* A lista de valores já escritos cobriria o "Fica R$ ...". Só enquanto a pessoa está no campo: com o atributo sempre ali, o
+       navegador não devolve o valor a quem volta para a página */
+    function semLista(c, sim) { if (c._ynSemLista) { if (sim) c.setAttribute("autocomplete", "off"); else c.removeAttribute("autocomplete"); } }
+
     var dinheiroLigado = false;
     function ligarDinheiro() {
       if (dinheiroLigado) return;
       dinheiroLigado = true;
       doc.addEventListener("input", digitou);
-      doc.addEventListener("click", function (ev) { if (perto(ev.target, 'button, a[href], [role="button"], [type="submit"], [type="image"]')) mandar(); }, true); /* o Enter no formulário também chega como clique no Salvar */
+      doc.addEventListener("click", function (ev) { if (perto(ev.target, 'button, a[href], [role="button"], [type="submit"], [type="button"], [type="image"]')) mandar(); }, true); /* o Enter no formulário também chega como clique no Salvar */
       doc.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey || ev.target.tagName !== "TEXTAREA")) mandar(); }, true);
       doc.addEventListener("pointerdown", function (ev) { apertado = ev.pointerType === "mouse"; }, true); /* no dedo o clique vem inteiro, de uma vez */
       ["pointerup", "pointercancel"].forEach(function (t) { doc.addEventListener(t, function () { if (apertado) soltou(); }, true); });
-      doc.addEventListener("focusout", function (ev) { var c = ev.target; if (c.matches && c.matches(DINHEIRO)) { c._ynSaindo = true; fechar(c); c._ynSaindo = false; } });
+      doc.addEventListener("focusin", function (ev) { semLista(ev.target, true); });
+      doc.addEventListener("focusout", function (ev) { var c = ev.target; semLista(c, false); if (c.matches && c.matches(DINHEIRO)) { c._ynSaindo = true; fechar(c); c._ynSaindo = false; } });
       /* O navegador recusou o envio: o recado é o nosso, na linha do campo, e o foco vai para o primeiro que está errado */
       doc.addEventListener("invalid", function (ev) {
         var c = ev.target, primeiro;
@@ -366,7 +395,7 @@
         ligarDinheiro();
         if (c.type === "number") c.type = "text"; /* campo de número joga fora o "50 mil" antes de alguém ler */
         if (!c.hasAttribute("inputmode")) c.setAttribute("inputmode", ligado(c, "data-negative") ? "text" : "decimal"); /* o teclado de número do iPhone não tem o menos */
-        if (!c.hasAttribute("autocomplete")) c.setAttribute("autocomplete", "off");
+        if (!c.hasAttribute("autocomplete")) { c._ynSemLista = true; semLista(c, c === doc.activeElement); }
         if (!c.value && atributo(c, "data-cents")) c.value = mostrarDinheiro(atributo(c, "data-cents"), false);
         var a = atualizar(c), janela = perto(c, "dialog[data-yn-guard]"), mexeu = janela && janela._ynMexeu;
         if (c !== doc.activeElement && a.cents != null && !a.erro) fechar(c);
@@ -836,8 +865,8 @@
     ligado = true;
     olhar();
     if (global.MutationObserver) new MutationObserver(function (m) {
-      if (m.some(function (x) { return [].some.call(x.addedNodes, function (n) { return n.nodeType === 1; }); })) olhar();
-    }).observe(doc.body, { childList: true, subtree: true });
+      if (m.some(function (x) { return x.attributeName || [].some.call(x.addedNodes, function (n) { return n.nodeType === 1; }); })) olhar();
+    }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: atributos });
   }
   if (!doc) return; /* no servidor só valem as contas */
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", comecar); else comecar();

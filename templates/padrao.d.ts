@@ -67,7 +67,8 @@ declare global {
     /** Para o Enviar: se está gravando, para e entrega; sem gravação, null. */
     pararAudio(alvo: Element | null): Promise<YNGravacao | null>;
     /** Depois de mandar: volta ao botão de gravar, sem perguntar. Gravando, solta o microfone e joga fora. */
-    limparAudio(alvo: Element | null): void;
+    /** Com a gravação que foi, limpa só ela: a pessoa pode já estar gravando a próxima. */
+    limparAudio(alvo: Element | null, gravacao?: YNGravacao | null): void;
   }
   interface HTMLElementEventMap {
     "yn-remove": CustomEvent<{ name: string; index: number; item: HTMLLIElement; undo?: () => unknown }>;

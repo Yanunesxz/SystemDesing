@@ -28,9 +28,19 @@
   function cada(s, f) { if (doc) [].forEach.call(doc.querySelectorAll(s), f); }
 
   /* Liga cada peça uma vez: as que já estão na página e as que aparecerem depois (React, busca, janela) */
-  var nascem = [], ligado = false;
-  function aoSurgir(s, f) { nascem.push([s, f, "_ynpainel" + nascem.length]); if (ligado) olhar(); }
-  function olhar() { nascem.forEach(function (n) { cada(n[0], function (e) { if (!e[n[2]]) { e[n[2]] = true; n[1](e); } }); }); }
+  var nascem = [], atributos = [], ligado = false;
+  function aoSurgir(s, f) {
+    nascem.push([s, f, "_ynpainel" + nascem.length]);
+    s.replace(/\[(data-[a-z-]+)/g, function (tudo, a) { atributos.push(a); }); /* o atributo pode chegar depois do elemento: limite={celular ? 4 : undefined} */
+    if (ligado) olhar();
+  }
+  function olhar() {
+    nascem.forEach(function (n) { cada(n[0], function (e) {
+      if (e[n[2]]) return;
+      e[n[2]] = true;
+      try { n[1](e); } catch (erro) { setTimeout(function () { throw erro; }, 0); } /* uma peça com defeito não desliga as outras. O erro continua no console */
+    }); });
+  }
 
   /* ---------- Painel: período, linha no tempo e copiar ---------- */
   /* Numa função só desta parte, para nenhum nome daqui esbarrar no das outras peças. As contas (hoje, periodo, lerPeriodo,
@@ -952,8 +962,8 @@
     ligado = true;
     olhar();
     if (global.MutationObserver) new MutationObserver(function (m) {
-      if (m.some(function (x) { return [].some.call(x.addedNodes, function (n) { return n.nodeType === 1; }); })) olhar();
-    }).observe(doc.body, { childList: true, subtree: true });
+      if (m.some(function (x) { return x.attributeName || [].some.call(x.addedNodes, function (n) { return n.nodeType === 1; }); })) olhar();
+    }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: atributos });
   }
   if (!doc) return; /* no servidor só valem as contas */
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", comecar); else comecar();
