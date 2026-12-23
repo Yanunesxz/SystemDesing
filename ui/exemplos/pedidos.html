@@ -8,14 +8,16 @@
 <!--
   Tela de exemplo do padrão CPDTech: a lista de trabalho, a tela que mais se usa em qualquer sistema.
   Funciona de verdade: buscar (sem acento), filtrar, ordenar, marcar várias (Shift marca o intervalo), agir em lote e desfazer.
+  Abre em "Para separar", com o que vence primeiro em cima. Clicar na linha abre a ficha (pedido.html).
+  Uma cor por linha: só o prazo que aperta. O status diz o que falta fazer ("Para separar"); quando acabou, o que aconteceu ("Entregue").
   Teclado: "/" busca, "n" novo pedido, Esc limpa a seleção.
   Outros estados: ?estado=carregando, ?estado=vazio, ?estado=erro.
   Copie a estrutura; troque o conteúdo. Num sistema, a busca, a ordem e a página vão para o banco e para o endereço.
 -->
 <meta name="color-scheme" content="light dark">
 <script>
-  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +41,7 @@
     </details>
     <nav class="yn-nav" aria-label="Menu principal">
       <a href="visao-geral.html" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
-      <a href="#" aria-current="page" title="Pedidos"><i data-lucide="shopping-cart"></i>Pedidos <span class="yn-count">4</span></a>
+      <a href="#" aria-current="page" title="Pedidos"><i data-lucide="shopping-cart"></i>Pedidos <span class="yn-count">7</span></a>
       <a href="#" title="Mensagens"><i data-lucide="message-circle"></i>Mensagens <span class="yn-count" data-tone="danger">3</span></a>
       <a href="#" title="Anúncios"><i data-lucide="tag"></i>Anúncios</a>
       <a href="#" title="Estoque"><i data-lucide="package"></i>Estoque</a>
@@ -53,7 +55,7 @@
       <span class="yn-sidebar__user-text"><span class="yn-sidebar__user-name">Juliana R.</span><span class="yn-sidebar__user-role">Expedição</span></span>
       <details class="yn-menu">
         <summary class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" aria-label="Opções da conta"><i data-lucide="ellipsis-vertical"></i></summary>
-        <div class="yn-menu__list yn-menu__list--up"><button type="button"><i data-lucide="settings"></i>Configurações</button><button type="button"><i data-lucide="log-out"></i>Sair</button></div>
+        <div class="yn-menu__list yn-menu__list--up"><a href="configuracoes.html"><i data-lucide="settings"></i>Configurações</a><button type="button"><i data-lucide="log-out"></i>Sair</button></div>
       </details>
     </div>
   </aside>
@@ -69,11 +71,12 @@
 
     <main class="yn-content" id="conteudo">
       <div class="yn-tabs" role="tablist" aria-label="Visões">
-        <button class="yn-tab" type="button" role="tab" aria-selected="true" data-filtro="">Todos</button>
-        <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="separar">Para separar <span class="yn-count">4</span></button>
-        <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="atrasado">Atrasados <span class="yn-count" data-tone="danger">2</span></button>
-        <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="pagamento">Aguardando pagamento <span class="yn-count">1</span></button>
-        <button class="yn-tab" type="button" role="tab" aria-selected="false" data-filtro="enviado">Enviados</button>
+        <!-- Abre no trabalho de agora, com o que vence primeiro em cima. "Todos" vai por último -->
+        <button class="yn-tab" type="button" role="tab" aria-selected="true" data-filtro="separar">Para separar <span class="yn-count">7</span></button>
+        <button class="yn-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-filtro="atrasado">Atrasados <span class="yn-count" data-tone="danger">2</span></button>
+        <button class="yn-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-filtro="pagamento">Aguardando pagamento <span class="yn-count">1</span></button>
+        <button class="yn-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-filtro="enviado">Enviados</button>
+        <button class="yn-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-filtro="">Todos</button>
       </div>
 
       <section class="yn-data" aria-label="Pedidos" data-yn-select="1 pedido selecionado|{n} pedidos selecionados">
@@ -84,7 +87,7 @@
             <div class="yn-dialog__header"><h2>Filtros</h2><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" popovertarget="filtros" popovertargetaction="hide" aria-label="Fechar"><i data-lucide="x"></i></button></div>
             <div class="yn-field"><label class="yn-label" for="canal">Canal</label><select class="yn-input" id="canal" data-canal><option value="">Todos os canais</option><option>Mercado Livre</option><option>Shopee</option><option>Loja virtual</option><option>WhatsApp</option></select></div>
             <div class="yn-field"><label class="yn-label" for="periodo">Período</label><select class="yn-input" id="periodo"><option>Últimos 7 dias</option><option>Hoje</option><option>Este mês</option></select></div>
-            <div class="yn-field yn-field--sheet"><label class="yn-label" for="ordem">Ordenar por</label><select class="yn-input" id="ordem" data-ordenar><option>Mais novos</option><option data-coluna="0" data-sentido="ascending">Prazo de envio</option><option data-coluna="1" data-sentido="descending">Maior total</option></select></div>
+            <div class="yn-field yn-field--sheet"><label class="yn-label" for="ordem">Ordenar por</label><select class="yn-input" id="ordem" data-ordenar><option data-coluna="0" data-sentido="ascending">Prazo de envio</option><option>Mais novos</option><option data-coluna="1" data-sentido="descending">Maior total</option></select></div>
             <div class="yn-filters__footer"><button class="yn-btn yn-btn--secondary" type="button" data-limpar-filtros>Limpar</button><button class="yn-btn yn-btn--primary" type="button" popovertarget="filtros" popovertargetaction="hide" data-ver>Ver pedidos</button></div>
           </form>
           <div class="yn-toolbar__end"><button class="yn-btn yn-btn--ghost yn-btn--icon yn-tooltip" type="button" data-tooltip="Baixar planilha" aria-label="Baixar planilha"><i data-lucide="download"></i></button></div>
@@ -120,11 +123,11 @@
             <tbody>
               <tr data-filtro="separar">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48213"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Marina Duarte"><a href="#pedido-48213">Marina Duarte</a></td>
+                <td class="yn-table__main" data-cell="title" title="Marina Duarte"><a href="pedido.html?n=48213">Marina Duarte</a></td>
                 <td data-cell="meta" data-yn-text>48213</td>
                 <td data-col="extra">Curitiba, PR</td>
                 <td data-cell="meta" data-col="support">Mercado Livre</td>
-                <td><span class="yn-badge" data-tone="warning">Para separar</span></td>
+                <td><span class="yn-badge">Para separar</span></td>
                 <td data-cell="status" data-ordem="2"><span class="yn-deadline" data-state="soon">Hoje até 15:00</span></td>
                 <td class="yn-num" data-col="extra">2</td>
                 <td class="yn-num" data-cell="value" data-ordem="18990">R$&nbsp;189,90</td>
@@ -132,11 +135,11 @@
               </tr>
               <tr data-filtro="separar">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48212"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Mercado São Jorge Ltda"><a href="#pedido-48212">Mercado São Jorge Ltda</a></td>
+                <td class="yn-table__main" data-cell="title" title="Mercado São Jorge Ltda"><a href="pedido.html?n=48212">Mercado São Jorge Ltda</a></td>
                 <td data-cell="meta" data-yn-text>48212</td>
                 <td data-col="extra">Ponta Grossa, PR</td>
                 <td data-cell="meta" data-col="support">WhatsApp</td>
-                <td data-cell="status"><span class="yn-badge" data-tone="warning">Para separar</span></td>
+                <td data-cell="status"><span class="yn-badge">Para separar</span></td>
                 <td data-ordem="5"><span class="yn-deadline">Amanhã</span></td>
                 <td class="yn-num" data-col="extra">14</td>
                 <td class="yn-num" data-cell="value" data-ordem="348000">R$&nbsp;3.480,00</td>
@@ -144,11 +147,11 @@
               </tr>
               <tr data-filtro="separar atrasado">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48209"></label></td>
-                <td class="yn-table__main" data-cell="title" title="João Vitor Albuquerque dos Santos"><a href="#pedido-48209">João Vitor Albuquerque dos Santos</a></td>
+                <td class="yn-table__main" data-cell="title" title="João Vitor Albuquerque dos Santos"><a href="pedido.html?n=48209">João Vitor Albuquerque dos Santos</a></td>
                 <td data-cell="meta" data-yn-text>48209</td>
                 <td data-col="extra">São José dos Pinhais, PR</td>
                 <td data-cell="meta" data-col="support">Shopee</td>
-                <td><span class="yn-badge" data-tone="warning">Para separar</span></td>
+                <td><span class="yn-badge">Para separar</span></td>
                 <td data-cell="status" data-ordem="0"><span class="yn-deadline" data-state="late">Atrasado 1 dia</span></td>
                 <td class="yn-num" data-col="extra">1</td>
                 <td class="yn-num" data-cell="value" data-ordem="7450">R$&nbsp;74,50</td>
@@ -156,7 +159,7 @@
               </tr>
               <tr data-filtro="pagamento">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48207"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Ana Paula R."><a href="#pedido-48207">Ana Paula R.</a></td>
+                <td class="yn-table__main" data-cell="title" title="Ana Paula R."><a href="pedido.html?n=48207">Ana Paula R.</a></td>
                 <td data-cell="meta" data-yn-text>48207</td>
                 <td data-col="extra">Joinville, SC</td>
                 <td data-cell="meta" data-col="support">Loja virtual</td>
@@ -168,7 +171,7 @@
               </tr>
               <tr data-filtro="enviado">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48204"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Distribuidora Paraná"><a href="#pedido-48204">Distribuidora Paraná</a></td>
+                <td class="yn-table__main" data-cell="title" title="Distribuidora Paraná"><a href="pedido.html?n=48204">Distribuidora Paraná</a></td>
                 <td data-cell="meta" data-yn-text>48204</td>
                 <td data-col="extra">Maringá, PR</td>
                 <td data-cell="meta" data-col="support">WhatsApp</td>
@@ -180,11 +183,11 @@
               </tr>
               <tr data-filtro="">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48203"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Carla Nogueira"><a href="#pedido-48203">Carla Nogueira</a></td>
+                <td class="yn-table__main" data-cell="title" title="Carla Nogueira"><a href="pedido.html?n=48203">Carla Nogueira</a></td>
                 <td data-cell="meta" data-yn-text>48203</td>
                 <td data-col="extra">Londrina, PR</td>
                 <td data-cell="meta" data-col="support">Mercado Livre</td>
-                <td><span class="yn-badge" data-tone="info">Pronto para envio</span></td>
+                <td><span class="yn-badge">Para postar</span></td>
                 <td data-cell="status" data-ordem="3"><span class="yn-deadline" data-state="soon">Coleta às 16:30</span></td>
                 <td class="yn-num" data-col="extra">1</td>
                 <td class="yn-num" data-cell="value" data-ordem="9870">R$&nbsp;98,70</td>
@@ -192,11 +195,11 @@
               </tr>
               <tr data-filtro="separar atrasado">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48201"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Pedro Lima"><a href="#pedido-48201">Pedro Lima</a></td>
+                <td class="yn-table__main" data-cell="title" title="Pedro Lima"><a href="pedido.html?n=48201">Pedro Lima</a></td>
                 <td data-cell="meta" data-yn-text>48201</td>
                 <td data-col="extra">Blumenau, SC</td>
                 <td data-cell="meta" data-col="support">Shopee</td>
-                <td><span class="yn-badge" data-tone="warning">Para separar</span></td>
+                <td><span class="yn-badge">Para separar</span></td>
                 <td data-cell="status" data-ordem="1"><span class="yn-deadline" data-state="late">Atrasado 3 h</span></td>
                 <td class="yn-num" data-col="extra">2</td>
                 <td class="yn-num" data-cell="value" data-ordem="12800">R$&nbsp;128,00</td>
@@ -204,7 +207,7 @@
               </tr>
               <tr data-filtro="">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48199"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Rafael T."><a href="#pedido-48199">Rafael T.</a></td>
+                <td class="yn-table__main" data-cell="title" title="Rafael T."><a href="pedido.html?n=48199">Rafael T.</a></td>
                 <td data-cell="meta" data-yn-text>48199</td>
                 <td data-col="extra">Florianópolis, SC</td>
                 <td data-cell="meta" data-col="support">Shopee</td>
@@ -216,43 +219,43 @@
               </tr>
               <tr data-filtro="">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48196"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Casa &amp; Lar Comércio"><a href="#pedido-48196">Casa &amp; Lar Comércio</a></td>
+                <td class="yn-table__main" data-cell="title" title="Casa &amp; Lar Comércio"><a href="pedido.html?n=48196">Casa &amp; Lar Comércio</a></td>
                 <td data-cell="meta" data-yn-text>48196</td>
                 <td data-col="extra">Cascavel, PR</td>
                 <td data-cell="meta" data-col="support">Loja virtual</td>
-                <td data-cell="status"><span class="yn-badge" data-tone="danger">Cancelado</span></td>
+                <td data-cell="status"><span class="yn-badge" data-status="cancelled">Cancelado</span></td>
                 <td data-label="Enviar até" data-ordem="99"></td>
                 <td class="yn-num" data-col="extra">5</td>
                 <td class="yn-num" data-cell="value" data-ordem="64000">R$&nbsp;640,00</td>
                 <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48196"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48196"><button type="button"><i data-lucide="file-text"></i>Abrir pedido</button><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar="48196"><i data-lucide="x"></i>Cancelar pedido</button></div></details></td>
               </tr>
-              <tr data-filtro="">
+              <tr data-filtro="separar">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48195"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Beatriz Lopes"><a href="#pedido-48195">Beatriz Lopes</a></td>
+                <td class="yn-table__main" data-cell="title" title="Beatriz Lopes"><a href="pedido.html?n=48195">Beatriz Lopes</a></td>
                 <td data-cell="meta" data-yn-text>48195</td>
                 <td data-col="extra">São Paulo, SP</td>
                 <td data-cell="meta" data-col="support">Mercado Livre</td>
-                <td data-cell="status"><span class="yn-badge" data-tone="success">Entregue</span></td>
-                <td data-ordem="21"><span class="yn-deadline">Ontem</span></td>
+                <td data-cell="status"><span class="yn-badge">Para separar</span></td>
+                <td data-ordem="6"><span class="yn-deadline">Amanhã</span></td>
                 <td class="yn-num" data-col="extra">1</td>
                 <td class="yn-num" data-cell="value" data-ordem="8990">R$&nbsp;89,90</td>
                 <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48195"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48195"><button type="button"><i data-lucide="file-text"></i>Abrir pedido</button><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar="48195"><i data-lucide="x"></i>Cancelar pedido</button></div></details></td>
               </tr>
-              <tr data-filtro="enviado">
+              <tr data-filtro="separar">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48190"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Rede Supernova"><a href="#pedido-48190">Rede Supernova</a></td>
+                <td class="yn-table__main" data-cell="title" title="Rede Supernova"><a href="pedido.html?n=48190">Rede Supernova</a></td>
                 <td data-cell="meta" data-yn-text>48190</td>
                 <td data-col="extra">Curitiba, PR</td>
                 <td data-cell="meta" data-col="support">WhatsApp</td>
-                <td data-cell="status"><span class="yn-badge" data-tone="info">Faturado</span></td>
-                <td data-ordem="9"><span class="yn-deadline">Sexta, 25/12</span></td>
+                <td data-cell="status"><span class="yn-badge">Para separar</span></td>
+                <td data-ordem="9"><span class="yn-deadline">Segunda, 28/12</span></td>
                 <td class="yn-num" data-col="extra">48</td>
                 <td class="yn-num" data-cell="value" data-ordem="2130475">R$&nbsp;21.304,75</td>
                 <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48190"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48190"><button type="button"><i data-lucide="file-text"></i>Abrir pedido</button><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar="48190"><i data-lucide="x"></i>Cancelar pedido</button></div></details></td>
               </tr>
               <tr data-filtro="enviado">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48188"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Sônia Batista"><a href="#pedido-48188">Sônia Batista</a></td>
+                <td class="yn-table__main" data-cell="title" title="Sônia Batista"><a href="pedido.html?n=48188">Sônia Batista</a></td>
                 <td data-cell="meta" data-yn-text>48188</td>
                 <td data-col="extra">Guarapuava, PR</td>
                 <td data-cell="meta" data-col="support">Loja virtual</td>
@@ -262,13 +265,13 @@
                 <td class="yn-num" data-cell="value" data-ordem="21780">R$&nbsp;217,80</td>
                 <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48188"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48188"><button type="button"><i data-lucide="file-text"></i>Abrir pedido</button><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar="48188"><i data-lucide="x"></i>Cancelar pedido</button></div></details></td>
               </tr>
-              <tr data-filtro="enviado">
+              <tr data-filtro="separar">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48187"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Atacado Boa Vista"><a href="#pedido-48187">Atacado Boa Vista</a></td>
+                <td class="yn-table__main" data-cell="title" title="Atacado Boa Vista"><a href="pedido.html?n=48187">Atacado Boa Vista</a></td>
                 <td data-cell="meta" data-yn-text>48187</td>
                 <td data-col="extra">Chapecó, SC</td>
                 <td data-cell="meta" data-col="support">WhatsApp</td>
-                <td data-cell="status"><span class="yn-badge" data-tone="info">Faturado</span></td>
+                <td data-cell="status"><span class="yn-badge">Para separar</span></td>
                 <td data-ordem="10"><span class="yn-deadline">Segunda, 28/12</span></td>
                 <td class="yn-num" data-col="extra">22</td>
                 <td class="yn-num" data-cell="value" data-ordem="786210">R$&nbsp;7.862,10</td>
@@ -276,7 +279,7 @@
               </tr>
               <tr data-filtro="">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48183"></label></td>
-                <td class="yn-table__main" data-cell="title" title="Lucas Andrade"><a href="#pedido-48183">Lucas Andrade</a></td>
+                <td class="yn-table__main" data-cell="title" title="Lucas Andrade"><a href="pedido.html?n=48183">Lucas Andrade</a></td>
                 <td data-cell="meta" data-yn-text>48183</td>
                 <td data-col="extra">Itajaí, SC</td>
                 <td data-cell="meta" data-col="support">Mercado Livre</td>
@@ -295,8 +298,9 @@
           </div>
         </div>
 
+        <p class="yn-sr-only" role="status" data-anuncio></p>
         <footer class="yn-data__foot">
-          <p role="status" data-conta></p>
+          <p data-conta></p>
           <p>Total do filtro <strong data-soma></strong></p>
           <nav class="yn-pagination" aria-label="Páginas"><button type="button" aria-label="Página anterior" disabled><i data-lucide="chevron-left"></i></button><button type="button" aria-label="Próxima página"><i data-lucide="chevron-right"></i></button></nav>
         </footer>
@@ -344,7 +348,7 @@
     var linhas = Array.from(corpo.rows), abas = Array.from(document.querySelectorAll(".yn-tab"));
     var busca = document.querySelector("[data-busca]"), canal = document.querySelector("[data-canal]");
     var vazio = document.querySelector("[data-vazio]"), pe = document.querySelector(".yn-data__foot");
-    var aba = "", dinheiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    var aba = "separar", dinheiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
     function semAcento(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
     function visiveis() { return linhas.filter(function (l) { return !l.hidden; }); }
 
@@ -362,12 +366,18 @@
       if (!v.length) { /* o vazio repete o filtro em palavras e diz como sair dele */
         vazio.children[0].textContent = "Nenhum pedido" + (canal.value ? " de " + canal.value : "") + (q ? " com \u201c" + busca.value.trim() + "\u201d" : "") + (aba ? " em " + abas.find(function (b) { return b.dataset.filtro === aba; }).firstChild.nodeValue.trim() : "");
         vazio.children[1].textContent = "Limpe os filtros para ver os 4.812 pedidos.";
+        /* Fila de trabalho zerada é boa notícia: uma linha, sem botão */
+        var pronto = !q && !canal.value && { separar: "Nada para separar agora.", atrasado: "Nenhum pedido atrasado.", pagamento: "Nenhum pagamento pendente." }[aba];
+        if (pronto) vazio.children[0].textContent = pronto;
+        vazio.children[1].hidden = vazio.querySelector(".yn-btn").hidden = Boolean(pronto);
       }
       document.querySelector("[data-conta]").textContent = v.length ? "1\u2013" + v.length + " de " + (semFiltro ? "4.812" : v.length) : "";
       document.querySelector("[data-soma]").textContent = dinheiro.format(semFiltro ? 1284930.2 : soma / 100);
       pe.querySelector("[aria-label='Próxima página']").disabled = !semFiltro;
       document.querySelector("[data-ver]").textContent = v.length === 1 ? "Ver 1 pedido" : "Ver " + v.length + " pedidos";
       YNMovimento.contarSelecao(area);
+      /* Quem ouve a tela sabe quantos sobraram. Mora fora do rodapé, que some quando a lista zera */
+      document.querySelector("[data-anuncio]").textContent = v.length ? v.length + (v.length === 1 ? " pedido na lista." : " pedidos na lista.") : vazio.children[0].textContent;
     }
     busca.addEventListener("input", filtrar);
     canal.addEventListener("change", filtrar);
@@ -375,6 +385,7 @@
       b.addEventListener("click", function () {
         aba = b.dataset.filtro;
         abas.forEach(function (o) { o.setAttribute("aria-selected", String(o === b)); o.tabIndex = o === b ? 0 : -1; });
+        try { history.replaceState(null, "", "?status=" + (aba || "todos")); } catch (x) {} /* o link compartilhado abre na mesma aba */
         filtrar();
       });
       b.addEventListener("keydown", function (e) { /* abas: as setas andam, o Tab sai */
@@ -383,7 +394,7 @@
       });
     });
     document.querySelectorAll("[data-limpar-filtros]").forEach(function (b) {
-      b.addEventListener("click", function () { busca.value = ""; canal.value = ""; abas[0].click(); if (b.closest("[data-vazio]")) busca.focus(); });
+      b.addEventListener("click", function () { busca.value = ""; canal.value = ""; if (b.closest("[data-vazio]")) abas[abas.length - 1].click(); else filtrar(); if (b.closest("[data-vazio]")) busca.focus(); });
     });
 
     /* Ordenar: no computador pelo cabeçalho (clicar de novo inverte), no celular pela folha de filtros. A linha marcada continua marcada. */
@@ -399,6 +410,7 @@
       th.querySelector("button").addEventListener("click", function () { ordenar(th, th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending"); });
     });
     ordem.addEventListener("change", function () { var o = ordem.selectedOptions[0].dataset; ordenar(colunas[o.coluna], o.sentido); });
+    ordenar(colunas[0], "ascending");
 
     /* ---------- Ações ---------- */
     function marcadas() { return linhas.filter(function (l) { return l.getAttribute("aria-selected") === "true"; }); }
@@ -410,14 +422,15 @@
         var n = b.querySelector(".yn-count"), q = linhas.filter(function (l) { return l.dataset.filtro.split(" ").includes(b.dataset.filtro); }).length;
         if (n) { n.textContent = q; n.hidden = !q; }
       });
-      document.querySelector('.yn-nav [aria-current="page"] .yn-count').textContent = abas[1].querySelector(".yn-count").textContent;
+      var menu = document.querySelector('.yn-nav [aria-current="page"] .yn-count'), fila = abas[0].querySelector(".yn-count");
+      menu.textContent = fila.textContent; menu.hidden = fila.hidden; /* zerou, some: do menu e da aba */
       filtrar();
     }
 
     /* Dá para voltar atrás? Faz na hora e oferece Desfazer. Melhor que perguntar "tem certeza?" */
     document.querySelector("[data-separar]").addEventListener("click", function () {
       var antes = marcadas().map(function (l) { var s = l.querySelector(".yn-badge"); return { l: l, filtro: l.dataset.filtro, s: s, tom: s.dataset.tone, texto: s.textContent }; });
-      antes.forEach(function (x) { x.s.dataset.tone = "info"; x.s.textContent = "Separado"; x.l.dataset.filtro = x.filtro.replace("separar", "").trim(); });
+      antes.forEach(function (x) { delete x.s.dataset.tone; x.s.textContent = "Para postar"; x.l.dataset.filtro = x.filtro.replace("separar", "").trim(); });
       YNMovimento.limparSelecao(area);
       numeros();
       YNMovimento.avisar(pedidos(antes.length, "separado.", "separados."), { desfazer: function () {
@@ -441,7 +454,7 @@
         texto: l.cells[1].textContent + " recebe o aviso e o estorno. Isso não pode ser desfeito.",
         acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true,
         executar: function () { return new Promise(function (ok) { setTimeout(ok, 700); }); }, feito: "Pedido " + b.dataset.cancelar + " cancelado."
-      })) { s.dataset.tone = "danger"; s.textContent = "Cancelado"; l.dataset.filtro = ""; numeros(); }
+      })) { delete s.dataset.tone; s.dataset.status = "cancelled"; s.textContent = "Cancelado"; l.dataset.filtro = ""; numeros(); }
     });
 
     /* ---------- Os outros estados da tela ---------- */
@@ -460,7 +473,10 @@
         document.querySelector(".yn-tabs").hidden = document.querySelector(".yn-toolbar").hidden = tabela.hidden = true;
         document.querySelector('.yn-nav [aria-current="page"] .yn-count').hidden = true;
       }
-    } else filtrar();
+    } else { /* "Atrasados 2" no painel leva a ?status=atrasado: abre nos 2 */
+      var pedida = new URLSearchParams(location.search).get("status"), inicial = abas.find(function (b) { return (b.dataset.filtro || "todos") === pedida; });
+      if (inicial) inicial.click(); else filtrar();
+    }
   });
 </script>
 </body>

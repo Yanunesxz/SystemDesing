@@ -3,7 +3,7 @@
 Todas as mudanças relevantes do padrão ficam registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
-## [0.10.0] - 2026-12-22
+## [0.10.0] - 2026-12-23
 
 ### Mudado
 
@@ -19,8 +19,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   - **O que fazer agora abre a tela** em tamanho de título (`.yn-next--lead`), no Painel e na ficha.
   - Próximo passo, decisão, aviso e vazio sem laje, tarja lateral nem ícone em quadradinho.
   - No celular, a barra do topo fica presa, com o contexto (loja, código do pedido) embaixo do título.
-- **Vidro no que flutua** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): barra do topo e abas embaixo no celular, ações presas no pé, menu aberto, busca com lista, aviso rápido e botão flutuante deixam ver, desfocado, o que passa por trás. Já vem nas peças do padrão, legível com qualquer fundo (medido em 5.832 cores), e desliga sozinho em aparelho fraco e para quem pediu menos transparência. Até a v0.9.0 vidro era proibido; em card, tabela, formulário e menu lateral continua sendo.
-- As abas embaixo viram uma barra solta, a 8px das bordas.
+- **Base e extras** ([decisão 0019](decisoes/0019-base-e-extras.md)): o que serve para todo projeto vem ligado; o resto (cor por pessoa, vidro, altura das linhas, abas embaixo, quadro, mensagens, catálogo, ranking...) vem desligado. A IA analisa o projeto, recomenda com o motivo e o dono aprova. A tabela está na seção 0 do `PADRAO-CPDTECH.md`.
+- **No celular, as abas embaixo e as ações presas no pé vão de ponta a ponta,** encostadas na borda, com fundo cheio.
+- **Toda peça que se clica reage no aperto,** no mouse e no dedo: menu, filtro, aba, escolha de visão, paginação, conversa, sanfona, linha de tabela. Antes, 4 de 15; no celular, o resto parecia travado.
+- **`YNMovimento.salvar`:** o botão fica apertado e travado na hora, e "Salvando" só aparece depois de 300 ms. O trabalho começa depois que a tela pintou. O "Salvo" fica com ✓ e palavra, sem fundo verde nem anel; o pulo virou opção (`pulso: true`), para o que é raro. Tarefa que copia, abre outra aba ou escolhe arquivo leva `direto: true`.
+- **Com o mouse, o menu abre no aperto** (no dedo, ao soltar, para não abrir quando a pessoa só quer rolar).
+- **`YNMovimento.vigiar` avisa a partir de 200 ms** (eram 400): é o limite do Google para clique bom.
+- **A troca de ícone (`.yn-swap`) perdeu o desfoque, e a `.yn-elastic` perdeu o efeito:** o aparelho já faz o elástico sozinho. A classe continua, para não quebrar quem usa.
 - **Botão principal reage ao mouse** se afastando da cor do texto: o preto clareia, o da marca escurece. Em 5.832 cores, nenhuma fica com texto abaixo de 4,5:1 (antes, 31% ficavam).
 - **`ui/movimento.js` também cuida das ações:** teclado nos menus, clique duplo, atalhos, seleção em lote, pergunta e aviso. Carregue em todo sistema.
 - **O `PADRAO-CPDTECH.md` não traz mais o CSS inteiro** (era 55% do documento). Quem usava o Anexo baixa os arquivos da tag, com o comando que está no fim dele. O workflow `conferir.yml` acompanha.
@@ -30,9 +35,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ### Adicionado
 
-- **Cor escolhida pela pessoa** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): seis cores medidas nos dois temas (`data-accent`: tinta, marinho, petróleo, oliva, terracota, ameixa). Muda botão, página atual, aba, caixa, chave, etapa, progresso, gráfico, balão e vidro de uma vez; status não muda. O dono pode fixar uma ou não oferecer.
-- **Aparência** com tema, cor, vidro e altura das linhas, sem código no sistema: `data-yn-pref` num botão, opção ou chave. O `ui/movimento.js` aplica, guarda no aparelho e acompanha as outras abas (`YNMovimento.preferir`). O botão de lua e sol é `data-yn-pref="tema" value="alternar"`. [`templates/tema.js`](templates/tema.js) traz o script do `<head>` pronto.
-- **`.yn-glass`** (barra sua que flutua) e **`.yn-btn--glass`** (botão em cima de foto ou mapa). Código para app nativo com `expo-glass-effect` e plano B na seção 6 do `PADRAO-CPDTECH.md`.
+- **Extra: cada pessoa escolhe a cor** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): seis cores prontas (`data-accent`), uma **cartela** com 19 cores em 9 tons, de clicar (`.yn-palette`), e uma **roda** com todas, de arrastar (`.yn-wheel`). As duas no script [`ui/cor.js`](ui/cor.js), que só o projeto com este extra carrega. Mora em Configurações da conta e vai junto para o outro aparelho. Em cada ponto a letra do botão se lê, no claro e no escuro. Muda botão, página atual, aba, caixa, chave, etapa, progresso, gráfico e balão de uma vez; status não muda.
+- **Extra: vidro no que flutua** ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)): com `data-glass="on"` no `<html>`, ou só na área com foto ou mapa, as barras do celular, os menus e os avisos deixam ver, desfocado, o que passa por trás. `.yn-glass` é a barra sua; `.yn-btn--glass`, o botão em cima de foto. Legível com qualquer fundo (medido em 5.832 cores) e cheio sozinho em aparelho fraco e para quem pediu menos transparência. Código para app nativo com `expo-glass-effect` na seção 6 do `PADRAO-CPDTECH.md`.
+- **Aparência** sem código no sistema: `data-yn-pref` num botão, opção ou chave. O `ui/movimento.js` aplica, guarda no aparelho e acompanha as outras abas (`YNMovimento.preferir`). O botão de lua e sol é `data-yn-pref="tema" value="alternar"`. [`templates/tema.js`](templates/tema.js) traz o script do `<head>` pronto.
+- **Configurações da conta:** a tela pronta em [`ui/exemplos/configuracoes.html`](ui/exemplos/configuracoes.html), com Perfil, Aparência, Avisos e Segurança ([docs/02](docs/02-visual.md#configurações-da-conta)).
+- **Extra: ficha ao lado da lista** ([docs/extras](docs/extras/ficha-ao-lado.md)): `data-yn-peek` na tabela. No monitor, com 1.120px de área, a ficha abre à direita, a lista continua viva e a seta passa para o próximo. É como Notion, Airtable, Jira e GitHub fazem.
+- **Extra: movimento de vitrine** ([docs/extras](docs/extras/movimento-de-vitrine.md)): cartão que cresce e foto que se revela saem do que todo projeto tem.
+- **Resposta na hora** ([docs/02](docs/02-visual.md#resposta-na-hora-o-clique-não-trava)): os quatro prazos de um clique (na hora, 200 ms, 300 ms e no fim), de quem veio cada número e o que fazer em cada sistema.
+- **Quem faz assim:** cada detalhe de acabamento e de movimento diz, na vitrine, que empresa usa, com o endereço. E a lista do que ficou de fora, com o motivo.
+- **Loja aberta dentro do Instagram, do Facebook ou do TikTok** ([domínio e-commerce](docs/dominios/ecommerce.md#loja-aberta-dentro-do-instagram-do-facebook-ou-do-tiktok)): página troca seca, porque no Android a transição entre páginas pode travar ou deixar a loja branca.
+- **[`ui/exemplos/`](ui/exemplos/)** e a vitrine mostram a base; os extras ficam numa seção só deles.
 - **Lista de trabalho** (`.yn-data`): barra com filtros, ordenar com estado, marcar várias linhas (Shift marca o intervalo, Esc limpa), ações em lote sem empurrar a lista, linha que abre a ficha, rodapé com total. No celular, `--list` mostra cada item em duas linhas de texto (64px, eram 223). Tela pronta em [`ui/exemplos/pedidos.html`](ui/exemplos/pedidos.html).
 - **Componentes:** `.yn-kpis` (faixa de indicadores, com `.yn-kpi--lead`; passou de 4 números, quebra em linhas alinhadas), `.yn-btn-group` (colado ou dividido), `.yn-btn--link`, `.yn-btn--danger-solid`, botão que liga e desliga (`aria-pressed`), `.yn-filter` (filtro com valor), `.yn-head`, `.yn-links`, `.yn-cols`, `.yn-meta`, `.yn-affix`, `.yn-choice`, `.yn-field--short`, `.yn-table--fixed`, `.yn-table-wrap--pin`, `.yn-empty--start`, `.yn-skip`, `.yn-swatches`, `.yn-block`, `.yn-next--lead`.
 - **Vão sem inventar classe:** `.yn-stack` (24px entre blocos), `.yn-stack--sm` (12px dentro do assunto) e `.yn-row` (botões lado a lado).
@@ -45,14 +57,18 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **`.yn-only-wide` e `.yn-only-narrow`:** o que aparece só no computador ou só no celular. Serve para encurtar o nome da ação na barra do topo ("Abrir funil" no celular) e tirar dela a busca ou a escolha de visão. A regra 17 do Diagnóstico avisa quando a barra passa de uma linha no celular.
 - **Densidade:** `data-density="compact"` (computador, linha de 32px) e `data-density="touch"` (tablet na produção, balcão: alvo de 52px).
 - **Tokens:** `--color-surface-overlay`, `--color-scrim`, `--color-border-field`, `--color-text-disabled`, `--color-fill`, `--color-hover`, `--color-selected`, `--color-pressed`, `--color-brand-pressed`, `--color-brand-mark`, `--color-*-mark`, `--chart-*`, `--control-md`, `--control-sm`, `--row-height`, `--radius-float`, `--glass-*`, `--accent-light`, `--accent-dark`.
+- **A tela mostra o que fazer** ([docs/10](docs/10-acabamento.md#a-tela-mostra-o-que-fazer)): a lista abre no trabalho de hoje, com o que vence primeiro em cima; na lista, cor só no que espera alguém; o status diz o que falta ("Para separar"); o número leva à lista filtrada; um aviso por vez, com o botão que resolve.
+- **Ficha do pedido completa:** [`ui/exemplos/pedido.html`](ui/exemplos/pedido.html), que abre ao clicar na lista. O que fazer agora em cima, com o botão do lado; fez, o próximo passo aparece no lugar.
 - **[docs/10-acabamento.md](docs/10-acabamento.md):** 15 regras com medida, 19 sinais de tela gerada, as quatro telas de toda lista e o teste do dado feio.
 - **Regra 19 do Diagnóstico (Acabamento):** conta 16 sinais sozinha; até 1 passa, 4 ou mais reprova. Um CRM interno passa a ter 11 regras, uma loja, 19.
-- **[`templates/conferir-padrao.mjs`](templates/conferir-padrao.mjs):** roda no CI do sistema e barra cor crua, maiúscula espaçada, canto de bolha, `confirm()` e outros desvios novos. O que já existe fica anotado e só pode diminuir.
+- **[`templates/padrao.d.ts`](templates/padrao.d.ts)** (o que o TypeScript não conhece). A CSP do [`templates/vercel.json`](templates/vercel.json) libera áudio e vídeo do Supabase, que ela barrava em produção.
+- **[`templates/conferir-padrao.mjs`](templates/conferir-padrao.mjs):** roda no CI do sistema e barra extra ligado sem o sim do dono, cor crua, maiúscula espaçada, canto de bolha, `confirm()`, transição que congela a tela e outros desvios novos. O que já existe fica anotado e só pode diminuir.
 - **CNPJ com letras** ([docs/03](docs/03-dados.md#cpf-e-cnpj)): a Receita emite desde 31/07/2026. Regra, código testado e onde costuma quebrar.
 - Qual botão usar em cada situação, teclado de cada campo e texto de cada tipo de vazio ([docs/02](docs/02-visual.md)).
 
 ### Corrigido
 
+- **Clique travado.** Abrir o cartão que cresce segurava a tela de 0,05 a 0,4 s, porque o navegador fotografava a página inteira, e perdia o clique dado nesse meio; agora só a janela se mexe, e a tela aceita o próximo clique assim que ela fecha. O esqueleto de "carregando" gastava processador o tempo todo, até fora da tela, por ter duas animações na mesma propriedade.
 - Campo que o navegador preenche (senha salva, endereço) ficava azul no Chrome e amarelo no Firefox. Agora fica na cor do padrão.
 - Item escolhido, aviso e conversa atual ficavam mais escuros que o fundo no tema escuro.
 - Contorno de campo com 1,48:1 (o mínimo é 3:1).
@@ -85,22 +101,28 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | `.yn-badge` sem tom que não é status ("Você", "Do sistema", "1") | `.yn-chip` ou `.yn-count`: sem tom, ele desenha o sinal ○ |
 | Seta própria no `select` (`appearance-none` com ícone) | Só `.yn-input`: a seta já vem |
 | Recuo próprio da barra do topo com `safe-area-inset-top` | Nada: a casca cobre a área do relógio |
+| `text-align: right` ou `justify-items: end` próprio em célula da `.yn-table--stack` | Nada: no celular o valor fica à esquerda, logo depois do nome do campo |
+| Cor forçada em status de lista | Nada: em `.yn-table`, "em andamento" e "concluído" saem em cinza de propósito. A cor sobra para o que espera alguém |
 | Tabela virada em cartão por CSS próprio | `height: auto` nas células, ou o modo `--list` do padrão |
 | Ação da barra do topo com nome comprido | O pedaço que não cabe no celular em `<span class="yn-only-wide">` |
 | Busca, filtro ou "Ver como" dentro da barra do topo | `yn-only-wide` nele e outro `yn-only-narrow` no começo do conteúdo: a barra fica com uma linha e gruda |
 | Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`). Mais de 4 números: uma faixa com título para cada assunto |
 | Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
-| Função própria de trocar tema ou cor | `data-yn-pref` |
+| Função própria de trocar o tema | `data-yn-pref` |
 | `catch` que já mostra o erro do `YNMovimento.salvar` | Passe `{ falhou: false }`: agora o script avisa sozinho |
 | Seletor próprio com `:has()` que mira botão, linha ou `*` | Ponha a variável no pai e leia no filho: esse seletor recalcula a página a cada clique |
 | `theme-color` escuro `#000000` | `#0A0A0A` |
 | `shadow-lg`, `backdrop-blur-*`, `tracking-wide`, `text-6xl` e as outras da lista acima | `shadow-md` ou nada; vidro só com `.yn-glass`; rótulo em `.yn-eyebrow` |
 | Cartão `.yn-card` em volta de texto, gráfico ou atalhos | `.yn-block` |
+| `data-yn-expand` em lista de pedidos, clientes ou casos | A ficha em página, ou a [ficha ao lado](docs/extras/ficha-ao-lado.md) se o dono aprovar. O cartão que cresce é só para vitrine com foto |
+| Teste ou código que espera "Salvando" no mesmo instante do clique | O botão já está travado (`aria-busy="true"`); o texto muda depois de 300 ms |
+| Peça própria que se clica, com `:hover` e sem `:active` | `:active { background: var(--color-pressed) }`, e o `:hover` com `:not(:active)` |
 
 3. Confira as telas em 375, 1280 e 1920px, claro e escuro, e rode o Diagnóstico. No iPhone com o app instalado, olhe o topo e o pé da tela.
 4. Copie o `conferir-padrao.mjs` para `scripts/`, rode com `--anotar` e ponha no CI.
 5. Tela por tela, troque os cartões iguais por `.yn-kpis`, a caixa em volta de bloco de leitura por `.yn-block` e as listas por `.yn-data`.
-6. Ponha a tela Aparência em Configurações.
+6. Escolha entre claro e escuro em Configurações, com `data-yn-pref`. Extra (cor por pessoa, vidro, altura das linhas) só se o dono aprovar.
+7. Sistema com cópia local do CSS: baixe com o comando que está no fim do `PADRAO-CPDTECH.md`. Ele cria junto o `.gitattributes` da pasta; sem esse arquivo, a tela abre sem estilo para quem clona no Windows.
 
 ## [0.9.0] - 2026-12-19
 

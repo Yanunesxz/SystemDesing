@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<title>Exemplo: ficha do pedido · Padrão CPDTech</title>
+<!--
+  Tela de exemplo do padrão CPDTech: a ficha de um registro, que abre ao clicar na lista (pedidos.html).
+  A primeira coisa é o que fazer agora, em tamanho de título, com o botão principal do lado. Fez, o próximo passo aparece no lugar.
+  O recado do comprador vem logo abaixo, antes de a pessoa embalar. Depois, o que se consulta: itens, andamento, pagamento, entrega.
+  ?n=48213 abre outro pedido. Num sistema, os dados vêm do banco e o status quem muda é o servidor.
+-->
+<meta name="color-scheme" content="light dark">
+<script>
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../componentes.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
+<script src="../movimento.js" defer></script>
+</head>
+<body>
+<a class="yn-btn yn-btn--secondary yn-skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="yn-shell">
+  <aside class="yn-sidebar" id="menu" aria-label="Menu">
+    <div class="yn-sidebar__head">
+      <div class="yn-sidebar__brand"><a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPD<span class="yn-light">Tech</span></a><span class="yn-sidebar__product">Sales</span></div>
+      <button class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon yn-sidebar__toggle" type="button" aria-label="Recolher menu" aria-expanded="true"><i data-lucide="panel-left"></i></button>
+    </div>
+    <details class="yn-menu yn-menu--block">
+      <summary class="yn-context"><span class="yn-context__mark">LJ</span><span class="yn-context__text"><span class="yn-context__label">Loja</span><span class="yn-context__name">Loja Curitiba</span></span><i data-lucide="chevrons-up-down"></i></summary>
+      <div class="yn-menu__list"><button type="button" aria-current="true"><i data-lucide="check"></i>Loja Curitiba</button><button type="button"><i data-lucide="store"></i>Loja Joinville</button></div>
+    </details>
+    <nav class="yn-nav" aria-label="Menu principal">
+      <a href="visao-geral.html" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
+      <a href="pedidos.html" aria-current="page" title="Pedidos"><i data-lucide="shopping-cart"></i>Pedidos <span class="yn-count">7</span></a>
+      <a href="#" title="Mensagens"><i data-lucide="message-circle"></i>Mensagens <span class="yn-count" data-tone="danger">3</span></a>
+      <a href="#" title="Anúncios"><i data-lucide="tag"></i>Anúncios</a>
+      <a href="#" title="Estoque"><i data-lucide="package"></i>Estoque</a>
+      <p class="yn-nav__label">Cadastros</p>
+      <a href="#" title="Clientes"><i data-lucide="users"></i>Clientes</a>
+      <a href="#" title="Integrações"><i data-lucide="plug"></i>Integrações</a>
+      <a href="#" title="Relatórios"><i data-lucide="chart-column"></i>Relatórios</a>
+    </nav>
+    <div class="yn-sidebar__user">
+      <span class="yn-avatar">JR</span>
+      <span class="yn-sidebar__user-text"><span class="yn-sidebar__user-name">Juliana R.</span><span class="yn-sidebar__user-role">Expedição</span></span>
+      <details class="yn-menu">
+        <summary class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" aria-label="Opções da conta"><i data-lucide="ellipsis-vertical"></i></summary>
+        <div class="yn-menu__list yn-menu__list--up"><a href="configuracoes.html"><i data-lucide="settings"></i>Configurações</a><button type="button"><i data-lucide="log-out"></i>Sair</button></div>
+      </details>
+    </div>
+  </aside>
+  <div class="yn-scrim" aria-hidden="true"></div>
+
+  <div class="yn-main">
+    <header class="yn-topbar">
+      <button class="yn-btn yn-btn--ghost yn-btn--icon yn-nav-toggle" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+      <div><p class="yn-eyebrow" data-origem></p><h1 data-titulo></h1></div>
+      <details class="yn-menu">
+        <summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Mais ações do pedido"><i data-lucide="ellipsis"></i></summary>
+        <div class="yn-menu__list"><button type="button"><i data-lucide="file-text"></i>Ver a nota fiscal</button><button type="button"><i data-lucide="message-circle"></i>Falar com o comprador</button><hr><button class="yn-menu__item--danger" type="button" data-cancelar><i data-lucide="ban"></i>Cancelar pedido</button></div>
+      </details>
+      <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
+    </header>
+
+    <main class="yn-content" id="conteudo">
+      <nav class="yn-breadcrumb" aria-label="Você está em"><ol><li><a href="pedidos.html">Pedidos</a></li><li aria-current="page" data-aqui></li></ol></nav>
+
+      <!-- O que fazer agora: um botão cheio na tela inteira, e é este -->
+      <section class="yn-next yn-next--lead" aria-label="O que fazer agora" data-passo>
+        <div class="yn-next__body"><h2 class="yn-next__title" data-passo-titulo tabindex="-1"></h2><p class="yn-next__meta" data-passo-prazo></p></div>
+        <button class="yn-btn yn-btn--primary" type="button" data-principal></button>
+        <button class="yn-btn yn-btn--secondary" type="button" data-segundo></button>
+      </section>
+
+      <!-- O que a pessoa teria de lembrar aparece na hora em que ela decide -->
+      <div class="yn-alert" role="note" data-recado hidden><i data-lucide="message-square-text"></i><div></div></div>
+
+      <div class="yn-cols">
+        <div class="yn-stack">
+          <section class="yn-block">
+            <div class="yn-head"><h2>Itens</h2></div>
+            <div class="yn-table-wrap"><table class="yn-table yn-table--list">
+              <thead><tr><th scope="col">Produto</th><th scope="col">SKU</th><th scope="col" class="yn-num">Quantidade</th><th scope="col" class="yn-num">Valor</th></tr></thead>
+              <tbody data-itens></tbody>
+            </table></div>
+          </section>
+          <section class="yn-block">
+            <div class="yn-head"><h2>Histórico</h2></div>
+            <ol class="yn-timeline" data-historico></ol>
+          </section>
+        </div>
+        <aside class="yn-cols__side">
+          <section class="yn-block">
+            <div class="yn-head"><h2>Andamento</h2></div>
+            <ol class="yn-steps" data-etapas></ol>
+          </section>
+          <section class="yn-block">
+            <div class="yn-head"><h2>Pagamento</h2></div>
+            <dl class="yn-dl yn-dl--rows" data-pagamento></dl>
+          </section>
+          <section class="yn-block">
+            <div class="yn-head"><h2>Entrega</h2></div>
+            <dl class="yn-dl yn-dl--rows" data-entrega></dl>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
+  </div>
+</div>
+
+<script>
+  addEventListener("DOMContentLoaded", function () {
+    var shell = document.querySelector(".yn-shell");
+    var openBtn = document.querySelector(".yn-nav-toggle");
+    var collapseBtn = document.querySelector(".yn-sidebar__toggle");
+
+    /* Gaveta (celular): abre pelo botão; fecha no fundo escuro, no Esc e ao escolher um item */
+    function setNav(open) {
+      if (open) shell.dataset.nav = "open"; else delete shell.dataset.nav;
+      openBtn.setAttribute("aria-expanded", String(open));
+      if (open) shell.querySelector(".yn-nav a").focus();
+    }
+    openBtn.addEventListener("click", function () { setNav(shell.dataset.nav !== "open"); });
+    document.querySelector(".yn-scrim").addEventListener("click", function () { setNav(false); });
+    document.querySelectorAll(".yn-nav a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
+    addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && shell.dataset.nav === "open") { setNav(false); openBtn.focus(); }
+    });
+
+    /* Recolher (computador): a escolha fica guardada no navegador */
+    function setCollapsed(on) {
+      if (on) shell.dataset.sidebar = "collapsed"; else delete shell.dataset.sidebar;
+      collapseBtn.setAttribute("aria-expanded", String(!on));
+      collapseBtn.setAttribute("aria-label", on ? "Abrir menu" : "Recolher menu");
+      try { localStorage.setItem("menu-recolhido", on ? "1" : ""); } catch (e) {}
+    }
+    try { if (localStorage.getItem("menu-recolhido")) setCollapsed(true); } catch (e) {}
+    collapseBtn.addEventListener("click", function () { setCollapsed(shell.dataset.sidebar !== "collapsed"); });
+
+    /* ---------- Os pedidos de exemplo ---------- */
+    /* cliente, canal, comprado em, cidade, etapa, prazo, atrasou, itens (nome, SKU, quantidade, centavos), recado do comprador */
+    var PEDIDOS = {
+      48209: ["João Vitor Albuquerque dos Santos", "Shopee", "21/12 às 10:42", "São José dos Pinhais, PR", "separar", "Atrasado 1 dia. A coleta da Shopee passa hoje às 16:30.", true, [["Garrafa térmica 500 ml, preta", "GAR-TER-PRE-500", 1, 5990], ["Tampa extra", "GAR-TAM-PRE-UN", 1, 1460]], "Deixar na portaria com a Dona Cida, estou viajando."],
+      48201: ["Pedro Lima", "Shopee", "22/12 às 08:15", "Blumenau, SC", "separar", "Atrasado 3 horas. A coleta da Shopee passa hoje às 16:30.", true, [["Mochila impermeável 25 L, cinza", "MOC-IMP-CIN-25", 1, 12800]]],
+      48213: ["Marina Duarte", "Mercado Livre", "23/12 às 09:20", "Curitiba, PR", "separar", "Hoje até 15:00, na agência do Mercado Livre.", false, [["Camiseta básica preta, M", "CAM-BAS-PRE-M", 2, 9980], ["Boné aba curva, preto", "BON-CUR-PRE-U", 1, 9010]], "É presente. Pode mandar sem a nota na caixa?"],
+      48212: ["Mercado São Jorge Ltda", "WhatsApp", "22/12 às 17:05", "Ponta Grossa, PR", "separar", "Amanhã até 12:00, na transportadora.", false, [["Camiseta básica preta, grade P ao GG", "CAM-BAS-PRE-GR", 24, 348000]]],
+      48195: ["Beatriz Lopes", "Mercado Livre", "22/12 às 21:40", "São Paulo, SP", "separar", "Amanhã até 15:00, na agência do Mercado Livre.", false, [["Caneca esmaltada 350 ml, verde", "CAN-ESM-VER-350", 2, 8990]]],
+      48190: ["Rede Supernova", "WhatsApp", "18/12 às 11:30", "Curitiba, PR", "separar", "Segunda, 28/12, na transportadora.", false, [["Moletom canguru, grade P ao GG", "MOL-CAN-CIN-GR", 60, 2130475]], "Entregar só pela doca 3, até as 11h."],
+      48187: ["Atacado Boa Vista", "WhatsApp", "18/12 às 10:02", "Chapecó, SC", "separar", "Segunda, 28/12, na transportadora.", false, [["Regata dry fit, grade P ao GG", "REG-DRY-AZU-GR", 48, 786210]]],
+      48203: ["Carla Nogueira", "Mercado Livre", "22/12 às 13:48", "Londrina, PR", "postar", "A coleta passa hoje às 16:30.", false, [["Necessaire de couro, caramelo", "NEC-COU-CAR-U", 1, 9870]]],
+      48207: ["Ana Paula R.", "Loja virtual", "23/12 às 08:58", "Joinville, SC", "pagar", "Vence hoje às 18:00. Passou disso, o pedido se cancela sozinho e o estoque volta.", false, [["Jaqueta corta-vento, azul, G", "JAQ-COR-AZU-G", 1, 31200]]],
+      48204: ["Distribuidora Paraná", "WhatsApp", "17/12 às 15:22", "Maringá, PR", "enviado", "Quinta, 24/12", false, [["Camiseta gola V, grade P ao GG", "CAM-GOV-BRA-GR", 96, 1291540]]],
+      48188: ["Sônia Batista", "Loja virtual", "18/12 às 19:11", "Guarapuava, PR", "enviado", "Sexta, 25/12", false, [["Tênis casual branco, 37", "TEN-CAS-BRA-37", 1, 21780]]],
+      48199: ["Rafael T.", "Shopee", "17/12 às 20:30", "Florianópolis, SC", "entregue", "Ontem às 14:12", false, [["Relógio digital, preto", "REL-DIG-PRE-U", 1, 15620]]],
+      48183: ["Lucas Andrade", "Mercado Livre", "16/12 às 07:44", "Itajaí, SC", "entregue", "20/12 às 10:05", false, [["Fone bluetooth, branco", "FON-BLU-BRA-U", 1, 11990]]],
+      48196: ["Casa & Lar Comércio", "Loja virtual", "17/12 às 16:09", "Cascavel, PR", "cancelado", "", false, [["Jogo de toalhas, 5 peças", "TOA-JOG-BRA-5", 4, 64000]]]
+    };
+    var TAXA = { "Shopee": 20, "Mercado Livre": 16, "Loja virtual": 4, "WhatsApp": 0 }; /* % de exemplo */
+    var numero = new URLSearchParams(location.search).get("n"); if (!PEDIDOS[numero]) numero = "48209";
+    var p = PEDIDOS[numero], etapa = p[4], total = p[7].reduce(function (t, i) { return t + i[3]; }, 0), novo = [];
+    var dinheiro = function (c) { return (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+    var $ = function (s) { return document.querySelector(s); };
+    /* Monta com textContent: o que vem de fora (nome, recado) é texto, nunca HTML */
+    function no(tag, classe, texto) { var e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; }
+    function icone(nome) { var i = document.createElement("i"); i.dataset.lucide = nome; return i; }
+    function ficha(dl, linhas) { dl.replaceChildren.apply(dl, linhas.map(function (l) { var d = no("div"); d.append(no("dt", "", l[0]), no("dd", "", l[1])); return d; })); }
+
+    /* O que fazer agora, em cada etapa: título, botão principal e o segundo */
+    var PASSOS = {
+      pagar: ["Esperar o Pix", "Mandar o Pix de novo", "copy", ""],
+      separar: ["Imprimir a etiqueta e separar", "Imprimir etiqueta", "printer", "Marcar como separado"],
+      postar: ["Entregar na coleta", "Marcar como postado", "truck", "Imprimir etiqueta de novo"],
+      enviado: ["Chega " + p[5].toLowerCase(), "", "", "Abrir o rastreio"],
+      entregue: ["Entregue. Não falta nada", "", "", "Ver a nota fiscal"],
+      cancelado: ["Pedido cancelado", "", "", "Ver o estorno"]
+    };
+    var ETAPAS = [["pagar", "Pago"], ["separar", "Separado"], ["postar", "Postado"], ["enviado", "Entregue"]], ORDEM = ["pagar", "separar", "postar", "enviado", "entregue"];
+
+    function desenhar() {
+      var x = PASSOS[etapa], bloco = $("[data-passo]"), fim = etapa === "entregue" || etapa === "cancelado";
+      $("[data-passo-titulo]").textContent = x[0];
+      $("[data-passo-prazo]").textContent = etapa === "entregue" ? "Chegou " + p[5].toLowerCase() + "." : etapa === "cancelado" ? "O comprador desistiu antes do envio. O estorno saiu em 18/12." : etapa === "enviado" ? "Saiu para entrega e o comprador já foi avisado." : etapa === "postar" && p[4] === "separar" ? "A coleta passa hoje às 16:30." : p[5];
+      if (p[6] && etapa === "separar") bloco.dataset.state = "late"; else delete bloco.dataset.state;
+      var a = $("[data-principal]"), b = $("[data-segundo]");
+      a.hidden = !x[1]; a.replaceChildren(); if (x[1]) a.append(icone(x[2]), x[1]);
+      b.hidden = !x[3]; b.textContent = x[3];
+      $("[data-etapas]").replaceChildren.apply($("[data-etapas]"), ETAPAS.map(function (e, i) {
+        var agora = ORDEM.indexOf(etapa), feito = i < agora, li = no("li", "yn-step"), dot = no("span", "yn-step__dot"), corpo = no("div");
+        li.dataset.state = etapa === "cancelado" ? "pending" : feito ? "done" : i === agora ? "current" : "pending";
+        if (feito && etapa !== "cancelado") dot.append(icone("check"));
+        corpo.append(no("p", "yn-step__title", feito || fim ? e[1] : { pagar: "Pagamento", separar: "Separação", postar: "Coleta", enviado: "Entrega" }[e[0]]));
+        li.append(dot, corpo);
+        return li;
+      }));
+      $("[data-historico]").replaceChildren.apply($("[data-historico]"), novo.concat(etapa === "cancelado" ? [["ban", p[0], "cancelou a compra", "18/12"]] : p[4] === "pagar" ? [] : [["check", p[0], "pagou no " + (p[1] === "WhatsApp" ? "boleto" : "Pix"), p[2].split(" ")[0]]], [["shopping-cart", p[0], "comprou " + (p[1] === "WhatsApp" ? "pelo WhatsApp" : "na " + p[1]).replace("na Mercado", "no Mercado"), p[2].split(" ")[0]]]).map(function (h) {
+        var li = no("li", "yn-timeline__item"), ic = no("span", "yn-timeline__icon"), d = no("div"), t = no("p", "yn-timeline__head");
+        ic.append(icone(h[0])); t.append(no("strong", "", h[1]), " " + h[2] + " ", no("time", "yn-timeline__time", h[3])); d.append(t); li.append(ic, d); return li;
+      }));
+      ficha($("[data-pagamento]"), [["Itens", dinheiro(total)]].concat(TAXA[p[1]] ? [["Taxa " + (p[1] === "Loja virtual" ? "do gateway" : p[1] === "Shopee" ? "da Shopee" : "do Mercado Livre"), dinheiro(-Math.round(total * TAXA[p[1]] / 100))], ["Você recebe", dinheiro(total - Math.round(total * TAXA[p[1]] / 100))]] : [["Forma", "Boleto, 28 dias"]]));
+      ficha($("[data-entrega]"), [["Cliente", p[0]], ["Cidade", p[3]], ["Rastreio", etapa === "enviado" || etapa === "entregue" ? "BR" + numero + "0091BR" : ""]]);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    $("[data-titulo]").textContent = "Pedido " + numero; $("[data-aqui]").textContent = numero;
+    $("[data-origem]").textContent = p[1] + ", comprado em " + p[2];
+    document.title = "Pedido " + numero + " · Padrão CPDTech";
+    if (p[8]) { var r = $("[data-recado]"); r.hidden = false; r.lastElementChild.append(no("strong", "", "Recado do comprador: "), p[8]); }
+    $("[data-itens]").append.apply($("[data-itens]"), p[7].map(function (i) {
+      var tr = no("tr"), c = [no("td", "yn-table__main", i[0]), no("td", "", i[1]), no("td", "yn-num", i[2] + " un."), no("td", "yn-num", dinheiro(i[3]))];
+      ["title", "meta", "status", "value"].forEach(function (n, k) { c[k].dataset.cell = n; }); tr.append.apply(tr, c); return tr;
+    }));
+    desenhar();
+
+    /* ---------- Fazer e passar para o próximo ---------- */
+    function servidor() { return new Promise(function (ok) { setTimeout(ok, 600); }); }
+    function agora() { return "agora"; }
+    function avancar(botao, para, verbo, aviso) {
+      var antes = etapa, tinha = novo.slice();
+      YNMovimento.salvar(botao, servidor, { salvando: "Salvando", salvo: "Feito" }).then(function () {
+        setTimeout(function () { /* deixa ver o "Feito" e só então mostra o próximo passo */
+          etapa = para; novo = [["check", "Juliana R.", verbo, agora()]].concat(novo);
+          desenhar(); $("[data-passo-titulo]").focus({ preventScroll: true });
+          YNMovimento.avisar(aviso, { desfazer: function () { etapa = antes; novo = tinha; desenhar(); } });
+        }, 500);
+      }).catch(function () {});
+    }
+    $("[data-principal]").addEventListener("click", function (e) {
+      if (etapa === "separar") YNMovimento.avisar("Etiqueta na fila da impressora.");
+      else if (etapa === "postar") avancar(e.currentTarget, "enviado", "marcou como postado", "Pedido " + numero + " postado. O comprador recebeu o rastreio.");
+      else YNMovimento.avisar("Pix enviado de novo para " + p[0].split(" ")[0] + ".");
+    });
+    $("[data-segundo]").addEventListener("click", function (e) {
+      if (etapa === "separar") avancar(e.currentTarget, "postar", "separou o pedido", "Pedido " + numero + " separado.");
+      else YNMovimento.avisar(etapa === "postar" ? "Etiqueta na fila da impressora." : "Aqui abriria o documento.");
+    });
+    $("[data-cancelar]").addEventListener("click", function () {
+      YNMovimento.perguntar({ titulo: "Cancelar o pedido " + numero + "?", texto: p[0] + " recebe o aviso e o estorno. Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true, executar: servidor, feito: "Pedido " + numero + " cancelado." })
+        .then(function (sim) { if (sim) { etapa = "cancelado"; desenhar(); } });
+    });
+  });
+</script>
+</body>
+</html>

@@ -103,11 +103,13 @@ Link que abre **sem login** (acompanhar pedido, proposta, segunda via, catálogo
 
 - `vercel.json` com cabeçalhos de segurança (modelo em [`templates/vercel.json`](../templates/vercel.json)): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN` (outro site não abre o sistema dentro dele; o próprio sistema abre, para a aba Diagnóstico), `Permissions-Policy`, HSTS e **`Content-Security-Policy`**.
 - A **CSP** é a lista do que a página pode carregar. Script injetado ou vindo de site fora da lista não roda.
-  - O modelo libera só o próprio site, o Supabase, a Google Fonts e os arquivos do padrão no jsDelivr, na versão fixa. Com a cópia local do padrão ([02](02-visual.md#como-carregar-no-sistema)), tire o jsDelivr da lista.
+  - O modelo libera só o próprio site, o Supabase, a Google Fonts e, no jsDelivr, os arquivos do padrão e o Lucide, na versão fixa. Com a cópia local do padrão ([02](02-visual.md#como-carregar-no-sistema)), tire da lista o endereço do padrão. O do Lucide só sai se os ícones vierem do pacote `lucide-react`: sem ele, a página publicada fica sem nenhum ícone.
   - `img-src` precisa de `data:`: a seta do `select` e o × da busca são imagens dentro do CSS.
+  - `media-src` é o que deixa tocar áudio e vídeo guardados no Supabase e o que acabou de ser gravado (`blob:`).
   - Domínio novo (Sentry, SDK do gateway, Supabase com domínio próprio) entra na lista no mesmo PR que o usa, nunca com `*`.
   - Nada de script dentro do HTML: o script que aplica tema e cor fica em `public/tema.js` (modelo em [`templates/tema.js`](../templates/tema.js); ver [02](02-visual.md#tema-claro-e-escuro-obrigatório)) e evento é `onClick` do React, nunca `onclick=""` no HTML.
   - A CSP do modelo é para a stack padrão (React + Vite). Site em HTML puro com `<script>` na página: mova o script para um arquivo `.js` antes de usar a mesma CSP.
+- O `Permissions-Policy` do modelo fecha microfone, câmera e localização. Tela que grava áudio, usa a câmera ou mostra a posição da pessoa troca o `()` dela por `(self)` no mesmo PR. Sem isso, só falha em produção: no computador esses cabeçalhos não existem.
 - CORS restrito ao domínio do sistema. `*` só em função pública de leitura.
 - Webhook com segredo no cabeçalho ou HMAC, nunca na URL ([04](04-integracoes.md)).
 

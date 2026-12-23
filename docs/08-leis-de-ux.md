@@ -13,7 +13,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 | 3 | Lei de Jakob | A pessoa espera que funcione como os outros sites | Padrões conhecidos: busca no topo, carrinho no canto, logo leva ao início |
 | 4 | Lei da proximidade | O que está perto parece do mesmo grupo | Rótulo colado no campo; grupos separados por espaço maior |
 | 5 | Lei de Miller | A memória curta guarda uns 7 itens | Informação em blocos: máscaras, formulário em seções |
-| 6 | Limiar de Doherty | Resposta em menos de 0,4 s mantém o ritmo | O botão reage na hora; nenhuma animação passa de 400 ms; esqueleto enquanto carrega |
+| 6 | Limiar de Doherty | Resposta rápida mantém o ritmo | A peça reage no aperto, a tela muda em até 200 ms; esqueleto enquanto carrega |
 | 7 | Efeito Von Restorff | O diferente é lembrado | Só uma coisa se destaca por tela; janela aberta escurece o resto |
 | 8 | Lei de Fitts (distância) | Alvo longe demora mais | Ações em sequência ficam juntas; ação principal colada no último campo e no alcance do polegar |
 | 9 | Efeito de posição serial | Lembra-se do primeiro e do último | O mais usado vai no começo do menu; o que pede ação vai no topo da lista |
@@ -67,12 +67,13 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 - **Exemplo:** o código de rastreio aparece em grupos e tem botão de copiar.
 
 ### 6. Limiar de Doherty
-- **O que diz:** se o sistema responde em menos de 0,4 segundo, a pessoa continua no ritmo; acima disso, ela se distrai.
+- **O que diz:** se o sistema responde rápido, a pessoa continua no ritmo; demorou, ela se distrai. O estudo é de 1982, da IBM, e fala em "abaixo de um segundo". O "0,4 segundo" que todo site repete não está nele: o número que vale hoje é o do Google, 200 ms do clique até a tela mudar.
 - **Regra:**
-  - o botão muda na hora: afunda ao toque e vira "Salvando" (`aria-busy`; `YNMovimento.salvar` faz os dois);
+  - toda peça que se clica muda no aperto, no mouse e no dedo (já vem no `componentes.css`);
+  - a tela muda em até 200 ms; "Salvando" só aparece depois de 300 ms (`YNMovimento.salvar` faz os dois);
   - a tela mostra o resultado antes de o servidor confirmar, quando dá para desfazer (`YNMovimento.naHora`); pagamento, nota e mensagem enviada esperam o servidor;
-  - nenhuma animação passa de 400 ms (`--duration-slow` é o teto) e o que se usa toda hora abre sem animação (ver [Movimento](02-visual.md#movimento));
-  - `YNMovimento.vigiar()` ligado nos testes acusa a interação que passou de 400 ms;
+  - o que se usa toda hora abre sem animação (ver [Movimento](02-visual.md#movimento));
+  - `YNMovimento.vigiar()` ligado nos testes acusa a interação que passou de 200 ms;
   - esqueleto (`.yn-skeleton`) quando a carga demora;
   - lista grande paginada no banco;
   - tela principal abrindo em até 2 segundos no 4G.
@@ -99,7 +100,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 10. Regra do pico-fim
 - **O que diz:** a pessoa julga a experiência pelo momento mais forte e pelo final, não pela média.
-- **Regra:** o momento de sucesso é caprichado, com confirmação clara e o próximo passo ("Pedido #4821 enviado. O faturamento já recebeu. Ver pedido"). O botão que concluiu a ação confirma na hora: fica verde, ganha o ✓ e pulsa uma vez (`data-state="done"`). O fim de um fluxo nunca é tela vazia nem erro genérico. Na loja, a mensagem pós-venda e a de entrega no WhatsApp contam como fim.
+- **Regra:** o momento de sucesso é caprichado, com confirmação clara e o próximo passo ("Pedido #4821 enviado. O faturamento já recebeu. Ver pedido"). O botão que concluiu a ação confirma ali mesmo, com ✓ e a palavra no passado (`data-state="done"`); o pulo fica para o que é raro, como a venda ganha. O fim de um fluxo nunca é tela vazia nem erro genérico. Na loja, a mensagem pós-venda e a de entrega no WhatsApp contam como fim.
 - **Exemplo:** depois de pagar, a tela mostra o prazo de entrega e o link para acompanhar, não só "Obrigado".
 
 ### 11. Efeito Zeigarnik

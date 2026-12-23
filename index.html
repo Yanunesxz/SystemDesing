@@ -25,16 +25,14 @@
 <link rel="stylesheet" href="ui/tokens.css">
 <link rel="stylesheet" href="ui/componentes.css">
 <script>
-  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
 </script>
 <style>
   /* Vitrine do padrão CPDTech.
      Layout desta página: menu lateral fixo + biblioteca em cards (Fundamentos, Componentes básicos, Componentes de sistema).
      Cores, fontes e componentes vêm de tokens.css e componentes.css; aqui só há o arranjo da vitrine (prefixo sc-). */
 
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   /* Menu lateral: o mesmo .yn-sidebar dos sistemas (gaveta no celular) */
   .sc-brand { display: grid; gap: var(--space-2); padding: 0 var(--space-3); }
@@ -58,10 +56,20 @@
   .sc-abertura h1 { font-size: var(--text-3xl); }
   .sc-abertura p { max-width: 62ch; margin: var(--space-2) 0 0; }
   .sc-abertura__acoes { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  /* O começo: o que todo projeto tem e o que só entra quando o projeto pede */
+  .sc-comeco { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-12); }
+  @container (max-width: 900px) { .sc-comeco { grid-template-columns: minmax(0, 1fr); } }
+  .sc-comeco h2 { padding-block-start: var(--space-3); border-block-start: 2px solid var(--color-text); font-size: var(--text-xl); }
+  .sc-comeco section > p { margin: 2px 0 var(--space-3); font-size: var(--text-sm); }
+
   .sc-tela { display: grid; gap: var(--space-3); margin: 0; }
   .sc-tela__barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
   .sc-tela__barra > a { margin-left: auto; }
   .sc-tela .sc-window { width: 100%; height: 720px; margin-inline: auto; }
+  /* Monitor largo: a mesma tela no computador e no celular, lado a lado. Sem espaço, fica a do tamanho de quem olha */
+  .sc-dupla { display: grid; grid-template-columns: minmax(0, 1fr) 375px; gap: var(--space-6); }
+  @container (max-width: 1240px) { .sc-dupla { grid-template-columns: minmax(0, 1fr); } .sc-dupla > :last-child { display: none; } }
+  @container (max-width: 640px) { .sc-dupla > :first-child { display: none; } .sc-dupla > :last-child { display: block; } }
   .sc-tela .sc-window[data-celular] { width: min(100%, 375px); }
   .sc-tela .sc-window.sc-window--login { height: 560px; }
   .sc-tela .sc-window.sc-window--login[data-celular] { height: 640px; }
@@ -79,6 +87,10 @@
   .sc-section-head { padding-block-start: var(--space-4); border-block-start: 2px solid var(--color-text); }
   .sc-section-head h2 { font-size: var(--text-3xl); }
   .sc-section-head p { max-width: 70ch; margin: var(--space-1) 0 0; }
+  .sc-section-head h2 { overflow-wrap: anywhere; }
+  .sc-tela__barra, .sc-tela__barra > *, .sc-ia-kpi > * { min-width: 0; max-width: 100%; }
+  @media (max-width: 768px) { .sc-card__head > .sc-card__fim { flex: 0 1 auto; flex-wrap: wrap; } }
+  .sc-ia-rotulo { overflow-wrap: anywhere; }
   .sc-classe { flex: none; padding: 2px 6px; background: var(--color-surface); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; color: var(--color-text-muted); }
 
   .sc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12) var(--space-8); }
@@ -90,9 +102,13 @@
   .sc-law span { display: block; font-size: var(--text-sm); }
   @media (max-width: 1180px) { .sc-grid { grid-template-columns: minmax(0, 1fr); } }
 
+  /* Exemplo de "carregando" fora da tela fica parado: girando escondido, ele gasta a página inteira */
+  .sc-card[data-fora] :is(*, *::before, *::after) { animation-play-state: paused !important; }
+
   /* Peça da biblioteca: um risco em cima, o nome e a peça funcionando. Sem caixa em volta: a peça já tem a dela. */
-  .sc-card { display: flex; flex-direction: column; min-width: 0; padding-top: var(--space-4); border-top: 1px solid var(--color-border); scroll-margin-top: calc(var(--topbar-height) + var(--space-4)); }
-  .sc-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+  /* 60 e tantos cards numa página só: o navegador desenha apenas os que estão perto da tela. A folga de 8px é do anel de foco. */
+  .sc-card { display: flex; flex-direction: column; min-width: 0; margin-inline: -8px; padding-inline: 8px; scroll-margin-top: calc(var(--topbar-height) + var(--space-4)); content-visibility: auto; contain-intrinsic-size: auto 460px; }
+  .sc-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
   .sc-card__titles { min-width: 0; }
   .sc-card h3 { font-size: var(--text-base); font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
   .sc-card__titles p { max-width: 72ch; margin: 2px 0 0; font-size: var(--text-sm); text-wrap: pretty; }
@@ -114,6 +130,15 @@
   .sc-guia dd { margin: 0; font-size: var(--text-sm); }
   .sc-guia dd strong { display: block; font-weight: var(--weight-semibold); color: var(--color-text); }
   @media (max-width: 560px) { .sc-guia > div { grid-template-columns: minmax(0, 1fr); } }
+  .sc-comeco .sc-guia > div { align-items: baseline; padding-block: 10px; }
+  .sc-comeco .sc-guia a { font-size: var(--text-sm); font-weight: var(--weight-semibold); text-decoration: none; color: var(--color-text); }
+  @media (hover: hover) { .sc-comeco .sc-guia a:hover { text-decoration: underline; } }
+  @media (max-width: 560px) { .sc-comeco .sc-guia > div { gap: 0; } }
+
+  /* Extra: quando entra e quando fica de fora */
+  .sc-quando { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-3) var(--space-8); margin: 0; }
+  .sc-quando dt { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .sc-quando dd { max-width: 66ch; margin: 2px 0 0; font-size: var(--text-sm); }
 
   /* Peças usadas dentro dos exemplos */
   .sc-demo .yn-row { gap: var(--space-2) var(--space-3); }
@@ -132,11 +157,11 @@
   .sc-hint-row > svg { margin-top: 1px; }
 
   /* Aparência: os controles à esquerda, o efeito em cada peça à direita */
-  .sc-aparencia { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--space-6) var(--space-12); align-items: start; }
+  .sc-aparencia { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: var(--space-6) var(--space-12); align-items: start; }
   .sc-efeitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--space-5) var(--space-8); align-items: start; }
   .sc-efeitos > div { display: grid; gap: var(--space-2); min-width: 0; }
   .sc-efeitos .yn-nav { width: min(100%, 220px); }
-  @media (max-width: 960px) { .sc-aparencia { grid-template-columns: minmax(0, 1fr); } }
+  @container (max-width: 960px) { .sc-aparencia { grid-template-columns: minmax(0, 1fr); } }
 
   /* Vidro: uma foto rolando por trás de uma barra e de dois botões */
   .sc-vidro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6) var(--space-8); align-items: start; }
@@ -146,6 +171,7 @@
   .sc-vidro__botoes { position: absolute; top: var(--space-3); right: var(--space-3); display: flex; gap: var(--space-2); }
   .sc-vidro__barra { position: absolute; inset: auto var(--space-2) var(--space-2); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 7px 7px 7px var(--space-4); font-size: var(--text-sm); }
   .sc-vidro__barra p { margin: 0; }
+  #sinais td { white-space: normal; }
   .sc-lista-regra { display: grid; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
   .sc-lista-regra li { display: flex; gap: var(--space-2); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
   .sc-lista-regra li:last-child { border-bottom: 0; }
@@ -203,12 +229,13 @@
   .sc-theme { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-8); }
   @media (max-width: 960px) { .sc-theme { grid-template-columns: minmax(0, 1fr); } }
   .color-pick { display: flex; align-items: center; gap: var(--space-2); }
-  .color-pick input[type="color"] { flex: none; width: 44px; height: var(--control-md); padding: 3px; background: var(--color-surface-raised); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); cursor: pointer; }
+  .presets { flex: 1 1 200px; }
   .color-pick .yn-input { font-family: var(--font-mono); text-transform: uppercase; }
   .color-pick .yn-input:placeholder-shown { font-family: inherit; text-transform: none; }
   .presets { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .preset { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: 0 var(--space-3); background: var(--color-surface-raised); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); font: inherit; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-text); cursor: pointer; }
   .preset[aria-pressed="true"] { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
+  @media (pointer: coarse) { .preset, .sc-link { min-height: var(--touch-min); } }
   .preset-dot { width: 12px; height: 12px; border: 1px solid var(--color-border-strong); border-radius: 50%; }
   .checks { display: grid; margin: 0; padding: 0; list-style: none; }
   .checks li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); }
@@ -227,8 +254,10 @@
   .sc-par__lado { display: grid; align-content: start; gap: var(--space-3); min-width: 0; }
   .sc-par__nome { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-text-muted); }
   .sc-par .yn-nav a { min-width: 160px; }
+  .sc-mercado { max-width: 100ch; margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+  .sc-mercado::before { content: "Quem faz assim. "; font-weight: var(--weight-semibold); color: var(--color-text); }
   .sc-ia-cheio { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4); background: var(--color-text); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-bg); }
-  .sc-ia-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .sc-ia-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 50% - var(--space-3))), 1fr)); gap: var(--space-3); } /* 2 por linha; com letra grande, 1 */
   .sc-ia-kpi { display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-md); }
   .sc-ia-icone { display: grid; flex: none; place-items: center; width: 36px; height: 36px; background: color-mix(in srgb, var(--tom) 16%, transparent); border-radius: 10px; color: var(--tom); }
   .sc-ia-rotulo { display: block; font-size: var(--text-xs); font-weight: var(--weight-medium); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); }
@@ -236,6 +265,18 @@
   .sc-ia-pilula { display: inline-flex; align-items: center; justify-self: start; gap: 6px; padding: 2px 10px; background: color-mix(in srgb, var(--tom) 14%, transparent); border-radius: 999px; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--tom); }
   .sc-ia-pilula::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
   .sc-ia-fita { display: grid; gap: 2px; padding: var(--space-3) var(--space-4); background: color-mix(in srgb, var(--color-danger) 8%, transparent); border-left: 4px solid var(--color-danger); border-radius: var(--radius-md); font-size: var(--text-sm); }
+
+  /* Movimento: os quatro prazos do clique, e as peças para apertar */
+  .sc-prazos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-4) var(--space-6); margin: 0; padding: 0; list-style: none; }
+  .sc-prazos li { padding-top: var(--space-3); border-top: 2px solid var(--color-text); }
+  .sc-prazos strong { display: block; font-size: var(--text-base); font-weight: var(--weight-semibold); }
+  .sc-prazos span { display: block; margin-top: 2px; font-size: var(--text-sm); }
+  .sc-toque { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
+  .sc-toque .yn-nav { width: min(100%, 200px); }
+  .sc-toque + .sc-mov-nota { margin-top: calc(var(--space-2) * -1); font-variant-numeric: tabular-nums; }
+  .sc-mov-grande { display: block; width: 100%; height: auto; max-height: 300px; margin-bottom: var(--space-4); object-fit: cover; background: var(--color-surface); border-radius: var(--radius-md); }
+  #fora td { white-space: normal; }
+  #lado-demo { min-height: 236px; }
 
   /* Movimento: o palco de cada detalhe */
   .sc-mov-palco { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: var(--space-3); min-width: 0; min-height: 200px; padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
@@ -245,10 +286,6 @@
   .sc-mov-nota[data-tone="success"] { color: var(--color-success); }
   .sc-mov-pedido { display: grid; gap: var(--space-1); box-sizing: border-box; width: min(100%, 260px); }
   .sc-mov-pedido__nome { font-size: var(--text-base); font-weight: var(--weight-semibold); }
-  .sc-mov-lista { box-sizing: border-box; width: 100%; height: 232px; margin: 0; padding: 0 var(--space-3); overflow-y: auto; list-style: none; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-  .sc-mov-lista li { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); }
-  .sc-mov-lista li:last-child { border-bottom: 0; }
-  .sc-mov-lista li span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sc-mov-produto { width: min(100%, 220px); }
   .sc-mov-tela { position: relative; display: grid; place-items: center; width: 100%; min-height: 242px; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
   .sc-mov-tela__grade { position: absolute; inset: 0; overflow: hidden; }
@@ -303,6 +340,7 @@
       <a href="#telas"><i data-lucide="app-window"></i>Telas completas</a>
       <a href="#movimento"><i data-lucide="activity"></i>Movimento</a>
       <a href="#acabamento"><i data-lucide="ruler"></i>Acabamento</a>
+      <a href="#extras"><i data-lucide="plug"></i>Extras</a>
     </nav>
 
     <nav class="yn-nav" aria-label="Recursos">
@@ -331,7 +369,7 @@
       <section class="sc-abertura" aria-labelledby="abertura-titulo">
         <div>
           <h1 id="abertura-titulo">Padrão CPDTech</h1>
-          <p>A letra, as cores, as peças e as regras de todo sistema da CPDTech. Abra um exemplo, copie o código e troque o conteúdo.</p>
+          <p>A letra, as cores, as peças e as regras de todo sistema da CPDTech. A base é a mesma em todos; o resto entra quando o projeto tem motivo.</p>
         </div>
         <div class="sc-abertura__acoes">
           <button class="yn-btn yn-btn--primary" type="button" id="copiar-head">Copiar os links do &lt;head&gt;</button>
@@ -339,30 +377,42 @@
         </div>
       </section>
 
-      <figure class="sc-tela" aria-label="Exemplo funcionando: lista de pedidos">
-        <div class="sc-tela__barra">
-          <div class="yn-segmented" role="group" aria-label="Exemplo" data-exemplo>
-            <button type="button" aria-pressed="true" data-valor="pedidos">Pedidos</button>
-            <button type="button" aria-pressed="false" data-valor="menu-gaveta">Painel</button>
-            <button type="button" aria-pressed="false" data-valor="menu-abas">Catálogo</button>
-            <button type="button" aria-pressed="false" data-valor="entrar">Login</button>
-          </div>
-          <div class="yn-segmented" role="group" aria-label="Tamanho da tela" data-tela>
-            <button type="button" aria-pressed="true" data-valor=""><i data-lucide="monitor"></i>Computador</button>
-            <button type="button" aria-pressed="false" data-valor="celular"><i data-lucide="smartphone"></i>Celular</button>
-          </div>
-          <div class="yn-swatches yn-swatches--dots" role="radiogroup" aria-label="Cor do sistema">
-            <label class="yn-swatch" data-cor-padrao title="Padrão"><input type="radio" name="cor-abertura" value="" data-yn-pref="cor"><span>Padrão</span></label>
-            <label class="yn-swatch" data-accent="marinho" title="Marinho"><input type="radio" name="cor-abertura" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
-            <label class="yn-swatch" data-accent="petroleo" title="Petróleo"><input type="radio" name="cor-abertura" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
-            <label class="yn-swatch" data-accent="oliva" title="Oliva"><input type="radio" name="cor-abertura" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
-            <label class="yn-swatch" data-accent="terracota" title="Terracota"><input type="radio" name="cor-abertura" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
-            <label class="yn-swatch" data-accent="ameixa" title="Ameixa"><input type="radio" name="cor-abertura" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
-          </div>
-          <a class="sc-link" href="ui/exemplos/pedidos.html" target="_blank" data-tela-cheia>Abrir em tela cheia<i data-lucide="external-link"></i></a>
-        </div>
-        <div class="sc-window" id="tela-abertura"><iframe src="ui/exemplos/pedidos.html" title="Lista de pedidos com filtros, seleção e ações em lote"></iframe></div>
-      </figure>
+      <div class="sc-comeco">
+        <section aria-labelledby="todo-projeto">
+          <h2 id="todo-projeto">Todo projeto tem</h2>
+          <p>Vem ligado, igual em todos.</p>
+          <dl class="sc-guia">
+            <div><dt><a href="#login">Login</a></dt><dd>A primeira tela. À esquerda o que está acontecendo, à direita entrar</dd></div>
+            <div><dt><a href="#menu-completo">Menu e barra do topo</a></dt><dd>Tudo no mesmo lugar em todo sistema. No celular, vira gaveta</dd></div>
+            <div><dt><a href="#aparencia">Claro e escuro</a></dt><dd>Começa igual ao aparelho, e um botão troca</dd></div>
+            <div><dt><a href="#tema">Uma cor só</a></dt><dd>A do cliente, ou preto e branco. No botão principal e no que marca "é aqui"</dd></div>
+            <div><dt><a href="#tela-lista">Lista e ficha</a></dt><dd>Abre no trabalho de hoje, o que vence primeiro em cima. Clicou, a ficha diz o que fazer</dd></div>
+            <div><dt><a href="#formulario">Formulário, janela e aviso</a></dt><dd>Erro no próprio campo, e Desfazer no lugar de "tem certeza?"</dd></div>
+            <div><dt><a href="#estados">Vazio, carregando e erro</a></dt><dd>Cada um diz o próximo passo</dd></div>
+            <div><dt><a href="#limite">Resposta na hora</a></dt><dd>Toda peça responde no aperto, no mouse e no dedo, e a tela muda em até 0,2 segundo</dd></div>
+            <div><dt><a href="#tela-visao-geral">Visão geral</a></dt><dd>O que o gestor precisa ver no dia, no celular</dd></div>
+            <div><dt><a href="#tela-configuracoes">Configurações da conta</a></dt><dd>Perfil, aparência, avisos e segurança num lugar só</dd></div>
+            <div><dt><a href="#aba-diagnostico">Diagnóstico</a></dt><dd>O sistema confere sozinho 19 regras de lei, leitura e segurança</dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="quando-pede">
+          <h2 id="quando-pede">Só quando o projeto pede</h2>
+          <p>Vem desligado. A IA olha o projeto, diz o que vale a pena e por quê, e você aprova.</p>
+          <dl class="sc-guia">
+            <div><dt><a href="#cor-da-pessoa">Cada pessoa escolhe a cor</a></dt><dd>O dono quer que cada um deixe o sistema com a cara dele. Fica nas Configurações da conta</dd></div>
+            <div><dt><a href="#vidro">Vidro, o transparente da Apple</a></dt><dd>App de celular com foto ou mapa passando atrás das barras</dd></div>
+            <div><dt><a href="#dois-modelos">Abas embaixo</a></dt><dd>Quem usa trabalha na rua: representante, entregador, vistoria</dd></div>
+            <div><dt><a href="#quadro">Quadro</a></dt><dd>O trabalho anda por etapas: funil de vendas, produção</dd></div>
+            <div><dt><a href="#mensagens">Caixa de mensagens</a></dt><dd>A equipe atende WhatsApp ou SAC dentro do sistema</dd></div>
+            <div><dt><a href="#catalogo">Catálogo e grade</a></dt><dd>Alguém monta pedido ou vende: tamanho, cor e quantidade</dd></div>
+            <div><dt><a href="#ranking">Ranking e meta</a></dt><dd>Tem time de vendas com meta no mês</dd></div>
+            <div><dt><a href="#altura">Linha alta para o dedo</a></dt><dd>Tablet no galpão, na produção ou no caixa</dd></div>
+            <div><dt><a href="#ficha-ao-lado">Ficha ao lado da lista</a></dt><dd>Alguém confere um registro atrás do outro, no computador</dd></div>
+            <div><dt><a href="#expandir">Cartão que cresce, foto que se revela</a></dt><dd>Vitrine de produto, com foto grande</dd></div>
+            <div><dt><a href="#rodape-legal">Cookies e rodapé legal</a></dt><dd>Tem página aberta ao público</dd></div>
+          </dl>
+        </section>
+      </div>
 
       <div class="sc-filters">
         <div class="yn-chips" role="group" aria-label="Filtrar as peças">
@@ -373,6 +423,7 @@
           <button class="yn-chip" type="button" data-filter="telas" aria-pressed="false">Telas</button>
           <button class="yn-chip" type="button" data-filter="movimento" aria-pressed="false">Movimento</button>
           <button class="yn-chip" type="button" data-filter="acabamento" aria-pressed="false">Acabamento</button>
+          <button class="yn-chip" type="button" data-filter="extras" aria-pressed="false">Extras</button>
         </div>
         <div class="yn-input-wrap sc-search">
           <i data-lucide="search"></i>
@@ -511,17 +562,19 @@
                   <div class="yn-field">
                     <label class="yn-label" for="brand-hex">Cor principal do cliente</label>
                     <div class="color-pick">
-                      <input type="color" id="brand-color" value="#000000" aria-label="Escolher a cor no seletor">
                       <input class="yn-input" id="brand-hex" placeholder="Vazio = tema CPDTech" maxlength="7" spellcheck="false" autocomplete="off">
                     </div>
-                    <span class="yn-hint" id="brand-hint">Formato #RRGGBB, ex.: #D7263D. Vazio volta ao tema CPDTech.</span>
+                    <span class="yn-hint" id="brand-hint">Formato #RRGGBB, ex.: #D7263D. Sem o código, arraste a bolinha.</span>
                   </div>
+                  <div class="yn-color">
                   <div class="presets" role="group" aria-label="Cores de exemplo">
                     <button class="preset" type="button" data-hex=""><span class="preset-dot" style="background:#000000"></span>CPDTech</button>
                     <button class="preset" type="button" data-hex="#D7263D"><span class="preset-dot" style="background:#D7263D"></span>Vermelho</button>
                     <button class="preset" type="button" data-hex="#F5C400"><span class="preset-dot" style="background:#F5C400"></span>Amarelo</button>
                     <button class="preset" type="button" data-hex="#1B2A4A"><span class="preset-dot" style="background:#1B2A4A"></span>Azul-marinho</button>
                     <button class="preset" type="button" data-hex="#0F7B5F"><span class="preset-dot" style="background:#0F7B5F"></span>Verde</button>
+                  </div>
+                  <div class="yn-wheel" id="brand-wheel" data-yn-wheel="cliente"><input type="range" min="0" max="355" step="5" aria-label="Cor do cliente"><input type="range" min="0" max="100" step="5" aria-label="Força da cor do cliente"></div>
                   </div>
                   <ul class="checks" id="checks" aria-live="polite"></ul>
                 </div>
@@ -531,60 +584,28 @@
                     <button class="yn-btn yn-btn--secondary" id="copy-theme" type="button"><i data-lucide="copy"></i>Copiar CSS</button>
                   </div>
                   <pre class="sc-snippet" id="snippet" tabindex="0"></pre>
-                  <p class="yn-hint">A cor escolhida muda esta página inteira: botão principal, página atual, aba, chaves, seleção, gráfico e o sopro de cor do vidro. O que cada pessoa escolhe em <a href="#aparencia">Aparência</a> passa por cima.</p>
+                  <p class="yn-hint">A cor escolhida muda esta página inteira: botão principal, página atual, aba, chaves, seleção e gráfico. Status não muda.</p>
                 </div>
               </div>
             </div>
           </article>
-          <article class="sc-card sc-card--wide" id="aparencia">
+          <article class="sc-card" id="aparencia">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Aparência: a pessoa escolhe</h3><p>Tema, cor, vidro e altura das linhas em Configurações. Vale na hora, fica no aparelho e muda em todas as peças juntas.</p></div>
+              <div class="sc-card__titles"><h3>Claro e escuro</h3><p>Todo sistema tem os dois. Começa igual ao aparelho, a pessoa troca quando quiser e a escolha fica guardada.</p></div>
+              <code class="sc-classe">data-yn-pref="tema"</code>
             </div>
             <div class="sc-demo">
-              <div class="sc-aparencia">
-                <div class="yn-stack yn-stack--sm">
-                  <div class="yn-field">
-                    <span class="yn-label" id="ap-tema">Tema</span>
-                    <div class="yn-segmented" role="group" aria-labelledby="ap-tema">
-                      <button type="button" data-yn-pref="tema" value="" aria-pressed="true"><i data-lucide="monitor"></i>Aparelho</button>
-                      <button type="button" data-yn-pref="tema" value="light" aria-pressed="false"><i data-lucide="sun"></i>Claro</button>
-                      <button type="button" data-yn-pref="tema" value="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
-                    </div>
-                  </div>
-                  <div class="yn-field">
-                    <span class="yn-label" id="ap-cor">Cor</span>
-                    <div class="yn-container"><div class="yn-swatches" role="radiogroup" aria-labelledby="ap-cor">
-                      <label class="yn-swatch" data-cor-padrao><input type="radio" name="cor-aparencia" value="" data-yn-pref="cor"><span>Padrão</span></label>
-                      <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor-aparencia" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
-                      <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor-aparencia" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
-                      <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor-aparencia" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
-                      <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor-aparencia" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
-                      <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor-aparencia" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
-                    </div></div>
-                  </div>
-                  <div class="yn-field">
-                    <span class="yn-label" id="ap-linha">Altura das linhas</span>
-                    <div class="yn-segmented" role="group" aria-labelledby="ap-linha">
-                      <button type="button" data-yn-pref="densidade" value="" aria-pressed="true">Normal</button>
-                      <button type="button" data-yn-pref="densidade" value="compact" aria-pressed="false">Compacta</button>
-                      <button type="button" data-yn-pref="densidade" value="touch" aria-pressed="false">Toque grande</button>
-                    </div>
-                  </div>
-                  <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Barras e menus transparentes</label>
-                </div>
-
-                <div class="sc-efeitos" aria-label="Onde a cor aparece">
-                  <div><span class="yn-hint">Ação principal</span><button class="yn-btn yn-btn--primary" type="button" style="justify-self: start">Novo pedido</button></div>
-                  <div><span class="yn-hint">Onde estou</span><nav class="yn-nav" aria-label="Exemplo de menu"><a href="#aparencia" aria-current="page"><i data-lucide="shopping-cart"></i>Pedidos</a></nav></div>
-                  <div><span class="yn-hint">Aba e escolhas</span><nav class="yn-tabs" aria-label="Exemplo de abas"><a class="yn-tab" href="#aparencia" aria-current="page">Todos</a><a class="yn-tab" href="#aparencia">Atrasados</a></nav><div class="yn-row"><label class="yn-check"><input type="checkbox" checked> Com nota</label><label class="yn-check"><input type="radio" name="ap-r" checked> Pix</label></div></div>
-                  <div><span class="yn-hint">Quanto já foi</span><progress class="yn-progress" value="62" max="100" aria-label="62% importado">62%</progress><ol class="yn-steps"><li class="yn-step" data-state="current"><span class="yn-step__dot"></span><p class="yn-step__title">Em transporte</p></li></ol></div>
-                  <div><span class="yn-hint">Você no gráfico</span><ul class="yn-bars"><li class="yn-bars__row" style="--value: 92"><span class="yn-bars__label">Pedro A.</span><span class="yn-bars__track"><span class="yn-bars__fill"></span></span><span class="yn-bars__value">96</span></li><li class="yn-bars__row" aria-current="true" style="--value: 78"><span class="yn-bars__label">Você</span><span class="yn-bars__track"><span class="yn-bars__fill"></span></span><span class="yn-bars__value">82</span></li></ul></div>
-                  <div><span class="yn-hint">A resposta da equipe</span><div class="yn-bubble" data-from="me" style="justify-self: start">Saiu ontem à tarde, chega até quinta.</div></div>
+              <div class="yn-field">
+                <span class="yn-label" id="ap-tema">Tema</span>
+                <div class="yn-segmented" role="group" aria-labelledby="ap-tema">
+                  <button type="button" data-yn-pref="tema" value="" aria-pressed="true"><i data-lucide="monitor"></i>Aparelho</button>
+                  <button type="button" data-yn-pref="tema" value="light" aria-pressed="false"><i data-lucide="sun"></i>Claro</button>
+                  <button type="button" data-yn-pref="tema" value="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
                 </div>
               </div>
-              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>São seis cores fechadas, medidas no claro e no escuro, longe das de status. Verde, amarelo, vermelho e azul continuam só para avisar. O dono não quer deixar escolher? Não mostre o seletor.</span></p>
+              <p class="yn-hint">Vale na hora e em todas as abas, sem botão de salvar. Na barra do topo fica só o sol e a lua.</p>
               <textarea data-code hidden>
-<!-- Vale na hora, sem Salvar. O ui/movimento.js aplica, guarda no aparelho e acompanha as outras abas -->
+<!-- Em Configurações. O ui/movimento.js aplica e guarda no aparelho -->
 <div class="yn-field">
   <span class="yn-label" id="tema">Tema</span>
   <div class="yn-segmented" role="group" aria-labelledby="tema">
@@ -594,83 +615,8 @@
   </div>
 </div>
 
-<div class="yn-field">
-  <span class="yn-label" id="cor">Cor</span>
-  <div class="yn-swatches" role="radiogroup" aria-labelledby="cor">
-    <!-- A primeira volta para a cor do sistema. Sistema de cliente: diga qual é, no claro e no escuro -->
-    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #D7263D"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
-    <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
-    <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
-    <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
-    <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
-    <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
-  </div>
-</div>
-
-<label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Barras e menus transparentes</label>
-
-<!-- Fixo para todo mundo? Escreva no <html> e não mostre o seletor -->
-<html lang="pt-BR" data-accent="petroleo">
-              </textarea>
-            </div>
-          </article>
-
-          <article class="sc-card sc-card--wide" id="vidro">
-            <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Vidro no que flutua</h3><p>A barra deixa ver o que passa por trás, e a tela ganha altura. Só onde o conteúdo continua à vista; onde se lê e se digita, a superfície é cheia.</p></div>
-            </div>
-            <div class="sc-demo">
-              <div class="sc-vidro">
-                <div class="sc-vidro__palco">
-                  <div class="sc-vidro__fotos" tabindex="0" role="group" aria-label="Fotos de produtos: role para ver o vidro">
-                    <img src="ui/exemplos/fotos/camiseta-tijolo.svg" alt="Camiseta canelada tijolo" width="200" height="200" data-origem="propria">
-                    <img src="ui/exemplos/fotos/camiseta-azul.svg" alt="Camiseta gola V azul" width="200" height="200" data-origem="propria">
-                    <img src="ui/exemplos/fotos/camiseta-verde.svg" alt="Camiseta raglan verde" width="200" height="200" data-origem="propria">
-                    <img src="ui/exemplos/fotos/camiseta-mostarda.svg" alt="Camiseta estonada mostarda" width="200" height="200" data-origem="propria">
-                    <img src="ui/exemplos/fotos/camiseta-preta.svg" alt="Camiseta básica preta" width="200" height="200" data-origem="propria">
-                    <img src="ui/exemplos/fotos/camiseta-cru.svg" alt="Camiseta oversized cru" width="200" height="200" data-origem="propria">
-                    <img src="ui/exemplos/fotos/camiseta-vinho.svg" alt="Camiseta básica vinho" width="200" height="200" data-origem="propria">
-                    <img src="ui/exemplos/fotos/camiseta-ameixa.svg" alt="Camiseta oversized ameixa" width="200" height="200" data-origem="propria">
-                  </div>
-                  <div class="sc-vidro__botoes">
-                    <button class="yn-btn yn-btn--glass yn-btn--icon" type="button" aria-label="Favoritar"><i data-lucide="heart"></i></button>
-                    <button class="yn-btn yn-btn--glass yn-btn--icon" type="button" aria-label="Compartilhar"><i data-lucide="share-2"></i></button>
-                  </div>
-                  <div class="yn-glass sc-vidro__barra"><p>3 itens <strong>R$&nbsp;164,70</strong></p><button class="yn-btn yn-btn--primary" type="button">Ver pedido</button></div>
-                </div>
-                <div>
-                  <p class="yn-label">Onde usa</p>
-                  <ul class="sc-lista-regra">
-                    <li><i data-lucide="check"></i>Abas embaixo e barra do topo, no celular</li>
-                    <li><i data-lucide="check"></i>Ações presas no pé: Salvar, Ver pedido, seleção</li>
-                    <li><i data-lucide="check"></i>Menu aberto, busca com lista, aviso rápido</li>
-                    <li><i data-lucide="check"></i>Botão flutuante e botão em cima de foto ou mapa</li>
-                  </ul>
-                  <label class="yn-check" style="margin-top: var(--space-5)"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Vidro ligado</label>
-                </div>
-                <div>
-                  <p class="yn-label">Onde não usa</p>
-                  <ul class="sc-lista-regra">
-                    <li><i data-lucide="x"></i>Cartão, tabela, formulário e menu lateral</li>
-                    <li><i data-lucide="x"></i>Botão comum: vidro é do que flutua</li>
-                    <li><i data-lucide="x"></i>Janela que escurece a tela: ou escurece, ou deixa ver</li>
-                    <li><i data-lucide="x"></i>Vidro dentro de vidro, e texto cinza em cima dele</li>
-                  </ul>
-                </div>
-              </div>
-              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Lê bem mesmo sem o desfoque: 11:1 no claro e 7:1 no escuro com o pior fundo atrás. Desliga sozinho em aparelho fraco e para quem pediu mais contraste; em Aparência, qualquer pessoa desliga. No app de iPhone, é o <code>expo-glass-effect</code> (docs/02).</span></p>
-              <textarea data-code hidden>
-<!-- As peças do padrão que flutuam já vêm de vidro: .yn-tabbar, .yn-topbar no celular, .yn-form-footer no celular,
-     .yn-bulk, .yn-menu__list, .yn-listbox, .yn-fab, .yn-toast. Não precisa fazer nada. -->
-
-<!-- Uma barra sua, por cima de um mapa ou de uma galeria: você só posiciona -->
-<div class="yn-glass">3 itens <strong>R$ 164,70</strong> <button class="yn-btn yn-btn--primary">Ver pedido</button></div>
-
-<!-- Botão em cima de foto -->
-<button class="yn-btn yn-btn--glass yn-btn--icon" aria-label="Favoritar"><i data-lucide="heart"></i></button>
-
-<!-- Desligar no sistema todo -->
-<html lang="pt-BR" data-glass="off">
+<!-- Na barra do topo -->
+<button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
               </textarea>
             </div>
           </article>
@@ -707,26 +653,26 @@
           </article>
           <article class="sc-card sc-card--wide" data-nocode id="movimento-tokens">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Movimento com motivo</h3><p>Nada se mexe à toa: o movimento confirma, orienta ou não existe.</p></div>
+              <div class="sc-card__titles"><h3>Movimento com motivo</h3><p>Se eu tirar esta animação, a pessoa perde alguma informação? Se não perde, ela sai.</p></div>
             </div>
             <div class="sc-demo">
               <ol class="sc-laws">
-                <li class="sc-law"><b>1</b><div><strong>Nada passa de 400 ms</strong><span>Acima disso a pessoa acha que travou. O clique responde na hora.</span></div></li>
-                <li class="sc-law"><b>2</b><div><strong>Uso frequente não anima</strong><span>Menu, busca, abas e filtro abrem na hora. Quanto mais se usa, menos se mexe.</span></div></li>
+                <li class="sc-law"><b>1</b><div><strong>Quanto mais se usa, menos se mexe</strong><span>Menu, busca, abas e filtro abrem secos. Janela e aviso, até 200 ms.</span></div></li>
+                <li class="sc-law"><b>2</b><div><strong>A animação nunca segura o clique</strong><span>A tela responde primeiro; o movimento acompanha.</span></div></li>
                 <li class="sc-law"><b>3</b><div><strong>Quem pede menos movimento é atendido</strong><span>O padrão segue o aparelho e aceita <code>data-motion="off"</code>.</span></div></li>
               </ol>
               <div class="sc-mov-tokens" data-mov-tokens>
                 <div class="sc-mov-token"><div><strong>Rápido, 120 ms</strong><span>Cor, borda, toque do botão</span></div><div class="sc-mov-trilho" style="--d: var(--duration-fast); --e: var(--ease-out)"><i></i></div><code>--duration-fast</code></div>
-                <div class="sc-mov-token"><div><strong>Normal, 200 ms</strong><span>Janela, aviso, troca de ícone</span></div><div class="sc-mov-trilho" style="--d: var(--duration-normal); --e: var(--ease-out)"><i></i></div><code>--duration-normal</code></div>
-                <div class="sc-mov-token"><div><strong>Lento, 400 ms</strong><span>O teto: cartão que cresce, imagem que se revela</span></div><div class="sc-mov-trilho" style="--d: var(--duration-slow); --e: var(--ease-out)"><i></i></div><code>--duration-slow</code></div>
+                <div class="sc-mov-token"><div><strong>Normal, 200 ms</strong><span>Janela, aviso, troca de ícone, ficha ao lado</span></div><div class="sc-mov-trilho" style="--d: var(--duration-normal); --e: var(--ease-out)"><i></i></div><code>--duration-normal</code></div>
+                <div class="sc-mov-token"><div><strong>Lento, 400 ms</strong><span>O teto, quase nunca: foto que se revela, pulso do que é raro</span></div><div class="sc-mov-trilho" style="--d: var(--duration-slow); --e: var(--ease-out)"><i></i></div><code>--duration-slow</code></div>
                 <div class="sc-mov-token"><div><strong>Curva padrão</strong><span>Sai rápido e pousa devagar</span></div><div class="sc-mov-trilho" style="--d: var(--duration-slow); --e: var(--ease-out)"><i></i></div><code>--ease-out</code></div>
-                <div class="sc-mov-token"><div><strong>Mola</strong><span>Passa um pouco do ponto e volta: pulso e elástico</span></div><div class="sc-mov-trilho" style="--d: var(--duration-slow); --e: var(--ease-spring)"><i></i></div><code>--ease-spring</code></div>
+                <div class="sc-mov-token"><div><strong>Mola</strong><span>Passa um pouco do ponto e volta: só o pulso</span></div><div class="sc-mov-trilho" style="--d: var(--duration-slow); --e: var(--ease-spring)"><i></i></div><code>--ease-spring</code></div>
               </div>
               <div class="yn-head">
                 <button class="yn-btn yn-btn--secondary" type="button" data-mov-curvas>Ver as curvas</button>
                 <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" id="mov-off"> Desligar o movimento nesta página</label>
               </div>
-              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Os dez detalhes, cada um funcionando e com o código para copiar, estão em <a href="#movimento">Movimento</a>.</span></p>
+              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Cada detalhe funcionando, com o código e quem faz assim, está em <a href="#movimento">Movimento</a>.</span></p>
             </div>
           </article>
         </div>
@@ -1137,7 +1083,9 @@ const apagou = await YNMovimento.perguntar({
   </div>
 </div>
 
-// Num arquivo de script. Em React: useEffect(() => YNMovimento.sugerir(ref.current, {...}), [])
+// Num arquivo de script. Em React, sempre com p => ... e as dependências vazias:
+// useEffect(() => YNMovimento.sugerir(ref.current, { procurar: t => api.clientes(t), escolher: cliente => setPedido(p => ({ ...p, cliente })) }), [])
+document.getElementById("cliente").addEventListener("input", () => pedido.cliente = null);   // mudou o texto: a escolha não vale mais
 YNMovimento.sugerir(document.getElementById("cliente"), {
   procurar: texto => api.clientes(texto),          // [{ nome, apoio }], lista ou promessa
   escolher: cliente => pedido.cliente = cliente,
@@ -1201,10 +1149,9 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card sc-card--wide" id="lista">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Lista de trabalho</h3><p>A tela que mais se usa. Marque duas linhas (Shift marca o intervalo), ordene, cancele um pedido pelo menu e desfaça. No celular cada pedido ocupa duas linhas de texto.</p></div>
+              <div class="sc-card__titles"><h3>Lista de trabalho</h3><p>A tela que mais se usa. Abre com o que vence primeiro em cima, e a cor fica só no que está apertado. Marque duas linhas, ordene, cancele pelo menu e desfaça.</p></div>
             </div>
             <div class="sc-demo" data-lista>
-              <div class="yn-segmented" role="group" aria-label="Densidade" data-denso><button type="button" aria-pressed="true" data-valor="">Normal</button><button type="button" aria-pressed="false" data-valor="compact">Compacta</button></div>
               <section class="yn-data" aria-label="Pedidos" data-yn-select="1 pedido selecionado|{n} pedidos selecionados">
                 <div class="yn-toolbar">
                   <div class="yn-input-wrap"><i data-lucide="search"></i><input class="yn-input" type="search" placeholder="Pedido ou cliente" aria-label="Buscar pedido ou cliente" enterkeyhint="search" data-busca></div>
@@ -1212,7 +1159,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   <form class="yn-filters" id="lista-filtros" popover="auto" aria-label="Filtros">
                     <div class="yn-dialog__header"><h2>Filtros</h2><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" popovertarget="lista-filtros" popovertargetaction="hide" aria-label="Fechar"><i data-lucide="x"></i></button></div>
                     <div class="yn-field"><label class="yn-label" for="lista-canal">Canal</label><select class="yn-input" id="lista-canal" data-canal><option value="">Todos os canais</option><option>Mercado Livre</option><option>Shopee</option><option>WhatsApp</option></select></div>
-                    <div class="yn-field yn-field--sheet"><label class="yn-label" for="lista-ordem">Ordenar por</label><select class="yn-input" id="lista-ordem" data-ordenar><option>Mais novos</option><option data-coluna="0" data-sentido="ascending">Prazo de envio</option><option data-coluna="1" data-sentido="descending">Maior total</option></select></div>
+                    <div class="yn-field yn-field--sheet"><label class="yn-label" for="lista-ordem">Ordenar por</label><select class="yn-input" id="lista-ordem" data-ordenar><option data-coluna="0" data-sentido="ascending">Prazo de envio</option><option>Mais novos</option><option data-coluna="1" data-sentido="descending">Maior total</option></select></div>
                     <div class="yn-filters__footer"><button class="yn-btn yn-btn--secondary" type="button" data-limpar>Limpar</button><button class="yn-btn yn-btn--primary" type="button" popovertarget="lista-filtros" popovertargetaction="hide">Ver pedidos</button></div>
                   </form>
                   <div class="yn-toolbar__end"><button class="yn-btn yn-btn--ghost yn-btn--icon yn-tooltip" type="button" data-tooltip="Baixar planilha" aria-label="Baixar planilha"><i data-lucide="download"></i></button></div>
@@ -1232,7 +1179,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                         <td class="yn-table__main" data-cell="title"><a href="#lista">Marina Duarte</a></td>
                         <td data-cell="meta">48213</td>
                         <td data-cell="meta" data-col="support">Mercado Livre</td>
-                        <td><span class="yn-badge" data-tone="warning">Para separar</span></td>
+                        <td><span class="yn-badge">Para separar</span></td>
                         <td data-cell="status" data-ordem="1"><span class="yn-deadline" data-state="soon">Hoje até 15:00</span></td>
                         <td class="yn-num" data-cell="value" data-ordem="18990">R$&nbsp;189,90</td>
                         <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48213"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48213"><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar><i data-lucide="ban"></i>Cancelar pedido</button></div></details></td>
@@ -1242,7 +1189,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                         <td class="yn-table__main" data-cell="title"><a href="#lista">Mercado São Jorge Ltda</a></td>
                         <td data-cell="meta">48212</td>
                         <td data-cell="meta" data-col="support">WhatsApp</td>
-                        <td data-cell="status"><span class="yn-badge" data-tone="info">Faturado</span></td>
+                        <td data-cell="status"><span class="yn-badge">Para separar</span></td>
                         <td data-ordem="3"><span class="yn-deadline">Amanhã</span></td>
                         <td class="yn-num" data-cell="value" data-ordem="348000">R$&nbsp;3.480,00</td>
                         <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48212"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48212"><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar><i data-lucide="ban"></i>Cancelar pedido</button></div></details></td>
@@ -1252,7 +1199,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                         <td class="yn-table__main" data-cell="title"><a href="#lista">João Vitor Albuquerque dos Santos</a></td>
                         <td data-cell="meta">48209</td>
                         <td data-cell="meta" data-col="support">Shopee</td>
-                        <td><span class="yn-badge" data-tone="warning">Para separar</span></td>
+                        <td><span class="yn-badge">Para separar</span></td>
                         <td data-cell="status" data-ordem="0"><span class="yn-deadline" data-state="late">Atrasado 1 dia</span></td>
                         <td class="yn-num" data-cell="value" data-ordem="7450">R$&nbsp;74,50</td>
                         <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48209"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48209"><button type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button"><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar><i data-lucide="ban"></i>Cancelar pedido</button></div></details></td>
@@ -1315,7 +1262,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
           <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48213"></label></td>
           <td class="yn-table__main" data-cell="title"><a href="/pedidos/48213">Marina Duarte</a></td>
           <td data-cell="meta">48213</td>
-          <td data-cell="status"><span class="yn-badge" data-status="paid">Pago</span></td>
+          <td data-cell="status"><span class="yn-badge">Para separar</span></td>
           <td class="yn-num" data-cell="value">R$&amp;nbsp;189,90</td>
         </tr>
       </tbody>
@@ -1384,7 +1331,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             <div class="sc-demo">
               <div class="yn-next yn-next--lead">
                 <div class="yn-next__body"><p class="yn-next__title">Ligar para Mercado São Jorge</p><p class="yn-next__meta">Hoje às 14:00, retorno da proposta de setembro</p></div>
-                <button class="yn-btn yn-btn--secondary" type="button">Registrar</button>
+                <button class="yn-btn yn-btn--primary" type="button">Registrar</button>
               </div>
               <div class="yn-next" data-state="late">
                 <span class="yn-next__icon"><i data-lucide="phone"></i></span>
@@ -1445,7 +1392,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card sc-card--wide" id="estados">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Vazio, sem resultado, carregando e erro</h3><p>Quatro situações, quatro telas. Vazio diz como começar; sem resultado repete o filtro; erro diz o que houve e oferece tentar de novo.</p></div>
+              <div class="sc-card__titles"><h3>Vazio, sem resultado, sem permissão, carregando e erro</h3><p>Cinco situações, cinco telas. Vazio diz como começar; sem resultado repete o filtro; erro diz o que houve e oferece tentar de novo.</p></div>
             </div>
             <div class="sc-demo">
               <div class="sc-cols">
@@ -1460,6 +1407,11 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   <p class="yn-empty__title">Nenhum pedido da Shopee com "Marina"</p>
                   <p>Limpe os filtros para ver os 312 pedidos do mês.</p>
                   <button class="yn-btn yn-btn--secondary" type="button">Limpar filtros</button>
+                </div>
+                <div class="yn-card yn-empty">
+                  <span class="yn-empty__icon"><i data-lucide="lock"></i></span>
+                  <p class="yn-empty__title">Você não vê os pedidos da Loja Joinville</p>
+                  <p>Quem libera é a gestão da loja.</p>
                 </div>
                 <div class="yn-card yn-empty" data-state="error" role="alert">
                   <span class="yn-empty__icon"><i data-lucide="cloud-off"></i></span>
@@ -1596,7 +1548,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="ranking">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Ranking e régua de meta</h3><p>Onde estou, onde deveria estar hoje e quanto falta.</p></div>
             </div>
@@ -1677,18 +1629,19 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             <div class="sc-demo">
               <p class="yn-muted">Aqui ele testa a <a href="ui/exemplos/loja-exemplo.html" target="_blank" rel="noopener">loja de exemplo</a>, que tem erros de propósito, como uma página que vende, usa rastreamento e pede dado pessoal.</p>
               <section data-diag-demo aria-label="Diagnóstico da loja de exemplo"></section>
-              <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico"&gt;&lt;/section&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-IZy8yY5fQPgS/nQ2Wa1G+B6w1nIQsvpjrHFoSTJrMyJkrS5n1F4ESlyUEoKE9IRf" crossorigin="anonymous"&gt;&lt;/script&gt;
-&lt;script&gt;
-  YNDiagnostico.montar(document.getElementById("diagnostico"), {
-    perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
-    paginas: ["/", "/clientes", "/pedidos"]
-  });
-&lt;/script&gt;</pre>
+              <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico" aria-label="Diagnóstico"&gt;&lt;/section&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-Ad5c6q5mDodK+LVvt94U+s8ZRsdREx9KujWhJ6orLyGQn6+yP802RsFs8QSNUmNh" crossorigin="anonymous" defer&gt;&lt;/script&gt;
+&lt;script src="/diagnostico-tela.js" defer&gt;&lt;/script&gt;
+
+// diagnostico-tela.js: num arquivo próprio, porque a CSP bloqueia script escrito dentro do HTML
+YNDiagnostico.montar(document.getElementById("diagnostico"), {
+  perfil: { publico: false, vende: false, rastreamento: false, dadosPessoais: true },
+  paginas: ["/", "/clientes", "/pedidos"]
+});</pre>
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="rodape-legal">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Rodapé legal e aviso de cookies</h3><p>Só em página aberta ao público. Sistema interno não precisa.</p></div>
             </div>
@@ -1800,7 +1753,46 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide" data-nocode>
+          <article class="sc-card sc-card--wide" data-nocode id="tela-lista">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Lista de pedidos</h3><p>No computador e no celular. Marque linhas, filtre, ordene e clique num pedido: a ficha dele abre.</p></div>
+              <a class="sc-link" href="ui/exemplos/pedidos.html" target="_blank" rel="noopener">Abrir em tela cheia<i data-lucide="external-link"></i></a>
+            </div>
+            <div class="sc-demo">
+              <figure class="sc-tela sc-dupla" aria-label="Exemplo funcionando: lista de pedidos">
+                <div class="sc-window" id="tela-pedidos"><iframe src="ui/exemplos/pedidos.html" title="Lista de pedidos no computador" loading="lazy"></iframe></div>
+                <div class="sc-window"><iframe src="ui/exemplos/pedidos.html" title="Lista de pedidos no celular" loading="lazy"></iframe></div>
+              </figure>
+            </div>
+          </article>
+
+          <article class="sc-card sc-card--wide" data-nocode id="tela-ficha">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Ficha do pedido</h3><p>Em cima, o que fazer agora, com o botão do lado. Clique em "Marcar como separado": o próximo passo aparece no lugar, e dá para desfazer.</p></div>
+              <a class="sc-link" href="ui/exemplos/pedido.html" target="_blank" rel="noopener">Abrir em tela cheia<i data-lucide="external-link"></i></a>
+            </div>
+            <div class="sc-demo">
+              <figure class="sc-tela sc-dupla" aria-label="Exemplo funcionando: ficha do pedido">
+                <div class="sc-window"><iframe src="ui/exemplos/pedido.html" title="Ficha do pedido no computador" loading="lazy"></iframe></div>
+                <div class="sc-window"><iframe src="ui/exemplos/pedido.html" title="Ficha do pedido no celular" loading="lazy"></iframe></div>
+              </figure>
+            </div>
+          </article>
+
+          <article class="sc-card sc-card--wide" data-nocode id="tela-configuracoes">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Configurações da conta</h3><p>Perfil, aparência, avisos e segurança num lugar só. O tema existe em todo sistema; a cor, só no projeto que liga esse extra.</p></div>
+              <a class="sc-link" href="ui/exemplos/configuracoes.html" target="_blank" rel="noopener">Abrir em tela cheia<i data-lucide="external-link"></i></a>
+            </div>
+            <div class="sc-demo">
+              <figure class="sc-tela sc-dupla" aria-label="Exemplo funcionando: configurações da conta">
+                <div class="sc-window"><iframe src="ui/exemplos/configuracoes.html" title="Configurações da conta no computador" loading="lazy"></iframe></div>
+                <div class="sc-window"><iframe src="ui/exemplos/configuracoes.html" title="Configurações da conta no celular" loading="lazy"></iframe></div>
+              </figure>
+            </div>
+          </article>
+
+          <article class="sc-card sc-card--wide" data-nocode id="dois-modelos">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Menu no celular: dois modelos</h3><p>Gaveta para quem trabalha no escritório. Abas embaixo para quem trabalha na rua.</p></div>
             </div>
@@ -1818,7 +1810,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="menu-completo">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Menu lateral completo</h3><p>Empresa ou filial no topo, contadores, grupos e o usuário no fim. Recolhe para só ícones.</p></div>
             </div>
@@ -1875,7 +1867,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="quadro">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Quadro</h3><p>Funil, produção, tarefas. Move com as setas, sem precisar arrastar.</p></div>
             </div>
@@ -1925,7 +1917,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="mensagens">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Caixa de mensagens</h3><p>WhatsApp e SAC: conversas à esquerda, conversa aberta à direita. No celular, uma coisa por vez.</p></div>
             </div>
@@ -1964,7 +1956,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="catalogo">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Catálogo e pedido</h3><p>Produto, quantidade, grade de tamanho e cor, carrinho sempre à mão.</p></div>
             </div>
@@ -2007,14 +1999,14 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="ficha">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Ficha 360</h3><p>O que fazer agora em cima, resumo fixo à esquerda, detalhe em abas.</p></div>
             </div>
             <div class="sc-demo">
               <div class="yn-next yn-next--lead" data-state="late">
                 <div class="yn-next__body"><p class="yn-next__title">Retornar sobre a proposta de setembro</p><p class="yn-next__meta">Era para ontem às 16:00, combinado por Carlos M.</p></div>
-                <button class="yn-btn yn-btn--secondary" type="button">Registrar contato</button>
+                <button class="yn-btn yn-btn--primary" type="button">Registrar contato</button>
               </div>
               <div class="yn-split">
                 <aside class="yn-split__aside">
@@ -2059,7 +2051,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide">
+          <article class="sc-card sc-card--wide" id="formulario">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Formulário longo</h3><p>Seções com título, campos em grade e ações sempre à vista no rodapé.</p></div>
             </div>
@@ -2097,7 +2089,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide" data-nocode>
+          <article class="sc-card sc-card--wide" data-nocode id="aba-diagnostico">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Aba Diagnóstico</h3><p>Obrigatória em todo sistema, no grupo Sistema do menu. Só o administrador vê.</p></div>
             </div>
@@ -2107,7 +2099,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
           </article>
 
-          <article class="sc-card sc-card--wide" data-nocode>
+          <article class="sc-card sc-card--wide" data-nocode id="tela-visao-geral">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Visão geral</h3><p>Obrigatória em todo sistema: o que o gestor vê no celular. Dá para instalar na tela inicial.</p></div>
             </div>
@@ -2128,25 +2120,62 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
         <div class="sc-section-head">
           <div>
             <h2 id="mov-title">Movimento</h2>
-            <p>Dez detalhes que fazem a tela parecer lisa. Cada um funcionando, com o código para copiar.</p>
+            <p>O que acontece quando a pessoa clica. Isto está em todo projeto; o que é só de vitrine ficou em <a href="#extras">Extras</a>. Cada um diz que empresa faz assim.</p>
           </div>
         </div>
         <div class="sc-grid">
 
-          <article class="sc-card">
+          <article class="sc-card sc-card--wide" id="limite">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Pulsar para confirmar</h3><p>A pessoa sente que deu certo, sem precisar ler.</p></div>
-              <code class="sc-classe">data-state="done"</code>
+              <div class="sc-card__titles"><h3>Clicou, respondeu</h3><p>Toda peça que se clica muda no aperto, antes de soltar. No celular isso é o que separa "funcionou" de "travou".</p></div>
+              <code class="sc-classe">:active</code>
             </div>
             <div class="sc-demo">
-              <div class="sc-mov-palco"><button class="yn-btn yn-btn--primary" type="button" data-mov="salvar">Salvar pedido</button></div>
-              <p class="yn-hint">Clique em Salvar. "Salvando" aparece na hora; deu certo, um pulso só, na cor de sucesso, e o botão volta ao normal.</p>
+              <ol class="sc-prazos">
+                <li><strong>Na hora</strong><span>A peça muda no aperto: escurece ou afunda 1px</span></li>
+                <li><strong>Até 200 ms</strong><span>A tela muda: o resultado aparece ou a janela abre</span></li>
+                <li><strong>Só depois de 300 ms</strong><span>"Salvando". Terminou antes? Vai direto para "Salvo"</span></li>
+                <li><strong>No fim</strong><span>✓ e a palavra no passado, no próprio botão</span></li>
+              </ol>
+              <div class="sc-toque" data-mov-toque>
+                <div class="yn-row"><button class="yn-btn yn-btn--secondary" type="button">Botão</button><button class="yn-chip" type="button" aria-pressed="false">Filtro <span class="yn-count">3</span></button>
+                  <div class="yn-segmented" role="group" aria-label="Exemplo de escolha"><button type="button" aria-pressed="true">Lista</button><button type="button" aria-pressed="false">Quadro</button></div>
+                  <details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Menu<i data-lucide="chevron-down"></i></summary><div class="yn-menu__list"><button type="button">Abrir</button><button type="button">Imprimir</button></div></details>
+                </div>
+                <nav class="yn-nav" aria-label="Exemplo de menu lateral"><a href="#limite" aria-current="page"><i data-lucide="shopping-cart"></i>Pedidos</a><a href="#limite"><i data-lucide="users"></i>Clientes</a></nav>
+              </div>
+              <p class="yn-hint sc-mov-nota" data-mov-medido role="status">Aperte e segure qualquer peça para ver a resposta. Aqui aparece o tempo do seu clique.</p>
+              <p class="yn-hint sc-mercado"><a href="https://developer.apple.com/design/human-interface-guidelines/buttons" target="_blank" rel="noopener">Apple</a>: sem resposta no aperto, a pessoa acha que o botão não aceitou. <a href="https://m3.material.io/foundations/interaction/states/applying-states" target="_blank" rel="noopener">Google</a>: vale para toda peça que se toca. Os 200 ms são o <a href="https://web.dev/articles/inp" target="_blank" rel="noopener">limite do Google</a> para clique bom; os 300, a espera que <a href="https://docs.stripe.com/stripe-apps/patterns/loading" target="_blank" rel="noopener">Stripe</a> e <a href="https://github.com/vercel-labs/web-interface-guidelines" target="_blank" rel="noopener">Vercel</a> usam para o "carregando" não piscar.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- As peças do padrão já respondem. Peça sua que se clica: -->
+              <style>
+                @media (hover: hover) { .meu-item:hover:not(:active) { background: var(--color-hover); } }
+                .meu-item:active { background: var(--color-pressed); }
+              </style>
+
+              <script>
+                // Em desenvolvimento: avisa no console todo clique que levou mais de 200 ms para mudar a tela
+                addEventListener("load", () => YNMovimento.vigiar());
+              </script>
+            </textarea>
+          </article>
+
+          <article class="sc-card">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Confirmar no próprio botão</h3><p>A pessoa vê que deu certo onde ela já está olhando.</p></div>
+              <code class="sc-classe">YNMovimento.salvar</code>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-mov-palco"><div class="yn-row"><button class="yn-btn yn-btn--primary" type="button" data-mov="salvar">Salvar pedido</button><button class="yn-btn yn-btn--secondary" type="button" data-mov="arquivar">Arquivar</button></div></div>
+              <p class="yn-hint">Salvar leva 1 segundo, então diz "Salvando". Arquivar é rápido e vai direto para "Arquivado". Nos dois, clicar duas vezes não grava duas.</p>
+              <p class="yn-hint sc-mercado">A palavra que muda no botão: <a href="https://m3.material.io/components/snackbar/guidelines" target="_blank" rel="noopener">Google</a> e <a href="https://carbondesignsystem.com/components/inline-loading/usage/" target="_blank" rel="noopener">IBM</a>. <a href="https://primer.style/product/ui-patterns/notification-messaging/" target="_blank" rel="noopener">GitHub</a> pede economia no aviso de "deu certo".</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <button class="yn-btn yn-btn--primary" type="button" id="salvar">Salvar pedido</button>
 
               <script>
-                // "Salvando" aparece na hora; quando o servidor confirma, o botão pulsa "Salvo"
+                // Trava na hora, "Salvando" depois de 300 ms, ✓ e "Salvo" no fim. Deu erro: avisa o motivo
                 salvar.addEventListener("click", () => YNMovimento.salvar(salvar, () => api.salvarPedido(pedido)));
               </script>
 
@@ -2157,54 +2186,31 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Expandir o cartão</h3><p>O próprio card cresce até virar o detalhe. O olho não se perde.</p></div>
-              <code class="sc-classe">data-yn-expand</code>
+              <div class="sc-card__titles"><h3>Demorou? Diga quanto falta</h3><p>Trabalho longo com "Salvando" parado parece travado, e a pessoa fecha a aba no meio.</p></div>
+              <code class="sc-classe">diz("3 de 12")</code>
             </div>
             <div class="sc-demo">
-              <div class="sc-mov-palco">
-                <article class="yn-card yn-card--action sc-mov-pedido" role="button" tabindex="0" data-yn-expand="mov-detalhe">
-                  <p class="yn-eyebrow">Pedido 4821</p>
-                  <p class="sc-mov-pedido__nome">Mercado São Jorge</p>
-                  <p class="yn-meta"><span>12 itens</span><span>R$&nbsp;3.480,00</span></p>
-                </article>
-              </div>
-              <p class="yn-hint">Clique no card. Esc e Fechar encolhem o detalhe de volta para o lugar.</p>
-
-              <dialog class="yn-modal" id="mov-detalhe" aria-labelledby="mov-detalhe-titulo">
-                <div class="yn-dialog__header">
-                  <h2 id="mov-detalhe-titulo">Pedido 4821</h2>
-                  <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-yn-collapse><i data-lucide="x"></i></button>
-                </div>
-                <dl class="yn-dl yn-dl--rows">
-                  <div><dt>Cliente</dt><dd>Mercado São Jorge</dd></div>
-                  <div><dt>Itens</dt><dd>12</dd></div>
-                  <div><dt>Total</dt><dd>R$&nbsp;3.480,00</dd></div>
-                  <div><dt>Entrega</dt><dd>até 02/10</dd></div>
-                </dl>
-                <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" data-yn-collapse>Fechar</button></div>
-              </dialog>
+              <div class="sc-mov-palco"><button class="yn-btn yn-btn--secondary" type="button" data-mov="emitir">Emitir as 12 notas fiscais</button></div>
+              <p class="yn-hint">A conta aparece no próprio botão, sem mudar o tamanho dele. Deu erro na sétima? O aviso diz qual foi.</p>
+              <p class="yn-hint sc-mercado"><a href="https://m3.material.io/components/loading-indicator/guidelines" target="_blank" rel="noopener">Google</a>: até 5 segundos, basta o sinal de carregando; passou disso, mostre o andamento.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
-              <article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="pedido-4821">
-                <p class="yn-eyebrow">Pedido 4821</p>
-                <p>Mercado São Jorge</p>
-              </article>
+              <button class="yn-btn yn-btn--secondary" type="button" id="emitir">Emitir as 12 notas fiscais</button>
 
-              <dialog class="yn-modal" id="pedido-4821" aria-labelledby="pedido-4821-titulo">
-                <div class="yn-dialog__header">
-                  <h2 id="pedido-4821-titulo">Pedido 4821</h2>
-                  <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-yn-collapse><i data-lucide="x"></i></button>
-                </div>
-                ...
-              </dialog>
-
-              <!-- Sem atributo: YNMovimento.expandir(card, dialog) e YNMovimento.recolher(dialog) -->
+              <script>
+                emitir.addEventListener("click", () => YNMovimento.salvar(emitir, async diz => {
+                  for (const [i, nota] of notas.entries()) {
+                    diz("Emitindo " + (i + 1) + " de " + notas.length);
+                    await api.emitirNota(nota);
+                  }
+                }, { salvando: "Emitindo", salvo: notas.length + " emitidas" }));
+              </script>
             </textarea>
           </article>
 
           <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Ícone com desfoque</h3><p>Um ícone vira o outro, sem troca seca.</p></div>
+              <div class="sc-card__titles"><h3>Ícone que troca</h3><p>Copiou, ligou, marcou: o ícone diz o estado.</p></div>
               <code class="sc-classe">.yn-swap</code>
             </div>
             <div class="sc-demo">
@@ -2213,6 +2219,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                 <code>BR123456789BR</code>
               </div>
               <p class="yn-hint">Clique para copiar. Serve para copiar, favoritar, tocar e pausar: todo ícone que muda de estado.</p>
+              <p class="yn-hint sc-mercado"><a href="https://vercel.com/geist/snippet" target="_blank" rel="noopener">Vercel</a> troca em 200 ms, crescendo de leve, como aqui. GitHub, Radix e shadcn trocam sem animar, e também serve.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <!-- Copia o texto e troca o ícone sozinho -->
@@ -2229,44 +2236,37 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Efeito elástico</h3><p>No fim da lista, ela estica um pouco e volta.</p></div>
-              <code class="sc-classe">.yn-elastic</code>
-            </div>
-            <div class="sc-demo">
-              <ul class="sc-mov-lista yn-elastic" tabindex="0" aria-label="Pedidos, lista elástica"></ul>
-              <p class="yn-hint">Role a lista até o fim e continue rolando. No celular o aparelho já faz isso sozinho; o padrão só não atrapalha.</p>
-            </div>
-            <textarea data-code hidden readonly aria-hidden="true">
-              <ul class="yn-elastic" style="max-height: 320px">
-                <li>Mercado São Jorge</li>
-                <li>Distribuidora Paraná</li>
-                ...
-              </ul>
-            </textarea>
-          </article>
-
-          <article class="sc-card">
-            <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Revelar com máscara</h3><p>A imagem abre de um lado para o outro, como cortina.</p></div>
-              <code class="sc-classe">.yn-reveal</code>
+              <div class="sc-card__titles"><h3>O resultado antes do servidor</h3><p>Dá para desfazer? Mostre já, e volte atrás se o servidor recusar.</p></div>
+              <code class="sc-classe">YNMovimento.naHora</code>
             </div>
             <div class="sc-demo">
               <div class="sc-mov-palco">
-                <article class="yn-product sc-mov-produto">
-                  <div class="yn-product__media"><img class="yn-reveal" data-mov-foto alt="Camiseta canelada tijolo"></div>
-                  <div class="yn-product__body"><p class="yn-product__name">Camiseta canelada tijolo</p><p class="yn-product__meta">Ref. 2071</p></div>
-                </article>
+                <div class="yn-row">
+                  <button class="yn-btn yn-btn--secondary" type="button" data-mov="carrinho"><i data-lucide="plus"></i>Adicionar</button>
+                  <span class="sc-mov-carrinho"><i data-lucide="shopping-cart"></i><span class="yn-count" data-mov-total>3</span></span>
+                </div>
+                <p class="yn-hint yn-num sc-mov-nota" data-mov-tempo>aguardando o clique</p>
               </div>
-              <div class="yn-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov="foto">Carregar de novo</button><span class="yn-hint">Só na primeira vez: imagem que já estava carregada aparece direto.</span></div>
+              <p class="yn-hint">Aqui o servidor leva 1,2 s e o número sobe na hora. Nunca em pagamento, nota ou mensagem enviada: ali o botão trava e espera.</p>
+              <p class="yn-hint sc-mercado"><a href="https://github.com/vercel-labs/web-interface-guidelines" target="_blank" rel="noopener">Vercel</a> escreve a mesma regra, e o <a href="https://react.dev/reference/react/useOptimistic" target="_blank" rel="noopener">React</a> tem função pronta para isso.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
-              <div class="yn-product__media"><img class="yn-reveal" src="/produtos/10482.jpg" alt="Camiseta básica preta" loading="lazy"></div>
+              <button class="yn-btn yn-btn--secondary" type="button" id="adicionar"><i data-lucide="plus"></i>Adicionar</button> <span class="yn-count" id="total">3</span>
+
+              <script>
+                // No clique. O contador sobe na hora; se o servidor recusar, volta e avisa
+                adicionar.addEventListener("click", () => YNMovimento.naHora({
+                  aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
+                  enviar: () => api.adicionarAoCarrinho(produto),
+                  desfazer: () => { total.textContent = --itens; }   // o aviso sai sozinho; falhou: "..." troca o texto
+                }));
+              </script>
             </textarea>
           </article>
 
           <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Escurecer o fundo</h3><p>Abriu uma janela na frente, o resto recua. Se tudo chama, nada chama.</p></div>
+              <div class="sc-card__titles"><h3>Escurecer só quando trava</h3><p>Fundo escuro quer dizer "resolva isto antes". Se dá para continuar usando o que está atrás, não escurece.</p></div>
               <code class="sc-classe">::backdrop</code>
             </div>
             <div class="sc-demo">
@@ -2280,7 +2280,8 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                 </div>
               </div>
               <div class="yn-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov="fundo">Abrir aqui</button><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-demo="modal">Abrir a janela de verdade</button></div>
-              <p class="yn-hint">Janela, painel lateral e folha de baixo escurecem. Menu e dica não.</p>
+              <p class="yn-hint">Janela, painel lateral e folha de baixo escurecem. Menu, dica, aviso e ficha ao lado não.</p>
+              <p class="yn-hint sc-mercado"><a href="https://developer.apple.com/design/human-interface-guidelines/sheets" target="_blank" rel="noopener">Apple</a> escurece o que não aceita clique e deixa claro o que aceita. <a href="https://docs.stripe.com/stripe-apps/design" target="_blank" rel="noopener">Stripe</a> faz a mesma divisão: a gaveta de editar escurece, a de consulta não.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <!-- O <dialog> aberto com showModal() já escurece o fundo e trava o que está atrás -->
@@ -2288,8 +2289,8 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                 <div class="yn-dialog__header"><h2 id="excluir-titulo">Excluir o pedido 4821?</h2></div>
                 <p class="yn-muted">Isso não pode ser desfeito.</p>
                 <div class="yn-dialog__footer">
-                  <button class="yn-btn yn-btn--secondary" type="button">Cancelar</button>
-                  <button class="yn-btn yn-btn--danger-solid" type="button">Excluir pedido</button>
+                  <button class="yn-btn yn-btn--secondary" type="button" data-yn-close>Cancelar</button>
+                  <button class="yn-btn yn-btn--danger-solid" type="button" data-yn-close>Excluir pedido</button>
                 </div>
               </dialog>
 
@@ -2299,7 +2300,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Uso frequente</h3><p>O que a pessoa usa toda hora abre na hora. Quanto mais usa, menos se mexe.</p></div>
+              <div class="sc-card__titles"><h3>O que se usa toda hora não anima</h3><p>Meio segundo de enfeite, trinta vezes por hora, vira espera.</p></div>
             </div>
             <div class="sc-demo">
               <div class="sc-mov-palco sc-mov-palco--menu">
@@ -2308,7 +2309,8 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   <div class="yn-menu__list"><button type="button">Novo pedido</button><button type="button">Abrir recente</button><button type="button">Buscar</button><button type="button">Ajustes</button></div>
                 </details>
               </div>
-              <p class="yn-hint">Abra o menu: ele não anima. Busca com lista, abas e filtro também não. Tela usada o dia inteiro pode desligar o resto com <code>data-motion="off"</code>.</p>
+              <p class="yn-hint">Com o mouse, o menu abre ao apertar, sem esperar soltar. Busca, abas e filtro também abrem secos. Tela usada o dia inteiro pode desligar o resto com <code>data-motion="off"</code>.</p>
+              <p class="yn-hint sc-mercado"><a href="https://developer.apple.com/design/human-interface-guidelines/motion" target="_blank" rel="noopener">Apple</a>: evite movimento no que se repete. <a href="https://atlassian.design/foundations/motion" target="_blank" rel="noopener">Atlassian</a>: dezenas de vezes por dia, no máximo 150 ms. Menu que abre ao apertar: <a href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener">Radix</a> e <a href="https://github.com/adobe/react-spectrum" target="_blank" rel="noopener">Adobe</a>.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <!-- O menu do padrão já abre sem animação: não acrescente uma -->
@@ -2324,7 +2326,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Lei de Fitts</h3><p>O botão importante é grande e fica perto de onde a pessoa já está.</p></div>
+              <div class="sc-card__titles"><h3>Botão grande e perto</h3><p>Lei de Fitts: alvo longe ou pequeno erra e cansa. O botão importante fica onde a pessoa já está.</p></div>
               <code class="sc-classe">.yn-btn--block</code>
             </div>
             <div class="sc-demo">
@@ -2347,7 +2349,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Lei de Hick</h3><p>Quanto mais opção, mais a pessoa demora. Fica só o que importa.</p></div>
+              <div class="sc-card__titles"><h3>Poucas opções</h3><p>Lei de Hick: quanto mais opção, mais a pessoa demora. Fica só o que importa.</p></div>
             </div>
             <div class="sc-demo">
               <div class="sc-mov-palco sc-mov-palco--topo">
@@ -2371,34 +2373,23 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </textarea>
           </article>
 
-          <article class="sc-card">
+          <article class="sc-card sc-card--wide" data-nocode id="ficou-de-fora">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Limite de 400 ms</h3><p>Clicou, a tela responde em menos de meio segundo. Passou disso, parece que travou.</p></div>
-              <code class="sc-classe">YNMovimento.naHora</code>
+              <div class="sc-card__titles"><h3>Ficou de fora, e por quê</h3><p>Aparece em vídeo de tendência e em tela pronta. Não ajuda quem trabalha oito horas na tela.</p></div>
             </div>
             <div class="sc-demo">
-              <div class="sc-mov-palco">
-                <div class="yn-row">
-                  <button class="yn-btn yn-btn--secondary" type="button" data-mov="carrinho"><i data-lucide="plus"></i>Adicionar</button>
-                  <span class="sc-mov-carrinho"><i data-lucide="shopping-cart"></i><span class="yn-count" data-mov-total>3</span></span>
-                </div>
-                <p class="yn-hint yn-num sc-mov-nota" data-mov-tempo>aguardando o clique</p>
-              </div>
-              <p class="yn-hint">Aqui o servidor leva 1,2 s. A tela mostra o resultado antes e desfaz se o servidor recusar.</p>
+              <div class="yn-table-wrap"><table class="yn-table yn-table--stack" id="fora">
+                <thead><tr><th scope="col">Efeito</th><th scope="col">Por que não</th></tr></thead>
+                <tbody>
+                  <tr><td class="yn-table__main">Lista que estica no fim</td><td data-label="Por que não">O aparelho já faz sozinho, no iPhone, no Android e no Mac. Refazer por cima briga com a rolagem.</td></tr>
+                  <tr><td class="yn-table__main">Desfoque na troca de ícone</td><td data-label="Por que não">Nenhuma das 6 ferramentas de trabalho que olhamos usa, e é receita pronta de pacote de instruções para IA.</td></tr>
+                  <tr><td class="yn-table__main">Anel e fundo verde no "Salvo"</td><td data-label="Por que não">Não achamos em nenhuma das 14 empresas que lemos. O botão branco virava um segundo bloco cheio na tela.</td></tr>
+                  <tr><td class="yn-table__main">Bloco que sobe ao aparecer; cartão que se mexe com o mouse</td><td data-label="Por que não"><span>É o que mais parece feito por IA. <a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">A própria Anthropic avisa</a>.</span></td></tr>
+                  <tr><td class="yn-table__main">Ondinha no toque</td><td data-label="Por que não">É a assinatura do Android. Dura 450 ms e não diz nada que escurecer na hora já não diga.</td></tr>
+                  <tr><td class="yn-table__main">Botão em pílula e canto de 20px</td><td data-label="Por que não">Moda de 2026. Não muda leitura nem velocidade.</td></tr>
+                </tbody>
+              </table></div>
             </div>
-            <textarea data-code hidden readonly aria-hidden="true">
-              <script>
-                // O contador sobe na hora; se o servidor recusar, volta e avisa
-                YNMovimento.naHora({
-                  aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
-                  enviar: () => api.adicionarAoCarrinho(produto),
-                  desfazer: () => { total.textContent = --itens; }   // o aviso sai sozinho; falhou: "..." troca o texto
-                });
-
-                // Em desenvolvimento: avisa no console todo clique que passou de 400 ms
-                YNMovimento.vigiar();
-              </script>
-            </textarea>
           </article>
 
         </div>
@@ -2409,7 +2400,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
         <div class="sc-section-head">
           <div>
             <h2 id="aca-title">Acabamento</h2>
-            <p>O que faz uma tela parecer gerada e o que fazer no lugar. A regra 19 do Diagnóstico mede 16 dos 19 sinais sozinha: até 1 passa, 4 ou mais reprova.</p>
+            <p>De um lado o vício de tela gerada, do outro o padrão, e quem no mercado faz igual. A regra 19 do Diagnóstico mede 16 dos 19 sinais sozinha: até 1 passa, 4 ou mais reprova.</p>
           </div>
         </div>
         <div class="sc-grid">
@@ -2427,12 +2418,13 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   <div class="yn-row"><nav class="yn-nav" aria-label="Exemplo de menu"><a href="#acabamento" aria-current="page"><i data-lucide="shopping-cart"></i>Pedidos</a></nav><button class="yn-chip" type="button" aria-pressed="true">Para separar <span class="yn-count">12</span></button><button class="yn-btn yn-btn--primary" type="button">Novo pedido</button></div>
                 </div>
               </div>
+              <p class="yn-hint sc-mercado">Regra escrita em <a href="https://primer.style/product/components/button/guidelines/" target="_blank" rel="noopener">GitHub</a>, <a href="https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/page" target="_blank" rel="noopener">Shopify</a>, <a href="https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines" target="_blank" rel="noopener">IBM</a>, <a href="https://tangram.rdstation.com.br/en/docs/components/button/" target="_blank" rel="noopener">RD Station</a> e <a href="https://nuvemshop.dev/en-US/apps/admin/design-guidelines/concept-usage" target="_blank" rel="noopener">Nuvemshop</a>.</p>
             </div>
           </article>
 
           <article class="sc-card sc-card--wide" data-nocode>
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Uma faixa, não quatro cartões iguais</h3><p>Rótulo em maiúscula espaçada, ícone em quadradinho colorido e quatro caixas do mesmo peso são o retrato do painel de template.</p></div>
+              <div class="sc-card__titles"><h3>Uma faixa, não quatro cartões, e o número leva à lista</h3><p>Rótulo em maiúscula espaçada, ícone em quadradinho e quatro caixas do mesmo peso são o retrato do painel de template. Clicou em "Atrasados 2", abre os 2.</p></div>
             </div>
             <div class="sc-demo">
               <div class="sc-par">
@@ -2446,34 +2438,73 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                 </div>
                 <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
                   <div class="yn-container"><div class="yn-kpis">
-                    <div class="yn-kpi yn-kpi--lead"><p class="yn-eyebrow">Para separar</p><p class="yn-kpi__value">12</p><p class="yn-kpi__delta">3 saem até 15:00</p></div>
-                    <div class="yn-kpi"><p class="yn-eyebrow">Atrasados</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">1 a mais que ontem</p></div>
+                    <a class="yn-kpi yn-kpi--lead" href="#tela-lista"><p class="yn-eyebrow">Para separar</p><p class="yn-kpi__value">12</p><p class="yn-kpi__delta">3 saem até 15:00</p></a>
+                    <a class="yn-kpi" href="#tela-lista"><p class="yn-eyebrow">Atrasados</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">1 a mais que ontem</p></a>
                     <div class="yn-kpi"><p class="yn-eyebrow">Vendido hoje</p><p class="yn-kpi__value"><small>R$&nbsp;</small>18.430<small>,20</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre ontem</p></div>
                   </div></div>
                 </div>
               </div>
+              <p class="yn-hint sc-mercado">Números numa faixa: <a href="https://shopify.dev/docs/api/app-home/latest/patterns/compositions/metrics-card" target="_blank" rel="noopener">Shopify</a> e Stripe. Número que abre a lista: <a href="https://demo.mercury.com/invoicing" target="_blank" rel="noopener">Mercury</a> e <a href="https://ajuda.omie.com.br/pt-BR/articles/9260936-visualizando-e-entendendo-o-resumo-financeiro" target="_blank" rel="noopener">Omie</a>.</p>
             </div>
           </article>
 
-          <article class="sc-card" data-nocode>
+          <article class="sc-card sc-card--wide" data-nocode id="cor-na-lista">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Status se lê, não brilha</h3><p>Dez pílulas pastel numa coluna viram confete. Sinal e palavra dizem o mesmo, e a forma do sinal funciona para quem não vê a cor.</p></div>
+              <div class="sc-card__titles"><h3>Cor só no que aperta</h3><p>Cinco pílulas pastel numa coluna viram confete, e nenhuma diz o que fazer. No padrão, o que está andando ou acabou fica quieto; o que aperta aparece sozinho.</p></div>
             </div>
             <div class="sc-demo">
               <div class="sc-par">
                 <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="x"></i>Vício</span>
-                  <div class="yn-stack yn-stack--sm"><span class="sc-ia-pilula" style="--tom: var(--color-info)">Faturado</span><span class="sc-ia-pilula" style="--tom: var(--color-warning)">Para separar</span><span class="sc-ia-pilula" style="--tom: var(--color-success)">Entregue</span><span class="sc-ia-pilula" style="--tom: var(--color-danger)">Cancelado</span></div>
+                  <div class="yn-table-wrap"><table class="yn-table"><thead><tr><th scope="col">Cliente</th><th scope="col">Status</th></tr></thead><tbody><tr><td class="yn-table__main">João Vitor A.</td><td><span class="sc-ia-pilula" style="--tom: var(--color-info)">Faturado</span></td></tr><tr><td class="yn-table__main">Marina Duarte</td><td><span class="sc-ia-pilula" style="--tom: var(--color-info)">NF-e emitida</span></td></tr><tr><td class="yn-table__main">Distribuidora Paraná</td><td><span class="sc-ia-pilula" style="--tom: var(--color-info)">Enviado</span></td></tr><tr><td class="yn-table__main">Rafael T.</td><td><span class="sc-ia-pilula" style="--tom: var(--color-success)">Entregue</span></td></tr><tr><td class="yn-table__main">Ana Paula R.</td><td><span class="sc-ia-pilula" style="--tom: var(--color-danger)">Cancelado</span></td></tr></tbody></table></div>
                 </div>
                 <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
-                  <div class="yn-stack yn-stack--sm"><span class="yn-badge" data-tone="info">Faturado</span><span class="yn-badge" data-tone="warning">Para separar</span><span class="yn-badge" data-tone="success">Entregue</span><span class="yn-badge" data-tone="danger">Cancelado</span></div>
+                  <div class="yn-table-wrap"><table class="yn-table yn-table--list"><thead><tr><th scope="col">Cliente</th><th scope="col">Status</th><th scope="col">Enviar até</th></tr></thead><tbody><tr><td class="yn-table__main" data-cell="title">João Vitor A.</td><td data-cell="meta"><span class="yn-badge">Para separar</span></td><td data-cell="status"><span class="yn-deadline" data-state="late">Atrasado 1 dia</span></td></tr><tr><td class="yn-table__main" data-cell="title">Marina Duarte</td><td data-cell="meta"><span class="yn-badge">Para embalar</span></td><td data-cell="status"><span class="yn-deadline" data-state="soon">Hoje até 15:00</span></td></tr><tr><td class="yn-table__main" data-cell="title">Distribuidora Paraná</td><td data-cell="meta"><span class="yn-badge" data-status="shipped">Enviado</span></td><td data-cell="status"><span class="yn-deadline">Chega quinta</span></td></tr><tr><td class="yn-table__main" data-cell="title">Rafael T.</td><td data-cell="meta"><span class="yn-badge" data-status="delivered">Entregue</span></td><td data-cell="status"><span class="yn-deadline">Ontem</span></td></tr><tr><td class="yn-table__main" data-cell="title">Ana Paula R.</td><td data-cell="meta"><span class="yn-badge" data-status="cancelled">Cancelado</span></td><td data-cell="status"></td></tr></tbody></table></div>
                 </div>
               </div>
+              <p class="yn-hint sc-mercado">Um sinal de gravidade por linha: <a href="https://shopify.dev/docs/apps/design/layout" target="_blank" rel="noopener">Shopify</a>. Sem sinal quando ninguém precisa agir: <a href="https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators" target="_blank" rel="noopener">IBM</a>. Concluído sem cor, depois de testar com gente: <a href="https://design-system.service.gov.uk/components/task-list/" target="_blank" rel="noopener">governo britânico</a>. O status que diz o que falta: <a href="https://atendimento.nuvemshop.com.br/pt_BR/minhas-vendas/como-administrar-meus-pedidos-na-pagina-de-vendas" target="_blank" rel="noopener">Nuvemshop</a> ("Por embalar", "Por enviar").</p>
             </div>
           </article>
 
-          <article class="sc-card" data-nocode>
+          <article class="sc-card sc-card--wide" data-nocode id="abre-no-trabalho">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Aviso diz o que fazer</h3><p>A borda grossa só na esquerda é assinatura de template, e "existem pendências" não ajuda ninguém.</p></div>
+              <div class="sc-card__titles"><h3>A lista abre no trabalho de hoje</h3><p>Quem chega de manhã quer saber o que sai primeiro, não o que entrou por último. "Todos" existe, e é a última aba.</p></div>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-par">
+                <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="x"></i>Vício</span>
+                  <div class="yn-tabs" role="tablist" aria-label="Exemplo do vício"><button class="yn-tab" type="button" role="tab" aria-selected="true">Todos <span class="yn-count">4.812</span></button><button class="yn-tab" type="button" role="tab" aria-selected="false" tabindex="-1">Pendentes</button></div>
+                  <div class="yn-table-wrap"><table class="yn-table"><thead><tr><th scope="col">Cliente</th><th scope="col" aria-sort="descending">Entrou em</th></tr></thead><tbody><tr><td class="yn-table__main">Sônia Batista</td><td>hoje, 14:20</td></tr><tr><td class="yn-table__main">Lucas Andrade</td><td>hoje, 14:02</td></tr><tr><td class="yn-table__main">Beatriz Lopes</td><td>hoje, 13:48</td></tr></tbody></table></div>
+                </div>
+                <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
+                  <div class="yn-tabs" role="tablist" aria-label="Exemplo do padrão"><button class="yn-tab" type="button" role="tab" aria-selected="true">Para separar <span class="yn-count">7</span></button><button class="yn-tab" type="button" role="tab" aria-selected="false" tabindex="-1">Atrasados <span class="yn-count" data-tone="danger">2</span></button><button class="yn-tab" type="button" role="tab" aria-selected="false" tabindex="-1">Todos</button></div>
+                  <div class="yn-table-wrap"><table class="yn-table"><thead><tr><th scope="col">Cliente</th><th scope="col" aria-sort="ascending">Enviar até</th></tr></thead><tbody><tr><td class="yn-table__main">João Vitor A.</td><td><span class="yn-deadline" data-state="late">Atrasado 1 dia</span></td></tr><tr><td class="yn-table__main">Pedro Lima</td><td><span class="yn-deadline" data-state="late">Atrasado 3 h</span></td></tr><tr><td class="yn-table__main">Marina Duarte</td><td><span class="yn-deadline" data-state="soon">Hoje até 15:00</span></td></tr></tbody></table></div>
+                </div>
+              </div>
+              <p class="yn-hint sc-mercado"><a href="https://vendedores.mercadolivre.com.br/nota/ferramentas-para-administrar-melhor-suas-vendas-como-usa-las" target="_blank" rel="noopener">Mercado Livre</a> abre em "Envios de hoje", com o que vence primeiro em cima. <a href="https://linear.app/docs/my-issues" target="_blank" rel="noopener">Linear</a> faz o mesmo com o que é urgente.</p>
+            </div>
+          </article>
+
+          <article class="sc-card sc-card--wide" data-nocode id="botao-ao-lado">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>O botão mora ao lado do que ele resolve</h3><p>Botão cheio no canto de cima, longe do problema, obriga a pessoa a ligar os dois na cabeça.</p></div>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-par">
+                <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="x"></i>Vício</span>
+                  <div class="yn-head"><h4>Pedido 48209</h4><span class="sc-ia-cheio"><i data-lucide="printer"></i>Etiqueta</span></div>
+                  <div class="yn-row"><span class="sc-ia-pilula" style="--tom: var(--color-info)">Faturado</span><span class="sc-ia-pilula" style="--tom: var(--color-danger)">Atrasado</span></div>
+                </div>
+                <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
+                  <div class="yn-container"><div class="yn-next yn-next--lead" data-state="late"><div class="yn-next__body"><p class="yn-next__title">Imprimir a etiqueta e separar</p><p class="yn-next__meta">Atrasado 1 dia. A coleta passa hoje às 16:30.</p></div><button class="yn-btn yn-btn--primary" type="button"><i data-lucide="printer"></i>Imprimir etiqueta</button></div></div>
+                </div>
+              </div>
+              <p class="yn-hint sc-mercado"><a href="https://vendedores.mercadolivre.com.br/nota/ferramentas-para-administrar-melhor-suas-vendas-como-usa-las" target="_blank" rel="noopener">Mercado Livre</a> põe "Imprimir etiqueta" na linha do status da venda. <a href="https://www.shopify.com/blog/admin-new-look" target="_blank" rel="noopener">Shopify</a> põe o único botão cheio dentro do bloco do que falta enviar.</p>
+            </div>
+          </article>
+
+          <article class="sc-card sc-card--wide" data-nocode>
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Um aviso por vez, com o botão que resolve</h3><p>A borda grossa só na esquerda é assinatura de template, e "existem pendências" não ajuda ninguém. O aviso aparece na hora da decisão.</p></div>
             </div>
             <div class="sc-demo">
               <div class="sc-par">
@@ -2481,9 +2512,10 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   <div class="sc-ia-fita"><b>⚠️ Atenção!</b><span>Existem pendências que precisam da sua atenção.</span></div>
                 </div>
                 <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
-                  <div class="yn-next" data-state="late"><span class="yn-next__icon"><i data-lucide="phone"></i></span><div class="yn-next__body"><p class="yn-next__title">Ligar para Mercado São Jorge</p><p class="yn-next__meta">Era para ontem às 16:00</p></div></div>
+                  <div class="yn-next" data-state="late"><span class="yn-next__icon"><i data-lucide="circle-alert"></i></span><div class="yn-next__body"><p class="yn-next__title">Mercado São Jorge deve R$&nbsp;4.280,00 há 26 dias</p><p class="yn-next__meta">Aparece ao escolher o cliente no pedido novo</p></div><button class="yn-btn yn-btn--secondary" type="button">Ver cobrança</button></div>
                 </div>
               </div>
+              <p class="yn-hint sc-mercado">Um aviso por tela: <a href="https://primer.style/product/components/banner/guidelines/" target="_blank" rel="noopener">GitHub</a>, <a href="https://atlassian.design/components/banner/usage" target="_blank" rel="noopener">Atlassian</a> e <a href="https://tangram.rdstation.com.br/en/docs/components/message/" target="_blank" rel="noopener">RD Station</a>. Aviso na hora de vender para quem deve: <a href="https://ajuda.contaazul.com/hc/pt-br/articles/51187387547277-Novidades-o-que-mudou-na-Conta-Azul-Pro-em-2026" target="_blank" rel="noopener">Conta Azul</a>.</p>
             </div>
           </article>
 
@@ -2524,6 +2556,333 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
         </div>
       </section>
 
+      <!-- 07 EXTRAS -->
+      <section class="sc-section" id="extras" data-section="extras" aria-labelledby="ext-title">
+        <div class="sc-section-head">
+          <div>
+            <h2 id="ext-title">Extras</h2>
+            <p>Vêm desligados. Cada um entra no projeto que tem o motivo; sem motivo, fica de fora.</p>
+          </div>
+        </div>
+        <div class="sc-grid">
+
+          <article class="sc-card sc-card--wide" id="cor-da-pessoa">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Cada pessoa escolhe a cor</h3><p>Fica em Configurações da conta. As principais em cima, a cartela para clicar e a bolinha para arrastar: a tela inteira muda na hora.</p></div>
+              <code class="sc-classe">.yn-color</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>O dono quer que cada um deixe o sistema com a cara dele, ou a equipe trabalha com dois sistemas parecidos abertos.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>A marca do cliente tem que aparecer igual para todo mundo. É o caso da maioria.</dd></div>
+              </dl>
+              <div class="sc-aparencia">
+                <div class="yn-field">
+                  <span class="yn-label" id="ap-cor">Cor do sistema</span>
+                  <div class="yn-color">
+                    <div class="yn-swatches" role="radiogroup" aria-labelledby="ap-cor">
+                      <label class="yn-swatch" data-cor-padrao><input type="radio" name="cor-aparencia" value="" data-yn-pref="cor"><span>Padrão</span></label>
+                      <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor-aparencia" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
+                      <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor-aparencia" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
+                      <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor-aparencia" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
+                      <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor-aparencia" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
+                      <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor-aparencia" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
+                    </div>
+                    <div class="yn-palette" data-yn-palette></div>
+                    <div class="yn-wheel" data-yn-wheel></div>
+                    <p class="yn-hint">Agora: <strong data-yn-color-name>Padrão</strong></p>
+                  </div>
+                </div>
+
+                <div class="sc-efeitos" aria-label="Onde a cor aparece">
+                  <div><span class="yn-hint">Ação principal</span><button class="yn-btn yn-btn--primary" type="button" style="justify-self: start">Novo pedido</button></div>
+                  <div><span class="yn-hint">Onde estou</span><nav class="yn-nav" aria-label="Exemplo de menu"><a href="#aparencia" aria-current="page"><i data-lucide="shopping-cart"></i>Pedidos</a></nav></div>
+                  <div><span class="yn-hint">Aba e escolhas</span><nav class="yn-tabs" aria-label="Exemplo de abas"><a class="yn-tab" href="#aparencia" aria-current="page">Todos</a><a class="yn-tab" href="#aparencia">Atrasados</a></nav><div class="yn-row"><label class="yn-check"><input type="checkbox" checked> Com nota</label><label class="yn-check"><input type="radio" name="ap-r" checked> Pix</label></div></div>
+                  <div><span class="yn-hint">Quanto já foi</span><progress class="yn-progress" value="62" max="100" aria-label="62% importado">62%</progress><ol class="yn-steps"><li class="yn-step" data-state="current"><span class="yn-step__dot"></span><p class="yn-step__title">Em transporte</p></li></ol></div>
+                  <div><span class="yn-hint">Você no gráfico</span><ul class="yn-bars"><li class="yn-bars__row" style="--value: 92"><span class="yn-bars__label">Pedro A.</span><span class="yn-bars__track"><span class="yn-bars__fill"></span></span><span class="yn-bars__value">96</span></li><li class="yn-bars__row" aria-current="true" style="--value: 78"><span class="yn-bars__label">Você</span><span class="yn-bars__track"><span class="yn-bars__fill"></span></span><span class="yn-bars__value">82</span></li></ul></div>
+                  <div><span class="yn-hint">A resposta da equipe</span><div class="yn-bubble" data-from="me" style="justify-self: start">Saiu ontem à tarde, chega até quinta.</div></div>
+                </div>
+              </div>
+              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>O botão fica na cor exata do quadradinho, com a letra branca ou preta, a que se lê melhor. Tom que quase some no fundo, como o amarelo pastel no claro, vai para o vizinho mais forte. As cores de status não mudam. <a href="#tela-configuracoes">Ver na tela de Configurações</a></span></p>
+              <textarea data-code hidden>
+<!-- Em Configurações da conta > Aparência. Precisa do ui/cor.js, que só entra no projeto que usa este extra -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/cor.js" integrity="sha384-TLsbzMBVky0skTtIzK/oo6WQhg67mG9X+AlEgVorzwMFhViJYMsAS1Q3SUIRkIYP" crossorigin="anonymous" defer></script>
+
+<div class="yn-color">
+  <div class="yn-swatches" role="radiogroup" aria-label="Cor do sistema">
+    <!-- A primeira volta para a cor do sistema. Sistema de cliente: diga qual é, no claro e no escuro -->
+    <label class="yn-swatch" style="--accent-light: #D7263D; --accent-dark: #D7263D"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
+    <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
+    <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
+    <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
+    <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
+    <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
+  </div>
+  <div class="yn-palette" data-yn-palette></div> <!-- a cartela: clicar -->
+  <div class="yn-wheel" data-yn-wheel></div>     <!-- a roda: arrastar -->
+  <p class="yn-hint">Agora: <strong data-yn-color-name></strong></p>
+</div>
+
+<!-- Cada parte pode ficar de fora. Só as principais? Tire a cartela, a roda e o cor.js.
+     Uma cor fixa para todos? Nada disto: escreva no <html> da página, <html lang="pt-BR" data-accent="petroleo"> -->
+              </textarea>
+            </div>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="vidro">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Vidro no que flutua</h3><p>O transparente da Apple: a barra deixa ver, desfocado, o que passa por trás. Sem ele, barras e menus são cheios, que é o normal do padrão.</p></div>
+              <code class="sc-classe">data-glass="on"</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>App de celular com foto ou mapa passando atrás das barras: catálogo, vitrine, entrega.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>CRM, painel, tabela e formulário. Atrás da barra só tem mais texto, e o celular barato gasta mais para desenhar.</dd></div>
+              </dl>
+              <div class="sc-vidro">
+                <div class="sc-vidro__palco" data-glass="on" id="vidro-palco">
+                  <div class="sc-vidro__fotos" tabindex="0" role="group" aria-label="Fotos de produtos: role para ver o vidro">
+                    <img src="ui/exemplos/fotos/camiseta-tijolo.svg" alt="Camiseta canelada tijolo" width="200" height="200" data-origem="propria">
+                    <img src="ui/exemplos/fotos/camiseta-azul.svg" alt="Camiseta gola V azul" width="200" height="200" data-origem="propria">
+                    <img src="ui/exemplos/fotos/camiseta-verde.svg" alt="Camiseta raglan verde" width="200" height="200" data-origem="propria">
+                    <img src="ui/exemplos/fotos/camiseta-mostarda.svg" alt="Camiseta estonada mostarda" width="200" height="200" data-origem="propria">
+                    <img src="ui/exemplos/fotos/camiseta-preta.svg" alt="Camiseta básica preta" width="200" height="200" data-origem="propria">
+                    <img src="ui/exemplos/fotos/camiseta-cru.svg" alt="Camiseta oversized cru" width="200" height="200" data-origem="propria">
+                    <img src="ui/exemplos/fotos/camiseta-vinho.svg" alt="Camiseta básica vinho" width="200" height="200" data-origem="propria">
+                    <img src="ui/exemplos/fotos/camiseta-ameixa.svg" alt="Camiseta oversized ameixa" width="200" height="200" data-origem="propria">
+                  </div>
+                  <div class="sc-vidro__botoes">
+                    <button class="yn-btn yn-btn--glass yn-btn--icon" type="button" aria-label="Favoritar"><i data-lucide="heart"></i></button>
+                    <button class="yn-btn yn-btn--glass yn-btn--icon" type="button" aria-label="Compartilhar"><i data-lucide="share-2"></i></button>
+                  </div>
+                  <div class="yn-glass sc-vidro__barra"><p>3 itens <strong>R$&nbsp;164,70</strong></p><button class="yn-btn yn-btn--primary" type="button">Ver pedido</button></div>
+                </div>
+                <div>
+                  <p class="yn-label">Onde usa</p>
+                  <ul class="sc-lista-regra">
+                    <li><i data-lucide="check"></i>Abas embaixo e barra do topo, no celular</li>
+                    <li><i data-lucide="check"></i>Ações presas no pé: Salvar, Ver pedido, seleção</li>
+                    <li><i data-lucide="check"></i>Menu aberto, busca com lista, aviso rápido</li>
+                    <li><i data-lucide="check"></i>Botão flutuante e botão em cima de foto ou mapa</li>
+                  </ul>
+                  <label class="yn-check" style="margin-top: var(--space-5)"><input type="checkbox" role="switch" class="yn-switch" id="vidro-liga" checked> Vidro ligado neste exemplo</label>
+                </div>
+                <div>
+                  <p class="yn-label">Onde não usa</p>
+                  <ul class="sc-lista-regra">
+                    <li><i data-lucide="x"></i>Cartão, tabela, formulário e menu lateral</li>
+                    <li><i data-lucide="x"></i>Botão comum: vidro é do que flutua</li>
+                    <li><i data-lucide="x"></i>Janela que escurece a tela: ou escurece, ou deixa ver</li>
+                    <li><i data-lucide="x"></i>Vidro dentro de vidro, e texto cinza em cima dele</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Lê bem mesmo sem o desfoque: 11:1 no claro e 7:1 no escuro com o pior fundo atrás. Desliga sozinho em aparelho fraco e para quem pediu mais contraste. No app de iPhone, é o <code>expo-glass-effect</code> (docs/extras/vidro.md).</span></p>
+              <textarea data-code hidden>
+<!-- No sistema todo (abas embaixo, barra do topo no celular, menus, ações presas no pé, avisos):
+     escreva no <html> da página, <html lang="pt-BR" data-glass="on"> -->
+
+<!-- Ou só na área que tem foto ou mapa. A barra sua você posiciona e dá o espaço de dentro -->
+<div class="galeria" data-glass="on">
+  <button class="yn-btn yn-btn--glass yn-btn--icon" type="button" aria-label="Favoritar"><i data-lucide="heart"></i></button>
+  <div class="yn-glass" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 7px 7px 7px var(--space-4)"><span>3 itens <strong>R$ 164,70</strong></span> <button class="yn-btn yn-btn--primary" type="button">Ver pedido</button></div>
+</div>
+
+<!-- Em Configurações, para quem prefere sem (só no sistema que tem vidro) -->
+<label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Barras e menus transparentes</label>
+              </textarea>
+            </div>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="ficha-ao-lado">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Ficha ao lado da lista</h3><p>Clicou na linha, a ficha abre à direita e a lista continua viva. A seta do teclado passa para o próximo.</p></div>
+              <code class="sc-classe">data-yn-peek</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Alguém confere um registro atrás do outro, no computador: liberar pedido, cobrar, aprovar cadastro.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>A pessoa abre um e fica nele, a ficha é comprida, ou a equipe usa mais o celular. Ali o clique abre a página, como sempre.</dd></div>
+              </dl>
+              <div class="yn-cols" id="lado-demo">
+                <section class="yn-data" aria-label="Pedidos para liberar">
+                  <div class="yn-table-wrap"><table class="yn-table yn-table--list" data-yn-peek="lado-ficha">
+                    <thead><tr><th scope="col">Cliente</th><th scope="col">Pedido</th><th scope="col">Canal</th><th scope="col">Enviar até</th><th class="yn-num" scope="col">Total</th></tr></thead>
+                    <tbody>
+                    <tr data-itens="12" data-cidade="Curitiba, PR"><td class="yn-table__main" data-cell="title"><a href="ui/exemplos/pedido.html?n=48201">Mercado São Jorge</a></td><td data-cell="meta">48201</td><td data-cell="meta">Mercado Livre</td><td data-cell="status"><span class="yn-deadline" data-state="late">Atrasado 3 h</span></td><td class="yn-num" data-cell="value">R$&nbsp;3.480,00</td></tr>
+                    <tr data-itens="2" data-cidade="Joinville, SC"><td class="yn-table__main" data-cell="title"><a href="ui/exemplos/pedido.html?n=48200">Marina Duarte</a></td><td data-cell="meta">48200</td><td data-cell="meta">Shopee</td><td data-cell="status"><span class="yn-deadline" data-state="soon">Hoje até 15:00</span></td><td class="yn-num" data-cell="value">R$&nbsp;189,90</td></tr>
+                    <tr data-itens="48" data-cidade="Londrina, PR"><td class="yn-table__main" data-cell="title"><a href="ui/exemplos/pedido.html?n=48198">Distribuidora Paraná</a></td><td data-cell="meta">48198</td><td data-cell="meta">Loja virtual</td><td data-cell="status"><span class="yn-deadline">Amanhã</span></td><td class="yn-num" data-cell="value">R$&nbsp;12.940,00</td></tr>
+                    <tr data-itens="1" data-cidade="Campinas, SP"><td class="yn-table__main" data-cell="title"><a href="ui/exemplos/pedido.html?n=48197">Rafael Teixeira</a></td><td data-cell="meta">48197</td><td data-cell="meta">Mercado Livre</td><td data-cell="status"><span class="yn-deadline">Quinta</span></td><td class="yn-num" data-cell="value">R$&nbsp;79,90</td></tr>
+                    <tr data-itens="7" data-cidade="Maringá, PR"><td class="yn-table__main" data-cell="title"><a href="ui/exemplos/pedido.html?n=48195">Empório Central</a></td><td data-cell="meta">48195</td><td data-cell="meta">WhatsApp</td><td data-cell="status"><span class="yn-deadline">Sexta</span></td><td class="yn-num" data-cell="value">R$&nbsp;990,00</td></tr>
+                    </tbody>
+                  </table></div>
+                </section>
+                <aside class="yn-cols__side yn-peek" id="lado-ficha" aria-label="Ficha do pedido" hidden>
+                  <div class="yn-card yn-stack yn-stack--sm">
+                    <div class="yn-head"><div><h4 data-lado="titulo"></h4><p class="yn-hint" data-lado="onde"></p></div>
+                      <div class="yn-row">
+                        <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-peek-go="-1" aria-label="Pedido anterior"><i data-lucide="chevron-up"></i></button>
+                        <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-peek-go="1" aria-label="Próximo pedido"><i data-lucide="chevron-down"></i></button>
+                        <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-peek-close aria-label="Fechar"><i data-lucide="x"></i></button>
+                      </div>
+                    </div>
+                    <dl class="yn-dl yn-dl--rows">
+                      <div><dt>Cliente</dt><dd data-lado="cliente"></dd></div>
+                      <div><dt>Cidade</dt><dd data-lado="cidade"></dd></div>
+                      <div><dt>Canal</dt><dd data-lado="canal"></dd></div>
+                      <div><dt>Itens</dt><dd data-lado="itens"></dd></div>
+                      <div><dt>Total</dt><dd data-lado="total"></dd></div>
+                    </dl>
+                    <a class="yn-btn yn-btn--secondary" data-lado="link" href="ui/exemplos/pedido.html">Abrir ficha inteira</a>
+                  </div>
+                </aside>
+              </div>
+              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Precisa de 1.120px de área: tela de 1.408px com o menu aberto, ou de 1.232px com ele recolhido. Com menos, o clique abre a página. Enter abre a ficha; Enter de novo entra nela.</span></p>
+              <p class="yn-hint sc-mercado"><a href="https://www.notion.com/help/views-filters-and-sorts" target="_blank" rel="noopener">Notion</a>, <a href="https://knowledge.hubspot.com/records/preview-a-record" target="_blank" rel="noopener">HubSpot</a>, <a href="https://attio.com/help/reference/managing-your-data/records/create-and-view-records" target="_blank" rel="noopener">Attio</a>, <a href="https://support.airtable.com/docs/airtable-interface-layout-record-detail" target="_blank" rel="noopener">Airtable</a> e <a href="https://support.atlassian.com/jira-software-cloud/docs/preview-work-items-in-jira-search-and-the-list-view/" target="_blank" rel="noopener">Jira</a>. Stripe e Shopify abrem a página inteira, que é o nosso normal.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <div class="yn-cols">
+                <section class="yn-data">
+                  <div class="yn-table-wrap"><table class="yn-table yn-table--list" data-yn-peek="ficha">...</table></div>
+                </section>
+                <aside class="yn-cols__side yn-peek" id="ficha" aria-label="Ficha do pedido" hidden>
+                  <div class="yn-card yn-stack yn-stack--sm">
+                    <div class="yn-head"><div><h2 id="qual">Pedido 48201</h2><p class="yn-hint">3 de 7</p></div>
+                      <div class="yn-row">
+                        <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-peek-go="-1" aria-label="Pedido anterior"><i data-lucide="chevron-up"></i></button>
+                        <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-peek-go="1" aria-label="Próximo pedido"><i data-lucide="chevron-down"></i></button>
+                        <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-peek-close aria-label="Fechar"><i data-lucide="x"></i></button>
+                      </div>
+                    </div>
+                    ...
+                  </div>
+                </aside>
+              </div>
+
+              <script>
+                // O script abre, marca a linha, anda e fecha. O sistema preenche
+                document.querySelector("[data-yn-peek]").addEventListener("yn-peek", ev => mostrarPedido(ev.detail.href));
+              </script>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="altura">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Altura das linhas</h3><p>Lista, botão e campo mais altos para o dedo, ou mais baixos para caber mais. Muda tudo junto.</p></div>
+              <code class="sc-classe">data-density</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Tablet no galpão, na produção ou no caixa (toque grande), ou quem confere centenas de linhas por dia (compacta).</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>Uso comum no computador e no celular: a altura normal já mostra 10 pedidos na tela e tem 44px no dedo.</dd></div>
+              </dl>
+              <div class="yn-field">
+                <span class="yn-label" id="ap-linha">Altura das linhas</span>
+                <div class="yn-segmented" role="group" aria-labelledby="ap-linha">
+                  <button type="button" data-yn-pref="densidade" value="" aria-pressed="true">Normal</button>
+                  <button type="button" data-yn-pref="densidade" value="compact" aria-pressed="false">Compacta</button>
+                  <button type="button" data-yn-pref="densidade" value="touch" aria-pressed="false">Toque grande</button>
+                </div>
+              </div>
+              <div class="yn-table-wrap">
+                <table class="yn-table">
+                  <thead><tr><th>Pedido</th><th>Cliente</th><th>Status</th><th class="yn-num">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td>4821</td><td>Mercado São Jorge</td><td><span class="yn-badge" data-status="paid">Pago</span></td><td class="yn-num">R$&nbsp;3.480,00</td></tr>
+                    <tr><td>4820</td><td>Distribuidora Paraná</td><td><span class="yn-badge" data-status="awaiting_payment">Aguardando</span></td><td class="yn-num">R$&nbsp;12.940,00</td></tr>
+                    <tr><td>4819</td><td>Empório Central</td><td><span class="yn-badge" data-status="delivered">Entregue</span></td><td class="yn-num">R$&nbsp;990,00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <textarea data-code hidden>
+<!-- Fixa para todos? Escreva no <html> da página: <html lang="pt-BR" data-density="touch"> -->
+
+<!-- Ou a pessoa escolhe, em Configurações -->
+<div class="yn-segmented" role="group" aria-label="Altura das linhas">
+  <button type="button" data-yn-pref="densidade" value="" aria-pressed="true">Normal</button>
+  <button type="button" data-yn-pref="densidade" value="compact" aria-pressed="false">Compacta</button>
+  <button type="button" data-yn-pref="densidade" value="touch" aria-pressed="false">Toque grande</button>
+</div>
+              </textarea>
+            </div>
+          </article>
+          <article class="sc-card" id="expandir">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Cartão que cresce</h3><p>O próprio cartão vira o detalhe, em 200 ms, sem segurar o clique.</p></div>
+              <code class="sc-classe">data-yn-expand</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Poucos cartões, grandes e com foto: a pessoa abre um, olha e volta. Coleção, cardápio, portfólio.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>Lista de pedidos, clientes ou casos. Ali a janela tampa a fila: use a ficha ao lado.</dd></div>
+              </dl>
+              <div class="sc-mov-palco">
+                <article class="yn-product yn-card--action sc-mov-produto" role="button" tabindex="0" data-yn-expand="mov-detalhe" aria-label="Camiseta raglan verde, abrir">
+                  <div class="yn-product__media"><img src="ui/exemplos/fotos/camiseta-verde.svg" alt="" width="200" height="200" data-origem="propria"></div>
+                  <div class="yn-product__body"><p class="yn-product__name">Camiseta raglan verde</p><p class="yn-product__price">R$&nbsp;59,90</p></div>
+                </article>
+              </div>
+              <p class="yn-hint">Clique no produto. Esc e Fechar encolhem de volta para o lugar.</p>
+
+              <dialog class="yn-modal" id="mov-detalhe" aria-labelledby="mov-detalhe-titulo">
+                <div class="yn-dialog__header">
+                  <h2 id="mov-detalhe-titulo">Camiseta raglan verde</h2>
+                  <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-yn-collapse><i data-lucide="x"></i></button>
+                </div>
+                <img class="sc-mov-grande" src="ui/exemplos/fotos/camiseta-verde.svg" alt="Camiseta raglan verde de frente" width="400" height="400" data-origem="propria">
+                <dl class="yn-dl yn-dl--rows">
+                  <div><dt>Preço</dt><dd>R$&nbsp;59,90</dd></div>
+                  <div><dt>Tamanhos</dt><dd>P, M, G e GG</dd></div>
+                </dl>
+                <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" data-yn-collapse>Fechar</button></div>
+              </dialog>
+              <p class="yn-hint sc-mercado">É o <a href="https://m3.material.io/styles/motion/transitions/applying-transitions" target="_blank" rel="noopener">container transform do Google</a>, que o próprio Google desaconselha em aplicativo com muitos níveis. A <a href="https://developer.apple.com/videos/play/wwdc2024/10145/" target="_blank" rel="noopener">Apple</a> pede cartão grande. Das 13 ferramentas de trabalho que lemos, nenhuma fala dele na própria ajuda.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="camiseta">
+                <img src="/camiseta.jpg" alt="Camiseta raglan verde" width="640" height="800">
+                <h3>Camiseta raglan verde</h3>
+              </article>
+
+              <dialog class="yn-modal" id="camiseta" aria-labelledby="camiseta-titulo">
+                <div class="yn-dialog__header">
+                  <h2 id="camiseta-titulo">Camiseta raglan verde</h2>
+                  <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-yn-collapse><i data-lucide="x"></i></button>
+                </div>
+                ...
+              </dialog>
+
+              <!-- Sem atributo: YNMovimento.expandir(card, dialog) e YNMovimento.recolher(dialog) -->
+            </textarea>
+          </article>
+
+          <article class="sc-card" id="revelar">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Foto que se revela</h3><p>Abre de um lado para o outro, como cortina, uma vez.</p></div>
+              <code class="sc-classe">.yn-reveal</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>A foto é o anúncio: página de venda, lançamento.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>Sistema com login, e a primeira foto da página: é ela que o Google cronometra para dizer se a página é rápida.</dd></div>
+              </dl>
+              <div class="sc-mov-palco">
+                <article class="yn-product sc-mov-produto">
+                  <div class="yn-product__media"><img class="yn-reveal" data-mov-foto alt="Camiseta canelada tijolo"></div>
+                  <div class="yn-product__body"><p class="yn-product__name">Camiseta canelada tijolo</p><p class="yn-product__meta">Ref. 2071</p></div>
+                </article>
+              </div>
+              <div class="yn-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov="foto">Carregar de novo</button><span class="yn-hint">Só na primeira vez: imagem que já estava carregada aparece direto.</span></div>
+              <p class="yn-hint sc-mercado">Site de propaganda e de lançamento. Em ferramenta de trabalho não achamos nenhuma, e por isso ela não sai daqui.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <div class="yn-product__media"><img class="yn-reveal" src="/produtos/10482.jpg" alt="Camiseta básica preta" loading="lazy"></div>
+            </textarea>
+          </article>
+
+        </div>
+      </section>
+
       <p class="sc-noresults" id="no-results" hidden>Nenhum componente com esse nome. Tente "tabela", "botão" ou "status".</p>
 
       <footer class="sc-footer">
@@ -2536,29 +2895,31 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
 <!-- O que o botão "Copiar os links" copia. Versão e integrity conferidos pelo workflow conferir.yml -->
 <textarea id="links-head" hidden readonly aria-hidden="true">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
-<script>
-  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
-</script>
+<!-- O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras): cópia de templates/tema.js na pasta pública, sem defer -->
+<script src="/tema.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Znh2aJwV0omNiVs2bz15pz48auFEgyrW8/e/4OcqYpVFHRhhNNwsrMcBPLJ7536W" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-Rj0B881NYL16gNLVG6nuGyrr4mkWm88homhiHgWypjr5D99itb3fvsx9DF9+w1vg" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-TaTmwtvONA17MZjf8OwbWLlUdQ7D/ZD9ZJw/JdtQz/v8NjOuqI8hMBkyMzNJzGG4" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-jrj2r04tBFbQgvXyPwFG3ebO/DwPM2IgZT+z8t1Gk+vQvFzokljbTj4kaTITTZgr" crossorigin="anonymous">
+<!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-gwxXdmdCPd3k4H63FCVFO6Ou4q8X3E/cpNV8AyZkcHiBTtACUvZqYDdXOaL/mRoy" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/diagnostico.js"></script>
 <script src="ui/movimento.js"></script>
+<script src="ui/cor.js"></script>
 <script>
 (function () {
   "use strict";
 
   /* Ícones Lucide v1.49.0 usados nesta página (ISC). Num sistema, use o script oficial:
      https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js + lucide.createIcons() */
-  var ICONS = {"activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","app-window":"<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M10 4v4\"/><path d=\"M2 8h20\"/><path d=\"M6 4v4\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","arrow-right-left":"<path d=\"m16 3 4 4-4 4\"/><path d=\"M20 7H4\"/><path d=\"m8 21-4-4 4-4\"/><path d=\"M4 17h16\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"/>","boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","building-2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","calendar":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","check-check":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","chevrons-up-down":"<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>","circle-alert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","clock-alert":"<path d=\"M12 6v6l4 2\"/><path d=\"M20 12v5\"/><path d=\"M20 21h.01\"/><path d=\"M21.25 8.2A10 10 0 1 0 16 21.16\"/>","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","code":"<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>","columns-3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ellipsis-vertical":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>","external-link":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","factory":"<path d=\"M12 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\"/><path d=\"M8 16h.01\"/>","file-code-2":"<path d=\"M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m5 16-3 3 3 3\"/><path d=\"m9 22 3-3-3-3\"/>","file-spreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","filter":"<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","list":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","list-filter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","message-circle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","more-horizontal":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","package-check":"<path d=\"M12 22V12\"/><path d=\"m16 17 2 2 4-4\"/><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","panel-left":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","plug":"<path d=\"M12 22v-5\"/><path d=\"M15 8V2\"/><path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\"/><path d=\"M9 8V2\"/>","plug-zap":"<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/><path d=\"m2 22 3-3\"/><path d=\"M7.5 13.5 10 11\"/><path d=\"M10.5 16.5 13 14\"/><path d=\"m18 3-4 4h6l-4 4\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","shopping-cart":"<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/><path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>","smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","table":"<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","trash-2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","wifi-off":"<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+  var ICONS = {"activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","app-window":"<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M10 4v4\"/><path d=\"M2 8h20\"/><path d=\"M6 4v4\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","arrow-right-left":"<path d=\"m16 3 4 4-4 4\"/><path d=\"M20 7H4\"/><path d=\"m8 21-4-4 4-4\"/><path d=\"M4 17h16\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"/>","boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","building-2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","calendar":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","check-check":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","chevron-up":"<path d=\"m18 15-6-6-6 6\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","chevrons-up-down":"<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>","circle-alert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","clock-alert":"<path d=\"M12 6v6l4 2\"/><path d=\"M20 12v5\"/><path d=\"M20 21h.01\"/><path d=\"M21.25 8.2A10 10 0 1 0 16 21.16\"/>","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","code":"<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>","columns-3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","ellipsis-vertical":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","external-link":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","factory":"<path d=\"M12 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\"/><path d=\"M8 16h.01\"/>","file-code-2":"<path d=\"M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m5 16-3 3 3 3\"/><path d=\"m9 22 3-3-3-3\"/>","file-spreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","filter":"<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","list":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","list-filter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","message-circle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","more-horizontal":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","package-check":"<path d=\"M12 22V12\"/><path d=\"m16 17 2 2 4-4\"/><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","panel-left":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","plug":"<path d=\"M12 22v-5\"/><path d=\"M15 8V2\"/><path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\"/><path d=\"M9 8V2\"/>","plug-zap":"<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/><path d=\"m2 22 3-3\"/><path d=\"M7.5 13.5 10 11\"/><path d=\"M10.5 16.5 13 14\"/><path d=\"m18 3-4 4h6l-4 4\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","shopping-cart":"<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/><path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>","smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","table":"<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","trash-2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","wifi-off":"<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
 
   var SVG_NS = "http://www.w3.org/2000/svg";
   function createIcons(root) {
@@ -2661,9 +3022,9 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
   document.querySelectorAll("[data-versao]").forEach(function (el) { el.textContent = "v" + YNMovimento.versao; });
   document.getElementById("copiar-head").addEventListener("click", function (e) {
     var btn = e.currentTarget, links = document.getElementById("links-head").value.trim();
-    copyText(links, function () { YNMovimento.confirmar(btn, "Copiado"); }, function () { toast("Não deu para copiar. Os links estão no README do repositório."); });
+    copyText(links, function () { YNMovimento.confirmar(btn, "Copiado"); }, function () { toast("Não deu para copiar. Os links estão na seção 5 do Documento para IA."); });
   });
-  var telaAbertura = document.getElementById("tela-abertura"), quadro = telaAbertura.querySelector("iframe"), botoesTela = telaAbertura.parentElement.querySelectorAll("[data-tela] button");
+  var quadro = document.querySelector("#tela-pedidos iframe");
   function marcarUm(b) { b.parentElement.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); }); }
   function tamanho(b) { marcarUm(b); b.closest(".sc-tela").querySelector(".sc-window").toggleAttribute("data-celular", b.dataset.valor === "celular"); }
   document.querySelectorAll("[data-tela] button").forEach(function (b) { b.addEventListener("click", function () { tamanho(b); }); });
@@ -2673,14 +3034,6 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
       document.querySelector("#tela-login iframe").src = document.querySelector("[data-login-cheia]").href = "ui/exemplos/entrar.html" + (b.dataset.valor && "?estado=" + b.dataset.valor);
     });
   });
-  document.querySelectorAll("[data-exemplo] button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      marcarUm(b);
-      quadro.src = document.querySelector("[data-tela-cheia]").href = "ui/exemplos/" + b.dataset.valor + ".html";
-      quadro.title = "Exemplo: " + b.textContent;
-      tamanho(botoesTela[b.dataset.valor === "menu-abas" ? 1 : 0]); /* o catálogo é de quem trabalha na rua: abre no celular */
-    });
-  });
   /* No quadro estreito, o menu do exemplo abre recolhido: a tabela inteira aparece */
   function recolherExemplo() {
     var casca = quadro.contentDocument && quadro.contentDocument.querySelector(".yn-shell");
@@ -2688,6 +3041,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
   }
   quadro.addEventListener("load", recolherExemplo);
   recolherExemplo();
+  document.getElementById("vidro-liga").addEventListener("change", function (e) { document.getElementById("vidro-palco").dataset.glass = e.target.checked ? "on" : "off"; });
 
   /* ---------- Botões: liga e desliga, trabalho em lote ---------- */
   document.querySelectorAll("[data-liga]").forEach(function (b) {
@@ -2710,7 +3064,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     });
   });
 
-  /* ---------- Lista de trabalho: busca, canal, ordem e densidade. Marcar e agir em lote: movimento.js ---------- */
+  /* ---------- Lista de trabalho: busca, canal e ordem. Marcar e agir em lote: movimento.js ---------- */
   document.querySelectorAll("[data-lista]").forEach(function (caixa) {
     var area = caixa.querySelector("[data-yn-select]"), tabela = area.querySelector("table"), corpo = tabela.tBodies[0], linhas = Array.from(corpo.rows);
     var busca = caixa.querySelector("[data-busca]"), canal = caixa.querySelector("[data-canal]"), vazio = caixa.querySelector("[data-vazio]"), pe = caixa.querySelector(".yn-data__foot");
@@ -2743,26 +3097,22 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
       th.querySelector("button").addEventListener("click", function () { ordenar(th, th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending"); });
     });
     ordem.addEventListener("change", function () { var o = ordem.selectedOptions[0].dataset; ordenar(colunas[o.coluna], o.sentido); });
-    caixa.querySelector("[data-denso]").addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      this.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-      if (b.dataset.valor) caixa.dataset.density = b.dataset.valor; else delete caixa.dataset.density;
-    });
+    ordenar(colunas[0], "ascending"); /* o que vence primeiro em cima */
     function marcadas() { return linhas.filter(function (l) { return l.getAttribute("aria-selected") === "true"; }); }
     function mudar(quais, tom, texto, aviso) { /* faz na hora e oferece Desfazer */
       var antes = quais.map(function (l) { var s = l.querySelector(".yn-badge"); return [s, s.dataset.tone, s.textContent]; });
-      antes.forEach(function (a) { a[0].dataset.tone = tom; a[0].textContent = texto; });
+      antes.forEach(function (a) { if (tom) a[0].dataset.tone = tom; else delete a[0].dataset.tone; a[0].textContent = texto; });
       YNMovimento.limparSelecao(area);
       YNMovimento.avisar(aviso, { desfazer: function () { antes.forEach(function (a) { if (a[1]) a[0].dataset.tone = a[1]; else delete a[0].dataset.tone; a[0].textContent = a[2]; }); } });
     }
-    caixa.querySelector("[data-separar]").addEventListener("click", function () { var m = marcadas(); mudar(m, "info", "Separado", m.length === 1 ? "1 pedido separado." : m.length + " pedidos separados."); });
+    caixa.querySelector("[data-separar]").addEventListener("click", function () { var m = marcadas(); mudar(m, "", "Para postar", m.length === 1 ? "1 pedido separado." : m.length + " pedidos separados."); });
     caixa.querySelector("[data-etiquetas]").addEventListener("click", function () { var n = marcadas().length; YNMovimento.limparSelecao(area); YNMovimento.avisar(n === 1 ? "1 etiqueta na fila da impressora." : n + " etiquetas na fila da impressora."); });
     corpo.addEventListener("click", function (e) {
       if (!e.target.closest("[data-cancelar]")) return;
       var l = e.target.closest("tr"), num = l.cells[2].textContent;
       YNMovimento.perguntar({ titulo: "Cancelar o pedido " + num + "?", texto: "O estoque volta para a prateleira e o cliente recebe o aviso. Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", perigo: true }).then(function (sim) {
         if (!sim) return;
-        var s = l.querySelector(".yn-badge"); s.dataset.tone = "danger"; s.textContent = "Cancelado";
+        var s = l.querySelector(".yn-badge"); delete s.dataset.tone; s.dataset.status = "cancelled"; s.textContent = "Cancelado";
         YNMovimento.avisar("Pedido " + num + " cancelado.");
       });
     });
@@ -2777,14 +3127,9 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     status: [["Sucesso", "--color-success"], ["Andamento", "--color-info"], ["Atenção", "--color-warning"], ["Erro", "--color-danger"],
       ["Sinal de sucesso", "--color-success-mark"], ["Sinal de andamento", "--color-info-mark"], ["Sinal de atenção", "--color-warning-mark"], ["Sinal de erro", "--color-danger-mark"]]
   };
-  var probe = document.createElement("span");
-  probe.style.display = "none";
-  document.body.appendChild(probe);
-  function tokenHex(token) {
-    probe.style.color = "var(" + token + ")";
-    var m = getComputedStyle(probe).color.match(/\d+/g);
-    return m ? "#" + m.slice(0, 3).map(function (v) { return (+v).toString(16).padStart(2, "0"); }).join("").toUpperCase() : "";
-  }
+  var provas = document.createElement("div");
+  provas.hidden = true;
+  document.body.appendChild(provas);
   document.querySelectorAll("[data-swatches]").forEach(function (box) {
     SWATCHES[box.getAttribute("data-swatches")].forEach(function (s) {
       var b = document.createElement("button");
@@ -2801,13 +3146,22 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
       box.appendChild(b);
     });
   });
+  /* Lê todas de uma vez e só depois escreve: ler e escrever alternado refaz a conta da página a cada cor */
   function refreshHex() {
-    document.querySelectorAll(".sc-swatch").forEach(function (b) { b.querySelector(".sc-swatch__hex").textContent = b.dataset.nota || tokenHex(b.dataset.token); });
+    var bs = [].filter.call(document.querySelectorAll(".sc-swatch"), function (b) { return !b.dataset.nota; });
+    if (!provas.firstChild) bs.forEach(function (b) { provas.appendChild(document.createElement("i")).style.color = "var(" + b.dataset.token + ")"; });
+    var cores = [].map.call(provas.children, function (i) { return (getComputedStyle(i).color.match(/\d+/g) || []).slice(0, 3); });
+    bs.forEach(function (b, i) { b.querySelector(".sc-swatch__hex").textContent = "#" + cores[i].map(function (v) { return (+v).toString(16).padStart(2, "0"); }).join("").toUpperCase(); });
   }
+  document.querySelectorAll(".sc-swatch[data-nota] .sc-swatch__hex").forEach(function (h) { h.textContent = h.closest(".sc-swatch").dataset.nota; });
 
   /* ---------- Tema claro/escuro ---------- */
   var root = document.documentElement;
-  function acompanharAparencia() { refreshHex(); syncFrames(); } /* quem troca e guarda é o ui/movimento.js, pelo data-yn-pref */
+  var esperando;
+  function acompanharAparencia() { /* quem troca e guarda é o ui/movimento.js, pelo data-yn-pref. Aqui, só depois de a tela já ter mudado */
+    if (esperando) return;
+    esperando = requestAnimationFrame(function () { setTimeout(function () { esperando = 0; refreshHex(); syncFrames(); }, 0); });
+  }
   document.addEventListener("yn-preference", acompanharAparencia);
 
   /* Telas de exemplo (iframes): mesma aparência e mesma cor de cliente da vitrine */
@@ -2815,28 +3169,29 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     document.querySelectorAll(".sc-phone iframe, .sc-window iframe").forEach(function (f) {
       var doc; try { doc = f.contentDocument; } catch (e) { return; }
       if (!doc || !doc.documentElement) return;
-      ["theme", "accent", "glass", "density"].forEach(function (k) { if (root.dataset[k]) doc.documentElement.dataset[k] = root.dataset[k]; else delete doc.documentElement.dataset[k]; });
+      ["theme", "accent", "glass", "density"].forEach(function (k) { if (root.dataset[k] === doc.documentElement.dataset[k]) return; if (root.dataset[k]) doc.documentElement.dataset[k] = root.dataset[k]; else delete doc.documentElement.dataset[k]; });
+      ["--accent-light", "--accent-dark", "--accent-on", "--accent-on-dark"].forEach(function (v) { var c = root.style.getPropertyValue(v); if (c) doc.documentElement.style.setProperty(v, c); else doc.documentElement.style.removeProperty(v); });
       var st = doc.getElementById("tema-cliente");
       if (!st) { st = doc.createElement("style"); st.id = "tema-cliente"; (doc.body || doc.documentElement).appendChild(st); }
       var mine = document.getElementById("tema-cliente");
-      st.textContent = mine ? mine.textContent : "";
+      if (st.textContent !== (mine ? mine.textContent : "")) st.textContent = mine ? mine.textContent : "";
     });
   }
   document.querySelectorAll(".sc-phone iframe, .sc-window iframe").forEach(function (f) { f.addEventListener("load", syncFrames); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", acompanharAparencia);
-  document.querySelectorAll("form[method=dialog]").forEach(function (f) { f.addEventListener("submit", function () { toast("Entrega remarcada para 28/12."); }); });
+  document.querySelector("#demo-modal form").addEventListener("submit", function () { var d = document.getElementById("dm-data").value.split("-"); toast(d.length === 3 ? "Entrega remarcada para " + d[2] + "/" + d[1] + "." : "Entrega sem data marcada."); });
 
   /* ---------- Filtros e busca da biblioteca ---------- */
   var currentFilter = "todos";
   var searchInputs = [document.getElementById("lib-search"), document.getElementById("side-search")];
   function applyFilters() {
-    var q = searchInputs[0].value.trim().toLowerCase();
+    var q = plano(searchInputs[0].value.trim());
     var anyVisible = false;
     document.querySelectorAll(".sc-section").forEach(function (sec) {
       var groupOk = currentFilter === "todos" || sec.dataset.section === currentFilter;
       var visible = 0;
       sec.querySelectorAll(".sc-card").forEach(function (card) {
-        var text = card.querySelector(".sc-card__titles").textContent.toLowerCase() + " " + card.querySelector(".sc-demo").textContent.toLowerCase();
+        var text = plano(card.querySelector(".sc-card__titles").textContent + " " + card.querySelector(".sc-demo").textContent);
         var show = groupOk && (!q || text.indexOf(q) !== -1);
         card.hidden = !show;
         if (show) visible++;
@@ -2867,6 +3222,23 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     }
   });
 
+  /* Link para uma seção que o filtro ou a busca escondeu: mostra tudo antes de ir */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]'), alvo = a && document.getElementById(a.getAttribute("href").slice(1));
+    if (!alvo) return;
+    if (alvo.closest("[hidden]")) {
+      searchInputs.forEach(function (i) { i.value = ""; });
+      document.querySelector('[data-filter="todos"]').click();
+    }
+    if (!e.defaultPrevented) mirar(alvo);
+  });
+  /* Peça longe da tela tem altura estimada: ao chegar perto ela ganha a de verdade e o alvo anda. Mira de novo por alguns quadros */
+  function mirar(alvo) {
+    var vezes = 0;
+    (function outra() { requestAnimationFrame(function () { alvo.scrollIntoView({ block: "start", behavior: "instant" }); if (++vezes < 4) outra(); }); })();
+  }
+  if (location.hash.length > 1 && document.getElementById(location.hash.slice(1))) addEventListener("load", function () { mirar(document.getElementById(location.hash.slice(1))); });
+
   /* ---------- Menu lateral acompanha a rolagem ---------- */
   var navLinks = document.querySelectorAll('#menu .yn-nav a[href^="#"]');
   function setCurrent(hash) {
@@ -2877,11 +3249,16 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setCurrent(en.target.dataset.navHash); });
     }, { rootMargin: "-30% 0px -60% 0px" });
-    [[".sc-abertura", "#visao-geral"], [".sc-tela", "#visao-geral"], ["#fundamentos", "#fundamentos"], ["#basicos", "#basicos"], ["#sistema", "#sistema"], ["#telas", "#telas"], ["#movimento", "#movimento"], ["#acabamento", "#acabamento"]].forEach(function (t) {
+    [[".sc-abertura", "#visao-geral"], [".sc-comeco", "#visao-geral"], ["#fundamentos", "#fundamentos"], ["#basicos", "#basicos"], ["#sistema", "#sistema"], ["#telas", "#telas"], ["#movimento", "#movimento"], ["#acabamento", "#acabamento"], ["#extras", "#extras"]].forEach(function (t) {
       var el = document.querySelector(t[0]);
       el.dataset.navHash = t[1];
       io.observe(el);
     });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var fora = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.toggleAttribute("data-fora", !e.isIntersecting); }); });
+    document.querySelectorAll(".sc-card").forEach(function (c) { fora.observe(c); });
   }
 
   /* ---------- Exemplos interativos ---------- */
@@ -2974,7 +3351,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
   });
 
   /* Liga/desliga: filtros rápidos e escolhas de visão */
-  document.querySelectorAll("button.yn-chip[aria-pressed]:not([data-filter], [data-momentos] *)").forEach(function (b) {
+  document.querySelectorAll("button.yn-chip[aria-pressed]:not([data-filter], [data-momentos] *, [data-mov-toque] *)").forEach(function (b) {
     b.addEventListener("click", function () { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); });
   });
   document.querySelectorAll("[data-segmented]").forEach(function (g) {
@@ -3040,6 +3417,20 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
   /* Caixa de mensagens: no celular, uma coisa por vez */
   document.querySelectorAll("[data-inbox]").forEach(function (box) {
+    var corpo = box.querySelector(".yn-thread__body"), apoio = box.querySelector(".yn-thread__title .yn-hint"), prazo = box.querySelector(".yn-thread__head .yn-deadline"), primeira = box.querySelector(".yn-inbox__item"), inteira = Array.from(corpo.childNodes), caso = apoio.textContent;
+    /* A primeira conversa é o exemplo inteiro; as outras mostram só a última mensagem, com o nome certo em cima */
+    function mostrar(item) {
+      var quem = item.querySelector(".yn-inbox__name").textContent, texto = item.querySelector(".yn-inbox__preview").textContent, nossa = texto.indexOf("Você: ") === 0;
+      box.querySelector(".yn-thread__title .yn-label").textContent = quem;
+      box.querySelector(".yn-thread__head .yn-avatar").textContent = item.querySelector(".yn-avatar").textContent;
+      [corpo, corpo.parentElement].forEach(function (o) { o.setAttribute("aria-label", "Conversa com " + quem); });
+      prazo.hidden = item !== primeira; apoio.textContent = item === primeira ? caso : "WhatsApp";
+      if (item === primeira) { corpo.replaceChildren.apply(corpo, inteira); return; }
+      var balao = document.createElement("div"); balao.className = "yn-bubble"; if (nossa) balao.dataset.from = "me";
+      balao.innerHTML = '<span class="yn-sr-only">' + (nossa ? "Você:" : "Cliente:") + '</span><p></p><div class="yn-bubble__meta"></div>';
+      balao.querySelector("p").textContent = nossa ? texto.slice(6) : texto; balao.querySelector(".yn-bubble__meta").textContent = item.querySelector(".yn-inbox__time").textContent;
+      corpo.replaceChildren(balao);
+    }
     box.addEventListener("click", function (e) {
       var item = e.target.closest(".yn-inbox__item");
       if (item) {
@@ -3047,6 +3438,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
         box.querySelectorAll(".yn-inbox__item").forEach(function (o) { o.removeAttribute("aria-current"); });
         item.setAttribute("aria-current", "true");
         item.removeAttribute("data-unread");
+        mostrar(item);
         var n = item.querySelector(".yn-count"); if (n) n.remove();
         box.dataset.view = "thread";
         var volta = box.querySelector(".yn-thread__back");
@@ -3131,7 +3523,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
   themeStyle.id = "tema-cliente";
   document.body.appendChild(themeStyle);
   var hexInput = document.getElementById("brand-hex");
-  var colorInput = document.getElementById("brand-color");
+  var rodaCliente = document.getElementById("brand-wheel");
   var hint = document.getElementById("brand-hint");
   var hintText = hint.textContent;
   var checks = document.getElementById("checks");
@@ -3148,7 +3540,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     return li;
   }
 
-  function render(hex) {
+  function render(hex, par) { /* par: o tom para o escuro que a roda já calculou */
     var rows, css, dark;
     if (!hex) {
       css = "/* Tema padrão CPDTech: não precisa de arquivo.\n   Carregue só tokens.css e componentes.css. */\n";
@@ -3160,14 +3552,14 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     } else {
       var text = textOn(hex), textRatio = ratio(hex, text);
       var onLight = ratio(hex, BG_LIGHT), onDark = ratio(hex, BG_DARK);
-      dark = onDark >= 3 ? hex : nudge(hex, BG_DARK, 3, WHITE);
+      dark = par ? par.dark.toUpperCase() : onDark >= 3 ? hex : nudge(hex, BG_DARK, 3, WHITE);
       var darkText = textOn(dark);
       css = "/* Tema do cliente — gerado na vitrine do SystemDesing v" + YNMovimento.versao + "\n" +
             "   Carregue DEPOIS de tokens.css e componentes.css. */\n" +
             ":root {\n  --color-brand: " + hex + ";\n  --color-brand-contrast: " + text + ";\n}\n";
       if (dark !== hex || darkText !== text) {
         var vars = "--color-brand: " + dark + ";\n", varsC = "--color-brand-contrast: " + darkText + ";\n";
-        css += "\n/* Variação para o tema escuro (a cor original some no fundo escuro) */\n" +
+        css += "\n/* O tom para o tema escuro */\n" +
                "@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {\n    " + vars + "    " + varsC + "  }\n}\n" +
                ":root[data-theme=\"dark\"] {\n  " + vars + "  " + varsC + "}\n";
       }
@@ -3176,7 +3568,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             textRatio >= 4.5 ? "success" : textRatio >= 3 ? "warning" : "danger",
             textRatio >= 4.5 ? "OK" : textRatio >= 3 ? "Fraco" : "Ilegível"),
         row("Botão no fundo claro", fmt(onLight), onLight >= 3 ? "success" : "warning", onLight >= 3 ? "OK" : "Borda automática"),
-        onDark >= 3
+        dark === hex
           ? row("Botão no fundo escuro", fmt(onDark), "success", "OK")
           : row("Botão no fundo escuro", dark + ", " + fmt(ratio(dark, BG_DARK)), "info", "Cor ajustada")
       ];
@@ -3192,7 +3584,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     presets.forEach(function (p) { p.setAttribute("aria-pressed", String((p.dataset.hex || "") === hex)); });
   }
 
-  function apply(raw) {
+  function apply(raw, par) {
     var v = (raw || "").trim().toUpperCase();
     if (v && v[0] !== "#") v = "#" + v;
     if (v && !/^#[0-9A-F]{6}$/.test(v)) {
@@ -3202,15 +3594,14 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     }
     hexInput.removeAttribute("aria-invalid");
     hint.textContent = hintText;
-    if (v) colorInput.value = v.toLowerCase();
-    render(v);
+    if (!par) YNCor.por(rodaCliente, v || "#000000");
+    render(v, par);
   }
   hexInput.addEventListener("input", function () { apply(hexInput.value); });
-  colorInput.addEventListener("input", function () { hexInput.value = colorInput.value.toUpperCase(); apply(colorInput.value); });
+  rodaCliente.addEventListener("yn-color", function (e) { e.preventDefault(); hexInput.value = e.detail.light.toUpperCase(); apply(e.detail.light, e.detail); });
   presets.forEach(function (p) {
     p.addEventListener("click", function () {
       hexInput.value = p.dataset.hex || "";
-      if (!p.dataset.hex) colorInput.value = "#000000";
       apply(hexInput.value);
     });
   });
@@ -3231,28 +3622,41 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     if (e.target.checked) root.dataset.motion = "off"; else delete root.dataset.motion;
   });
 
-  /* 01 Pulsar pra confirmar: aqui o "servidor" leva meio segundo */
-  var salvar = mov("salvar");
-  salvar.addEventListener("click", function () {
-    if (!salvar.disabled) YNMovimento.salvar(salvar, function () { return espera(500); });
+  /* Clicou, respondeu: o tempo entre o clique e a tela mudar, medido aqui */
+  var toque = document.querySelector("[data-mov-toque]"), medido = document.querySelector("[data-mov-medido]");
+  toque.addEventListener("click", function (ev) {
+    var peca = ev.target.closest("button, a, summary"), irmas;
+    if (!peca) return;
+    if (peca.tagName === "A") { ev.preventDefault(); irmas = peca.parentNode.children; [].forEach.call(irmas, function (i) { if (i === peca) i.setAttribute("aria-current", "page"); else i.removeAttribute("aria-current"); }); }
+    else if (peca.closest(".yn-segmented")) [].forEach.call(peca.parentNode.children, function (i) { i.setAttribute("aria-pressed", String(i === peca)); });
+    else if (peca.hasAttribute("aria-pressed")) peca.setAttribute("aria-pressed", String(peca.getAttribute("aria-pressed") !== "true"));
+    requestAnimationFrame(function () { setTimeout(function () {
+      var ms = Math.max(1, Math.round(performance.now() - ev.timeStamp));
+      medido.textContent = "A tela mudou em " + ms.toLocaleString("pt-BR") + " ms. O limite é 200.";
+      medido.dataset.tone = ms <= 200 ? "success" : "danger";
+    }); });
   });
 
-  /* 04 Efeito elástico */
-  var PEDIDOS = [
-    ["MS", "Mercado São Jorge", "R$ 3.480,00"], ["DP", "Distribuidora Paraná", "R$ 12.940,00"], ["AB", "Atacado Bom Preço", "R$ 1.270,50"],
-    ["RS", "Rede Supernova", "R$ 8.615,00"], ["CL", "Casa & Lar Comércio", "R$ 642,90"], ["SR", "Mercearia Santa Rita", "R$ 2.108,00"],
-    ["BV", "Supermercado Bela Vista", "R$ 5.330,40"], ["EC", "Empório Central", "R$ 990,00"], ["PA", "Padaria Aurora", "R$ 415,75"]
-  ];
-  document.querySelectorAll(".sc-mov-lista").forEach(function (ul) {
-    PEDIDOS.forEach(function (p) {
-      var li = document.createElement("li");
-      li.innerHTML = '<span class="yn-avatar"></span><span></span><span class="yn-num"></span>';
-      li.children[0].textContent = p[0]; li.children[1].textContent = p[1]; li.children[2].textContent = p[2];
-      ul.appendChild(li);
-    });
+  /* Confirmar no próprio botão: um servidor lento e um rápido */
+  var salvar = mov("salvar"), arquivar = mov("arquivar");
+  salvar.addEventListener("click", function () { YNMovimento.salvar(salvar, function () { return espera(1000); }); });
+  arquivar.addEventListener("click", function () { YNMovimento.salvar(arquivar, function () { return espera(120); }, { salvando: "Arquivando", salvo: "Arquivado" }); });
+
+  /* Demorou? Diga quanto falta: 12 notas, 350 ms cada */
+  var emitir = mov("emitir");
+  emitir.addEventListener("click", function () {
+    YNMovimento.salvar(emitir, async function (diz) { for (var i = 1; i <= 12; i++) { diz("Emitindo " + i + " de 12"); await espera(350); } }, { salvando: "Emitindo", salvo: "12 emitidas" });
   });
 
-  /* 05 Revelar com máscara: uma "foto" desenhada aqui, para a vitrine funcionar sem internet */
+  /* Ficha ao lado: o script do padrão abre, anda e fecha; aqui só se preenche */
+  document.getElementById("lado-demo").addEventListener("yn-peek", function (ev) {
+    var l = ev.detail.linha, c = l.cells, casa = ev.detail.lado;
+    var dados = { titulo: "Pedido " + c[1].textContent, onde: ev.detail.posicao + " de " + ev.detail.total, cliente: c[0].textContent, cidade: l.dataset.cidade, canal: c[2].textContent, itens: l.dataset.itens, total: c[4].textContent };
+    Object.keys(dados).forEach(function (k) { casa.querySelector('[data-lado="' + k + '"]').textContent = dados[k]; });
+    casa.querySelector('[data-lado="link"]').href = ev.detail.href;
+  });
+
+  /* Foto que se revela: desenhada aqui, para a vitrine funcionar sem internet */
   var FOTO = "ui/exemplos/fotos/camiseta-tijolo.svg";
   var foto = document.querySelector("[data-mov-foto]"), fotoVez = 0;
   foto.src = FOTO;
@@ -3262,7 +3666,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
     setTimeout(function () { foto.src = FOTO + "#" + fotoVez; }, 350);
   });
 
-  /* 06 Escurecer o fundo: uma tela cheia de números e a janela na frente */
+  /* Escurecer só quando trava: uma tela cheia de números e a janela na frente */
   var tela = document.querySelector("[data-mov-tela]");
   function abrirJanela(on) {
     tela.querySelectorAll(".sc-mov-tela__janela, .sc-mov-tela__fundo").forEach(function (el) { el.hidden = !on; });
@@ -3271,7 +3675,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
   tela.addEventListener("click", function (e) { if (e.target.closest("[data-mov-fechar]")) abrirJanela(false); });
   mov("fundo").addEventListener("click", function () { abrirJanela(tela.querySelector(".sc-mov-tela__janela").hidden); });
 
-  /* 08 Lei de Fitts: mede o alvo de verdade */
+  /* Botão grande e perto: mede o alvo de verdade */
   function medirAlvo() {
     var alvo = document.querySelector("[data-mov-alvo]"), r = alvo.getBoundingClientRect();
     if (r.width) document.querySelector("[data-mov-medida]").textContent = "Alvo de " + Math.round(r.width) + " × " + Math.round(r.height) + " px";
@@ -3280,7 +3684,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
   addEventListener("resize", medirAlvo);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirAlvo);
 
-  /* 10 Limite de 400 ms: o "servidor" leva 1,2 s e a tela responde antes */
+  /* O resultado antes do servidor: ele leva 1,2 s e a tela responde antes */
   var carrinho = mov("carrinho"), total = document.querySelector("[data-mov-total]"), tempo = document.querySelector("[data-mov-tempo]");
   carrinho.addEventListener("click", function () {
     var t0 = performance.now();
@@ -3290,7 +3694,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
         requestAnimationFrame(function () {
           var ms = Math.max(1, Math.round(performance.now() - t0));
           tempo.textContent = "A tela respondeu em " + ms.toLocaleString("pt-BR") + " ms";
-          tempo.dataset.tone = ms <= YNMovimento.limite ? "success" : "danger";
+          tempo.dataset.tone = ms <= 200 ? "success" : "danger";
         });
       },
       enviar: function () { return espera(1200); },

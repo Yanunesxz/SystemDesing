@@ -508,7 +508,7 @@
       if (texto && texto.length < 40 && r.height >= 14 && r.height <= 40 && r.width > r.height * 1.15 && raio >= r.height / 2 - 1 && bg[3] > 0.03 && forcaDaCor(misturar(bg, fundoDe(el.parentElement))) > 8 && !el.matches(".yn-count")) s.pilula.push(frase(el));
       if (bg[3] > 0.9 && naTela(el) && r.width * r.height >= 380 && !/^(INPUT|PROGRESS)$/.test(el.tagName) && (texto || el.querySelector("svg")) &&
         !el.matches(".yn-count, .yn-toast, .yn-avatar, .yn-banner, dialog, .yn-step__dot") && el.parentElement && razao(bg, fundoDe(el.parentElement)) >= 7) cheios.push(frase(el));
-      if (/gradient\(/.test(c.backgroundImage) && r.width * r.height > 1600 && !el.closest('[aria-busy="true"]') &&
+      if (/gradient\(/.test(c.backgroundImage) && r.width * r.height > 1600 && !el.closest('[aria-busy="true"], .yn-wheel, .yn-palette') &&
         unicos(c.backgroundImage.match(/(?:rgba?|color|oklab|oklch|hsla?)\([^()]*\)/g) || []).length > 1) s.enfeite.push("degradê em " + descrever(el));
       /* Vidro é das barras e menus que flutuam; em card, tabela ou formulário atrapalha a leitura, e um dentro do outro suja */
       var solta = /fixed|sticky|absolute/.test(c.position) || el.matches("dialog, [popover], .yn-glass, .yn-btn--glass");
@@ -732,8 +732,8 @@
       if (f.clicaveisSemFoco.length >= 8) return;
       if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL|OPTION|HTML|BODY)$/.test(el.tagName)) return;
       if (el.closest("a[href], button, label, summary, [tabindex], select, [contenteditable]")) return;
-      /* Linha ou cartão que abre a ficha com o mouse e tem dentro o link (ou o botão) que o Tab alcança */
-      if ([].some.call(el.querySelectorAll("a[href], button, [tabindex='0']"), function (x) { return !x.matches(".yn-btn--icon") && !x.closest(".yn-menu, .yn-table__actions"); })) return; /* o menu "..." da linha não abre a ficha */
+      /* Linha ou cartão que abre a ficha com o mouse e tem dentro o link (ou o botão) que o Tab alcança; ou controle de arrastar com o campo nativo dentro */
+      if ([].some.call(el.querySelectorAll("a[href], button, [tabindex='0'], input[type='range']"), function (x) { return !x.matches(".yn-btn--icon") && !x.closest(".yn-menu, .yn-table__actions"); })) return; /* o menu "..." da linha não abre a ficha */
       /* Itens de lista, menu, abas e grade andam pelas setas, não pelo Tab */
       if (el.closest('[role="listbox"], [role="menu"], [role="menubar"], [role="tablist"], [role="grid"], [role="tree"], [role="radiogroup"]')) return;
       var cs = win.getComputedStyle(el);

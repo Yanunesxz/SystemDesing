@@ -12,8 +12,8 @@
 -->
 <meta name="color-scheme" content="light dark">
 <script>
-  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,7 +167,7 @@
     <h2 id="mais-titulo">Mais</h2>
     <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-close><i data-lucide="x"></i></button>
   </div>
-  <!-- Aparência: vale na hora, sem Salvar. O ui/movimento.js guarda no aparelho -->
+  <!-- Tema: vale na hora, sem Salvar. O ui/movimento.js guarda no aparelho. Os outros ajustes são extras (seção 0 do PADRAO-CPDTECH.md) -->
   <div class="yn-field" style="margin-bottom: var(--space-4)">
     <span class="yn-label" id="tema-rotulo">Tema</span>
     <div class="yn-segmented" role="group" aria-labelledby="tema-rotulo">
@@ -176,21 +176,10 @@
       <button type="button" data-yn-pref="tema" value="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
     </div>
   </div>
-  <div class="yn-field" style="margin-bottom: var(--space-3)">
-    <span class="yn-label" id="cor-rotulo">Cor</span>
-    <div class="yn-swatches" role="radiogroup" aria-labelledby="cor-rotulo">
-      <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
-      <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
-      <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
-      <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
-      <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
-      <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
-    </div>
-  </div>
   <div class="yn-sheet__actions">
     <a href="#"><i data-lucide="target"></i>Minhas metas</a>
     <a href="#"><i data-lucide="refresh-cw"></i>Sincronizar agora</a>
-    <a href="#"><i data-lucide="settings"></i>Configurações</a>
+    <a href="configuracoes.html"><i data-lucide="settings"></i>Configurações</a>
     <button type="button" data-close><i data-lucide="log-out"></i>Sair</button>
   </div>
 </dialog>

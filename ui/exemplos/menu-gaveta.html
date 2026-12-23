@@ -12,8 +12,8 @@
 -->
 <meta name="color-scheme" content="light dark">
 <script>
-  /* Tema, cor, vidro e densidade que a pessoa escolheu, antes de a tela aparecer: não pisca */
-  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var v = localStorage.getItem(p[0]); if (v && !(p[1] in document.documentElement.dataset)) document.documentElement.dataset[p[1]] = v; }); } catch (e) {}
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +76,7 @@
         <p class="yn-eyebrow">Acme Matriz</p>
         <h1>Painel</h1>
       </div>
-      <button class="yn-btn yn-btn--primary" type="button"><i data-lucide="plus"></i>Nova oportunidade</button>
+      <button class="yn-btn yn-btn--secondary" type="button"><i data-lucide="plus"></i>Nova oportunidade</button>
       <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
     </header>
 
@@ -87,7 +87,7 @@
           <p class="yn-next__title">Ligar para Mercado São Jorge</p>
           <p class="yn-next__meta">Hoje às 14:00, retorno da proposta de setembro</p>
         </div>
-        <button class="yn-btn yn-btn--secondary" type="button" data-registrar>Registrar</button>
+        <button class="yn-btn yn-btn--primary" type="button" data-registrar>Registrar</button>
       </div>
 
       <div class="yn-kpis">
@@ -132,7 +132,8 @@
   </div>
 </div>
 
-<!-- Aparência: a pessoa escolhe e vale na hora, sem Salvar. O ui/movimento.js guarda no aparelho e acompanha as outras abas -->
+<!-- Aparência: em todo sistema, só o tema. Vale na hora, sem Salvar. O ui/movimento.js guarda no aparelho e acompanha as outras abas.
+     Cor por pessoa, vidro e altura das linhas são extras: só entram no projeto que pede (seção 0 do PADRAO-CPDTECH.md) -->
 <dialog class="yn-modal" id="aparencia" aria-labelledby="aparencia-t">
   <div class="yn-dialog__header"><h2 id="aparencia-t">Aparência</h2><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Fechar" data-yn-close><i data-lucide="x"></i></button></div>
   <div class="yn-form-grid" style="grid-template-columns: minmax(0, 1fr)">
@@ -144,26 +145,6 @@
         <button type="button" data-yn-pref="tema" value="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
       </div>
     </div>
-    <div class="yn-field">
-      <span class="yn-label" id="ap-cor">Cor</span>
-      <div class="yn-swatches" role="radiogroup" aria-labelledby="ap-cor">
-      <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
-      <label class="yn-swatch" data-accent="marinho"><input type="radio" name="cor" value="marinho" data-yn-pref="cor"><span>Marinho</span></label>
-      <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label>
-      <label class="yn-swatch" data-accent="oliva"><input type="radio" name="cor" value="oliva" data-yn-pref="cor"><span>Oliva</span></label>
-      <label class="yn-swatch" data-accent="terracota"><input type="radio" name="cor" value="terracota" data-yn-pref="cor"><span>Terracota</span></label>
-      <label class="yn-swatch" data-accent="ameixa"><input type="radio" name="cor" value="ameixa" data-yn-pref="cor"><span>Ameixa</span></label>
-      </div>
-    </div>
-    <div class="yn-field">
-      <span class="yn-label" id="ap-linha">Altura das linhas</span>
-      <div class="yn-segmented" role="group" aria-labelledby="ap-linha">
-        <button type="button" data-yn-pref="densidade" value="" aria-pressed="true">Normal</button>
-        <button type="button" data-yn-pref="densidade" value="compact" aria-pressed="false">Compacta</button>
-        <button type="button" data-yn-pref="densidade" value="touch" aria-pressed="false">Toque grande</button>
-      </div>
-    </div>
-    <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Barras e menus transparentes</label>
   </div>
 </dialog>
 

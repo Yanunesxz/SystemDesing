@@ -19,17 +19,30 @@ const PALETA = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green
 const PINTA = "bg|text|border(?:-[trblxyse])?|ring|ring-offset|fill|stroke|outline|divide|accent|caret|decoration|placeholder|shadow|from|via|to";
 const ESCALA = [12, 14, 16, 18, 20, 24, 30, 36, 48];
 
+/* Extras vêm desligados e só entram com o sim do dono, escrito na linha "Extras ligados" do CLAUDE.md do sistema */
+const ficha = ["CLAUDE.md", "../CLAUDE.md", "../../CLAUDE.md"].find(f => existsSync(f));
+const LIGADOS = (/extras ligados[^:\n]*:\**([^\n]*)/i.exec(ficha ? readFileSync(ficha, "utf8") : "")?.[1] || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const EXTRAS = [
+  [/\bdata-yn-(?:wheel|palette)\b|\bdata-yn-pref=["'{\s]*cor["']|\bdata-accent=[^>]*\b(?:tinta|marinho|petroleo|oliva|terracota|ameixa)\b/, /\bcor(?:es)?\b/],
+  [/\bdata-glass=(?!["'{\s]*off)|\byn-glass\b|\byn-btn--glass\b/, /vidro/],
+  [/\bdata-density=[^>]*\b(?:compact|touch)\b|\bdata-yn-pref=["'{\s]*densidade/, /altura|densidade|toque grande|compacta/],
+  [/\bdata-yn-peek=/, /ficha ao lado/],
+  [/\bdata-yn-expand\b|\byn-reveal\b/, /movimento|cartao que cresce|foto que se revela/],
+];
+
 const REGRAS = [
+  { id: "extra", nome: "Extra ligado sem o sim do dono", certo: 'tire; ou peça ao dono e escreva na linha "Extras ligados" do CLAUDE.md (seção 0 do padrão)',
+    linha: l => EXTRAS.filter(([usa, nome]) => usa.test(l) && !nome.test(LIGADOS)).length },
   { id: "cor", nome: "Cor fora dos tokens", certo: "bg-raised, text-muted, text-tone-danger, var(--color-...)",
     re: new RegExp(`(?<![\\w-])(?:${PINTA})-(?:(?:${PALETA})-\\d{2,3}|white|black)(?:\\/\\d+)?(?![\\w-])|-\\[#[0-9a-fA-F]{3,8}\\]|(?<=:\\s*|["'\`]|,\\s*)#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b(?=[\\s;"'\`,)])`, "g") },
   { id: "maiuscula", nome: "Rótulo em maiúscula espaçada", certo: "caixa normal, 12 ou 14px, peso 500",
-    linha: l => /\buppercase\b/.test(l) && /\btracking-(?:wide|wider|widest|\[)/.test(l) ? 1 : 0 },
+    linha: l => /\buppercase\b/.test(l) && /\btracking-(?:wide|wider|widest|\[)|text-transform\s*:/.test(l) ? 1 : 0 },
   { id: "tamanho", nome: "Letra fora da escala", certo: "text-xs (12), text-sm (14), text-base, text-lg, text-xl, text-2xl, text-3xl",
-    re: /\btext-\[(\d+(?:\.\d+)?)(px|rem)\]/g, vale: m => !ESCALA.includes(m[2] === "rem" ? m[1] * 16 : +m[1]) },
+    re: /(?:\btext-\[|(?<![\w-])font-size\s*:\s*)(\d+(?:\.\d+)?)(px|rem)\b/g, vale: m => !ESCALA.includes(m[2] === "rem" ? m[1] * 16 : +m[1]) },
   { id: "forma", nome: "Canto de bolha ou sombra pesada", certo: "rounded-md, rounded-lg; borda no lugar de sombra",
-    re: /\brounded-(?:[trbl]{1,2}-)?(?:xl|2xl|3xl|\[(?:1[1-9]|[2-9]\d)px\])|\bshadow-(?:lg|xl|2xl)\b/g },
+    re: /\brounded-(?:[trbl]{1,2}-)?(?:xl|2xl|3xl|\[(?:1[1-9]|[2-9]\d)px\])|\bshadow-(?:lg|xl|2xl)\b|(?<![\w-])border-radius\s*:\s*(?:1[1-9]|[2-9]\d)px/g },
   { id: "degrade", nome: "Degradê, vidro à mão ou brilho", certo: "cor cheia; barra que flutua usa .yn-glass",
-    re: /\bbg-(?:gradient|linear|radial|conic)-|\bbackdrop-blur|\bdrop-shadow-(?:lg|xl|2xl)/g },
+    re: /\bbg-(?:gradient|linear|radial|conic)-|\bbackdrop-blur|\bdrop-shadow-(?:lg|xl|2xl)|\b(?:linear|radial|conic)-gradient\(|(?<![\w-])backdrop-filter\s*:/g },
   { id: "escuro", nome: "Tema escuro feito à mão", certo: "o token já muda sozinho: tire o dark:",
     re: /(?<![\w-])dark:[\w[]/g },
   { id: "italico", nome: "Itálico", certo: "destaque por peso", re: /(?<![\w-])italic(?![\w-])/g },
@@ -37,8 +50,10 @@ const REGRAS = [
     re: /(?<![\w-])max-w-(?:5xl|6xl|7xl|screen-\w+)\b/g },
   { id: "movimento", nome: "Movimento longo ou que pisca", certo: "duration-120, 200 ou 400",
     re: /\bduration-(?:[5-9]\d{2}|\d{4,})\b|\banimate-(?:bounce|ping|pulse)\b/g },
+  { id: "congela", nome: "Transição que congela a tela", certo: "showModal(), ou data-yn-expand no extra; página troca seca",
+    re: /\bstartViewTransition\s*\(|<ViewTransition\b|\bviewTransition(?=[\s=:}>\/])|@view-transition\b/g },
   { id: "janela", nome: "Janela do navegador", certo: "YNMovimento.perguntar (não volta) ou avisar com desfazer (volta)",
-    re: /\bwindow\.(?:confirm|alert|prompt)\(|(?<![\w.$])(?:confirm|alert|prompt)\(\s*["'`]/g },
+    re: /\bwindow\.(?:confirm|alert|prompt)\(|(?<![\w.$])(?<!function\s)(?:confirm|alert|prompt)\((?!\s*[){])/g },
   { id: "emoji", nome: "Emoji no lugar de ícone", certo: "ícone do Lucide",
     linha: l => (l.match(/>\s*(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)/gu) || []).length },
 ];
@@ -47,7 +62,7 @@ const args = process.argv.slice(2);
 const opc = new Set(args.filter(a => a.startsWith("--")));
 const pastas = args.filter(a => !a.startsWith("--"));
 const ARQUIVO = "padrao-divida.json";
-const PULA = /(?:^|[\\/])(?:node_modules|dist|build|coverage|\.next|\.git|padrao|fixtures?|__tests__|tests?)(?:[\\/]|$)|\.(?:test|spec|stories|d)\.[jt]sx?$|(?:^|[\\/])(?:(?:tokens|componentes)\.css|(?:movimento|diagnostico)\.js)$/;
+const PULA = /(?:^|[\\/])(?:node_modules|dist|build|coverage|\.next|\.git|padrao|fixtures?|__tests__|tests?)(?:[\\/]|$)|\.(?:test|spec|stories|d)\.[jt]sx?$|(?:^|[\\/])(?:(?:tokens|componentes)\.css|(?:movimento|cor|diagnostico)\.js)$/;
 const LE = new Set([".tsx", ".jsx", ".ts", ".js", ".css", ".html", ".vue", ".svelte"]);
 
 function arquivos(dir) {

@@ -43,7 +43,8 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [docs/00-processo-de-criacao.md](docs/00-processo-de-criacao.md) | As 7 fases de todo projeto (entender, desenhar, modelar, construir, conferir, entregar, acompanhar), cada uma com o portão para seguir |
 | [docs/01-marca.md](docs/01-marca.md) | Posicionamento, atributos, produtos, regras do símbolo, crédito "Criado por", voz |
 | [docs/02-visual.md](docs/02-visual.md) + [ui/](ui/) | Manrope, paleta, estados, status, tema claro e escuro, cor do cliente, aparência que a pessoa escolhe, vidro, qual botão usar, lista de trabalho, estrutura de um sistema, responsivo, densidade, componentes, movimento e ações ([ui/movimento.js](ui/movimento.js)), ponte do Tailwind 4 |
-| [ui/exemplos/](ui/exemplos/) | Telas completas para copiar: [lista de pedidos](ui/exemplos/pedidos.html), [painel com menu gaveta](ui/exemplos/menu-gaveta.html) (escritório), [abas embaixo](ui/exemplos/menu-abas.html) (rua), [Visão geral](ui/exemplos/visao-geral.html), [login](ui/exemplos/entrar.html) e [aba Diagnóstico](ui/exemplos/diagnostico.html) |
+| [ui/exemplos/](ui/exemplos/) | Telas completas para copiar: [lista de pedidos](ui/exemplos/pedidos.html), [ficha do pedido](ui/exemplos/pedido.html), [painel com menu gaveta](ui/exemplos/menu-gaveta.html) (escritório), [abas embaixo](ui/exemplos/menu-abas.html) (rua), [Visão geral](ui/exemplos/visao-geral.html), [Configurações da conta](ui/exemplos/configuracoes.html), [login](ui/exemplos/entrar.html) e [aba Diagnóstico](ui/exemplos/diagnostico.html) |
+| [docs/extras/](docs/extras/) | O que vem desligado e só entra quando o projeto pede: [cor por pessoa](docs/extras/cor-por-pessoa.md), [vidro](docs/extras/vidro.md), [altura das linhas](docs/extras/altura-das-linhas.md), [ficha ao lado da lista](docs/extras/ficha-ao-lado.md) e [movimento de vitrine](docs/extras/movimento-de-vitrine.md) |
 | [templates/legal/](templates/legal/) | Esqueletos de política de privacidade, termos de uso, reembolso e cookies |
 | [docs/03-dados.md](docs/03-dados.md) | Formatos obrigatórios, nomes de campos, status, cliente |
 | [docs/04-integracoes.md](docs/04-integracoes.md) | Dono de cada dado, webhooks, retry, tokens OAuth, logs |
@@ -68,16 +69,16 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro 
 2. **O visual é importado, nunca reescrito.** Os arquivos vêm deste repositório, com versão fixa, pelo CDN ou por uma cópia da tag dentro do próprio site (recomendado em produção: o sistema não depende do CDN no ar):
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-/kSiYxK585aq/+6uW4ci2O0A3ImdHOBtkSGCcSThbG37TpQCIR8xweu+JIZ5rM+w" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Znh2aJwV0omNiVs2bz15pz48auFEgyrW8/e/4OcqYpVFHRhhNNwsrMcBPLJ7536W" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-Rj0B881NYL16gNLVG6nuGyrr4mkWm88homhiHgWypjr5D99itb3fvsx9DF9+w1vg" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-TaTmwtvONA17MZjf8OwbWLlUdQ7D/ZD9ZJw/JdtQz/v8NjOuqI8hMBkyMzNJzGG4" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-jrj2r04tBFbQgvXyPwFG3ebO/DwPM2IgZT+z8t1Gk+vQvFzokljbTj4kaTITTZgr" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-gwxXdmdCPd3k4H63FCVFO6Ou4q8X3E/cpNV8AyZkcHiBTtACUvZqYDdXOaL/mRoy" crossorigin="anonymous" defer></script>
    ```
 
    O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 
    Mudou algo aqui? Cria uma versão nova e cada sistema troca o `@v...` (e o `integrity`) quando estiver pronto.
 3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.10.0`.
-4. **O CI do sistema confere.** [`templates/conferir-padrao.mjs`](templates/conferir-padrao.mjs) lê o código e reprova o PR que traz cor crua, maiúscula espaçada, canto de bolha, `confirm()` e outros desvios. Sistema antigo entra com a dívida que já tem anotada: ela só pode diminuir.
+4. **O CI do sistema confere.** [`templates/conferir-padrao.mjs`](templates/conferir-padrao.mjs) lê o código e reprova o PR que liga um extra sem o sim do dono, traz cor crua, maiúscula espaçada, canto de bolha, `confirm()` e outros desvios. Sistema antigo entra com a dívida que já tem anotada: ela só pode diminuir.
 
 ## Versionamento
 
@@ -96,4 +97,4 @@ Ele precisa ser público para o link do jsDelivr funcionar. Então **nunca** col
 
 ## Status
 
-`v0.10.0` — **Visual de ferramenta** ([decisão 0016](decisoes/0016-visual-de-ferramenta.md)): um bloco cheio por tela, status com sinal e palavra no lugar da pílula, indicadores numa faixa, rótulo em caixa normal, tema escuro em degraus, botões e linhas mais baixos (cabem 10 pedidos onde cabiam 7), lista de trabalho pronta (ordenar, marcar várias, desfazer, duas linhas por item no celular), cor escolhida pela pessoa numa lista de seis e vidro só no que flutua ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)), login pronto com oito momentos ([decisão 0018](decisoes/0018-login.md)), regra 19 do Diagnóstico (acabamento) e CNPJ com letras. Nenhuma classe foi renomeada. O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md). Não use as tags `v0.5.0` e `v0.5.1` (saíram com o conteúdo errado) nem procure `v0.7.0` (não existe). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.
+`v0.10.0` — **Visual de ferramenta** ([decisão 0016](decisoes/0016-visual-de-ferramenta.md)): um bloco cheio por tela, status com sinal e palavra no lugar da pílula, indicadores numa faixa, rótulo em caixa normal, tema escuro em degraus, botões e linhas mais baixos (cabem 10 pedidos onde cabiam 7), lista de trabalho pronta (ordenar, marcar várias, desfazer, duas linhas por item no celular), base igual em todo projeto e extras que só entram quando o projeto pede ([decisão 0019](decisoes/0019-base-e-extras.md)): cor escolhida pela pessoa numa cartela ou numa roda e vidro no que flutua ([decisão 0017](decisoes/0017-aparencia-e-vidro.md)); toda peça responde no aperto e o clique não trava, Configurações da conta pronta, login pronto com oito momentos ([decisão 0018](decisoes/0018-login.md)), regra 19 do Diagnóstico (acabamento) e CNPJ com letras. Nenhuma classe foi renomeada. O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md). Não use as tags `v0.5.0` e `v0.5.1` (saíram com o conteúdo errado) nem procure `v0.7.0` (não existe). Tudo marcado com **`TODO(definir)`** ainda precisa de uma decisão antes de virar regra.

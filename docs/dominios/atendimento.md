@@ -34,6 +34,8 @@ O atendimento não trabalha com ticket solto: trabalha com **jornada**. O centro
 | Com quem está a vez | `support`, `customer`, `partner`, `finance`, `quality`, `management` |
 | Chamado externo | `open`, `answered`, `closed` |
 
+**Na tela, a etapa diz o que falta fazer,** não o que já aconteceu ([10-acabamento.md](../10-acabamento.md#a-tela-mostra-o-que-fazer)): `new` "Para responder", `in_progress` "Em atendimento", `waiting_customer` "Esperando o cliente", `waiting_area` "Esperando a transportadora" (o nome da área), `resolved` "Resolvido". "Em atendimento" sozinho não diz o que falta: mostre o próximo passo ao lado.
+
 Encerrar o caso exige **motivo de lista fechada**. Encerrar fecha os prazos abertos; reabrir mantém o histórico.
 
 ## Regra da fila

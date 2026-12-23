@@ -160,7 +160,7 @@ Para quem trabalha na rua (representante, entregador, técnico):
    - `npm audit --omit=dev --audit-level=high` (pacote com falha alta ou crítica não vai para produção);
    - gitleaks no histórico (segredo no código);
    - nenhuma variável `VITE_` com nome de chave secreta;
-4. acabamento: [`templates/conferir-padrao.mjs`](../templates/conferir-padrao.mjs) procura cor crua, rótulo em maiúscula espaçada, canto de bolha, itálico, `confirm()` e outros desvios;
+4. acabamento: [`templates/conferir-padrao.mjs`](../templates/conferir-padrao.mjs) procura extra ligado sem o sim do dono (lê a linha "Extras ligados" do `CLAUDE.md`), cor crua, rótulo em maiúscula espaçada, canto de bolha, itálico, `confirm()`, transição que congela a tela e outros desvios;
 5. checagens do projeto (ex.: toda rota de topo tem item no menu; nenhuma migração com versão repetida).
 
 **Sistema antigo entra sem parar tudo:** rode `node scripts/conferir-padrao.mjs --anotar` uma vez. O que já está fora do padrão fica registrado em `padrao-divida.json` e vira teto: o CI só reprova o que **aumenta**. Quem melhora um arquivo roda `--anotar` de novo e o teto desce. Exceção com motivo: comentário `padrao-ok: motivo` na linha.

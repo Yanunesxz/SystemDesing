@@ -19,6 +19,7 @@ venv/
 
 # Node
 node_modules/
+dist/
 
 # Sistema operacional e editores
 .DS_Store

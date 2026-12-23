@@ -73,7 +73,17 @@ Além do cliente (ver [03-dados.md](../03-dados.md)), todo sistema de loja usa *
 | `customer_id` | texto | |
 | `subtotal_cents`, `shipping_cents`, `discount_cents`, `total_cents` | inteiro | |
 | `fees_cents` | inteiro | **comissão + tarifas do canal** — sem isso você não sabe sua margem real |
+| `ship_by_at` | data e hora | até quando postar. É por ele que a lista abre em ordem ([10](../10-acabamento.md#a-tela-mostra-o-que-fazer)). **Nunca vazio em pedido aberto:** sem prazo, ele cai no fim da fila. Mercado Livre: `/shipments/{id}/sla`, `expected_date` (pode mudar até a véspera: releia no dia; não existe no Full nem em envio cancelado). Shopee: `ship_by_date`, de `v2.order.get_order_detail`. Loja própria e WhatsApp: hora do pagamento mais o prazo de postagem da loja. Confira na documentação oficial |
 | `created_at`, `paid_at`, `shipped_at`, `delivered_at` | data e hora | |
+
+A lista é paginada, então a ordem vem do banco. Com este índice, 200 mil pedidos respondem em menos de 1 ms (sem ele, 24):
+
+```sql
+create index if not exists orders_ship_by_idx on public.orders (ship_by_at)
+  where status in ('paid', 'invoiced', 'ready_to_ship', 'cancel_requested');
+```
+
+Quem pediu cancelamento aparece na fila como "Não enviar".
 
 **Item do pedido (`order_items`)**: `order_id`, `sku`, `quantity`, `unit_price_cents`.
 
@@ -81,17 +91,19 @@ Além do cliente (ver [03-dados.md](../03-dados.md)), todo sistema de loja usa *
 
 Cada canal tem seus próprios status. Internamente, **todo sistema de loja usa só estes** (também valem para pedidos de representantes):
 
-| Status | Significa | Ação |
-|---|---|---|
-| `awaiting_payment` | Aguardando pagamento | Não separar |
-| `paid` | Pago | Separar e faturar |
-| `invoiced` | NF-e emitida | Embalar |
-| `ready_to_ship` | Embalado, etiqueta pronta | Postar / aguardar coleta |
-| `shipped` | Enviado | Mandar rastreio |
-| `delivered` | Entregue | Pós-venda |
-| `cancel_requested` | Cancelamento solicitado | **NÃO enviar** |
-| `cancelled` | Cancelado | Devolver item ao estoque |
-| `returned` | Devolvido | Conferir produto e estoque |
+| Status | O que é | Na tela de quem trabalha | O que fazer |
+|---|---|---|---|
+| `awaiting_payment` | Aguardando pagamento | Aguardando pagamento | Não separar |
+| `paid` | Pago | Para faturar | Separar e emitir a nota |
+| `invoiced` | NF-e emitida | Para embalar | Embalar |
+| `ready_to_ship` | Embalado, etiqueta pronta | Para postar | Postar ou aguardar a coleta |
+| `shipped` | Enviado | Enviado | Mandar o rastreio |
+| `delivered` | Entregue | Entregue | Pós-venda |
+| `cancel_requested` | Cancelamento solicitado | Não enviar: pediu cancelamento | **NÃO enviar** |
+| `cancelled` | Cancelado | Cancelado | Devolver o item ao estoque |
+| `returned` | Devolvido | Para conferir | Conferir o produto e o estoque |
+
+O comprador vê o nome simples ("Pago", "Em separação", "Enviado"). Quem separa e fatura ao mesmo tempo usa um rótulo só, "Para separar", para `paid` e `invoiced`. Por que o rótulo é o que falta fazer: [acabamento](../10-acabamento.md#a-tela-mostra-o-que-fazer).
 
 ### Mapeamento por canal
 
@@ -194,6 +206,13 @@ Exemplo (ML): `Camiseta Básica Algodão Masculina Marca X Preta Gola Redonda`
 | Demais fotos | Detalhe, uso/ambientado, medidas, embalagem |
 | Formato | JPG (qualidade ~85%) ou WebP na loja própria |
 | Nome do arquivo | `SKU_01.jpg`, `SKU_02.jpg`... (ex.: `CAM-BASIC-PRT-M_01.jpg`) |
+
+## Loja aberta dentro do Instagram, do Facebook ou do TikTok
+
+Quem toca no link do anúncio, do story ou da bio abre a loja **no navegador de dentro do aplicativo**, não no Chrome nem no Safari. E ele se comporta diferente:
+
+- **Página troca seca.** Sem transição entre páginas (`@view-transition` no CSS, `<ViewTransition>` no React): no Android, dentro desses três aplicativos, a loja pode travar ou ficar branca ao trocar de página. O tema novo da Shopify desliga por esse motivo ([código da Shopify](https://raw.githubusercontent.com/Shopify/horizon/main/assets/view-transitions.js), teste de junho de 2026).
+- **Teste ali antes de pôr dinheiro em anúncio:** mande o link para você mesmo no direct, abra num Android, escolha o tamanho e vá até o pagamento.
 
 ## Visão geral (o gestor no celular)
 

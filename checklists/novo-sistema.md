@@ -10,7 +10,7 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Sei quem é o dono de cada dado que ele altera (estoque, clientes, preços).
 - [ ] Sei se é produto CPDTech ou sistema de cliente (cliente = tema com a cor dele + crédito no rodapé).
 - [ ] Sei se quem usa trabalha no escritório (menu gaveta) ou na rua (abas embaixo).
-- [ ] Perguntei ao dono se cada pessoa pode escolher a cor do sistema, se ele fixa uma ou se fica só a do cliente ([Aparência](../docs/02-visual.md#aparência-o-que-a-pessoa-escolhe)).
+- [ ] Extras recomendados com o motivo deste projeto e aprovados pelo dono; escritos na linha **Extras ligados** do `CLAUDE.md` ([base e extras](../docs/00-processo-de-criacao.md#base-e-extras)).
 - [ ] Respondi o perfil do sistema (página pública? vende online? rastreamento? dado pessoal?) e sei quais das 19 regras de [07](../docs/07-diagnostico-e-conformidade.md) valem.
 - [ ] Perguntei ao dono o que ele precisa ver no celular (as 3 perguntas da [Visão geral](../docs/00-processo-de-criacao.md#a-visão-geral-de-cada-sistema)).
 - [ ] Defini de 1 a 3 números de sucesso, com o valor de hoje, e o que fica fora da primeira versão.
@@ -30,7 +30,7 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Nome no padrão de [05-stack-e-projeto.md](../docs/05-stack-e-projeto.md) (`yn-...` ou `cliente-...`).
 - [ ] Repositório **privado** (se tiver qualquer dado ou regra do negócio).
 - [ ] Copiei `PADRAO-CPDTECH.md` para a raiz do sistema.
-- [ ] Copiei de `templates/` também `ESTADO.md`, `PROMPT-NOVO-CHAT.md`, `vercel.json`, `tema.js` (em `public/`), `ci.yml` (em `.github/workflows/`), `dependabot.yml` (em `.github/`) e `conferir-padrao.mjs` (em `scripts/`).
+- [ ] Copiei de `templates/` também `ESTADO.md`, `PROMPT-NOVO-CHAT.md`, `vercel.json`, `tema.js` (em `public/`), `ci.yml` (em `.github/workflows/`), `dependabot.yml` (em `.github/`), `padrao.d.ts` (em `src/`) e `conferir-padrao.mjs` (em `scripts/`).
 - [ ] 2FA ligado em todas as contas do sistema (GitHub, Vercel, Supabase, Meta, gateway, domínio).
 - [ ] Copiei de `templates/`: `CLAUDE.md` (também como `AGENTS.md`), `README.md`, `.env.example`, `.gitignore`, `.editorconfig` (e `tema-cliente.css` se for de cliente).
 - [ ] Preenchi a seção "Sobre este sistema" do `CLAUDE.md` e a versão do padrão no `README.md`.
@@ -47,8 +47,9 @@ Use antes de escrever a primeira linha de código ou montar o primeiro fluxo. A 
 - [ ] Nenhum `confirm()`, `alert()` ou `prompt()`: o que volta tem Desfazer, o que não volta tem pergunta com o nome do item.
 - [ ] CNPJ com letras aceito do campo ao banco e em cada integração ([03](../docs/03-dados.md#cpf-e-cnpj)).
 - [ ] Tema claro e escuro: segue o aparelho, botão de trocar no topo, escolha guardada, sem piscar ao abrir.
-- [ ] Configurações → Aparência com tema, vidro e, se combinado, cor e altura das linhas (`data-yn-pref`, sem função própria).
-- [ ] Vidro só no que flutua; nenhum `backdrop-filter` escrito no sistema.
+- [ ] Configurações → Aparência com o tema (`data-yn-pref`, sem função própria). Cor, vidro e altura das linhas só se o extra foi aprovado.
+- [ ] Nenhum `backdrop-filter` escrito no sistema.
+- [ ] Clique que não trava: as cinco ações mais usadas mudam a tela em até 200 ms com a CPU 4 vezes mais lenta, e a página parada não gasta processador ([Resposta na hora](../docs/02-visual.md#resposta-na-hora-o-clique-não-trava)).
 - [ ] Responsivo: conferido em 375px, 768px, 1280px e 1920px, sem rolagem lateral, tela de trabalho usando a largura toda, 44px de toque no celular.
 - [ ] [Visão geral](../docs/02-visual.md#visão-geral-a-tela-do-gestor-no-celular) em `/visao-geral`: só gestor, uma coluna em 375px, cada bloco leva à tela de trabalho, mesmos números do Painel.
 - [ ] Sistema [instalável](../docs/05-stack-e-projeto.md#instalável-no-celular-todo-sistema): manifesto, ícones, convite para instalar, testado em Android e iPhone de verdade.

@@ -18,8 +18,7 @@
  *                                              o card cresce até virar o <dialog id="detalhe">
  *   <button data-yn-collapse>Fechar</button>   dentro do dialog: ele encolhe de volta para o card (Esc também)
  *   <button data-yn-copy="BR123456789BR"><span class="yn-swap">...</span></button>
- *                                              copia o texto e troca o ícone com desfoque
- *   <ul class="yn-elastic">...</ul>            no fim da rolagem estica um pouco e volta
+ *                                              copia o texto e troca o ícone: copiou, virou ✓
  *   <img class="yn-reveal" src="..." alt="">   revela como cortina quando termina de carregar
  *
  *   Ações
@@ -32,6 +31,7 @@
  *                                              data-yn-rest nela marca o que falta da página
  *   <td class="yn-table__main"><a href="...">  a linha inteira abre a ficha (Ctrl ou botão do meio: em outra aba);
  *                                              data-yn-text na célula do número: dois cliques selecionam, sem abrir
+ *   <table class="yn-table" data-yn-peek="ficha">   extra: com 1.120px de área, a ficha abre ao lado e a lista continua viva
  *   .yn-table-wrap                             ganha data-fits quando a tabela cabe: cabeçalho preso ao rolar
  *   <div class="yn-tabs" role="tablist" data-yn-tabs>   clique e setas trocam a aba e mostram o painel do aria-controls
  *                                              (em React a aba é estado: sem o atributo)
@@ -44,9 +44,9 @@
  *                                              data-yn-pref="tema" value="alternar" é o botão de lua e sol
  *
  * O resto é chamada:
- *   YNMovimento.salvar(botao, () => api.salvar(dados))   "Salvando" na hora; deu certo, o botão pulsa "Salvo".
- *                                                        A largura e o foco do botão não mudam
- *   YNMovimento.confirmar(botao, "Salvo")                só o pulso de confirmação
+ *   YNMovimento.salvar(botao, () => api.salvar(dados))   o botão fica apertado na hora; passou de 300 ms, diz "Salvando";
+ *                                                        deu certo, "Salvo". A largura e o foco não mudam
+ *   YNMovimento.confirmar(botao, "Salvo")                só a confirmação
  *   await YNMovimento.perguntar({ titulo, texto, acao, perigo, executar })   no lugar do confirm() do navegador
  *   YNMovimento.avisar("3 pedidos arquivados.", { desfazer: () => api.desarquivar(ids) })
  *   YNMovimento.sugerir(campo, { procurar: t => api.clientes(t), escolher: c => {} })   busca com lista (.yn-combobox):
@@ -57,22 +57,24 @@
  *   YNMovimento.trocar(elemento, true)                   liga ou desliga um .yn-swap
  *   YNMovimento.expandir(card, dialog) / .recolher(dialog)
  *   YNMovimento.naHora({ aplicar, enviar, desfazer })    mostra o resultado antes de o servidor confirmar
- *   YNMovimento.vigiar()                                 avisa no console a interação que passou de 400 ms
+ *   YNMovimento.vigiar()                                 avisa no console o clique que levou mais de 200 ms para mudar a tela
  *
  * Respeita "reduzir movimento" do aparelho e data-motion="off": nesses casos tudo acontece na hora.
  * <html data-shortcuts="off"> desliga os atalhos de uma letra (WCAG 2.1.4).
- * Em React, o que é estado fica no estado (data-state, aria-pressed, data-on, hidden); as funções que mexem
- * no texto do botão (salvar, confirmar) são para tela sem framework. Marcar muitas linhas de uma vez: ouça
- * "yn-select-many" na área, chame ev.preventDefault() e marque ev.detail.caixas com um setState só.
+ * Em React, o que é estado fica no estado (data-state, aria-pressed, data-on, hidden, a aba aberta). salvar serve
+ * se o texto do botão não muda por estado. Marcar muitas linhas de uma vez: ouça "yn-select-many" na área, chame
+ * ev.preventDefault() e marque (ev.detail.marcar) ou desmarque ev.detail.caixas com um setState só.
  */
 (function (global) {
   "use strict";
   if (global.YNMovimento && global.YNMovimento.avisar) return; /* já está na página: duas cópias fariam tudo em dobro */
 
   var VERSAO = "0.10.0";
-  var LIMITE = 400;          /* ms: acima disso a pessoa acha que travou */
+  var LIMITE = 400;          /* ms: o teto de qualquer animação */
+  var LENTO = 200;           /* ms: do clique até a tela mudar. Acima disso o Google já conta como lento (INP) */
+  var ESPERA = 300;          /* ms até dizer "Salvando": o que termina antes vai direto para "Salvo" */
+  var MINIMO = 300;          /* ms que "Salvando" fica depois que apareceu: não pisca */
   var CONFIRMA = 1600;       /* ms que a confirmação fica na tela */
-  var NOME = "yn-expand";    /* view-transition-name do cartão que cresce */
   var doc = global.document;
   var serie = 0;
 
@@ -104,19 +106,21 @@
 
   /* O Supabase não rejeita a promessa quando o servidor recusa: devolve { error }. E o fetch devolve ok: false. É falha também */
   function conferir(r) {
-    if (r && (r.error || r.ok === false)) throw typeof r.error === "string" ? new Error(r.error) : r.error || new Error("");
+    /* Num Promise.all, uma recusa já é falha. Linha de tabela com coluna error ou ok não é resposta: ela tem id */
+    var x = Array.isArray(r) ? r.find(function (i) { return i && (i.error || i.ok === false) && (!("id" in i) || (i.error && i.error.message)); }) : r;
+    if (x && (x.error || x.ok === false)) throw typeof x.error === "string" ? new Error(x.error) : x.error || new Error("");
     return r;
   }
 
-  /* O que dizer quando o servidor recusa. Queda de rede e erro do banco chegam em inglês técnico: quem usa lê a frase
-     e, no que não é comum, o código para passar ao suporte. Mensagem escrita pelo sistema (raise exception) aparece como veio */
-  var RECUSA = { "42501": "Você não tem permissão para fazer isso.", "23505": "Já existe um registro igual a este." };
+  /* O que dizer quando o servidor recusa. Queda de rede e erro do Supabase chegam em inglês técnico: quem usa lê a frase
+     e, no que não é comum, o código para passar ao suporte. O que o sistema escreveu (raise exception, com qualquer errcode)
+     aparece como veio: o que é do próprio Postgres começa com minúscula */
+  var RECUSA = { "42501": "Você não tem permissão para fazer isso.", "23505": "Já existe um registro igual a este.", invalid_credentials: "E-mail ou senha não conferem." };
   function motivo(erro, padrao) {
-    var m = (erro && erro.message) || "", codigo = String((erro && erro.code) || "");
-    if (/failed to fetch|networkerror|load failed|failed to send a request/i.test(m)) return "Sem resposta do servidor. Confira a internet e tente de novo.";
-    if (RECUSA[codigo]) return RECUSA[codigo];
-    if (/^(\d\d[0-9A-Z]{3}|PGRST\d+)$/.test(codigo)) return padrao + " Código " + codigo + ".";
-    return /^(Type|Reference|Range|Syntax)Error$/.test(erro && erro.name) || /non-2xx/i.test(m) ? padrao : m || padrao;
+    var m = String((erro && erro.message) || ""), nome = String((erro && erro.name) || ""), codigo = /row-level security/i.test(m) ? "42501" : String((erro && erro.code) || "");
+    if (/failed to fetch|network ?error|(network|internet) connection|load failed|failed to send a request|(Abort|Timeout)Error/i.test(nome + m)) return "Sem resposta do servidor. Confira a internet e tente de novo.";
+    var tecnico = !m || /^\s*[<{]/.test(m) || /^(Type|Reference|Range|Syntax|(Auth|Storage|Functions)\w*)Error$/.test(nome) || /^PGRST/.test(codigo) || (/^(?!P0001)[0-9A-Z]{5}$/.test(codigo) && /^[a-z]/.test(m));
+    return !tecnico ? m : RECUSA[codigo] || (codigo ? padrao + " Código " + codigo + "." : padrao);
   }
 
   /* Fala com o leitor de tela sem mexer na tela. Com janela aberta, fala de dentro dela: o resto está mudo. */
@@ -159,47 +163,73 @@
     botao._ynVoltar = function () {
       clearTimeout(botao._ynVolta);
       botao._ynVoltar = null;
-      ["aria-busy", "aria-disabled", "data-state", "data-tight"].forEach(function (a) { botao.removeAttribute(a); });
+      ["aria-busy", "aria-disabled", "data-state", "data-tight", "data-wait", "data-pulse"].forEach(function (a) { botao.removeAttribute(a); });
       if (no) no.nodeValue = texto;
       botao.style.width = largura;
     };
   }
 
-  function confirmar(botao, texto, ms) {
+  function confirmar(botao, texto, ms, pulso) {
     if (!botao) return;
     travar(botao);
     botao.removeAttribute("aria-busy");
     botao.removeAttribute("aria-disabled");
     void botao.offsetWidth;
+    botao.removeAttribute("data-wait");
+    botao.toggleAttribute("data-pulse", !!pulso);
     botao.setAttribute("data-state", "done");
     rotulo(botao, noTexto(botao), texto);
     anunciar(texto || "Feito", botao);
     botao._ynVolta = setTimeout(botao._ynVoltar, ms || CONFIRMA);
   }
 
-  /* Do clique à confirmação: "Salvando" aparece na hora, o clique duplo não passa e, quando a tarefa termina,
-     pulsa "Salvo". Se der erro, volta ao normal, avisa o motivo e devolve o erro (falhou: false cala o aviso, quando a
-     tela já mostra o erro no campo). O botão não muda de tamanho nem perde o foco.
-     A tarefa recebe diz("Enviando 3 de 12"), para contar o andamento no próprio botão. */
+  /* Primeiro a tela mostra que o clique valeu, depois o trabalho começa. Aba escondida não pinta: aí não espera */
+  function depoisDePintar(f) {
+    return new Promise(function (ok, falha) {
+      var foi = false;
+      function vai() { if (foi) return; foi = true; try { ok(f()); } catch (e) { falha(e); } }
+      global.requestAnimationFrame(function () { setTimeout(vai, 0); });
+      setTimeout(vai, 100);
+    });
+  }
+
+  /* Do clique à confirmação: o botão fica apertado na hora e o clique duplo não passa. Se passar de 300 ms, diz
+     "Salvando"; quando a tarefa termina, diz "Salvo". Se der erro, volta ao normal, avisa o motivo e devolve o erro
+     (falhou: false cala o aviso, quando a tela já mostra o erro no campo). O botão não muda de tamanho nem perde o foco.
+     A tarefa recebe diz("Enviando 3 de 12"), para contar o andamento no próprio botão.
+     direto: true começa a tarefa no próprio clique: use quando ela copia, abre outra aba ou escolhe arquivo (o navegador exige).
+     pulso: true dá o pulo da confirmação: só no que é raro (venda ganha, mês fechado). */
   function salvar(botao, tarefa, textos) {
     textos = textos || {};
-    var no = botao && noTexto(botao);
-    var diz = function (texto) { if (botao) rotulo(botao, no, texto); };
+    var no = botao && noTexto(botao), dito = "", mostrou = 0;
+    var diz = function (texto) { dito = texto; if (botao && mostrou) rotulo(botao, no, texto); };
     var rodar = function () { return typeof tarefa === "function" ? tarefa(diz) : tarefa; };
-    if (!botao) return Promise.resolve().then(rodar);
+    if (!botao) return Promise.resolve().then(rodar).then(conferir);
     if (botao._ynTarefa) return botao._ynTarefa; /* clique duplo: vale para qualquer botão, com ou sem .yn-btn */
     travar(botao);
     botao.setAttribute("aria-busy", "true");
     botao.setAttribute("aria-disabled", "true");
-    rotulo(botao, no, textos.salvando || "Salvando");
-    anunciar(textos.salvando || "Salvando", botao);
-    var p;
-    try { p = Promise.resolve(rodar()).then(conferir); } catch (e) { p = Promise.reject(e); }
-    return botao._ynTarefa = p.then(function (r) {
+    botao.setAttribute("data-wait", "");
+    var relogio = setTimeout(function () {
+      mostrou = Date.now();
+      botao.removeAttribute("data-wait");
+      rotulo(botao, no, dito || textos.salvando || "Salvando");
+      anunciar(textos.salvando || "Salvando", botao);
+    }, textos.espera == null ? ESPERA : textos.espera);
+    /* "Salvando" fica 300 ms na tela para não piscar, mas só o rótulo espera: quem chamou recebe o resultado na hora */
+    function acabou(f) {
+      clearTimeout(relogio);
       botao._ynTarefa = null;
-      confirmar(botao, textos.salvo || "Salvo", textos.ms);
+      var falta = mostrou ? MINIMO - (Date.now() - mostrou) : 0;
+      if (falta > 0) botao._ynVolta = setTimeout(f, falta); else f(); /* até lá o aria-busy continua barrando o clique */
+    }
+    var p;
+    if (textos.direto) { try { p = Promise.resolve(rodar()); } catch (e) { p = Promise.reject(e); } } else p = depoisDePintar(rodar);
+    return botao._ynTarefa = p.then(conferir).then(function (r) {
+      acabou(function () { if (botao.isConnected) confirmar(botao, textos.salvo || "Salvo", textos.ms, textos.pulso); });
       return r;
-    }, function (erro) {
+    }, function (erro) { /* deu errado: volta e avisa sem esperar */
+      clearTimeout(relogio);
       botao._ynTarefa = null;
       if (botao._ynVoltar) botao._ynVoltar();
       if (textos.falhou !== false) avisar(textos.falhou || motivo(erro, "Não deu para salvar. Tente de novo."), { ms: 10000 });
@@ -215,49 +245,58 @@
     return function () { if (destino.close) destino.close(); else destino.hidden = true; };
   }
 
+  /* Do card até a janela: quanto anda e quanto encolhe */
+  function medir(el, de, para) {
+    var c = de.getBoundingClientRect(), j = para.getBoundingClientRect();
+    if (!c.width || !j.width || c.bottom < 0 || c.top > global.innerHeight) return false; /* o card saiu da tela: só abre ou fecha */
+    [["x", c.left - j.left + "px"], ["y", c.top - j.top + "px"], ["w", c.width / j.width], ["h", c.height / j.height]].forEach(function (m) { el.style.setProperty("--yn-from-" + m[0], m[1]); });
+    return true;
+  }
+  function esquecer(el) { ["x", "y", "w", "h"].forEach(function (m) { el.style.removeProperty("--yn-from-" + m); }); }
+
+  /* Só a janela se mexe, e na placa de vídeo (transform e opacity). A transição de visão do navegador fotografava a página
+     inteira duas vezes: numa tela grande o clique ficava de 0,1 a 0,5 s sem resposta. */
   function expandir(origem, destino, abrir) {
     if (typeof destino === "string") destino = doc.getElementById(destino);
     if (!origem || !destino || destino.open) return;
     abrir = abrir || abrirPadrao(destino);
     destino._ynOrigem = origem;
-    if (!doc.startViewTransition || parado(origem)) { abrir(); return; }
+    if (parado(origem)) { abrir(); return; }
     destino.setAttribute("data-expanded", "");
-    origem.style.viewTransitionName = NOME;
-    var limpar = function () { origem.style.viewTransitionName = ""; destino.style.viewTransitionName = ""; };
-    var t = doc.startViewTransition(function () {
-      origem.style.viewTransitionName = "";
-      destino.style.viewTransitionName = NOME;
-      abrir();
-    });
-    t.finished.then(limpar, limpar);
+    abrir();
+    if (medir(destino, origem, destino)) return;
+    if (destino.open || destino.getBoundingClientRect().width) { destino.removeAttribute("data-expanded"); return; }
+    global.requestAnimationFrame(function () { medir(destino, origem, destino); }); /* React: a janela abre um instante depois */
   }
 
+  /* Fecha na hora, e a tela já aceita o próximo clique. O que encolhe até o card é uma folha vazia, por cima, que não se clica. */
   function recolher(destino, fechar) {
     if (typeof destino === "string") destino = doc.getElementById(destino);
     if (!destino) return;
     fechar = fechar || fecharPadrao(destino);
-    var origem = destino._ynOrigem;
+    var origem = destino._ynOrigem, folha;
     destino._ynOrigem = null;
-    if (!origem || !origem.isConnected || !doc.startViewTransition || parado(destino)) {
-      destino.removeAttribute("data-expanded");
-      fechar();
-      return;
+    if (origem && origem.isConnected && doc.body.showPopover && !parado(destino)) {
+      var j = destino.getBoundingClientRect();
+      folha = doc.createElement("div");
+      folha.setAttribute("popover", "manual");
+      folha.setAttribute("aria-hidden", "true");
+      folha.setAttribute("data-yn-sheet", "");
+      ["left", "top", "width", "height"].forEach(function (m) { folha.style[m] = j[m] + "px"; });
     }
-    destino.style.viewTransitionName = NOME;
-    var limpar = function () {
-      origem.style.viewTransitionName = "";
-      destino.style.viewTransitionName = "";
-      destino.removeAttribute("data-expanded");
-    };
-    var t = doc.startViewTransition(function () {
-      destino.style.viewTransitionName = "";
-      fechar();
-      origem.style.viewTransitionName = NOME;
-    });
-    t.finished.then(limpar, limpar);
+    destino.removeAttribute("data-expanded");
+    esquecer(destino);
+    fechar();
+    if (!folha) return;
+    doc.body.appendChild(folha);
+    folha.showPopover();
+    var tirar = function () { folha.remove(); };
+    if (!medir(folha, origem, folha)) { tirar(); return; }
+    folha.addEventListener("animationend", tirar);
+    setTimeout(tirar, LIMITE);
   }
 
-  /* ---------- 3. Ícone com desfoque ---------- */
+  /* ---------- 3. Troca de ícone ---------- */
   function trocar(el, ligado, ms) {
     if (!el) return;
     var sw = el.classList && el.classList.contains("yn-swap") ? el : el.querySelector(".yn-swap");
@@ -300,51 +339,7 @@
     });
   }
 
-  /* ---------- 4. Efeito elástico ---------- */
-  /* Só para roda do mouse e trackpad: na tela de toque o aparelho já estica sozinho.
-     Cada giro empurra as linhas e uma mola traz de volta. */
-  var PUXO_MAX = 56, MOLA = 0.00037, FREIO = 0.023, EMPURRAO = 0.01;
-
-  function animarElastico(el) {
-    var e = el._ynElastico;
-    if (e.rodando) return;
-    e.rodando = true;
-    var antes = null;
-    function passo(agora) {
-      var dt = (antes == null ? 16 : Math.min(32, agora - antes)) / 4;
-      antes = agora;
-      for (var i = 0; i < 4; i++) { /* passos curtos: a mola não perde força em tela lenta */
-        e.vel += (-MOLA * e.pos - FREIO * e.vel) * dt;
-        e.pos += e.vel * dt;
-      }
-      if (Math.abs(e.pos) < 0.3 && Math.abs(e.vel) < 0.01) {
-        e.pos = 0; e.vel = 0; e.rodando = false;
-        el.style.removeProperty("--yn-pull");
-        return;
-      }
-      el.style.setProperty("--yn-pull", e.pos.toFixed(1) + "px");
-      global.requestAnimationFrame(passo);
-    }
-    global.requestAnimationFrame(passo);
-  }
-
-  function aoRolar(ev) {
-    var el = ev.target && ev.target.closest && ev.target.closest(".yn-elastic");
-    if (!el || ev.ctrlKey || !ev.deltaY || parado(el)) return;
-    var max = el.scrollHeight - el.clientHeight;
-    if (max <= 0) return;
-    var topo = el.scrollTop;
-    if (topo < 0 || topo > max + 1) return; /* o navegador já está esticando (Safari) */
-    var noFim = (topo <= 0 && ev.deltaY < 0) || (topo >= max - 1 && ev.deltaY > 0);
-    if (!noFim) return;
-    var d = ev.deltaMode === 1 ? ev.deltaY * 16 : ev.deltaMode === 2 ? ev.deltaY * el.clientHeight : ev.deltaY;
-    var e = el._ynElastico || (el._ynElastico = { pos: 0, vel: 0, rodando: false });
-    var folga = Math.max(0, 1 - Math.abs(e.pos) / PUXO_MAX); /* quanto mais esticado, menos cede */
-    e.vel += -Math.max(-120, Math.min(120, d)) * EMPURRAO * folga;
-    animarElastico(el);
-  }
-
-  /* ---------- 5. Revelar com máscara ---------- */
+  /* ---------- 4. Revelar com máscara (extra) ---------- */
   function imagemDe(el) { return el.tagName === "IMG" ? el : el.querySelector("img"); }
 
   function revelar(el) {
@@ -394,15 +389,16 @@
   function vigiar(aoDemorar) {
     if (!global.PerformanceObserver) return null;
     try {
-      var po = new PerformanceObserver(function (lista) {
+      var visto = 0, po = new PerformanceObserver(function (lista) {
         lista.getEntries().forEach(function (e) {
-          if (!e.interactionId || e.duration <= LIMITE) return;
+          if (!e.interactionId || e.duration <= LENTO || e.interactionId === visto) return;
+          visto = e.interactionId; /* apertar, soltar e clicar são o mesmo gesto: um aviso só */
           var info = { tipo: e.name, alvo: e.target || null, ms: Math.round(e.duration) };
           if (typeof aoDemorar === "function") aoDemorar(info);
-          else if (global.console) console.warn("[YNMovimento] " + info.tipo + " levou " + info.ms + " ms para mudar a tela (limite: " + LIMITE + " ms).", info.alvo);
+          else if (global.console) console.warn("[YNMovimento] " + info.tipo + " levou " + info.ms + " ms para mudar a tela (limite: " + LENTO + " ms).", info.alvo);
         });
       });
-      po.observe({ type: "event", durationThreshold: LIMITE, buffered: true });
+      po.observe({ type: "event", durationThreshold: LENTO, buffered: true });
       return po;
     } catch (e) { return null; }
   }
@@ -476,10 +472,11 @@
     /* ev.detail 0 = veio do teclado: foco no primeiro item. No clique, vale como estava ao apertar:
        o navegador fecha o menu sozinho entre o apertar e o soltar, e ele abriria de novo. */
     var menu = s.parentNode, estavaAberto = ev.detail ? apertado === menu : menu.open;
+    if (ev.detail && abriuAoApertar === menu) { abriuAoApertar = null; abrirMenu(menu, false); return; } /* o navegador fecha ao soltar: reabre no mesmo quadro, sem piscar */
     if (estavaAberto) fecharMenu(menu, false); else abrirMenu(menu, ev.detail === 0);
   }
 
-  var apertado = null, soFecha = false, fechouAgora = false;
+  var apertado = null, soFecha = false, fechouAgora = false, abriuAoApertar = null, abriuEm = 0;
 
   /* O menu ou a folha que está por cima. iPhone com iOS 16 não conhece popover, e o seletor quebraria o script */
   function flutuando() {
@@ -496,11 +493,26 @@
     var s = perto(ev.target, MENU + " > summary"), f = flutuando();
     apertado = s && s.parentNode.open ? s.parentNode : null;
     soFecha = fechouAgora = false;
+    abriuAoApertar = null;
+    /* Mouse: o menu abre ao apertar, como no Windows e no Mac. Dedo: ao soltar, senão abriria ao rolar */
+    if (s && !s.parentNode.open && !s.matches('[aria-disabled="true"], [aria-busy="true"]') && ev.pointerType === "mouse" && ev.button === 0 && !ev.ctrlKey && lista(s.parentNode) && lista(s.parentNode).showPopover) {
+      if (f && !f.contains(s)) { if (perto(f, MENU)) fecharMenu(perto(f, MENU), false); else f.hidePopover(); }
+      abriuAoApertar = s.parentNode; abriuEm = ev.timeStamp;
+      abrirMenu(abriuAoApertar, false);
+      return;
+    }
     if (!f || f.contains(ev.target) || (apertado && lista(apertado) === f)) return;
     soFecha = !!f.hidePopover && f.hasAttribute("popover") && escurece(f);
     fechouAgora = true;
     if (!soFecha && perto(ev.target, "[popovertarget]")) return; /* o próprio botão que abriu: quem fecha é o navegador */
     if (perto(f, MENU)) fecharMenu(perto(f, MENU), false); else f.hidePopover();
+  }
+
+  /* Apertou no menu, arrastou até o item e soltou em cima: vale como clique, igual ao Mac e ao Windows.
+     Menos de 200 ms depois de abrir não vale: o item pode ter nascido embaixo do mouse */
+  function soltou(ev) {
+    var menu = abriuAoApertar, item = menu && perto(ev.target, ".yn-menu__list button, .yn-menu__list a[href]");
+    if (item && lista(menu).contains(item) && ev.timeStamp - abriuEm > 200) { abriuAoApertar = null; item.click(); }
   }
 
   /* Com o fundo escuro à mostra, o toque fora só fecha: sem isto, ele abriria o pedido que está atrás */
@@ -546,7 +558,8 @@
     if (menu && ev.relatedTarget && !menu.contains(ev.relatedTarget)) fecharMenu(menu, false);
   }
 
-  function reposicionar() {
+  function reposicionar(ev) {
+    desviar(ev);
     var a = flutuando();
     if (a && a.showPopover && perto(a, MENU)) posicionar(a.parentNode);
   }
@@ -602,6 +615,7 @@
   function guardar(ev) {
     var d = ev.target;
     if (!d._ynMexeu || ev.defaultPrevented) return;
+    ev.stopImmediatePropagation(); /* o onCancel do sistema fecharia a janela por baixo da pergunta */
     if (!ev.cancelable) { d._ynReabre = true; return; } /* Esc segurado: o Chrome fecha sem perguntar. Reabre no close */
     ev.preventDefault();
     fecharJanela(d);
@@ -620,6 +634,24 @@
     var pai = janelaDeCima() || doc.body;
     if (avisos.parentNode !== pai) pai.appendChild(avisos);
     return avisos;
+  }
+
+  /* O Salvar (no fim da página, no painel, na folha), o Enviar da conversa e as páginas da lista não ficam embaixo do
+     aviso: ele sobe o que faltar. Vale também para o aviso que o sistema desenha numa .yn-toast-region dele.
+     Ao rolar e ao girar a tela confere de novo, sem procurar tudo outra vez. */
+  var regioes = [], rodapes = [];
+  function desviar(ev) {
+    if (!ev) { regioes = doc.querySelectorAll(".yn-toast-region"); rodapes = doc.querySelectorAll(".yn-form-footer, .yn-dialog__footer, .yn-composer, .yn-data__foot"); }
+    [].forEach.call(regioes, function (g) {
+      if (!g.firstElementChild) return;
+      g.style.marginBottom = "";
+      var c = g.getBoundingClientRect(), janela = perto(g, "dialog"), sobe = 0;
+      [].forEach.call(rodapes, function (f) {
+        var r = f.getBoundingClientRect();
+        if (r.height && perto(f, "dialog") === janela && r.top < c.bottom && r.bottom > c.top && r.left < c.right && r.right > c.left) sobe = Math.max(sobe, c.bottom - r.top + 8);
+      });
+      if (sobe) g.style.marginBottom = sobe + "px";
+    });
   }
 
   function botaoDoAviso(classe, nome) {
@@ -816,7 +848,7 @@
     if (ev.key !== "Escape" || ev.defaultPrevented || porCima) return;
     if (perto(ev.target, "input:not([type=checkbox], [type=radio]), textarea, select")) return; /* ali o Esc é do campo */
     var area = perto(ev.target, "[data-yn-select]") || doc.querySelector("[data-yn-select]:has(.yn-bulk:not([hidden]))");
-    if (area && area.querySelector(".yn-bulk:not([hidden])")) limparSelecao(area);
+    if (area && area.querySelector(".yn-bulk:not([hidden])")) { ev.preventDefault(); limparSelecao(area); } /* um Esc, uma coisa: a ficha ao lado continua aberta */
   }
 
   /* ---------- 16. Atalho escrito no botão funciona ---------- */
@@ -892,7 +924,13 @@
       });
     });
     varrer();
-    if (global.MutationObserver) new MutationObserver(function () { if (!varredura) varredura = setTimeout(varrer, 200); })
+    if (global.MutationObserver) new MutationObserver(function (m) {
+      /* Estes dois não esperam a varredura: o aviso que chegou desvia do rodapé, e a tela Aparência já nasce com a opção certa marcada */
+      function chegou(s) { return m.some(function (x) { return [].some.call(x.addedNodes, function (n) { return n.matches && (n.matches(s) || n.querySelector(s)); }); }); }
+      if (chegou(".yn-toast")) desviar();
+      if (chegou("[data-yn-pref], [data-yn-palette], [data-yn-wheel]")) refletir();
+      if (!varredura) varredura = setTimeout(varrer, 200);
+    })
       .observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   }
 
@@ -907,6 +945,53 @@
     if (!a || perto(ev.target, "a, button, input, label, select, textarea, summary, .yn-menu, dialog, [popover], [contenteditable], [data-yn-text]") || String(global.getSelection())) return;
     if (ev.type === "auxclick" ? ev.button === 1 : ev.ctrlKey || ev.metaKey) global.open(a.href, "_blank", "noopener");
     else if (ev.type === "click") a.click();
+  }
+
+  /* Ficha ao lado (extra). <table class="yn-table" data-yn-peek="ficha"> e <aside class="yn-cols__side yn-peek" id="ficha" hidden> na
+     mesma .yn-cols. Só com 1.120px de área (menos que isso, a tabela vira a lista do celular e a linha clicada foge do mouse): aí, e
+     com Ctrl, o clique abre a página. O sistema ouve "yn-peek" na linha e preenche a ficha: ev.detail = { href, linha, lado, posicao,
+     total }. Dentro dela, data-yn-peek-go="-1" e "1" andam e data-yn-peek-close fecha. O foco fica na lista, para as setas andarem;
+     Enter na linha que já está aberta entra na ficha. */
+  function listaDaFicha(l) { return doc.querySelector('[data-yn-peek="' + l.id + '"]'); }
+  function linhasDaFicha(t) { return [].filter.call(t.querySelectorAll("tbody > tr"), function (r) { return !r.hidden && r.querySelector(".yn-table__main a[href]"); }); }
+  function espiar(t, tr, teclado, fica) {
+    var l = doc.getElementById(t.getAttribute("data-yn-peek")), antes = t.querySelector('tbody > tr[aria-current="true"]'), a = tr.querySelector(".yn-table__main a[href]"), ls = linhasDaFicha(t);
+    if (antes) antes.removeAttribute("aria-current");
+    tr.setAttribute("aria-current", "true");
+    tr.dispatchEvent(new CustomEvent("yn-peek", { bubbles: true, detail: { href: a.href, linha: tr, lado: l, posicao: ls.indexOf(tr) + 1, total: ls.length } }));
+    l.hidden = false;
+    if (!fica) a.focus(teclado ? { preventScroll: true } : { preventScroll: true, focusVisible: false });
+    if (teclado) tr.scrollIntoView({ block: "nearest" });
+    anunciar("Ao lado: " + a.textContent.trim());
+  }
+  function fecharFicha(l) {
+    var t = listaDaFicha(l), tr = t && t.querySelector('tbody > tr[aria-current="true"]');
+    l.hidden = true;
+    if (!tr) return;
+    tr.removeAttribute("aria-current");
+    tr.querySelector(".yn-table__main a[href]").focus({ preventScroll: true });
+    tr.dispatchEvent(new CustomEvent("yn-peek-close", { bubbles: true }));
+  }
+  function andarNaFicha(t, d, fica) {
+    var ls = linhasDaFicha(t), n = ls[ls.indexOf(t.querySelector('tbody > tr[aria-current="true"]')) + d];
+    if (n) espiar(t, n, true, fica);
+  }
+  function cliqueNaFicha(ev) {
+    var b = perto(ev.target, "[data-yn-peek-go], [data-yn-peek-close]"), l = b && perto(b, ".yn-peek");
+    if (l) { if (b.hasAttribute("data-yn-peek-close")) fecharFicha(l); else andarNaFicha(listaDaFicha(l), +b.getAttribute("data-yn-peek-go"), true); return; } /* o foco fica no botão: Enter de novo anda de novo */
+    var a = perto(ev.target, "[data-yn-peek] .yn-table__main a[href]"), t = a && perto(a, "[data-yn-peek]"), area = t && perto(t, ".yn-cols");
+    if (!area || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || area.clientWidth < 70 * parseFloat(global.getComputedStyle(doc.documentElement).fontSize)) return;
+    ev.preventDefault();
+    var tr = perto(a, "tr"), lado = doc.getElementById(t.getAttribute("data-yn-peek"));
+    var teclado = ev.isTrusted && (ev.pointerType === undefined ? !ev.detail : !ev.pointerType); /* no Firefox o Enter num link vem com detail 1 */
+    var dentro = teclado && !lado.hidden && tr.getAttribute("aria-current") === "true" && lado.querySelector("button, a[href], input, select, textarea");
+    if (dentro) dentro.focus(); else espiar(t, tr, teclado); /* pelo Tab, chegar na ficha custaria três paradas por linha */
+  }
+  function teclaNaFicha(ev) {
+    var l = ev.defaultPrevented || !/^(Escape|ArrowUp|ArrowDown)$/.test(ev.key) ? null : doc.querySelector(".yn-peek:not([hidden])"), t = l && listaDaFicha(l);
+    if (!t || perto(ev.target, "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]") || flutuando() || janelaDeCima()) return;
+    if (ev.key === "Escape") { ev.preventDefault(); fecharFicha(l); }
+    else if (ev.target.type !== "radio" && (t.contains(ev.target) || l.contains(ev.target))) { ev.preventDefault(); andarNaFicha(t, ev.key === "ArrowDown" ? 1 : -1); }
   }
 
   /* Quantidade: entrar no campo seleciona o número */
@@ -1000,25 +1085,36 @@
   /* Fica no aparelho e vale em todas as abas. O script de uma linha do <head> aplica antes de a tela aparecer.
      <button data-yn-pref="tema" value="dark">Escuro</button>         value="alternar" troca entre claro e escuro
      <input type="radio" name="cor" data-yn-pref="cor" value="petroleo">      value="" volta ao padrão do sistema
-     <input type="checkbox" role="switch" data-yn-pref="vidro">               desligada grava "off" */
+     <input type="checkbox" role="switch" data-yn-pref="vidro">               só no projeto com vidro: a pessoa desliga e liga */
   var PREF = { tema: "data-theme", cor: "data-accent", vidro: "data-glass", densidade: "data-density" };
-  var VALE = { tema: /^(light|dark)$/, cor: /^(tinta|marinho|petroleo|oliva|terracota|ameixa)$/, vidro: /^(on|off)$/, densidade: /^(compact|touch)$/ };
+  var VALE = { tema: /^(light|dark)$/, cor: /^(tinta|marinho|petroleo|oliva|terracota|ameixa|#[0-9a-f]{6}( #[0-9a-f]{6}){2,3})$/i, vidro: /^(on|off)$/, densidade: /^(compact|touch)$/ };
   function guardada(nome) { try { return global.localStorage.getItem(nome) || ""; } catch (e) { return ""; } }
 
   function aplicar(nome, valor) {
     var raiz = doc.documentElement;
     if (!VALE[nome].test(valor)) valor = ""; /* valor que o padrão não conhece vale como nenhum */
-    var real = nome === "vidro" && !valor && semVidro() ? "off" : valor; /* no aparelho fraco, "padrão" é barra cheia */
-    if (real) raiz.setAttribute(PREF[nome], real); else raiz.removeAttribute(PREF[nome]);
+    if (nome === "vidro" && !valor && raiz.hasAttribute("data-glass")) valor = "on"; /* o projeto tem vidro: sem escolha, vale o dele */
+    if (nome === "cor") ["light", "dark", "on", "on-dark"].forEach(function (t, i) {
+      var c = valor.charAt(0) === "#" && valor.split(" ")[i];
+      if (c) raiz.style.setProperty("--accent-" + t, c); else raiz.style.removeProperty("--accent-" + t);
+    });
+    if (valor) raiz.setAttribute(PREF[nome], valor); else raiz.removeAttribute(PREF[nome]);
     pintarTopo();
     refletir();
     doc.dispatchEvent(new CustomEvent("yn-preference", { detail: { nome: nome, valor: valor } }));
   }
 
-  /* App instalado: a barra do relógio acompanha a tela, também ao abrir e quando o aparelho troca de tema */
+  /* App instalado: a barra do relógio acompanha a tela, também ao abrir e quando o aparelho troca de tema. Lê a cor só
+     depois de a tela ter mudado: ler antes segura o clique. */
+  var pintando = false;
   function pintarTopo() {
-    var cor = doc.body && global.getComputedStyle(doc.body).backgroundColor;
-    if (cor) [].forEach.call(doc.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = cor; });
+    if (pintando || !doc.querySelector('meta[name="theme-color"]')) return;
+    pintando = true;
+    global.requestAnimationFrame(function () { setTimeout(function () {
+      pintando = false;
+      var cor = doc.body && global.getComputedStyle(doc.body).backgroundColor;
+      if (cor) [].forEach.call(doc.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = cor; });
+    }, 0); });
   }
 
   function preferir(nome, valor) {
@@ -1030,10 +1126,11 @@
 
   /* Botão, opção e chave mostram o que está valendo */
   function refletir() {
+    if (global.YNCor) global.YNCor.refletir(); /* a cartela e a roda de cores, no projeto que usa o ui/cor.js */
     [].forEach.call(doc.querySelectorAll("[data-yn-pref]"), function (c) {
       var atual = doc.documentElement.getAttribute(PREF[c.getAttribute("data-yn-pref")]) || "";
       if (c.value === "alternar") return;
-      if (c.type === "checkbox") c.checked = atual !== "off";
+      if (c.type === "checkbox") c.checked = atual === "on";
       else if (c.type === "radio") c.checked = c.value === atual;
       else if (c.tagName === "SELECT") c.value = atual;
       else if (c.getAttribute("aria-pressed") !== String(c.value === atual)) c.setAttribute("aria-pressed", String(c.value === atual));
@@ -1048,20 +1145,18 @@
   function escolheu(ev) {
     var c = perto(ev.target, "[data-yn-pref]");
     if (!c || (ev.type === "change") !== (c.tagName === "SELECT") || !/^(BUTTON|INPUT|SELECT)$/.test(c.tagName)) return;
-    var nome = c.getAttribute("data-yn-pref"), v = c.type === "checkbox" ? (c.checked ? (semVidro() ? "on" : "") : "off") : c.value;
+    var nome = c.getAttribute("data-yn-pref"), v = c.type === "checkbox" ? (c.checked ? "on" : "off") : c.value;
     if (c.tagName === "INPUT") { setTimeout(function () { preferir(nome, v); }, 0); return; } /* lê na captura: o React com checked desmarca de volta logo depois */
     preferir(nome, v === "alternar" ? (escuro() ? "light" : "dark") : v);
   }
 
-  /* Barra cheia no lugar do vidro, a menos que a pessoa ligue: aparelho de entrada (até 3 GB de memória) e quem pediu ao
-     sistema menos transparência ou mais contraste */
-  function semVidro() {
-    return global.navigator.deviceMemory <= 2 || global.matchMedia("(prefers-reduced-transparency: reduce)").matches || global.matchMedia("(prefers-contrast: more)").matches;
-  }
   function prepararPreferencias() {
     var raiz = doc.documentElement;
     Object.keys(PREF).forEach(function (n) { var v = raiz.getAttribute(PREF[n]); if (v && !VALE[n].test(v)) raiz.removeAttribute(PREF[n]); });
-    if (semVidro() && !raiz.hasAttribute("data-glass")) raiz.setAttribute("data-glass", "off");
+    /* Projeto com vidro, aparelho de entrada (até 3 GB de memória): barra cheia, a menos que a pessoa ligue */
+    if (raiz.getAttribute("data-glass") === "on" && global.navigator.deviceMemory <= 2 && guardada("vidro") !== "on") raiz.setAttribute("data-glass", "off");
+    var cor = raiz.getAttribute("data-accent") || "";
+    if (cor.charAt(0) === "#" && !raiz.style.getPropertyValue("--accent-light")) aplicar("cor", cor); /* <head> antigo: só pôs o atributo */
     pintarTopo();
     global.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", pintarTopo);
     global.addEventListener("storage", function (ev) { if (PREF[ev.key]) aplicar(ev.key, ev.newValue || ""); });
@@ -1082,7 +1177,7 @@
   /* ---------- 21. Abas que trocam de painel ---------- */
   /* <div class="yn-tabs" role="tablist" data-yn-tabs><button class="yn-tab" role="tab" aria-selected="true" aria-controls="resumo">...</div>
      O sistema ouve "yn-tab" (ev.detail.aba) para guardar a aba no endereço. */
-  var ABA = '[data-yn-tabs] [role="tab"]:not([aria-disabled="true"])';
+  var ABA = '[data-yn-tabs] [role="tab"]:not(:disabled, [aria-disabled="true"])';
   function abrirAba(aba) {
     var fila = perto(aba, "[data-yn-tabs]"), alvo = aba.getAttribute("aria-controls");
     [].forEach.call(fila.querySelectorAll('[role="tab"]'), function (a) {
@@ -1101,8 +1196,8 @@
 
   function teclaNaAba(ev) {
     var aba = perto(ev.target, ABA), k = ev.key;
-    if (!aba || ev.defaultPrevented || !/^(ArrowLeft|ArrowRight|Home|End)$/.test(k)) return;
-    var l = [].slice.call(perto(aba, "[data-yn-tabs]").querySelectorAll('[role="tab"]:not([aria-disabled="true"])')), i = l.indexOf(aba);
+    if (!aba || ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || !/^(ArrowLeft|ArrowRight|Home|End)$/.test(k)) return; /* Alt+seta é o Voltar do navegador */
+    var l = [].slice.call(perto(aba, "[data-yn-tabs]").querySelectorAll('[role="tab"]:not(:disabled, [aria-disabled="true"])')), i = l.indexOf(aba);
     var para = k === "Home" ? l[0] : k === "End" ? l[l.length - 1] : l[(i + (k === "ArrowRight" ? 1 : -1) + l.length) % l.length];
     ev.preventDefault();
     para.focus();
@@ -1123,12 +1218,12 @@
   function sugerir(campo, o) {
     var caixa = perto(campo, ".yn-combobox"), lista = campo && doc.getElementById(campo.getAttribute("aria-controls") || "");
     if (!caixa || !lista || !o || typeof o.procurar !== "function") throw new Error("YNMovimento.sugerir precisa do campo dentro de .yn-combobox, do aria-controls com o id da lista e de procurar.");
-    var itens = [], atual = -1, vez = 0, relogio = null, escolhendo = false;
+    var itens = [], atual = -1, vez = 0, relogio = null, escolhendo = false, esperando = false;
 
     function aberta() { return campo.getAttribute("aria-expanded") === "true"; }
     function abrir() { campo.setAttribute("aria-expanded", "true"); }
     function fechar() {
-      vez++; atual = -1; clearTimeout(relogio); /* resposta que chegar depois não abre a lista de novo */
+      vez++; atual = -1; esperando = false; clearTimeout(relogio); /* resposta que chegar depois não abre a lista de novo */
       campo.setAttribute("aria-expanded", "false"); campo.removeAttribute("aria-activedescendant");
     }
 
@@ -1141,6 +1236,7 @@
         campo.setAttribute("aria-activedescendant", li.id);
         var topo = li.offsetTop, pe = topo + li.offsetHeight; /* rola a lista, nunca a página */
         if (topo < lista.scrollTop) lista.scrollTop = topo - 4; else if (pe > lista.scrollTop + lista.clientHeight) lista.scrollTop = pe - lista.clientHeight + 4;
+        if (perto(lista, "dialog")) li.scrollIntoView({ block: "nearest" }); /* a janela corta a lista: ela rola junto */
       });
     }
 
@@ -1180,18 +1276,23 @@
         return li;
       }));
       abrir(); lista.scrollTop = 0;
-      marcarItem(texto ? 0 : -1); /* digitou: Enter já pega o primeiro */
+      marcarItem(texto && !esperando ? 0 : -1); /* digitou: Enter já pega o primeiro */
       anunciar(achados.length === 1 ? "1 resultado" : achados.length + " resultados", campo);
     }
 
     function buscar() {
       clearTimeout(relogio);
       var minha = ++vez, texto = campo.value.trim();
+      esperando = true;
       var demora = setTimeout(function () { if (minha === vez && !aberta()) recado("Buscando..."); }, 300);
       new Promise(function (ok) { ok(o.procurar(texto)); }).then(conferir).then(function (r) {
-        clearTimeout(demora); if (minha === vez) mostrar([].concat((r && r.data) || r || []), texto);
+        clearTimeout(demora); if (minha !== vez) return;
+        esperando = texto !== campo.value.trim(); /* digitou mais enquanto ela vinha: a lista aparece, sem item marcado */
+        mostrar([].concat((r && typeof r === "object" && "data" in r ? r.data : r) || []), texto); /* data: null é "não achou" */
       }).catch(function (e) {
-        clearTimeout(demora); if (minha === vez) recado(motivo(e, "Não deu para buscar. Tente de novo."));
+        clearTimeout(demora); if (minha !== vez) return;
+        var t = motivo(e, "Não deu para buscar. Tente de novo.");
+        esperando = false; recado(t); anunciar(t, campo);
       });
     }
 
@@ -1207,18 +1308,23 @@
     }
 
     var ouve = [
-      [campo, "input", function () { if (!escolhendo) { clearTimeout(relogio); relogio = setTimeout(buscar, o.espera == null ? 150 : o.espera); } }],
+      [campo, "input", function () {
+        if (escolhendo) return;
+        marcarItem(-1); esperando = true; /* a lista na tela é da busca anterior: Enter não pega mais o primeiro dela */
+        clearTimeout(relogio); relogio = setTimeout(buscar, o.espera == null ? 150 : o.espera);
+      }],
       [campo, "click", function () { if (!aberta()) buscar(); }],
       [campo, "keydown", function (ev) {
         var k = ev.key, n = itens.length;
         if (ev.isComposing) return;
+        if (k === "Tab" && n) { fechar(); return; } /* lista que rola recebe foco no Chrome e no Firefox: o Tab iria para ela, não para o próximo campo */
         if (k === "ArrowDown" || k === "ArrowUp") {
           ev.preventDefault();
           if (!aberta()) buscar(); else if (n) marcarItem((atual + (k === "ArrowDown" ? 1 : atual < 0 ? 0 : -1) + n) % n);
-        } else if (k === "Enter" && aberta() && atual >= 0) { ev.preventDefault(); escolher(atual); }
+        } else if (k === "Enter" && (aberta() || esperando)) { ev.preventDefault(); if (atual >= 0) escolher(atual); else if (!esperando) fechar(); } /* no meio da busca não envia o formulário */
         else if (k === "Escape" && aberta()) { ev.preventDefault(); ev.stopPropagation(); fechar(); } /* só a lista: a janela em volta fica */
       }],
-      [lista, "mousedown", function (ev) { if (perto(ev.target, '[role="option"]')) ev.preventDefault(); }], /* o foco fica no campo */
+      [lista, "mousedown", function (ev) { if (perto(ev.target, '[role="option"], button')) ev.preventDefault(); }], /* o foco fica no campo: no Safari o botão não recebe foco, e a lista fecharia antes do clique */
       [lista, "click", function (ev) { var li = perto(ev.target, '[role="option"]'); if (li) escolher([].indexOf.call(lista.querySelectorAll('[role="option"]'), li)); }],
       [caixa, "focusout", function (ev) { if (!caixa.contains(ev.relatedTarget)) fechar(); }]
     ];
@@ -1279,7 +1385,7 @@
     var d = ev.target;
     if (d && d._ynReabre) { d._ynReabre = false; ev.stopImmediatePropagation(); d.showModal(); return; }
     if (d) d._ynMexeu = false;
-    if (d && d.hasAttribute && d.hasAttribute("data-expanded") && !d.open) { d.removeAttribute("data-expanded"); d._ynOrigem = null; }
+    if (d && d.hasAttribute && d.hasAttribute("data-expanded") && !d.open) { d.removeAttribute("data-expanded"); esquecer(d); d._ynOrigem = null; }
   }
 
   if (doc) {
@@ -1290,13 +1396,13 @@
     doc.addEventListener("cancel", guardar, true);
     doc.addEventListener("input", escreveu);
     doc.addEventListener("close", aoFechar, true);
-    doc.addEventListener("wheel", aoRolar, { passive: true });
     doc.addEventListener("load", aoCarregar, true);
     doc.addEventListener("error", aoCarregar, true);
     global.addEventListener("click", engolir, true); /* na janela: antes de qualquer outro */
     global.addEventListener("mousedown", engolir, true);
     doc.addEventListener("click", barrar, true);
     doc.addEventListener("pointerdown", apertou, true);
+    doc.addEventListener("pointerup", soltou, true);
     doc.addEventListener("click", anotarEndereco, true);
     doc.addEventListener("auxclick", anotarEndereco, true);
     doc.addEventListener("click", shiftNaCelula, true);
@@ -1310,6 +1416,8 @@
     doc.addEventListener("click", cliqueNaSelecao);
     doc.addEventListener("keydown", escNaSelecao);
     doc.addEventListener("keydown", atalho);
+    doc.addEventListener("click", cliqueNaFicha);
+    doc.addEventListener("keydown", teclaNaFicha);
     doc.addEventListener("click", cliqueNaLinha);
     doc.addEventListener("auxclick", cliqueNaLinha);
     doc.addEventListener("focusin", selecionarNumero);

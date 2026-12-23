@@ -97,17 +97,18 @@
   /* Foco do teclado: sempre na cor do texto, visível com qualquer cor de cliente */
   --color-focus: var(--color-text);
 
-  /* Vidro: só no que flutua com o conteúdo à vista atrás (abas embaixo, barra do topo do celular, ações presas no pé, menu
-     aberto, botão flutuante, aviso). Nunca em card, tabela, formulário ou menu lateral (docs/02, "Vidro").
-     A porcentagem é o quanto a superfície cobre: sozinha, sem desfoque nenhum, já deixa o texto em 7:1 ou mais.
-     100% desliga o vidro: aparelho fraco, navegador sem desfoque, "reduzir transparência" ou escolha da pessoa. */
+  /* O que flutua (menu aberto, abas embaixo, barra do topo do celular, ações presas no pé, aviso) é cheio. */
+  --glass-base: var(--color-surface-overlay);
+  --glass-line: var(--color-border);
+  --glass-edge: 0 0 transparent;
+  /* Vidro é extra, para o projeto que pede: data-glass="on" no <html> ou só na área que precisa (parte 3 e docs/02, "Vidro").
+     A porcentagem é o quanto a superfície cobre: sozinha, sem desfoque nenhum, já deixa o texto em 7:1 ou mais. */
   --glass-bar: 82%;    /* barra com poucas palavras em tinta */
   --glass-panel: 93%;  /* menu e lista: texto pequeno por cima de qualquer coisa */
   --glass-l: 0.99;     /* claridade e cor da superfície: um sopro da marca */
   --glass-c: 0.16;
-  --glass-base: var(--color-surface-overlay);
-  --glass-line: rgb(0 0 0 / 0.1);
-  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --glass-rim: rgb(0 0 0 / 0.1);
+  --glass-shine: rgb(255 255 255 / 0.7);
 
   /* Tipografia: Manrope em tudo (marca, site e sistema).
      Bold/SemiBold: logo, títulos, nomes e destaques
@@ -169,11 +170,11 @@
   /* Movimento (docs/02-visual.md, "Movimento").
      Nada passa de 400 ms: acima disso a pessoa acha que travou (limiar de Doherty).
      O que se usa toda hora (menu, busca, abas) abre sem animação. */
-  --duration-fast: 120ms;    /* cor, borda, toque do botão */
-  --duration-normal: 200ms;  /* janela, aviso, troca de ícone */
-  --duration-slow: 400ms;    /* o teto: cartão que cresce, imagem que se revela, elástico, pulso */
+  --duration-fast: 120ms;    /* cor, borda, toque do botão, ficha ao lado */
+  --duration-normal: 200ms;  /* janela, aviso, troca de ícone, cartão que cresce */
+  --duration-slow: 400ms;    /* o teto: a foto que se revela e o pulso do que é raro */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);        /* sai rápido e pousa devagar: a curva padrão */
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* passa um pouco do ponto e volta: pulso e elástico */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* passa um pouco do ponto e volta: só o pulso */
 
   /* Layout de painel */
   --sidebar-width: 240px;
@@ -184,7 +185,7 @@
   /* --content-max (1280px) saiu na v0.4.1: tela de trabalho não tem limite de largura */
 }
 
-/* Densidade: <html data-density="compact"> (escolha da pessoa) ou numa área só.
+/* Densidade: <html data-density="compact"> (escolha da pessoa, ou fixa para todos). Vale para o sistema inteiro, nunca para um pedaço da tela.
    Só no computador: no dedo, tudo continua com 44px. */
 @media (min-width: 769px) and (pointer: fine) {
   [data-density="compact"] {
@@ -239,10 +240,10 @@
   --color-brand-mark: var(--color-brand);
   --chart-highlight: var(--color-brand-mark);
 
-  --glass-bar-fill: color-mix(in srgb, var(--glass-base) var(--glass-bar), transparent);
-  --glass-panel-fill: color-mix(in srgb, var(--glass-base) var(--glass-panel), transparent);
-  --glass-brand-fill: color-mix(in srgb, var(--color-brand-hover) max(var(--glass-panel), 90%), transparent);
-  --glass-ink-fill: color-mix(in srgb, var(--color-text) var(--glass-panel), transparent);
+  --glass-bar-fill: var(--glass-base);
+  --glass-panel-fill: var(--glass-base);
+  --glass-brand-fill: var(--color-brand);
+  --glass-ink-fill: var(--color-text);
 }
 
 /* Botão principal com o mouse em cima: a cor se AFASTA do texto (texto branco: escurece; texto preto: clareia), e o
@@ -260,9 +261,6 @@
        item do menu, medido nas mesmas 5.832 cores), e a barra em destaque não se confunde com o cinza das outras. */
     --color-brand-mark: oklch(from var(--color-brand) clamp(var(--mark-l-min), l, var(--mark-l-max)) c h);
     --chart-highlight: oklch(from var(--color-brand-mark) max(l, var(--chart-l-min)) c h);
-    --glass-tint: oklch(from var(--color-brand-mark) var(--glass-l) min(c * var(--glass-c), 0.02) h); /* teto: vermelho de cliente no escuro não vira a cor do erro */
-    --glass-base: color-mix(in oklab, var(--color-surface-overlay), var(--glass-tint) 60%); /* a cor do card do sistema com um sopro da marca */
-    --glass-brand-fill: color-mix(in srgb, color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away)) max(var(--glass-panel), 90%), transparent); /* 12% mais longe do texto: o contraste não cai com o fundo aparecendo atrás */
   }
 }
 
@@ -306,8 +304,8 @@
     --glass-panel: 97%;
     --glass-l: 0.27;
     --glass-c: 0.4;
-    --glass-line: rgb(255 255 255 / 0.14);
-    --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --glass-rim: rgb(255 255 255 / 0.14);
+    --glass-shine: rgb(255 255 255 / 0.08);
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
     --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
@@ -356,8 +354,8 @@
   --glass-panel: 97%;
   --glass-l: 0.27;
   --glass-c: 0.4;
-  --glass-line: rgb(255 255 255 / 0.14);
-  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --glass-rim: rgb(255 255 255 / 0.14);
+  --glass-shine: rgb(255 255 255 / 0.08);
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
@@ -369,11 +367,11 @@
 }
 
 /* ---------- 3. ESCOLHA DA PESSOA ---------- */
-/* Cor: <html data-accent="petroleo">. Sem o atributo vale a cor do sistema (a do cliente, ou preto e branco).
-   Lista fechada: medida nos dois temas, longe das cores de status, com 7,7:1 ou mais no texto do botão. Tudo que usa a
-   marca acompanha: botão principal, página atual, aba, caixa marcada, etapa, gráfico, balão da equipe, seleção e vidro.
-   Status, foco e texto não mudam. O dono não quer deixar escolher? É só não mostrar o seletor (.yn-swatches).
-   O valor claro e o escuro ficam na própria peça também: a amostra do seletor se pinta sozinha. */
+/* Cor escolhida pela pessoa. Extra, desligado de fábrica: sem o atributo vale a cor do sistema (a do cliente, ou preto e
+   branco), e é assim na maioria dos projetos. Quem liga mostra o seletor (.yn-color). São seis prontas (data-accent="petroleo")
+   e todas as outras, na cartela e na roda (data-accent="#claro #escuro #texto-no-claro #texto-no-escuro", que o ui/cor.js escreve).
+   Tudo que usa a marca acompanha: botão principal, página atual, aba, caixa marcada, etapa, gráfico e seleção. Status, foco e
+   texto não mudam. O valor claro e o escuro ficam na própria peça também: a amostra do seletor se pinta sozinha. */
 [data-accent="tinta"] { --accent-light: #000000; --accent-dark: #FFFFFF; }
 [data-accent="marinho"] { --accent-light: #213966; --accent-dark: #A5BFEC; }
 [data-accent="petroleo"] { --accent-light: #065765; --accent-dark: #7EC9D1; }
@@ -381,23 +379,39 @@
 [data-accent="terracota"] { --accent-light: #8E371B; --accent-dark: #E8AA8B; }
 [data-accent="ameixa"] { --accent-light: #6B2B61; --accent-dark: #D8A8D8; }
 
-html:root:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-light); --color-brand-contrast: #FFFFFF; }
+html:root:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"], [data-accent^="#"]) { --color-brand: var(--accent-light, var(--yn-black)); --color-brand-contrast: var(--accent-on, #FFFFFF); }
 
 @media (prefers-color-scheme: dark) {
-  html:root:not([data-theme="light"]):is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-dark); --color-brand-contrast: #0A0A0A; }
+  html:root:not([data-theme="light"]):is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"], [data-accent^="#"]) { --color-brand: var(--accent-dark, var(--yn-white)); --color-brand-contrast: var(--accent-on-dark, #0A0A0A); }
 }
 
-html:root[data-theme="dark"]:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"]) { --color-brand: var(--accent-dark); --color-brand-contrast: #0A0A0A; }
+html:root[data-theme="dark"]:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"], [data-accent^="#"]) { --color-brand: var(--accent-dark, var(--yn-white)); --color-brand-contrast: var(--accent-on-dark, #0A0A0A); }
 
-/* Vidro desligado: <html data-glass="off">, "reduzir transparência" e "aumentar contraste" do aparelho (quem liga de
-   propósito, com data-glass="on", continua com ele) e navegador que não sabe desfocar. As barras ficam cheias. */
-:root:root[data-glass="off"] { --glass-bar: 100%; --glass-panel: 100%; }
+/* Vidro: <html data-glass="on">, ou só na área com foto ou mapa (<div data-glass="on">). Continua cheio para quem desligou
+   em Aparência (data-glass="off" no <html>), em aparelho fraco, com "reduzir transparência" ou "aumentar contraste" ligado e
+   em navegador que não sabe desfocar. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-glass="on"] {
+    --glass-line: var(--glass-rim);
+    --glass-edge: inset 0 1px 0 var(--glass-shine);
+    --glass-bar-fill: color-mix(in srgb, var(--glass-base) var(--glass-bar), transparent);
+    --glass-panel-fill: color-mix(in srgb, var(--glass-base) var(--glass-panel), transparent);
+    --glass-brand-fill: color-mix(in srgb, var(--color-brand-hover) max(var(--glass-panel), 90%), transparent);
+    --glass-ink-fill: color-mix(in srgb, var(--color-text) var(--glass-panel), transparent);
+  }
+
+  @supports (color: oklch(from red calc(l + 0.1) c h)) and (color: light-dark(red, red)) {
+    [data-glass="on"] {
+      --glass-tint: oklch(from var(--color-brand-mark) var(--glass-l) min(c * var(--glass-c), 0.02) h); /* teto: vermelho de cliente no escuro não vira a cor do erro */
+      --glass-base: color-mix(in oklab, var(--color-surface-overlay), var(--glass-tint) 60%); /* a cor do card do sistema com um sopro da marca */
+      --glass-brand-fill: color-mix(in srgb, color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away)) max(var(--glass-panel), 90%), transparent); /* 12% mais longe do texto: o contraste não cai com o fundo aparecendo atrás */
+    }
+  }
+}
+
+:root[data-glass="off"] { --glass-bar: 100%; --glass-panel: 100%; }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
-  :root:root:not([data-glass="on"]) { --glass-bar: 100%; --glass-panel: 100%; }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root:root:root { --glass-bar: 100%; --glass-panel: 100%; }
 }
 
@@ -407,7 +421,7 @@ html:root[data-theme="dark"]:is([data-accent="tinta"], [data-accent="marinho"], 
     --color-text-muted: var(--color-text);
     --color-border: var(--color-border-field);
     --color-border-strong: var(--color-text);
-    --glass-line: var(--color-border);
+    --glass-rim: var(--color-border);
     --color-hover: color-mix(in srgb, var(--color-text) 12%, transparent);
     --color-selected: color-mix(in srgb, var(--color-text) 18%, transparent);
   }

@@ -214,7 +214,7 @@ Mede se a tela parece ter sido decidida por alguém ou montada de molde. Regras,
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-IZy8yY5fQPgS/nQ2Wa1G+B6w1nIQsvpjrHFoSTJrMyJkrS5n1F4ESlyUEoKE9IRf" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-Ad5c6q5mDodK+LVvt94U+s8ZRsdREx9KujWhJ6orLyGQn6+yP802RsFs8QSNUmNh" crossorigin="anonymous" defer></script>
 <script src="/diagnostico-tela.js" defer></script>
 ```
 

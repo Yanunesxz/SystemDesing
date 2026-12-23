@@ -128,7 +128,7 @@ Sem culpar ninguém.
 
 | Situação | Onde |
 |---|---|
-| Resultado do que a pessoa acabou de fazer | Na tela: `.yn-toast` para sucesso; erro no próprio campo (`.yn-error`) ou em `.yn-alert` |
+| Resultado do que a pessoa acabou de fazer | No próprio botão (✓ e "Salvo"). `.yn-toast` quando o resultado não aparece na tela ou dá para desfazer. Erro no próprio campo (`.yn-error`) ou em `.yn-alert` |
 | Algo que vale para a tela inteira (sem internet, integração parada, versão nova) | `.yn-banner` no topo |
 | Algo que pede ação depois | Contador no menu (`.yn-count`) e lista de pendências |
 | Algo urgente para quem não está no sistema | E-mail ou WhatsApp, com link direto para a ação |
@@ -146,7 +146,8 @@ Sem culpar ninguém.
 5. **Todo aviso diz o que aconteceu e o que fazer**, com link direto para fazer.
 6. **Nada sensível no texto do aviso.** Ele aparece na tela bloqueada do celular: sem CPF, endereço, dado de saúde ou senha.
 7. **Cada pessoa escolhe o que recebe e por qual canal** (Configurações → Avisos). Obrigatório só o essencial: segurança e senha.
-8. **WhatsApp oficial:** mensagem que a empresa começa usa modelo aprovado e respeita a janela de atendimento. Confira as regras atuais na documentação oficial da Meta.
+8. **Um aviso por vez na tela,** no momento da decisão e com o botão que resolve ([10](10-acabamento.md#a-tela-mostra-o-que-fazer)). Deu certo e já se vê na tela? Não avise. Tem mais de um? Fica o mais grave (erro, depois atenção, depois informação), e os outros viram um link, "Mais 2 avisos", que abre a lista de pendências. Erro de campo não conta: fica no campo.
+9. **WhatsApp oficial:** mensagem que a empresa começa usa modelo aprovado e respeita a janela de atendimento. Confira as regras atuais na documentação oficial da Meta.
 
 ### Textos de aviso
 

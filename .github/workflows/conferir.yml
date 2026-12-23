@@ -1,9 +1,10 @@
 # Confere o que é fácil de esquecer ao mudar o padrão (ver CLAUDE.md):
 # - o integrity (SRI) de cada arquivo do padrão bate com o arquivo;
-# - todo link do jsDelivr aponta para a versão atual;
+# - todo link do jsDelivr aponta para a versão atual, e todo arquivo citado por endereço existe;
 # - o bloco @theme do PADRAO-CPDTECH.md é idêntico ao de ui/tailwind.css;
 # - toda classe e todo token citado na documentação existe no CSS;
 # - nenhuma regra com :has() mira peça que se repete por linha (deixa a página lenta);
+# - todo ícone usado na vitrine tem o desenho dentro dela;
 # - os scripts não têm erro de sintaxe.
 name: Conferir
 
@@ -24,7 +25,7 @@ jobs:
       - name: integrity dos arquivos do padrão
         run: |
           erro=0
-          for f in tokens.css componentes.css diagnostico.js movimento.js; do
+          for f in tokens.css componentes.css diagnostico.js movimento.js cor.js; do
             certo="sha384-$(openssl dgst -sha384 -binary "ui/$f" | openssl base64 -A)"
             achados=$(grep -rhoE "ui/$f\" integrity=\"[^\"]+\"" --include='*.md' --include='*.html' --include='*.js' --exclude=CHANGELOG.md --exclude-dir=decisoes . | sed -E 's/.*integrity="([^"]+)"/\1/' | sort -u)
             if [ -z "$achados" ]; then echo "Nenhum integrity encontrado para ui/$f"; erro=1; fi
@@ -32,6 +33,8 @@ jobs:
               if [ "$h" != "$certo" ]; then echo "ui/$f: integrity $h não bate com o arquivo. O certo é $certo"; erro=1; fi
             done
           done
+          sem=$(grep -rnoE '(src|href)="https://cdn\.jsdelivr\.net/gh/Yanunesxz/SystemDesing@[^"]+\.(css|js)"( [a-z]+="[^"]*")*' --include='*.md' --include='*.html' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -v ' integrity=' || true)
+          if [ -n "$sem" ]; then echo "Link sem integrity:"; echo "$sem"; erro=1; fi
           exit $erro
 
       - name: Links do jsDelivr na versão atual
@@ -39,8 +42,24 @@ jobs:
           v=$(grep -oE 'var VERSAO = "[0-9]+\.[0-9]+\.[0-9]+"' ui/diagnostico.js | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           m=$(grep -oE 'var VERSAO = "[0-9]+\.[0-9]+\.[0-9]+"' ui/movimento.js | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           if [ "$m" != "$v" ]; then echo "ui/movimento.js está na v$m e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
-          outras=$(grep -rnoE 'SystemDesing@v[0-9]+\.[0-9]+\.[0-9]+' --include='*.md' --include='*.html' --include='*.js' --include='*.json' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -v "@v$v\$" || true)
+          c=$(grep -oE 'versao: "[0-9]+\.[0-9]+\.[0-9]+"' ui/cor.js | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          if [ "$c" != "$v" ]; then echo "ui/cor.js está na v$c e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
+          outras=$(grep -rnoE 'SystemDesing(@([a-z]{2,}|v?[0-9][0-9.]*[0-9])|/((tree|blob)/)?v[0-9]+\.[0-9]+\.[0-9]+)' --include='*.md' --include='*.html' --include='*.js' --include='*.json' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -vE "[@/]v$v\$" || true)
           if [ -n "$outras" ]; then echo "Versão atual é v$v, mas estes links apontam para outra:"; echo "$outras"; exit 1; fi
+
+      # A IA lê estes endereços. Arquivo citado que não existe vira "não consegui abrir" no meio de um projeto
+      - name: Todo arquivo do padrão citado por endereço existe
+        run: |
+          python3 - <<'PY'
+          import glob, os, re, sys
+          erro = 0
+          for arq in glob.glob("**/*.md", recursive=True) + glob.glob("**/*.html", recursive=True):
+              if arq == "CHANGELOG.md" or arq.startswith("decisoes/"): continue
+              for n, linha in enumerate(open(arq, encoding="utf-8"), 1):
+                  for c in re.findall(r"Yanunesxz/SystemDesing(?:@|/(?:blob/|tree/)?)(?:v[0-9.]+[0-9]|main)/([A-Za-z0-9_./-]*[A-Za-z0-9_/-])", linha):
+                      if not os.path.exists(c): print(f"{arq}:{n}: {c} não existe"); erro = 1
+          sys.exit(erro)
+          PY
 
       - name: Bloco @theme do PADRAO-CPDTECH.md igual ao de ui/tailwind.css
         run: |
@@ -58,14 +77,15 @@ jobs:
         run: |
           python3 - <<'PY'
           import glob, re, sys
-          css = "".join(open(f, encoding="utf-8").read() for f in ("ui/tokens.css", "ui/componentes.css", "ui/diagnostico.js", "ui/movimento.js"))
+          css = "".join(open(f, encoding="utf-8").read() for f in ("ui/tokens.css", "ui/componentes.css", "ui/diagnostico.js", "ui/movimento.js", "ui/cor.js"))
+          classes = set(re.findall(r"yn-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*", css))
           erro = 0
           for arq in ["PADRAO-CPDTECH.md", "README.md", *glob.glob("docs/**/*.md", recursive=True)]:
               for n, linha in enumerate(open(arq, encoding="utf-8"), 1):
-                  for c in re.findall(r"\.(yn-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*)", linha):
-                      if c not in css:
+                  for c in re.findall(r"\.(yn-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*)", linha) + [c for g in re.findall(r'class(?:Name)?="([^"]*)"', linha) for c in g.split() if re.fullmatch(r"yn-[a-z0-9_-]+", c)]:
+                      if c not in classes:
                           print(f"{arq}:{n}: a classe .{c} não existe no CSS"); erro = 1
-                  for t in re.findall(r"`(--(?:color|control|row|chart|space|text|duration|ease|radius|touch|glass|accent)-[a-z0-9-]+)`", linha):
+                  for t in re.findall(r"(?:`|var\()(--(?:color|control|row|chart|space|text|duration|ease|radius|touch|glass|accent|shadow)-[a-z0-9-]+)(?=[`),])", linha):
                       if t + ":" not in css and not t.startswith(("--color-series-", "--color-page", "--color-panel")):
                           print(f"{arq}:{n}: o token {t} não existe"); erro = 1
           sys.exit(erro)
@@ -95,5 +115,19 @@ jobs:
           sys.exit(erro)
           PY
 
+      # A vitrine traz os desenhos dos ícones dentro dela. Ícone usado e não incluído vira um botão em branco
+      - name: Todo ícone da vitrine tem desenho
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          t = open("index.html", encoding="utf-8").read()
+          i = t.index("var ICONS = {"); tem = set(re.findall(r'"([a-z0-9-]+)":"<', t[i:t.index("\n", i)]))
+          falta = sorted(set(re.findall(r'data-lucide="([a-z0-9-]+)"', re.sub(r"<textarea[\s\S]*?</textarea>", "", t))) - tem)
+          if falta: print("index.html usa e não desenha:", ", ".join(falta)); sys.exit(1)
+          PY
+
       - name: Scripts sem erro de sintaxe
-        run: for f in ui/*.js templates/*.mjs templates/*.js middleware.js; do node --check "$f" || exit 1; done
+        run: |
+          cp middleware.js /tmp/middleware.mjs # tem export: como .js, o node --check do Node 22 não vê o erro
+          for f in ui/*.js templates/*.mjs templates/*.js /tmp/middleware.mjs; do node --check "$f" || exit 1; done
+          node -e 'const { Script } = require("vm"); for (const m of require("fs").readFileSync("index.html", "utf8").replace(/<textarea[\s\S]*?<\/textarea>/g, "").matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(m[1], { filename: "index.html" })'
