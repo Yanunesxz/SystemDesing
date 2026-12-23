@@ -46,8 +46,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-IFnaeA0QJ/P0yBW7arW/AQdx26nqiiqpvK81ao12rHj2cbkTf2ijG4zSckgzdS7X" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-07WXIme3LWpOcbPrL5lk5jye91bhb9IHBigd6fCTx3BBVQ5Oq1zzp5vTVb1fQ5Hi" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-0JW36D2wiiFZKgX49X3QOgl36CcBim8igfGn2Bl1SMI0JetIirMEUtnefyXQF39H" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-dVliEw0v1O0maUIeA4ZXY5DcSscA2clLdGK/pNB/Rmf7VjDT0ex91UqMSss65Cg1" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
@@ -469,7 +469,7 @@ Todo sistema tem a mesma casca. Quem já usou um sistema da CPDTech acha tudo no
 
 No computador os dois são iguais: menu lateral fixo, que recolhe para só ícones com `data-sidebar="collapsed"` no `.yn-shell` (guarde a escolha no navegador; cada link leva `title` com o nome).
 
-Telas completas para copiar: [`ui/exemplos/pedidos.html`](../ui/exemplos/pedidos.html) (lista), [`ui/exemplos/pedido.html`](../ui/exemplos/pedido.html) (ficha), [`ui/exemplos/menu-gaveta.html`](../ui/exemplos/menu-gaveta.html) e [`ui/exemplos/menu-abas.html`](../ui/exemplos/menu-abas.html) (abertas também na vitrine, seção **Telas completas**).
+Telas completas para copiar: [`ui/exemplos/pedidos.html`](../ui/exemplos/pedidos.html) (lista), [`ui/exemplos/pedido.html`](../ui/exemplos/pedido.html) (ficha), [`ui/exemplos/menu-gaveta.html`](../ui/exemplos/menu-gaveta.html), [`ui/exemplos/menu-abas.html`](../ui/exemplos/menu-abas.html) e [`ui/exemplos/proposta.html`](../ui/exemplos/proposta.html) (página de apresentação, sem a casca) (abertas também na vitrine, seção **Telas completas**).
 
 ## Responsivo
 
@@ -630,7 +630,7 @@ O conteúdo muda em cada sistema; a estrutura é sempre a mesma. Tela de exemplo
 | Quem vê | Só papel de gestão (dono, gerente, administrador). Os outros papéis abrem na tela de trabalho deles |
 | Topo | "Visão geral" com "Atualizado às 14:32" ao lado, em cinza (`.yn-eyebrow`), e botão de atualizar |
 | Abas | Se dividir, `.yn-segmented` com **Hoje** primeiro e depois o período (**Mês** ou **Semana**). No máximo 3 |
-| Blocos | De 3 a 6 por aba, cada um num `.yn-block`: pendências em `.yn-links` (a linha inteira é o link) e, só no projeto com o extra [ranking e régua de meta](00-processo-de-criacao.md#base-e-extras), meta em `.yn-meter` e equipe em `.yn-ranking`; números em `.yn-kpis` e aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` põe pendências de um lado e números do outro |
+| Blocos | De 3 a 6 por aba, cada um num `.yn-block`: pendências em `.yn-links` (a linha inteira é o link) e, só no projeto com o extra [ranking e régua de meta](00-processo-de-criacao.md#base-e-extras), meta em `.yn-meter` e equipe em `.yn-ranking`; números em `.yn-kpis`, com a lista que explica o número logo embaixo (`.yn-links`), e aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` põe o trabalho (pendências, números e a lista) de um lado e a equipe do outro |
 | Instalar | Card "Deixe a Visão geral na tela do celular", que some depois de instalado ou dispensado ([05](05-stack-e-projeto.md#instalável-no-celular-todo-sistema)) |
 
 Regras:
@@ -848,7 +848,7 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 |---|---|
 | `YNMovimento.salvar(botao, tarefa, { salvando, salvo, falhou, direto, pulso })` | O botão fica apertado e travado contra clique duplo na hora; passou de 300 ms, diz "Salvando"; terminou, ✓ e "Salvo". Largura e foco não mudam. A tarefa recebe `diz("Enviando 3 de 12")`, para contar o andamento no próprio botão. `direto: true` quando ela copia, abre outra aba ou escolhe arquivo (o navegador exige o próprio clique). `pulso: true` só no que é raro. Se der erro, o botão volta, o motivo sai num aviso e o erro segue para quem chamou; `falhou: false` cala o aviso, para a tela que já mostra o erro. `{ error }` do Supabase e `ok: false` do `fetch` contam como erro (em `perguntar` e `naHora` também), e o motivo sai em português: a mensagem que você escreveu no `raise exception` (com inicial maiúscula), sem permissão, registro repetido ou a frase com o código |
 | `await YNMovimento.perguntar({ titulo, texto, acao, perigo, motivos, executar, fazendo, feito, cancelar })` | Com `motivos`, pede o motivo de lista fechada antes de encerrar ("Outro" pede uma frase). No lugar do `confirm()`: janela do sistema, foco no botão de voltar quando é perigoso, botão que diz `fazendo` ("Excluindo"), aviso `feito` no fim e erro do servidor escrito na própria janela. Se a ação já é cancelar, o outro botão vira "Voltar" |
-| `YNMovimento.avisar(texto, { desfazer })` | Aviso rápido. Com `desfazer`, fica 10 s, para de contar com o mouse ou o foco em cima, aceita `Ctrl+Z` e, se a volta falhar, diz e oferece "Tentar de novo" |
+| `YNMovimento.avisar(texto, { desfazer })` ou `{ acao, executar }` | Aviso rápido. Com `desfazer`, fica 10 s, para de contar com o mouse ou o foco em cima, aceita `Ctrl+Z` e, se a volta falhar, diz e oferece "Tentar de novo". `{ acao: "Ver", executar: () => abrir(4822) }` leva ao que acabou de chegar ou de ser criado, sem atalho |
 | `await YNMovimento.mostrar("pedido-4821", { rolar, espera })` | Depois de criar, mover ou receber: traz a linha (o `id`, ou a própria) para a vista e marca por um instante. Ela pode nascer depois: espera até 3 s, ou o `espera` que você disser, em ms. Devolve `false` se não apareceu. `{ rolar: false }` para o que chega sozinho |
 | `YNMovimento.voltarPara("/pedidos")` | O endereço da lista como a pessoa deixou, para o `<Link>` do React |
 | `YNMovimento.crescer(miniatura, foto)` e `.encolher(foto, miniatura)` | A mesma foto, da pequena à grande e de volta. Só para visor seu: o do extra de fotos já faz. Chame `crescer` depois de abrir e `encolher` antes de fechar. A grande leva `width` e `height`: sem tamanho, só abre. Em internet lenta, a pequena fica no lugar até ela chegar |

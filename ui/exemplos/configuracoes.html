@@ -231,7 +231,13 @@
       if (nome in avisos) c.checked = avisos[nome];
       c.addEventListener("change", function () { avisos[nome] = c.checked; try { localStorage.setItem("avisos", JSON.stringify(avisos)); } catch (x) {} });
     });
-    document.addEventListener("click", function (e) { var b = e.target.closest("[data-avisar]"); if (b) YNMovimento.avisar(b.dataset.avisar); });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-avisar]"), a = e.target.closest('a[href="#"], a[href="#cliente"]');
+      if (b) return YNMovimento.avisar(b.dataset.avisar);
+      if (!a || a.hasAttribute("aria-current")) return;
+      e.preventDefault(); /* link sem tela atrás: mudo, parece quebrado */
+      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || (a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
+    });
     document.querySelector("[data-sair]").addEventListener("click", function (e) { e.currentTarget.closest("div").remove(); YNMovimento.avisar("Você saiu do iPhone."); });
   });
 </script>

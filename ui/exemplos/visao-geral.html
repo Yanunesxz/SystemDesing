@@ -72,27 +72,40 @@
         <button type="button" aria-pressed="false" data-aba="mes">Mês</button>
       </div>
 
-      <!-- Hoje: primeiro o que pede decisão, depois o número do dia -->
+      <!-- Hoje: primeiro o que pede decisão, depois o número do dia e a lista que explica o número -->
       <div class="yn-cols" data-painel="hoje">
-        <section class="yn-block" aria-labelledby="vg-precisa">
-          <div class="yn-head"><h2 id="vg-precisa">Precisa de você</h2></div>
-          <ul class="yn-links">
-            <li><a href="#"><span class="yn-count" data-tone="danger">3</span><span class="yn-links__text">Descontos esperando aprovação</span></a></li>
-            <li><a href="#"><span class="yn-count" data-tone="warning">2</span><span class="yn-links__text">Negócios sem contato há 7 dias</span></a></li>
-            <li><a href="#"><span class="yn-count">2</span><span class="yn-links__text">Contatos novos sem responsável</span></a></li>
-          </ul>
-        </section>
-
-        <div class="yn-cols__side">
+        <div>
+          <section class="yn-block" aria-labelledby="vg-precisa">
+            <div class="yn-head"><h2 id="vg-precisa">Precisa de você</h2></div>
+            <ul class="yn-links">
+              <li><a href="#"><span class="yn-count" data-tone="danger">3</span><span class="yn-links__text">Descontos esperando aprovação</span></a></li>
+              <li><a href="#"><span class="yn-count" data-tone="warning">2</span><span class="yn-links__text">Negócios sem contato há 7 dias</span></a></li>
+              <li><a href="#"><span class="yn-count">2</span><span class="yn-links__text">Contatos novos sem responsável</span></a></li>
+            </ul>
+          </section>
           <div class="yn-kpis">
             <a class="yn-kpi" href="#"><p class="yn-eyebrow">Ganhas hoje</p><p class="yn-kpi__value"><small>R$&nbsp;</small>8.420<small>,00</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+R$&nbsp;1.900,00</strong> sobre ontem</p></a>
-            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Perdidas hoje</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">Motivo mais comum: preço</p></a>
+            <a class="yn-kpi" href="#"><p class="yn-eyebrow">Perdidas hoje</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">As duas por preço</p></a>
           </div>
+          <section class="yn-block" aria-labelledby="vg-encerradas">
+            <div class="yn-head"><h2 id="vg-encerradas">Encerradas hoje</h2><a class="yn-btn yn-btn--link" href="#">Ver no funil</a></div>
+            <ul class="yn-links">
+              <li><a href="#"><span class="yn-links__text">Rede Supernova<span class="yn-hint"><span class="yn-badge" data-tone="success">Ganha</span> Carlos M., 11:20</span></span><span class="yn-num">R$&nbsp;4.900,00</span></a></li>
+              <li><a href="#"><span class="yn-links__text">Atacado Bom Preço<span class="yn-hint"><span class="yn-badge" data-tone="danger">Perdida por preço</span> Rafael T., 10:40</span></span><span class="yn-num">R$&nbsp;3.600,00</span></a></li>
+              <li><a href="#"><span class="yn-links__text">Casa &amp; Lar Comércio<span class="yn-hint"><span class="yn-badge" data-tone="success">Ganha</span> Paula S., 10:05</span></span><span class="yn-num">R$&nbsp;2.270,00</span></a></li>
+              <li><a href="#"><span class="yn-links__text">Mercado São Jorge<span class="yn-hint"><span class="yn-badge" data-tone="success">Ganha</span> Carlos M., 9:12</span></span><span class="yn-num">R$&nbsp;1.250,00</span></a></li>
+              <li><a href="#"><span class="yn-links__text">Farmácia Vida<span class="yn-hint"><span class="yn-badge" data-tone="danger">Perdida por preço</span> Paula S., 8:50</span></span><span class="yn-num">R$&nbsp;980,00</span></a></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="yn-cols__side">
           <section class="yn-block" aria-labelledby="vg-equipe">
             <div class="yn-head"><h2 id="vg-equipe">Tarefas da equipe</h2><a class="yn-btn yn-btn--link" href="#">Ver todas</a></div>
             <ul class="yn-links">
               <li><a href="#"><span class="yn-avatar">CM</span><span class="yn-links__text">Carlos M.</span><span class="yn-deadline" data-state="late">3 atrasadas</span></a></li>
               <li><a href="#"><span class="yn-avatar">PS</span><span class="yn-links__text">Paula S.</span><span class="yn-deadline" data-state="soon">1 vence hoje</span></a></li>
+              <li><a href="#"><span class="yn-avatar">RT</span><span class="yn-links__text">Rafael T.</span><span class="yn-deadline" data-state="done">Em dia</span></a></li>
             </ul>
           </section>
         </div>
@@ -100,20 +113,32 @@
 
       <!-- Mês: como o negócio está em relação à meta -->
       <div class="yn-cols" data-painel="mes" hidden>
-        <!-- Extra "ranking e régua de meta": só no projeto que tem. Sem ele, apague este bloco e o "Quem mais vendeu", mais abaixo -->
-        <section class="yn-block">
-          <div class="yn-meter" data-state="behind" style="--value: 63; --expected: 71">
-            <div class="yn-meter__head"><h2>Meta do mês</h2><p class="yn-meter__value">63%</p></div>
-            <div class="yn-meter__track" role="img" aria-label="63% da meta; o esperado para hoje é 71%"><span class="yn-meter__fill"></span><span class="yn-meter__mark"></span></div>
-            <div class="yn-meter__legend"><span>R$&nbsp;62.940,00 de R$&nbsp;100.000,00</span><span>Esperado hoje: 71%</span></div>
-          </div>
-        </section>
-
-        <div class="yn-cols__side">
+        <div>
+          <!-- Extra "ranking e régua de meta": só no projeto que tem. Sem ele, apague este bloco e a coluna do "Quem mais vendeu", mais abaixo: o que fica ocupa a largura toda -->
+          <section class="yn-block">
+            <div class="yn-meter" data-state="behind" style="--value: 63; --expected: 71">
+              <div class="yn-meter__head"><h2>Meta do mês</h2><p class="yn-meter__value">63%</p></div>
+              <div class="yn-meter__track" role="img" aria-label="63% da meta; o esperado para hoje é 71%"><span class="yn-meter__fill"></span><span class="yn-meter__mark"></span></div>
+              <div class="yn-meter__legend"><span>R$&nbsp;62.940,00 de R$&nbsp;100.000,00</span><span>Esperado hoje: 71%</span></div>
+            </div>
+          </section>
           <div class="yn-kpis">
             <a class="yn-kpi" href="#"><p class="yn-eyebrow">Em negociação</p><p class="yn-kpi__value"><small>R$&nbsp;</small>174.950<small>,00</small></p><p class="yn-kpi__delta">7 oportunidades</p></a>
             <a class="yn-kpi" href="#"><p class="yn-eyebrow">Taxa de ganho</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">Faltam 4 encerradas</p></a>
           </div>
+          <section class="yn-block" aria-labelledby="vg-maiores">
+            <div class="yn-head"><h2 id="vg-maiores">Maiores em negociação</h2><a class="yn-btn yn-btn--link" href="#">Ver as 7</a></div>
+            <ul class="yn-links">
+              <li><a href="#"><span class="yn-links__text">Rede Supernova<span class="yn-hint">Proposta, Carlos M.</span></span><span class="yn-num">R$&nbsp;48.000,00</span></a></li>
+              <li><a href="#"><span class="yn-links__text">Distribuidora Paraná<span class="yn-hint">Negociação, Paula S.</span></span><span class="yn-num">R$&nbsp;36.500,00</span></a></li>
+              <li><a href="#"><span class="yn-links__text">Farmácia Vida<span class="yn-hint">Proposta, Rafael T.</span></span><span class="yn-num">R$&nbsp;29.800,00</span></a></li>
+              <li><a href="#"><span class="yn-links__text">Mercado São Jorge<span class="yn-hint">Qualificação, Carlos M.</span></span><span class="yn-num">R$&nbsp;24.150,00</span></a></li>
+              <li><a href="#"><span class="yn-links__text">Casa &amp; Lar Comércio<span class="yn-hint">Proposta, Paula S.</span></span><span class="yn-num">R$&nbsp;19.600,00</span></a></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="yn-cols__side">
           <section class="yn-block" aria-labelledby="vg-ranking">
             <div class="yn-head"><h2 id="vg-ranking">Quem mais vendeu</h2><a class="yn-btn yn-btn--link" href="#">Ver equipe</a></div>
             <ol class="yn-ranking">
@@ -146,6 +171,15 @@
 <script>
   addEventListener("DOMContentLoaded", function () {
     if (window.lucide) lucide.createIcons();
+
+    /* O que este exemplo não tem diz isso */
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-avisar]"), a = e.target.closest('a[href="#"], a[href="#cliente"]');
+      if (b) return YNMovimento.avisar(b.dataset.avisar);
+      if (!a || a.hasAttribute("aria-current")) return;
+      e.preventDefault(); /* link sem tela atrás: mudo, parece quebrado */
+      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || (a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
+    });
 
 
     var shell = document.querySelector(".yn-shell");

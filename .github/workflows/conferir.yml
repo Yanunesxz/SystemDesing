@@ -6,6 +6,8 @@
 # - toda classe e todo token citado na documentação existe no CSS;
 # - nenhuma regra com :has() mira peça que se repete por linha (deixa a página lenta);
 # - todo ícone usado na vitrine tem o desenho dentro dela;
+# - regra de mouse que muda a tela não vale no toque;
+# - todo bloco do HTML fecha no lugar certo;
 # - os scripts não têm erro de sintaxe.
 name: Conferir
 
@@ -138,6 +140,27 @@ jobs:
           sys.exit(erro)
           PY
 
+      # No Safari do celular, a página que muda quando o dedo encosta engole o clique: o toque vira só "passar o mouse"
+      - name: Regra de mouse não muda a tela no toque
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          MUDA = re.compile(r"(?:^|;)\s*(?:display|visibility|content-visibility|width|height|position|float)\s*:")
+          ruim = 0
+          for f in ["ui/componentes.css", "index.html", *sorted(glob.glob("ui/exemplos/*.html"))]:
+              t = open(f, encoding="utf-8").read()
+              if f.endswith(".html"): t = "\n".join(re.findall(r"<style[^>]*>([\s\S]*?)</style>", t))
+              t = re.sub(r"/\*[\s\S]*?\*/", "", t); pilha = []; ini = 0
+              for i, c in enumerate(t):
+                  if c == "{": pilha.append((t[ini:i].strip(), i)); ini = i + 1
+                  elif c == "}" and pilha:
+                      sel, a = pilha.pop(); corpo = t[a + 1:i]; ini = i + 1
+                      if "{" in corpo or ":hover" not in sel or any("hover: hover" in p for p, _ in pilha): continue
+                      if "::" in sel or sel.startswith(".yn-btn-group "): continue # desenho por cima; e o contorno do botão colado, que não anda
+                      if MUDA.search(corpo): ruim = 1; print(f"{f}: {' '.join(sel.split())[:110]} fora de @media (hover: hover)")
+          sys.exit(ruim)
+          PY
+
       # A vitrine traz os desenhos dos ícones dentro dela. Ícone usado e não incluído vira um botão em branco
       - name: Todo ícone da vitrine tem desenho
         run: |
@@ -147,6 +170,31 @@ jobs:
           i = t.index("var ICONS = {"); tem = set(re.findall(r'"([a-z0-9-]+)":"<', t[i:t.index("\n", i)]))
           falta = sorted(set(re.findall(r'data-lucide="([a-z0-9-]+)"', re.sub(r"<textarea[\s\S]*?</textarea>", "", t))) - tem)
           if falta: print("index.html usa e não desenha:", ", ".join(falta)); sys.exit(1)
+          PY
+
+      # Um </div> a mais fecha o cartão antes da hora, e o resto da página muda de lugar sem erro nenhum
+      - name: Todo bloco do HTML fecha no lugar certo
+        run: |
+          python3 - <<'PY'
+          import glob, sys
+          from html.parser import HTMLParser
+          VAZIAS = set("area base br col embed hr img input link meta source track wbr".split())
+          class Blocos(HTMLParser):
+              def __init__(s): super().__init__(); s.abertos = []; s.erros = []
+              def handle_starttag(s, t, a):
+                  if t not in VAZIAS: s.abertos.append((t, s.getpos()[0]))
+              def handle_startendtag(s, t, a): pass
+              def handle_endtag(s, t):
+                  if s.abertos and s.abertos[-1][0] == t: s.abertos.pop(); return
+                  s.erros.append(f"linha {s.getpos()[0]}: </{t}> " + (f"fecha <{s.abertos[-1][0]}> da linha {s.abertos[-1][1]}" if s.abertos else "sobrando"))
+                  for k in range(len(s.abertos) - 1, -1, -1):
+                      if s.abertos[k][0] == t: del s.abertos[k:]; break
+          ruim = 0
+          for f in ["index.html", *sorted(glob.glob("ui/exemplos/*.html"))]:
+              b = Blocos(); b.feed(open(f, encoding="utf-8").read())
+              e = b.erros + [f"<{t}> da linha {l} nunca fecha" for t, l in b.abertos if t not in ("html", "body")]
+              if e: ruim = 1; print(f + "\n  " + "\n  ".join(e[:8]))
+          sys.exit(ruim)
           PY
 
       - name: Scripts sem erro de sintaxe

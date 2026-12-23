@@ -32,7 +32,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **O `PADRAO-CPDTECH.md` não traz mais o CSS inteiro** (era 55% do documento). Quem usava o Anexo baixa os arquivos da tag, com o comando que está no fim dele. O workflow `conferir.yml` acompanha.
 - `ui/tailwind.css`: raio `lg` com 8px e classes novas (`bg-overlay`, `bg-backdrop`, `bg-veil*`, `border-line-field`, `text-disabled`, `bg-primary-pressed`, `bg-mark-*`, `fill-chart*`). Troque o bloco `@theme` inteiro.
   - **Param de funcionar, sem erro no build:** `shadow` sozinho, `shadow-xs` e de `shadow-lg` a `shadow-2xl`, `drop-shadow-*`, `blur-*`, `backdrop-blur-*`, `tracking-*` (menos `tracking-tight`) e de `text-6xl` para cima. É de propósito: são os enfeites que a tela gerada mais usa. Procure por elas antes de subir.
-- Visão geral se abre em dois lados no monitor (`.yn-cols`), em vez de parar em 960px.
+- Visão geral se abre em dois lados no monitor (`.yn-cols`), em vez de parar em 960px, e mostra embaixo do número do dia a lista que o explica (`.yn-links` com segunda linha e valor).
 - **Toque mais leve no celular e no tablet:** em lista comprida, cada toque num botão fazia o navegador refazer a lista inteira. Numa página de teste com 40 pedidos, o trabalho de cada toque caiu de 66 para 7 ms com o processador 4 vezes mais lento. Para isso o `.yn-main` deixou de ser esticado pela grade. Tela com altura travada (`h-dvh overflow-hidden` na casca) continua rolando por dentro dele. Faixa sua vai dentro do `.yn-main`, não solta na casca.
 
 ### Adicionado
@@ -52,10 +52,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Componentes:** `.yn-kpis` (faixa de indicadores, com `.yn-kpi--lead`; passou de 4 números, quebra em linhas alinhadas), `.yn-btn-group` (colado ou dividido), `.yn-btn--link`, `.yn-btn--danger-solid`, botão que liga e desliga (`aria-pressed`), `.yn-filter` (filtro com valor), `.yn-head`, `.yn-links`, `.yn-cols`, `.yn-meta`, `.yn-affix`, `.yn-choice`, `.yn-field--short`, `.yn-table--fixed`, `.yn-table-wrap--pin`, `.yn-empty--start`, `.yn-skip`, `.yn-swatches`, `.yn-block`, `.yn-next--lead`.
 - **Vão sem inventar classe:** `.yn-stack` (24px entre blocos), `.yn-stack--sm` (12px dentro do assunto) e `.yn-row` (botões lado a lado).
 - **Janela que não perde o que foi escrito:** `data-yn-guard` no `<dialog>` pergunta antes de descartar; `data-yn-close` no × e no Cancelar. Na lista, `data-yn-rest` marca o que falta da página, `data-yn-text` deixa copiar o número sem abrir a ficha, e o evento `yn-select-many` marca mil linhas em React de uma vez.
-- **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer e **`YNMovimento.anunciar`** (leitor de tela).
+- **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer ou Ver e **`YNMovimento.anunciar`** (leitor de tela).
 - **Encerrar com o motivo** ([docs/03](docs/03-dados.md)): `YNMovimento.perguntar` com `motivos` pede o motivo de lista fechada antes de cancelar, recusar, perder ou inativar. Até 6 ficam à vista, mais que isso vira lista, "Outro" pede uma frase, e o banco recebe o código.
 - **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 36.900 peças, com metade do peso: 60 KB no lugar de 130, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
-- **Conversa que não puxa quem está lendo:** `data-yn-follow` no `.yn-thread__body`. Abre no fim, acompanha, e quem está lá em cima fica onde está e vê "2 novas". Antes cada sistema rolava para o fim a cada mensagem.
+- **Conversa que não puxa quem está lendo:** `data-yn-follow` no `.yn-thread__body`. Abre no fim, acompanha, e quem está lá em cima fica onde está e vê "2 novas". Antes cada sistema rolava para o fim a cada mensagem. O campo de escrever cresce com o texto.
 - **Clique duplo não pega o que apareceu no lugar:** a linha arquivada some e a de baixo sobe, a janela abre ou fecha, o passo avança. O segundo clique, em menos de 350 ms, não vale. Funciona sozinho.
 - **Acabamento de movimento** ([decisão 0022](decisoes/0022-acabamento-de-movimento.md)): a tela muda e a pessoa não perde o fio.
   - **A janela sai de onde a pessoa clicou,** fecha sem corte e deixa marcada a linha em que ela estava. Vale para a pergunta, o painel e a folha, sem mudar código.
@@ -140,6 +140,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`). Mais de 4 números: uma faixa com título para cada assunto |
 | Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
 | Função própria de trocar o tema | `data-yn-pref` |
+| `sha256-…` do script do tema na CSP | Nada: o script saiu de dentro da página. Tire da CSP, e do teste que o exige |
+| Lint e Prettier do sistema lendo a cópia do padrão | A pasta do padrão e o `public/tema.js` fora dos dois (`ignores` do ESLint e `.prettierignore`): são arquivos prontos, e formatar muda o `integrity` |
 | `catch` que já mostra o erro do `YNMovimento.salvar` | Passe `{ falhou: false }`: agora o script avisa sozinho |
 | Seletor próprio com `:has()` que mira botão, linha ou `*` | Ponha a variável no pai e leia no filho: esse seletor recalcula a página a cada clique |
 | `theme-color` escuro `#000000` | `#0A0A0A` |

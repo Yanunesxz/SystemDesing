@@ -14,7 +14,7 @@ declare global {
     /** Devolve true se a pessoa confirmou (e, com `executar`, se deu certo). Com `motivos`, devolve o motivo no lugar do true. */
     perguntar(o: Pergunta & { motivos: string[] | Record<string, string>; executar?: (r: Motivo, diz: (texto: string) => void) => unknown }): Promise<false | Motivo>;
     perguntar(o: Pergunta & { executar?: Tarefa }): Promise<boolean>;
-    avisar(texto: string, o?: { desfazer?: Tarefa; acao?: string; falha?: string; ms?: number }): () => void;
+    avisar(texto: string, o?: { desfazer?: Tarefa; acao?: string; executar?: Tarefa; falha?: string; ms?: number }): () => void;
     naHora(o: { aplicar: Tarefa; enviar: Tarefa; desfazer: (erro?: unknown) => unknown; falhou?: string | false }): Promise<boolean>;
     /** Devolve a função que desliga: é o retorno do useEffect. */
     sugerir<T extends { nome: string; apoio?: string }>(campo: HTMLInputElement | null, o: { procurar: (texto: string) => T[] | PromiseLike<T[] | { data: T[] | null }>; escolher: (item: T) => void; vazio?: string | { texto?: string; acao?: string; executar?: (texto: string) => void }; espera?: number }): () => void;

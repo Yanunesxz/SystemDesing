@@ -105,7 +105,7 @@
           </div>
           <table class="yn-table yn-table--list yn-table--fixed">
             <!-- As que ficam sempre somam 766px, o que sobra num monitor de 1057px com o menu aberto. Mais que isso, a lista rola de lado e esconde o total -->
-            <colgroup><col style="width: 40px"><col style="width: 172px"><col style="width: 72px"><col data-col="extra" style="width: 180px"><col data-col="support" style="width: 120px"><col style="width: 190px"><col style="width: 132px"><col data-col="extra" style="width: 60px"><col style="width: 116px"><col style="width: 44px"></colgroup>
+            <colgroup><col style="width: 40px"><col style="width: 200px"><col style="width: 66px"><col data-col="extra" style="width: 180px"><col data-col="support" style="width: 104px"><col style="width: 184px"><col style="width: 132px"><col data-col="extra" style="width: 60px"><col style="width: 116px"><col style="width: 44px"></colgroup>
             <thead>
               <tr>
                 <th class="yn-table__check"><label><input type="checkbox" data-yn-all aria-label="Selecionar todos"></label></th>
@@ -314,7 +314,13 @@
 <script>
   addEventListener("DOMContentLoaded", function () {
     /* O que este exemplo não tem (impressora, conversa, planilha) diz o que faria: botão mudo parece quebrado */
-    document.addEventListener("click", function (e) { var b = e.target.closest("[data-avisar]"); if (b) YNMovimento.avisar(b.dataset.avisar); });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-avisar]"), a = e.target.closest('a[href="#"], a[href="#cliente"]');
+      if (b) return YNMovimento.avisar(b.dataset.avisar);
+      if (!a || a.hasAttribute("aria-current")) return;
+      e.preventDefault(); /* link sem tela atrás: mudo, parece quebrado */
+      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || (a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
+    });
     if (window.lucide) lucide.createIcons();
 
 
@@ -426,6 +432,23 @@
     ordenar(colunas[0], "ascending");
 
     /* ---------- Ações ---------- */
+    /* A lista e a ficha contam a mesma história: o que mudou numa aparece na outra. Num sistema quem conta é o banco; aqui fica guardado só nesta aba do navegador */
+    function mudados() { try { return JSON.parse(sessionStorage.getItem("exemplo-pedidos")) || {}; } catch (e) { return {}; } }
+    function guardar(n, etapa, historia) { var m = mudados(); m[n] = { etapa: etapa, historia: historia }; try { sessionStorage.setItem("exemplo-pedidos", JSON.stringify(m)); } catch (e) {} }
+    function numeroDa(l) { return l.cells[2].textContent; }
+    function prazo(l, texto) { /* sem prazo correndo, o celular mostra o status no lugar */
+      var c = l.cells[6]; c.replaceChildren(); c.dataset.ordem = 99; c.dataset.label = "Enviar até"; delete c.dataset.cell; l.cells[5].dataset.cell = "status";
+      if (texto) { var t = document.createElement("span"); t.className = "yn-deadline"; t.textContent = texto; c.append(t); }
+    }
+    function virou(l, etapa) { /* a linha passa a dizer a etapa nova */
+      var s = l.querySelector(".yn-badge"), b = l.querySelector("[data-cancelar]"); delete s.dataset.tone; delete s.dataset.status;
+      l.dataset.filtro = l.dataset.filtro.replace("separar", "").trim();
+      if (etapa === "separar") { s.textContent = "Para separar"; l.dataset.filtro += " separar"; } /* desfez lá na ficha */
+      if (etapa === "postar") s.textContent = "Para postar";
+      if (etapa === "enviado") { s.textContent = "Enviado"; s.dataset.tone = "info"; l.dataset.filtro = "enviado"; prazo(l, "Postado hoje"); }
+      if (etapa === "cancelado") { s.textContent = "Cancelado"; s.dataset.status = "cancelled"; l.dataset.filtro = ""; prazo(l); }
+      if (b && (etapa === "enviado" || etapa === "cancelado")) b.hidden = b.previousElementSibling.hidden = true;
+    }
     function marcadas() { return linhas.filter(function (l) { return l.getAttribute("aria-selected") === "true"; }); }
     function pedidos(n, um, varios) { return n === 1 ? "1 pedido " + um : n + " pedidos " + varios; }
 
@@ -445,11 +468,11 @@
       var todas = marcadas(), antes = todas.filter(function (l) { return l.dataset.filtro.split(" ").includes("separar"); }).map(function (l) { var s = l.querySelector(".yn-badge"); return { l: l, filtro: l.dataset.filtro, s: s, tom: s.dataset.tone, texto: s.textContent }; });
       if (!antes.length) return YNMovimento.avisar("Nenhum dos marcados está para separar.");
       var fora = todas.length - antes.length; /* quem já saiu, falta pagar ou foi cancelado fica como está */
-      antes.forEach(function (x) { delete x.s.dataset.tone; x.s.textContent = "Para postar"; x.l.dataset.filtro = x.filtro.replace("separar", "").trim(); });
+      antes.forEach(function (x) { virou(x.l, "postar"); guardar(numeroDa(x.l), "postar", [["check", "Juliana R.", "separou o pedido", "agora"]]); });
       YNMovimento.limparSelecao(area);
       numeros();
       YNMovimento.avisar(pedidos(antes.length, "separado.", "separados.") + (fora ? " " + fora + (fora === 1 ? " não estava" : " não estavam") + " para separar." : ""), { desfazer: function () {
-        antes.forEach(function (x) { if (x.s.textContent !== "Para postar") return; /* mudou depois (foi cancelado): não volta */ if (x.tom) x.s.dataset.tone = x.tom; else delete x.s.dataset.tone; x.s.textContent = x.texto; x.l.dataset.filtro = x.filtro; });
+        antes.forEach(function (x) { if (x.s.textContent !== "Para postar") return; /* mudou depois (foi cancelado): não volta */ if (x.tom) x.s.dataset.tone = x.tom; else delete x.s.dataset.tone; x.s.textContent = x.texto; x.l.dataset.filtro = x.filtro; guardar(numeroDa(x.l), "separar", []); });
         numeros();
       } });
     });
@@ -463,17 +486,14 @@
     corpo.addEventListener("click", async function (e) {
       var b = e.target.closest("[data-cancelar]");
       if (!b) return;
-      var l = b.closest("tr"), s = l.querySelector(".yn-badge");
+      var l = b.closest("tr");
       if (await YNMovimento.perguntar({
         titulo: "Cancelar o pedido " + b.dataset.cancelar + "?",
         texto: l.cells[1].textContent + (l.dataset.filtro === "pagamento" ? " recebe o aviso e o estoque volta." : " recebe o aviso e o estorno.") + " Isso não pode ser desfeito.",
         acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true,
         motivos: { desistiu: "O comprador desistiu", sem_estoque: "Sem estoque", endereco: "Endereço errado", outro: "Outro" }, /* o banco guarda o código; no sistema, executar recebe { motivo, nota } */
         executar: function () { return new Promise(function (ok) { setTimeout(ok, 700); }); }, feito: "Pedido " + b.dataset.cancelar + " cancelado."
-      })) { delete s.dataset.tone; s.dataset.status = "cancelled"; s.textContent = "Cancelado"; l.dataset.filtro = ""; b.hidden = b.previousElementSibling.hidden = true;
-        /* Cancelado não tem prazo. E no celular a linha mostra uma coisa só, o prazo ou o status: passa a ser o status */
-        var prazo = l.cells[6]; prazo.replaceChildren(); prazo.dataset.ordem = 99; prazo.dataset.label = "Enviar até"; delete prazo.dataset.cell; l.cells[5].dataset.cell = "status";
-        numeros(); }
+      })) { virou(l, "cancelado"); guardar(numeroDa(l), "cancelado", [["ban", "Juliana R.", "cancelou o pedido", "agora"]]); numeros(); }
     });
 
     /* ---------- Os outros estados da tela ---------- */
@@ -496,6 +516,10 @@
       var pede = new URLSearchParams(location.search), pedida = pede.get("status"), inicial = abas.find(function (b) { return (b.dataset.filtro || "todos") === pedida; });
       busca.value = pede.get("q") || ""; canal.value = pede.get("canal") || ""; periodo.value = pede.get("dias") || "";
       if (inicial) inicial.click(); else filtrar();
+      /* Voltou da ficha: o pedido que andou lá já aparece na etapa nova aqui, e sai da fila de onde saiu */
+      var emDia = function () { var m = mudados(); linhas.forEach(function (l) { var x = m[numeroDa(l)]; if (x) virou(l, x.etapa); }); numeros(); };
+      addEventListener("pageshow", function (e) { if (e.persisted) emDia(); });
+      emDia();
     }
   });
 </script>

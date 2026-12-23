@@ -119,7 +119,13 @@
 
 <script>
   addEventListener("DOMContentLoaded", function () {
-    document.addEventListener("click", function (e) { var b = e.target.closest("[data-avisar]"); if (b) YNMovimento.avisar(b.dataset.avisar); });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-avisar]"), a = e.target.closest('a[href="#"], a[href="#cliente"]');
+      if (b) return YNMovimento.avisar(b.dataset.avisar);
+      if (!a || a.hasAttribute("aria-current")) return;
+      e.preventDefault(); /* link sem tela atrás: mudo, parece quebrado */
+      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || (a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
+    });
     var shell = document.querySelector(".yn-shell");
     var openBtn = document.querySelector(".yn-nav-toggle");
     var collapseBtn = document.querySelector(".yn-sidebar__toggle");
@@ -173,7 +179,10 @@
       document.getElementById("conteudo").innerHTML = '<div class="yn-empty yn-empty--start"><p class="yn-empty__title">Este pedido não existe</p><p>Confira o número ou procure pelo nome do cliente.</p><a class="yn-btn yn-btn--secondary" href="pedidos.html">Ver os pedidos</a></div>';
       return window.lucide && lucide.createIcons();
     }
-    var p = PEDIDOS[numero], etapa = p[4], total = p[7].reduce(function (t, i) { return t + i[3]; }, 0), novo = [];
+    /* A lista e a ficha contam a mesma história: o que mudou numa aparece na outra. Num sistema quem conta é o banco; aqui fica guardado só nesta aba do navegador */
+    function mudados() { try { return JSON.parse(sessionStorage.getItem("exemplo-pedidos")) || {}; } catch (e) { return {}; } }
+    function guardar(n, etapa, historia) { var m = mudados(); m[n] = { etapa: etapa, historia: historia }; try { sessionStorage.setItem("exemplo-pedidos", JSON.stringify(m)); } catch (e) {} }
+    var p = PEDIDOS[numero], ja = mudados()[numero] || {}, etapa = ja.etapa || p[4], total = p[7].reduce(function (t, i) { return t + i[3]; }, 0), novo = ja.historia || [];
     var dinheiro = function (c) { return (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
     var $ = function (s) { return document.querySelector(s); };
     /* Monta com textContent: o que vem de fora (nome, recado) é texto, nunca HTML */
@@ -185,7 +194,7 @@
     var PASSOS = {
       pagar: ["Esperar o Pix", "Mandar o Pix de novo", "copy", ""],
       separar: ["Imprimir a etiqueta e separar", "Imprimir etiqueta", "printer", "Marcar como separado"],
-      postar: ["Entregar na coleta", "Marcar como postado", "truck", "Imprimir etiqueta de novo"],
+      postar: [/transportadora/.test(p[5]) ? "Entregar na transportadora" : /agência/.test(p[5]) ? "Levar à agência" : "Entregar na coleta", "Marcar como postado", "truck", "Imprimir etiqueta de novo"],
       enviado: [p[4] === "enviado" ? "Chega " + p[5].toLowerCase() : "A caminho do comprador", "", "", "Abrir o rastreio"],
       entregue: ["Entregue. Não falta nada", "", "", "Ver a nota fiscal"],
       cancelado: ["Pedido cancelado", "", "", p[4] === "pagar" ? "" : "Ver o estorno"]
@@ -195,7 +204,7 @@
     function desenhar() {
       var x = PASSOS[etapa], bloco = $("[data-passo]"), fim = etapa === "entregue" || etapa === "cancelado";
       $("[data-passo-titulo]").textContent = x[0];
-      $("[data-passo-prazo]").textContent = etapa === "entregue" ? "Chegou " + p[5].toLowerCase() + "." : etapa === "cancelado" ? (p[4] === "cancelado" ? "O comprador desistiu antes do envio. O estorno saiu em 18/12." : p[4] === "pagar" ? "Cancelado antes do pagamento. O estoque voltou." : "O estorno já foi pedido e o estoque voltou.") : etapa === "enviado" ? "Saiu para entrega e o comprador já foi avisado." : etapa === "postar" && p[4] === "separar" ? "A coleta passa hoje às 16:30." : p[5];
+      $("[data-passo-prazo]").textContent = etapa === "entregue" ? "Chegou " + p[5].toLowerCase() + "." : etapa === "cancelado" ? (p[4] === "cancelado" ? "O comprador desistiu antes do envio. O estorno saiu em 18/12." : p[4] === "pagar" ? "Cancelado antes do pagamento. O estoque voltou." : "O estorno já foi pedido e o estoque voltou.") : etapa === "enviado" ? "Saiu para entrega e o comprador já foi avisado." : etapa === "postar" ? p[5].replace(/^Atrasado[^.]*\. /, "").replace(/, na [^.]+/, "") : p[5]; /* separou: o prazo de enviar é o mesmo, sem repetir o lugar que já está no título */
       if (p[6] && etapa === "separar") bloco.dataset.state = "late"; else delete bloco.dataset.state;
       var a = $("[data-principal]"), b = $("[data-segundo]");
       a.hidden = !x[1]; a.replaceChildren(); if (x[1]) a.append(icone(x[2]), x[1]);
@@ -205,7 +214,7 @@
         var agora = ORDEM.indexOf(etapa), feito = i < agora, li = no("li", "yn-step"), dot = no("span", "yn-step__dot"), corpo = no("div");
         li.dataset.state = etapa === "cancelado" ? "pending" : feito ? "done" : i === agora ? "current" : "pending";
         if (feito && etapa !== "cancelado") dot.append(icone("check"));
-        corpo.append(no("p", "yn-step__title", feito || fim ? e[1] : { pagar: "Pagamento", separar: "Separação", postar: "Coleta", enviado: "Entrega" }[e[0]]));
+        corpo.append(no("p", "yn-step__title", feito || fim ? e[1] : { pagar: "Pagamento", separar: "Separação", postar: "Envio", enviado: "Entrega" }[e[0]]));
         li.append(dot, corpo);
         return li;
       }));
@@ -237,9 +246,9 @@
       YNMovimento.salvar(botao, servidor, { salvando: "Salvando", salvo: "Feito", ms: 500 }).then(function () { /* ms: o "Feito" sai junto com a troca do botão */
         setTimeout(function () { /* deixa ver o "Feito" e só então mostra o próximo passo */
           if (etapa !== antes) return; /* cancelou enquanto gravava: vale o cancelamento */
-          etapa = para; novo = [["check", "Juliana R.", verbo, agora()]].concat(novo);
+          etapa = para; novo = [["check", "Juliana R.", verbo, agora()]].concat(novo); guardar(numero, etapa, novo);
           desenhar(); $("[data-passo-titulo]").focus({ preventScroll: true });
-          voltas.push(YNMovimento.avisar(aviso, { desfazer: function () { etapa = antes; novo = tinha; desenhar(); } }));
+          voltas.push(YNMovimento.avisar(aviso, { desfazer: function () { etapa = antes; novo = tinha; guardar(numero, etapa, novo); desenhar(); } }));
         }, 500);
       }).catch(function () {});
     }
@@ -255,7 +264,7 @@
     $("[data-cancelar]").addEventListener("click", function () {
       YNMovimento.perguntar({ titulo: "Cancelar o pedido " + numero + "?", texto: p[0] + (etapa === "pagar" ? " recebe o aviso e o estoque volta." : " recebe o aviso e o estorno.") + " Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true,
         motivos: { desistiu: "O comprador desistiu", sem_estoque: "Sem estoque", endereco: "Endereço errado", outro: "Outro" }, executar: servidor, feito: "Pedido " + numero + " cancelado." })
-        .then(function (r) { if (r) { voltas.forEach(function (fecha) { fecha(); }); novo = [["ban", "Juliana R.", "cancelou: " + (r.nota || r.rotulo).toLowerCase(), agora()]].concat(novo); etapa = "cancelado"; desenhar(); } });
+        .then(function (r) { if (r) { voltas.forEach(function (fecha) { fecha(); }); novo = [["ban", "Juliana R.", "cancelou: " + (r.nota || r.rotulo).toLowerCase(), agora()]].concat(novo); etapa = "cancelado"; guardar(numero, etapa, novo); desenhar(); } });
     });
   });
 </script>

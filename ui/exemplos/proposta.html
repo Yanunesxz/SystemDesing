@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Exemplo: primeira tela de uma proposta · Padrão CPDTech</title>
+<!--
+  Primeira tela de uma proposta ou apresentação, aberta no celular do dono ou na TV da sala.
+  Só o primeiro bloco tem a abertura (.yn-opening): o risco corre e o título sai de trás dele, uma vez.
+  Uma ideia por tela, na frente do que muda para a pessoa. Preço, prazo e contrato ficam no documento, não aqui.
+-->
+<meta name="color-scheme" content="light dark">
+<script>
+  /* O que a pessoa escolheu (claro ou escuro e, no projeto que tem, os extras), antes de a tela aparecer: não pisca */
+  try { [["tema", "theme"], ["cor", "accent"], ["vidro", "glass"], ["densidade", "density"]].forEach(function (p) { var h = document.documentElement, v = localStorage.getItem(p[0]); if (!v || (p[1] in h.dataset) !== (p[1] === "glass")) return; h.dataset[p[1]] = v; if (v[0] === "#") v.split(" ").forEach(function (c, i) { h.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); }); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../componentes.css">
+<script src="../movimento.js" defer></script>
+</head>
+<body>
+<main class="yn-content yn-content--narrow">
+  <section class="yn-block yn-opening">
+    <h1>Um estoque só</h1>
+    <p>Vendeu na Shopee, o Mercado Livre e a loja virtual já sabem. Ninguém cancela pedido porque a peça tinha acabado.</p>
+  </section>
+  <section class="yn-block">
+    <h2>O que muda na segunda-feira</h2>
+    <dl class="yn-dl yn-dl--rows">
+      <div><dt>Contar o estoque</dt><dd>De três planilhas à noite para um número na hora da venda</dd></div>
+      <div><dt>Responder "tem G?"</dt><dd>De ligar para o galpão para olhar no celular</dd></div>
+      <div><dt>Primeira parte no ar</dt><dd>A Shopee ligada; depois, o Mercado Livre</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="yn-credit">Proposta da <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a> para a Loja Curitiba</footer>
+</body>
+</html>

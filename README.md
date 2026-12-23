@@ -43,7 +43,7 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [docs/00-processo-de-criacao.md](docs/00-processo-de-criacao.md) | As 7 fases de todo projeto (entender, desenhar, modelar, construir, conferir, entregar, acompanhar), cada uma com o portão para seguir |
 | [docs/01-marca.md](docs/01-marca.md) | Posicionamento, atributos, produtos, regras do símbolo, crédito "Criado por", voz |
 | [docs/02-visual.md](docs/02-visual.md) + [ui/](ui/) | Manrope, paleta, estados, status, tema claro e escuro, cor do cliente, aparência que a pessoa escolhe, vidro, qual botão usar, lista de trabalho, estrutura de um sistema, responsivo, densidade, componentes, movimento e ações ([ui/movimento.js](ui/movimento.js)), ponte do Tailwind 4 |
-| [ui/exemplos/](ui/exemplos/) | Telas completas para copiar: [lista de pedidos](ui/exemplos/pedidos.html), [ficha do pedido](ui/exemplos/pedido.html), [painel com menu gaveta](ui/exemplos/menu-gaveta.html) (escritório), [abas embaixo](ui/exemplos/menu-abas.html) (rua), [Visão geral](ui/exemplos/visao-geral.html), [Configurações da conta](ui/exemplos/configuracoes.html), [login](ui/exemplos/entrar.html) e [aba Diagnóstico](ui/exemplos/diagnostico.html) |
+| [ui/exemplos/](ui/exemplos/) | Telas completas para copiar: [lista de pedidos](ui/exemplos/pedidos.html), [ficha do pedido](ui/exemplos/pedido.html), [painel com menu gaveta](ui/exemplos/menu-gaveta.html) (escritório), [abas embaixo](ui/exemplos/menu-abas.html) (rua), [Visão geral](ui/exemplos/visao-geral.html), [Configurações da conta](ui/exemplos/configuracoes.html), [login](ui/exemplos/entrar.html), [proposta](ui/exemplos/proposta.html) (abertura de página de apresentação) e [aba Diagnóstico](ui/exemplos/diagnostico.html) |
 | [docs/extras/](docs/extras/) | O que vem desligado e só entra quando o projeto pede: [cor por pessoa](docs/extras/cor-por-pessoa.md), [vidro](docs/extras/vidro.md), [altura das linhas](docs/extras/altura-das-linhas.md), [ficha ao lado da lista](docs/extras/ficha-ao-lado.md), [dinheiro digitado e escolher vários](docs/extras/campos.md), [fotos, arquivos e áudio](docs/extras/fotos-e-audio.md), [período, linha no tempo, copiar e mandar](docs/extras/painel.md), [som](docs/extras/som.md), [resposta de IA](docs/extras/resposta-de-ia.md) e [movimento de vitrine](docs/extras/movimento-de-vitrine.md) |
 | [templates/legal/](templates/legal/) | Esqueletos de política de privacidade, termos de uso, reembolso e cookies |
 | [docs/03-dados.md](docs/03-dados.md) | Formatos obrigatórios, nomes de campos, status, cliente |
@@ -70,8 +70,8 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro 
 
    ```html
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-IFnaeA0QJ/P0yBW7arW/AQdx26nqiiqpvK81ao12rHj2cbkTf2ijG4zSckgzdS7X" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-07WXIme3LWpOcbPrL5lk5jye91bhb9IHBigd6fCTx3BBVQ5Oq1zzp5vTVb1fQ5Hi" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-0JW36D2wiiFZKgX49X3QOgl36CcBim8igfGn2Bl1SMI0JetIirMEUtnefyXQF39H" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-dVliEw0v1O0maUIeA4ZXY5DcSscA2clLdGK/pNB/Rmf7VjDT0ex91UqMSss65Cg1" crossorigin="anonymous" defer></script>
    ```
 
    Os links são da versão leve ([`ui/min/`](ui/min/)), gerada dos arquivos de [`ui/`](ui/), que têm os comentários: metade do peso, o mesmo desenho.

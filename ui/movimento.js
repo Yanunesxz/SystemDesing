@@ -56,6 +56,7 @@
  *   YNMovimento.confirmar(botao, "Salvo")                só a confirmação
  *   await YNMovimento.perguntar({ titulo, texto, acao, perigo, motivos, executar })   no lugar do confirm() do navegador
  *   YNMovimento.avisar("3 pedidos arquivados.", { desfazer: () => api.desarquivar(ids) })
+ *   YNMovimento.avisar("Pedido 4822 criado.", { acao: "Ver", executar: () => abrir(4822) })
  *   YNMovimento.sugerir(campo, { procurar: t => api.clientes(t), escolher: c => {} })   busca com lista (.yn-combobox):
  *                                                        setas, Enter e Esc; ignora resposta atrasada; devolve a função que desliga
  *   YNMovimento.anunciar("12 pedidos encontrados")       fala com o leitor de tela sem mexer na tela
@@ -765,7 +766,7 @@
   function avisar(texto, o) {
     o = o || {};
     var casa = casaDosAvisos(), a = doc.createElement("div"), p = doc.createElement("p");
-    var resta = o.ms || (o.desfazer ? 10000 : 4000), desde, relogio = null, voltar = doc.activeElement;
+    var faz = o.desfazer || o.executar, resta = o.ms || (faz ? 10000 : 4000), desde, relogio = null, voltar = doc.activeElement;
     a.className = "yn-toast";
     p.textContent = texto;
     a.appendChild(p);
@@ -781,25 +782,29 @@
       sumir(a);
       if (tinhaFoco && voltar && voltar.isConnected) voltar.focus({ preventScroll: true });
     }
-    if (o.desfazer) {
+    a._ynAge = !!faz; /* tem botão: não é trocado nem expulso */
+    if (faz) {
       var b = botaoDoAviso(""), nome = doc.createTextNode(o.acao || "Desfazer"), tecla = doc.createElement("kbd");
       /* O aviso fica no fim da página, a dezenas de Tabs: Ctrl+Z alcança de qualquer lugar */
-      b.setAttribute("aria-keyshortcuts", "Control+z");
-      tecla.className = "yn-kbd"; tecla.setAttribute("aria-hidden", "true");
-      tecla.textContent = /Mac|iPhone|iPad/.test(global.navigator.platform) ? "\u2318 Z" : "Ctrl Z";
-      b.appendChild(nome); b.appendChild(tecla);
+      b.appendChild(nome);
+      if (!o.acao) { /* "Ver" não é desfazer: sem atalho */
+        b.setAttribute("aria-keyshortcuts", "Control+z");
+        tecla.className = "yn-kbd"; tecla.setAttribute("aria-hidden", "true");
+        tecla.textContent = /Mac|iPhone|iPad/.test(global.navigator.platform) ? "\u2318 Z" : "Ctrl Z";
+        b.appendChild(tecla);
+      }
       /* Desfazer também falha: o aviso só sai quando o servidor confirma, e diz se não deu */
       b.addEventListener("click", function () {
         if (b.getAttribute("aria-busy")) return;
         var r;
         parar();
-        try { r = o.desfazer(); } catch (e) { r = Promise.reject(e); }
+        try { r = faz(); } catch (e) { r = Promise.reject(e); }
         if (!r || typeof r.then !== "function") return sair();
         b.setAttribute("aria-busy", "true");
-        nome.nodeValue = "Desfazendo"; tecla.hidden = true;
+        if (!o.acao) nome.nodeValue = "Desfazendo"; tecla.hidden = true;
         r.then(conferir).then(sair, function (e) {
           b.removeAttribute("aria-busy");
-          p.textContent = o.falha || "Não deu para desfazer.";
+          p.textContent = o.falha || (o.acao ? "Não deu certo." : "Não deu para desfazer.");
           nome.nodeValue = "Tentar de novo";
           resta = 10000; correr();
           if (global.console) console.error(e);
@@ -815,11 +820,11 @@
     }
     a.addEventListener("mouseenter", parar); a.addEventListener("mouseleave", correr);
     a.addEventListener("focusin", parar); a.addEventListener("focusout", function () { setTimeout(correr, 0); });
-    /* Aviso igual troca de lugar e, no máximo, 3 na tela. O que tem Desfazer nunca é trocado nem expulso. */
+    /* Aviso igual troca de lugar e, no máximo, 3 na tela. O que tem Desfazer ou Ver nunca é trocado nem expulso. */
     var ultimo = casa.lastElementChild;
-    if (!o.desfazer && ultimo && !ultimo.querySelector("[aria-keyshortcuts]") && ultimo.firstElementChild.textContent === texto) ultimo.remove();
+    if (!faz && ultimo && !ultimo._ynAge && ultimo.firstElementChild.textContent === texto) ultimo.remove();
     while (casa.children.length > 2) {
-      var sai = [].find.call(casa.children, function (t) { return !t.querySelector("[aria-keyshortcuts]"); });
+      var sai = [].find.call(casa.children, function (t) { return !t._ynAge; });
       if (!sai) break;
       sai.remove();
     }
@@ -1292,13 +1297,14 @@
     if (global.MutationObserver) new MutationObserver(function () { pintarTopo(); refletir(); }).observe(raiz, { attributes: true, attributeFilter: ["data-theme", "data-accent", "data-glass", "data-density"] });
   }
 
-  /* Ao abrir a tela, a aba escolhida já aparece, mesmo sendo a décima no celular */
+  /* Ao abrir a tela, a aba escolhida já aparece, mesmo sendo a décima no celular. A que já está inteira à vista não puxa a fila: cortaria a primeira à toa */
   function mostrarAbas() {
     [].forEach.call(doc.querySelectorAll('.yn-tabs > [aria-selected="true"], .yn-tabs > [aria-current="page"], .yn-chips > [aria-pressed="true"]'), function (a) {
       var fila = a.parentNode;
       if (fila._ynVista) return;
       fila._ynVista = true;
-      if (fila.scrollWidth > fila.clientWidth) fila.scrollLeft = a.offsetLeft - (fila.clientWidth - a.offsetWidth) / 2;
+      var f = fila.getBoundingClientRect(), r = a.getBoundingClientRect();
+      if (fila.scrollWidth > fila.clientWidth && (r.left < f.left || r.right > f.right)) fila.scrollLeft += r.left - f.left - (f.width - r.width) / 2;
     });
   }
 
@@ -1813,9 +1819,9 @@
      página da beira (iPhone, Android) já mostrou esse movimento: aí não repete */
   function focoJunto(caixa, conversa, abre) { /* no estreito uma parte some: o foco vai com a pessoa, em vez de cair no começo da página */
     var sai = abre ? caixa.querySelector(".yn-inbox__list") : conversa, vai = caixa.querySelector(abre ? ".yn-thread__back" : '.yn-inbox__item[aria-current="true"]'), f = doc.activeElement;
-    if (!sai || !vai || (f && f !== doc.body && !sai.contains(f))) return;
+    if (!toque || !sai || !vai || (f && f !== doc.body && !sai.contains(f))) return; /* aberta pelo endereço, sem ninguém tocar: não há foco para levar */
     caixa.removeAttribute("data-turn"); /* virou no meio da virada: as duas partes ainda estavam à vista */
-    if (global.getComputedStyle(sai).display === "none") vai.focus({ preventScroll: true, focusVisible: !toque || toque.tecla });
+    if (global.getComputedStyle(sai).display === "none") vai.focus({ preventScroll: true, focusVisible: toque.tecla });
   }
   function virou(caixa) {
     var conversa = caixa.matches(".yn-inbox") && caixa.querySelector(".yn-thread"), abre = caixa.getAttribute("data-view") === "thread";
