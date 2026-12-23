@@ -20,10 +20,22 @@
 - Ligou, as peças do padrão **já vêm prontas**. Barra sua, por cima de mapa ou galeria: `<div class="yn-glass">`, e você só posiciona.
 - **Texto em cima de vidro é tinta:** nunca cinza e nunca a cor do sistema. Nos menus o vidro é mais fechado (93% no claro, 97% no escuro), porque ali tem texto pequeno.
 - **Lê bem mesmo sem o desfoque.** Contraste medido com o pior fundo possível atrás, em 5.832 cores de cliente: na barra, 11:1 no claro e 7:1 no escuro; no menu, nada abaixo de 4,5:1, contando o item escolhido, o desligado e o que está com o mouse em cima.
+- **O botão de vidro responde como os outros:** a cor muda na hora do aperto. Sem brilho e sem salto.
 - **O vidro pega um sopro da cor** do sistema (`--glass-base`). Trocou a cor em Aparência, ele acompanha.
 - **Desliga sozinho** em aparelho de entrada (até 3 GB de memória), para quem pediu ao aparelho mais contraste ou menos transparência, e no navegador que não sabe desfocar. **Menos transparência, hoje, só o Chrome e o Edge contam para a página:** no iPhone, no Safari e no Firefox a pessoa desliga em Aparência. As barras ficam cheias e nada mais muda.
 - **Nada dentro de uma peça de vidro pode ser `position: fixed`:** o desfoque prende a peça ali dentro. Janela e aviso já saem por cima de tudo.
 - O valor do desfoque fica escrito uma vez só, no `componentes.css`. Não repita `backdrop-filter` no sistema: Safari e aparelho fraco têm defeitos com ele que o padrão já contorna.
+
+**Na Aparência,** embaixo do tema. É por aqui que a pessoa desliga no iPhone, no Safari e no Firefox:
+
+```html
+<section class="yn-form-section">
+  <div class="yn-form-section__intro"><h2>Barras e menus</h2><p>Transparentes, ou cheios se atrapalha a leitura.</p></div>
+  <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="vidro"> Barras e menus transparentes</label>
+</section>
+```
+
+Só com o vidro no `<html>`. Ligado só numa área, não ponha a chave: ela nasce desligada com o vidro à vista, o primeiro toque liga o vidro no sistema inteiro e, ao recarregar, a área volta a ter vidro mesmo para quem desligou.
 
 ## No app de iPhone feito com Expo (React Native)
 

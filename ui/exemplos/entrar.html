@@ -171,7 +171,7 @@
     var emailOk = erro(f.email, f.email.value.trim() ? "" : "Digite o e-mail."), senhaOk = erro(f.senha, f.senha.value ? "" : "Digite a senha.");
     if (!emailOk || !senhaOk) return (emailOk ? f.senha : f.email).focus();
     enviar(f, "Entrando", f.senha.value === "errada").then(function (r) {
-      if (!r) return location.assign("pedidos.html");
+      if (!r) return location.assign(estado === "sessao" ? "pedido.html?n=48213" : "pedidos.html");
       erro(f.senha, r === "rede" ? REDE : "E-mail ou senha não conferem."); /* nunca diz qual dos dois */
       f.senha.focus(); f.senha.select();
     });
@@ -182,7 +182,7 @@
     var f = this, falta = 10 - f.senha.value.length;
     if (f.querySelector("[aria-busy]")) return;
     if (!erro(f.senha, falta > 0 ? "A senha precisa de pelo menos 10 caracteres." : "")) return f.senha.focus();
-    enviar(f, "Entrando").then(function (r) { if (!r) return location.assign("pedidos.html"); erro(f.senha, REDE); });
+    enviar(f, "Entrando").then(function (r) { if (!r) return location.assign(estado === "sessao" ? "pedido.html?n=48213" : "pedidos.html"); erro(f.senha, REDE); });
   });
   form("criar").senha.addEventListener("input", function () {
     var n = this.value.length, falta = 10 - n;
@@ -222,7 +222,7 @@
     if (f.querySelector("[aria-busy]")) return;
     if (!erro(f.codigo, c.length === 6 ? "" : "O código tem 6 números.")) return f.codigo.focus();
     enviar(f, "Conferindo", c === "000000").then(function (r) {
-      if (!r) return location.assign("pedidos.html");
+      if (!r) return location.assign(estado === "sessao" ? "pedido.html?n=48213" : "pedidos.html");
       erro(f.codigo, r === "rede" ? REDE : "Código errado ou vencido. Digite o que está na tela agora."); f.codigo.focus(); f.codigo.select();
     });
   });

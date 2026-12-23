@@ -19,7 +19,7 @@ O risco de um padrão que cresce é este: a IA lê uma lista de peças e põe to
 2. **Cada extra tem um sinal.** A tabela da seção 0 do `PADRAO-CPDTECH.md` diz o que no projeto pede aquele extra, quando ele fica de fora e como liga.
 3. **A IA recomenda, o dono aprova.** Na fase 1 ela diz o que ligar e o que deixou de fora, com o motivo tirado daquele projeto. Sem sinal, fica de fora, sem comentário. O aprovado vai para a linha "Extras ligados" do `CLAUDE.md` do sistema.
 4. **Extra que pesa mora em arquivo próprio** (`ui/cor.js`), e quem não usa não carrega.
-5. **Os exemplos mostram a base.** Nenhuma tela de `ui/exemplos/` traz extra ligado: a IA copia o que vê.
+5. **Os exemplos mostram a base.** Tela de `ui/exemplos/` que mostra um extra diz isso num comentário, ali mesmo: a IA copia o que vê.
 6. **Desempenho não é extra.** Clique que responde na hora vale para todos (`docs/02`, "Resposta na hora").
 
 ## Alternativas consideradas

@@ -13,7 +13,7 @@ declare global {
     avisar(texto: string, o?: { desfazer?: Tarefa; acao?: string; falha?: string; ms?: number }): () => void;
     naHora(o: { aplicar: Tarefa; enviar: Tarefa; desfazer: (erro?: unknown) => unknown; falhou?: string | false }): Promise<boolean>;
     /** Devolve a função que desliga: é o retorno do useEffect. */
-    sugerir<T extends { nome: string; apoio?: string }>(campo: HTMLInputElement, o: { procurar: (texto: string) => T[] | PromiseLike<T[] | { data: T[] | null }>; escolher: (item: T) => void; vazio?: string | { texto?: string; acao?: string; executar?: (texto: string) => void }; espera?: number }): () => void;
+    sugerir<T extends { nome: string; apoio?: string }>(campo: HTMLInputElement | null, o: { procurar: (texto: string) => T[] | PromiseLike<T[] | { data: T[] | null }>; escolher: (item: T) => void; vazio?: string | { texto?: string; acao?: string; executar?: (texto: string) => void }; espera?: number }): () => void;
     preferir(nome: Preferencia, valor: string): void;
     preferencia(nome: Preferencia): string;
     anunciar(texto: string): void;
@@ -28,15 +28,15 @@ declare global {
     vigiar(aoDemorar?: (o: { tipo: string; alvo: Element | null; ms: number }) => void): unknown;
   };
   /** Só no projeto com o extra "cada pessoa escolhe a cor" (ui/cor.js). */
-  var YNCor: { por(peca: Element, cor: string): void; refletir(): void };
-  var YNDiagnostico: { montar(area: HTMLElement | null, o: { perfil: { publico: boolean; vende: boolean; rastreamento: boolean; dadosPessoais: boolean }; paginas: string[]; larguras?: number[] }): unknown };
+  var YNCor: { por(peca: Element, cor?: string, nome?: string): void; refletir(): void };
+  var YNDiagnostico: { montar(area: HTMLElement | null, o: { perfil: { publico: boolean; vende: boolean; rastreamento: boolean; dadosPessoais: boolean }; paginas: string[]; larguras?: number[]; esperar?: number }): unknown };
   interface HTMLElementEventMap {
     "yn-select": CustomEvent<{ total: number }>;
     "yn-select-many": CustomEvent<{ marcar: boolean; caixas: HTMLInputElement[] }>;
     "yn-tab": CustomEvent<{ aba: HTMLElement }>;
     "yn-peek": CustomEvent<{ href: string; linha: HTMLTableRowElement; lado: HTMLElement; posicao: number; total: number }>;
     "yn-peek-close": CustomEvent<null>;
-    "yn-color": CustomEvent<{ light: string; dark: string; on: string; onDark: string }>;
+    "yn-color": CustomEvent<{ color: string; on: string }>;
   }
   interface DocumentEventMap { "yn-preference": CustomEvent<{ nome: Preferencia; valor: string }> }
 }

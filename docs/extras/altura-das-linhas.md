@@ -13,12 +13,14 @@
 - **Cada pessoa escolhe a sua,** em Configurações:
 
 ```html
-<div class="yn-field"><span class="yn-label" id="linha">Altura das linhas</span>
+<section class="yn-form-section">
+  <div class="yn-form-section__intro"><h2 id="linha">Altura das linhas</h2><p>Lista, botão e campo mudam juntos.</p></div>
   <div class="yn-segmented" role="group" aria-labelledby="linha">
     <button type="button" data-yn-pref="densidade" value="" aria-pressed="true">Normal</button>
     <button type="button" data-yn-pref="densidade" value="compact" aria-pressed="false">Compacta</button>
     <button type="button" data-yn-pref="densidade" value="touch" aria-pressed="false">Toque grande</button>
-  </div></div>
+  </div>
+</section>
 ```
 
 **De onde veio.** A SAP usa os mesmos dois tamanhos (44px no dedo, 32px no mouse) e proíbe misturar os dois na mesma página; o Carbon, da IBM, também parte de 40px.

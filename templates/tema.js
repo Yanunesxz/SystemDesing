@@ -8,6 +8,6 @@ try {
     var html = document.documentElement, v = localStorage.getItem(p[0]);
     if (!v || (p[1] in html.dataset) !== (p[1] === "glass")) return; // o que o dono fixou no <html> vale mais; vidro, só no projeto que tem
     html.dataset[p[1]] = v;
-    if (v[0] === "#") v.split(" ").forEach(function (c, i) { html.style.setProperty("--accent-" + ["light", "dark", "on", "on-dark"][i], c); }); // cor livre
+    if (v[0] === "#") v.split(" ").forEach(function (c, i) { html.style.setProperty(["--accent", "--accent-on"][i], c); }); // cor livre: a cor e a letra
   });
 } catch (e) {}

@@ -54,6 +54,7 @@ Quem usa: [papéis e onde trabalham].
 Vamos medir: [número de sucesso: como está hoje e onde queremos chegar].
 A primeira versão faz: [3 a 5 tarefas].
 Fica para depois: [lista].
+Extras: [o que entra e por quê; o que deixei de fora, ou "nenhum"].
 
 Está certo? Se estiver, responde "ok" que eu sigo para as telas.
 ```

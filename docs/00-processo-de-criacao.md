@@ -49,7 +49,8 @@ Responda por escrito:
 
 | Extra | O sinal que pede | Fica de fora quando |
 |---|---|---|
-| Cada pessoa escolhe a cor | O dono quer que cada um deixe com a cara dele; ou a equipe usa dois sistemas parecidos abertos | A marca do cliente tem que aparecer igual para todos. É a maioria |
+| Cada pessoa escolhe a cor | O dono quer que cada um deixe com a cara dele, e cada um tem login e passa horas por dia ali | A marca do cliente tem que aparecer igual para todos. É a maioria |
+| Uma cor por empresa ou loja | A mesma pessoa troca de empresa no mesmo dia | Uma empresa só; ou cada um já escolhe a própria cor |
 | Vidro (barra transparente, como a da Apple) | App de celular com foto ou mapa passando atrás das barras | CRM, painel, tabela e formulário |
 | Altura das linhas | Tablet no galpão, na produção ou no caixa; ou centenas de linhas conferidas por dia | Uso comum |
 | Abas embaixo e uso sem internet | Quem usa trabalha na rua | Escritório |

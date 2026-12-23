@@ -8,6 +8,7 @@
   Tela de exemplo do padrão CPDTech: app de quem trabalha na rua (representante, entregador, vistoria).
   Computador: menu lateral normal.
   Celular: abas embaixo, com 3 a 5 destinos; o resto vai em "Mais" (folha de baixo).
+  Abas embaixo, catálogo e quantidade são extras: só no projeto que tem (seção 0 do PADRAO-CPDTECH.md).
   Copie a estrutura; troque o conteúdo. Num sistema, os CSS vêm do jsDelivr (ver PADRAO-CPDTECH.md).
 -->
 <meta name="color-scheme" content="light dark">
@@ -193,6 +194,21 @@
     var sheet = document.querySelector(".yn-sheet");
     document.querySelector("[data-open-sheet]").addEventListener("click", function () { sheet.showModal(); });
     sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-close]")) sheet.close(); });
+
+    /* Abas: a marca anda e o título troca. Neste exemplo só o Catálogo está pronto; as outras dizem isso */
+    var conteudo = document.getElementById("conteudo"), abas = document.querySelectorAll(".yn-tabbar a, .yn-sidebar .yn-nav a"), outra = document.createElement("div");
+    outra.className = "yn-empty"; outra.hidden = true;
+    outra.innerHTML = '<p class="yn-empty__title"></p><p>Neste exemplo, só o Catálogo está pronto.</p>';
+    conteudo.append(outra);
+    function nomeDa(a) { return Array.from(a.childNodes).map(function (n) { return n.nodeType === 3 ? n.nodeValue.trim() : ""; }).join(""); }
+    function ir(nome) {
+      abas.forEach(function (a) { if (nomeDa(a) === nome) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      document.querySelector("h1").textContent = outra.firstChild.textContent = nome;
+      Array.from(conteudo.children).forEach(function (x) { x.hidden = (x === outra) === (nome === "Catálogo"); });
+      scrollTo(0, 0);
+    }
+    abas.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); ir(nomeDa(a)); }); });
+    document.querySelector(".yn-form-footer .yn-btn").addEventListener("click", function () { ir("Pedidos"); });
 
     /* Quantidade: − e + mudam o número, o − trava no zero e o total acompanha */
     var dinheiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });

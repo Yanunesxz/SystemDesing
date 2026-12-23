@@ -227,6 +227,7 @@
       var antes = etapa, tinha = novo.slice();
       YNMovimento.salvar(botao, servidor, { salvando: "Salvando", salvo: "Feito" }).then(function () {
         setTimeout(function () { /* deixa ver o "Feito" e só então mostra o próximo passo */
+          if (botao._ynVoltar) botao._ynVoltar(); /* solta a largura e o ✓ antes de trocar o rótulo */
           etapa = para; novo = [["check", "Juliana R.", verbo, agora()]].concat(novo);
           desenhar(); $("[data-passo-titulo]").focus({ preventScroll: true });
           YNMovimento.avisar(aviso, { desfazer: function () { etapa = antes; novo = tinha; desenhar(); } });

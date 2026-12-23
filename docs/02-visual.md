@@ -32,8 +32,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 
 ### Como criar o tema de um cliente
 
-1. Abra https://systemdesing.vercel.app, vá em **A cor do cliente** e digite a cor (ex.: `#D7263D`). O cliente não sabe o código? Arraste a bolinha até ficar parecido e mostre para ele.
-2. A página confere o contraste, escolhe se o texto do botão é branco ou preto e, se a cor sumir no fundo preto, cria uma variação para o tema escuro.
+1. Abra https://systemdesing.vercel.app, vá em **A cor do cliente** e cole o código (ex.: `#D7263D`). O cliente não sabe o código? Comece por uma das prontas ou arraste a bolinha até ficar parecido, e mostre para ele.
+2. A página confere o contraste e escolhe se a letra do botão é branca ou preta. A cor é uma só e vale igual no claro e no escuro: não crie um tom para cada tema.
 3. Clique em **Copiar CSS** e salve como `tema-cliente.css` no sistema do cliente (modelo em [`templates/tema-cliente.css`](../templates/tema-cliente.css)).
 
 ## Como carregar no sistema
@@ -45,10 +45,10 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-TaTmwtvONA17MZjf8OwbWLlUdQ7D/ZD9ZJw/JdtQz/v8NjOuqI8hMBkyMzNJzGG4" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-jrj2r04tBFbQgvXyPwFG3ebO/DwPM2IgZT+z8t1Gk+vQvFzokljbTj4kaTITTZgr" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-gwxXdmdCPd3k4H63FCVFO6Ou4q8X3E/cpNV8AyZkcHiBTtACUvZqYDdXOaL/mRoy" crossorigin="anonymous" defer></script>
-<link rel="stylesheet" href="tema-cliente.css"> <!-- só em sistema de cliente -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-vPEX3a/g7VKsnm5/dNeJiQslFHB4FORaKMN8A2EqUjGcbc8dPg6n3RThbZGIb7u5" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-+Ut0RQ+n4Rpy6xp1J3UszBe7aiOgPoflOaqtwwjeSNsqcgZzdTvZSDl7mMkvpBxR" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-5Uo59JA5mTH0UJOWYVrk0vJ9ydS03nBbM8VtdgfuInsM04oo8+YQjphL6LbQpbIC" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
 O [`tema.js`](../templates/tema.js) aplica o que a pessoa escolheu em [Aparência](#aparência-o-que-a-pessoa-escolhe) antes de a tela aparecer: sem ele, a tela pisca no tema errado. Fica num arquivo porque a CSP bloqueia script escrito dentro do HTML. O `interactive-widget` faz o rodapé do formulário subir com o teclado do celular. O [`movimento.js`](#o-script-uimovimentojs) liga o que o CSS sozinho não faz: teclado nos menus, seleção em lote, pergunta antes de excluir, aviso com Desfazer e botão que trava enquanto grava.
@@ -116,7 +116,7 @@ O botão do topo e a escolha em Configurações não precisam de código: o `mov
   <i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i>
 </button>
 
-<!-- Em Configurações ou no menu da conta -->
+<!-- No menu da conta. Em Configurações, dentro de um .yn-form-section, como na tela pronta -->
 <div class="yn-segmented" role="group" aria-label="Tema">
   <button type="button" data-yn-pref="tema" value="" aria-pressed="true"><i data-lucide="monitor"></i>Aparelho</button>
   <button type="button" data-yn-pref="tema" value="light" aria-pressed="false"><i data-lucide="sun"></i>Claro</button>
@@ -128,7 +128,7 @@ O botão do topo e a escolha em Configurações não precisam de código: o `mov
 
 ## Configurações da conta
 
-Todo sistema com login tem esta tela. Ela abre pelo nome da pessoa, no fim do menu, e fala só dela: configuração da empresa é outra tela, para quem administra. Pronta em [`ui/exemplos/configuracoes.html`](../ui/exemplos/configuracoes.html).
+Todo sistema com login tem esta tela. Ela abre no "⋮" ao lado do nome da pessoa, no fim do menu, e fala só dela: configuração da empresa é outra tela, para quem administra. Pronta em [`ui/exemplos/configuracoes.html`](../ui/exemplos/configuracoes.html).
 
 | Aba (`?aba=` no endereço) | O que tem | Como grava |
 |---|---|---|
@@ -149,11 +149,11 @@ Em Configurações da conta → Aparência. Vale na hora, sem botão Salvar, e f
 | Escolha | Opções | No `<html>` | No aparelho (`localStorage`) | Quando entra |
 |---|---|---|---|---|
 | Tema | Aparelho, Claro, Escuro | `data-theme="light"` ou `"dark"` | `tema` | Sempre |
-| [Cor](extras/cor-por-pessoa.md) | As principais prontas, a cartela com 171 tons e a roda com todas | `data-accent="petroleo"` | `cor` | O dono quer que cada um deixe com a cara dele |
+| [Cor](extras/cor-por-pessoa.md) | 15 cores prontas, a cartela com 171 tons, a roda com todas e a régua que escurece | `data-accent="petroleo"` | `cor` | O dono quer que cada um deixe com a cara dele |
 | [Altura das linhas](extras/altura-das-linhas.md) | Normal, Compacta, Toque grande | `data-density="compact"` ou `"touch"` | `densidade` | Tablet na produção; quem confere centenas de linhas por dia |
 | [Vidro](extras/vidro.md) ("Barras e menus transparentes") | Ligado, desligado | `data-glass="off"` | `vidro` | O projeto tem o extra e a pessoa prefere sem |
 
-**Quando a cor é da pessoa, quem acerta a claridade e a letra é o padrão:** cada escolha vira um par, um tom para o claro e outro para o escuro, com 4,5:1 ou mais entre a letra e o botão (parado, com o mouse em cima e apertado). Por isso nunca o seletor de cor do navegador e nunca um campo de código.
+**Quando a cor é da pessoa, ela vale igual no claro e no escuro,** e quem escolhe a letra em cima dela é o padrão: branca ou preta, com 4,5:1 ou mais (parado, com o mouse em cima e apertado). Por isso nunca o seletor de cor do navegador (`<input type="color">`), onde o texto do botão pode sumir.
 
 Na tela basta o atributo `data-yn-pref` num botão, numa opção ou numa chave. O [`movimento.js`](#o-script-uimovimentojs) aplica, guarda, marca a opção certa ao abrir e acompanha as outras abas.
 
@@ -275,7 +275,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | Básicos | Botões | `.yn-btn` + `--primary` (um por tela), `--secondary`, `--ghost`, `--link`, `--danger`, `--danger-solid` (só na janela que confirma), `--icon`, `--sm`, `--block`; `--glass` (em cima de foto ou mapa); `.yn-btn-group` (colados, ou dividido com menu); ver [Qual botão usar](#qual-botão-usar) |
 | | Campos | `.yn-field` (a ajuda e o erro se ligam ao campo sozinhos; escreva `aria-describedby` quando puder) (`--short` para CEP e número, `--full` para a linha toda), `.yn-label`, `.yn-input` (também em `textarea` e `select`), `.yn-hint`, `.yn-error` + `aria-invalid="true"`, `.yn-input-wrap` (ícone dentro), `.yn-affix` (unidade: R$, %, kg). `textarea` cresce com o texto; com `rows="10"` abre com 10 linhas |
 | | Busca com lista | `.yn-combobox` > `input[role="combobox"]` + `.yn-listbox[role="listbox"]` com `[role="option"]`, `.yn-listbox__meta`, `.yn-listbox__empty` |
-| | Seleção | `.yn-check` (caixa e opção única), `.yn-choice` (opção com explicação), `.yn-fieldset`, `.yn-switch` (vale na hora), `.yn-range`, `.yn-segmented` (2 a 4 opções: tema, lista ou quadro), `.yn-color` > `.yn-swatches`, `.yn-palette` e `.yn-wheel` (extra: [cor por pessoa](extras/cor-por-pessoa.md); `--dots` só com as bolinhas) |
+| | Seleção | `.yn-check` (caixa e opção única), `.yn-choice` (opção com explicação), `.yn-fieldset`, `.yn-switch` (vale na hora), `.yn-range`, `.yn-segmented` (2 a 4 opções: tema, lista ou quadro), `.yn-color` > `.yn-swatches`, `.yn-palette`, `.yn-wheel`, `.yn-tone` e `.yn-color__now` (extra: [cor por pessoa](extras/cor-por-pessoa.md); `--dots` só com as bolinhas) |
 | | Pessoas e etiquetas | `.yn-avatar`, `.yn-avatar-group`, `.yn-chip` (categoria), `.yn-badge[data-status]` ou `[data-tone]` (status), `.yn-count` (contador), `.yn-meta` (fatos curtos lado a lado) |
 | | Prazo | `.yn-deadline[data-state="soon/late/done/paused"]` |
 | | Navegação | `.yn-breadcrumb`, `.yn-tabs` + `.yn-tab` (`data-yn-tabs` liga clique e setas), `.yn-pagination`, `.yn-skip` (ir direto para o conteúdo) |
@@ -304,7 +304,7 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | | Vidro (extra) | `.yn-glass` (barra sua que flutua), dentro de `data-glass="on"`; ver [Vidro](extras/vidro.md) |
 | | Áreas | `.yn-content` (largura toda), `.yn-content--narrow` (formulário e texto), `.yn-container` (área que responde ao próprio espaço) |
 | | Mostrar em parte | `.yn-only-wide` (só no computador), `.yn-only-narrow` (só no celular), `.yn-only-light` e `.yn-only-dark` (só num tema), `.yn-sr-only` (só para o leitor de tela) |
-| | Movimento | `.yn-pop` (pulso), `.yn-swap` (troca de ícone), `.yn-reveal` (extra: imagem que se revela), `.yn-peek` (extra: ficha ao lado), `data-yn-expand` / `data-yn-collapse` (card que cresce até o detalhe), `data-yn-copy` (copiar), `data-motion="off"` (desliga); ver [Movimento](#movimento) |
+| | Movimento | `.yn-pop` (extra: pulso no que é raro), `.yn-swap` (troca de ícone), `.yn-reveal` (extra: imagem que se revela), `.yn-peek` (extra: ficha ao lado), `data-yn-expand` / `data-yn-collapse` (card que cresce até o detalhe), `data-yn-copy` (copiar), `data-motion="off"` (desliga); ver [Movimento](#movimento) |
 | | Crédito | `.yn-credit` |
 
 ## Qual botão usar
@@ -391,6 +391,7 @@ A tela que mais se usa: pedidos, clientes, casos, anúncios. Filtros, tabela e r
 | Copiar um número | `data-yn-text` na célula do pedido ou do rastreio: dois cliques selecionam o texto, sem abrir a ficha |
 | Lista grande em React | Com mais de 100 linhas, ouça `yn-select-many` na área, chame `ev.preventDefault()` e marque ou desmarque as `ev.detail.caixas` com um `setState` só: `ev.detail.marcar` diz qual (`true` marca, `false` desmarca; o Desmarcar todos e o Esc também passam por aqui): marcar mil linhas cai de 7 segundos para 40 ms. Lista virtualizada (só parte das linhas no HTML) não usa `data-yn-select`: conte no estado e desenhe a `.yn-bulk` por ele. Em React, esconda a linha filtrada com `hidden={!bate(p)}` em vez de tirá-la com `.filter()`, senão ela some da conta e continua no estado. E, para a barra acompanhar o que muda sem clique (limpou depois de arquivar, o sistema marcou), chame `useEffect(() => { YNMovimento.contarSelecao(area.current); }, [selecionados, filtro])`. |
 | Rodapé | Quantos de quantos, o total do filtro (calculado no banco) e a paginação. Fica preso embaixo enquanto a lista é maior que a tela. Com menos de 768px de área aparecem só o primeiro e o último item: se o total decide, ele vai no primeiro ("312 pedidos, R$ 84.930,20") |
+| "Mostrar mais" ou páginas | Lista de que se lê o começo (conversas, histórico, resultado de busca): botão "Mostrar mais 50" (`.yn-btn--secondary`) no rodapé, ao lado de "50 de 312", e as que já estão na tela ficam. Lista que a pessoa percorre até o fim ou onde volta ao mesmo ponto: `.yn-pagination`. Nunca carregar sozinho ao rolar: o rodapé foge e ninguém sabe quanto falta |
 | Ações da seleção | Até três, com verbo curto; a quarta vai para o "…". A primeira é a principal |
 | Carregar | Primeira vez: linhas vazias com a forma da tabela, com o `data-cell` nas células que aparecem no celular. Depois: as linhas antigas ficam, mais claras (`aria-busy="true"` na `<table>`) |
 | Endereço | Aba, filtro, ordem e página na URL, para o link funcionar |
@@ -603,13 +604,13 @@ O conteúdo muda em cada sistema; a estrutura é sempre a mesma. Tela de exemplo
 | Quem vê | Só papel de gestão (dono, gerente, administrador). Os outros papéis abrem na tela de trabalho deles |
 | Topo | "Visão geral" com "Atualizado às 14:32" ao lado, em cinza (`.yn-eyebrow`), e botão de atualizar |
 | Abas | Se dividir, `.yn-segmented` com **Hoje** primeiro e depois o período (**Mês** ou **Semana**). No máximo 3 |
-| Blocos | De 3 a 6 por aba, cada um num `.yn-block`: pendências em `.yn-links` (a linha inteira é o link), meta em `.yn-meter`, equipe em `.yn-ranking`; números em `.yn-kpis` e aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` põe pendências de um lado e números do outro |
+| Blocos | De 3 a 6 por aba, cada um num `.yn-block`: pendências em `.yn-links` (a linha inteira é o link) e, só no projeto com o extra [ranking e régua de meta](00-processo-de-criacao.md#base-e-extras), meta em `.yn-meter` e equipe em `.yn-ranking`; números em `.yn-kpis` e aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` põe pendências de um lado e números do outro |
 | Instalar | Card "Deixe a Visão geral na tela do celular", que some depois de instalado ou dispensado ([05](05-stack-e-projeto.md#instalável-no-celular-todo-sistema)) |
 
 Regras:
 
 1. **Feita para 375px.** Uma coluna, sem tabela, sem quadro, sem rolagem lateral. No computador a mesma rota se abre em dois lados (`.yn-cols`); lá quem manda é o Painel.
-2. **Primeiro o que pede decisão** (aprovação parada, prazo vencido, integração com erro), depois o número do dia, depois a meta.
+2. **Primeiro o que pede decisão** (aprovação parada, prazo vencido, integração com erro), depois o número do dia e, se houver meta combinada, a meta.
 3. **Cada bloco é um número ou uma lista curta** (até 5 linhas), com comparação ("vs. ontem", "62% da meta") e **um toque que leva à tela que trabalha aquele número, já filtrada**. Número que não leva a lugar nenhum sai.
 4. **Só leitura e ação de um toque** (Aprovar ou Recusar, com `.yn-decision`). Nada de formulário aqui.
 5. **De 3 a 6 blocos por aba.** O sétimo vai para o Painel. Tudo o que importa cabe em duas telas de rolagem.
@@ -630,8 +631,8 @@ Vale em todo sistema, com ou sem extra. Quase sempre a culpa não é do servidor
 |---|---|---|
 | **Na hora** (0 ms) | A peça muda no aperto: escurece ou afunda 1px. Toda peça que se clica: botão, filtro, aba, menu, linha, conversa, sanfona | Apple: sem estado apertado, o botão parece que não respondeu. Google: vale para todo componente que se toca |
 | **Até 200 ms** | A tela muda: o resultado aparece ou a janela abre | Google (INP): até 200 é bom, acima de 500 é ruim |
-| **Só depois de 300 ms** | "Salvando". Terminou antes? Vai direto para "Salvo". Apareceu? Fica pelo menos 300 ms, para não piscar. É só o rótulo que espera: o resultado chega ao sistema na hora | Stripe espera de 200 a 300 ms; Vercel, de 150 a 300 |
-| **No fim** | ✓ e a palavra no passado, no próprio botão: "Salvo", "Enviado", "Copiado" | Google, IBM, Microsoft e GitHub fazem assim |
+| **Só depois de 300 ms** | "Salvando". Terminou antes? Vai direto para "Salvo". Apareceu? Fica pelo menos 300 ms, para não piscar. É só o rótulo que espera: o resultado chega ao sistema na hora | Vercel: espere de 150 a 300 ms. Adobe espera 1 segundo no botão. GitHub, Stripe e Microsoft mostram na hora |
+| **No fim** | ✓ e a palavra no passado, no próprio botão: "Salvo", "Enviado", "Copiado". Se o resultado já aparece na tela (o pedido entrou na lista, a página mudou), não precisa de outro aviso: só o leitor de tela é avisado (`YNMovimento.anunciar`) | Google e Microsoft trocam o rótulo do botão; a IBM mostra no lugar dele; o GitHub põe um ✓ ao lado, ao copiar |
 
 O padrão já faz os quatro: o primeiro no `componentes.css`, os outros no `YNMovimento.salvar`. O que depende de cada sistema:
 
@@ -646,11 +647,11 @@ O padrão já faz os quatro: o primeiro no `componentes.css`, os outros no `YNMo
 | **Escureceu, travou** | Fundo escuro em algo que não trava faz a pessoa clicar fora sem precisar | `showModal()` só quando ela não pode mexer no resto. Ficha ao lado, menu e aviso não escurecem. Precisa olhar a lista para preencher? Não é gaveta: é a página, ou a ficha ao lado se o projeto tem esse extra |
 | **Nada gira escondido** | O navegador continua desenhando sem ninguém ver: 16 esqueletos fora da tela gastavam de 25% a 50% do processador | Tire do HTML quando o dado chega. Em React, renderize um ou outro |
 | **Janela, ficha e troca de página sem transição do navegador** (`startViewTransition`, `<ViewTransition>` do React, `viewTransition` no link) | O navegador fotografa a página inteira e segura a tela: medimos de 0,05 a 0,4 s, e o clique dado nesse meio se perde | `showModal()`, ou `data-yn-expand` no projeto que tem o extra. Página troca seca |
-| **Página comprida desenha só o que está à vista** | Trocar o tema ou abrir uma janela recalcula milhares de peças | `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada card, dia ou coluna. Em linha de tabela não ajuda: pagine de 50 em 50 |
+| **Página comprida desenha só o que está à vista** | Trocar o tema ou abrir uma janela recalcula milhares de peças | `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada card, dia ou coluna, a partir de umas mil peças na tela; antes disso não muda nada. Em linha de tabela não ajuda: pagine de 50 em 50. No React, `useDeferredValue` na lista filtrada |
 | **Leia tudo, depois escreva** | Medir e mudar peça por peça, num laço, refaz a conta a cada volta | Um laço que lê, outro que escreve |
 | **Arrastar mexe só na peça** | Arrastar, digitar e escolher cor ficam pesados | A tela inteira muda quando a mão para (80 a 150 ms) ou solta |
 
-**Como conferir:** no Chrome, aba Performance com a CPU 4 vezes mais lenta. Clique nas cinco ações que a equipe mais usa. Passou de 200 ms do clique até a tela mudar, conserte. `YNMovimento.vigiar()` avisa no console o que passou disso.
+**Como conferir:** no Chrome, aba Performance com a CPU 4 vezes mais lenta. Clique nas cinco ações que a equipe mais usa. Passou de 200 ms do clique até a tela mudar, conserte. `YNMovimento.vigiar()` avisa no console o que passou disso. A régua do Chrome para tela pesada: um clique não gasta mais de 40 ms refazendo mais de 100 peças no layout ou 300 no estilo.
 
 Medido nas telas de exemplo, com o processador 4 vezes mais lento: 92 cliques, metade em até 32 ms, 98% em até 104 ms, nenhum acima de 200. Abrir o cartão, que parava a tela por 433 ms, hoje para cerca de 70 com esse freio e 20 sem ele.
 
@@ -662,8 +663,8 @@ O movimento serve para três coisas: **confirmar** que deu certo, **guiar o olho
 
 ### As três regras
 
-1. **Quanto mais se usa, menos se mexe.** Menu, busca com lista, abas, filtro e troca de tema abrem sem animação. O que acontece algumas vezes por hora (janela, aviso) vai até 200 ms. Nada passa de 400 ms, e isso é teto, não meta. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
-2. **A animação nunca segura o clique.** A tela responde primeiro; o movimento acompanha.
+1. **Quanto mais se usa, menos se mexe.** Dezenas de vezes por dia (menu, busca, aba, filtro, tema, salvar): sem animação, ou até 120 ms. Algumas vezes por hora (janela, aviso): até 200 ms. Raro (venda ganha, meta batida): até 400 ms, que é teto, não meta. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
+2. **A animação nunca segura o clique.** A tela responde primeiro; o movimento acompanha. É a [regra da Apple](https://developer.apple.com/design/human-interface-guidelines/motion): ninguém espera uma animação acabar para poder fazer alguma coisa.
 3. **Quem pede menos movimento é atendido.** O padrão segue o "reduzir movimento" do aparelho e aceita `<html data-motion="off">` como preferência guardada da pessoa. Nos dois casos tudo abre na hora; só o "carregando" continua girando.
 
 ### Tokens
@@ -686,7 +687,7 @@ Cada um está funcionando na [vitrine](https://systemdesing.vercel.app/#moviment
 
 | Detalhe | Por quê | Como | Quem faz |
 |---|---|---|---|
-| Confirmar no próprio botão | A pessoa vê que deu certo onde ela já está olhando | `YNMovimento.salvar(botao, tarefa)`: aperta, "Salvando" se demorar, ✓ e "Salvo". À mão: `data-state="done"` | Google, IBM, Microsoft, GitHub |
+| Confirmar no próprio botão | A pessoa vê que deu certo onde ela já está olhando | `YNMovimento.salvar(botao, tarefa)`: aperta, "Salvando" se demorar, ✓ e "Salvo". À mão: `data-state="done"` | Google e Microsoft no próprio botão; IBM e GitHub ao lado dele |
 | Ícone que troca | Copiou, ligou, marcou: o ícone diz o estado | `.yn-swap` com dois ícones; liga com `data-on`, `aria-pressed="true"` ou `data-state="done"` no botão. `data-yn-copy="texto"` copia e troca | Vercel e Linear. GitHub, Radix e shadcn trocam sem animar, e também serve |
 | Escurecer só quando trava | Fundo escuro quer dizer "resolva isto antes" | `.yn-modal`, `.yn-drawer` e `.yn-sheet` abertos com `showModal()` | Apple, Stripe, Atlassian |
 | O que se usa toda hora não anima | Animação repetida trinta vezes por hora vira espera | `.yn-menu`, `.yn-combobox` e `.yn-tabs` abrem secos: não acrescente animação neles | Apple, Material, Atlassian |
@@ -710,7 +711,7 @@ Cada um está funcionando na [vitrine](https://systemdesing.vercel.app/#moviment
 | Lista que estica no fim (elástico) | O iPhone, o Android e o Mac já fazem sozinhos; no Windows a lista só para, como em todo programa. Refazer por cima briga com a rolagem. A classe `.yn-elastic` continua existindo, sem efeito, para não quebrar quem usa |
 | Desfoque na troca de ícone | Existe em galeria de efeito e em aplicativo nativo de iPhone. Das 6 ferramentas de trabalho que olhamos, nenhuma usa, e é receita pronta de pacote de instruções para IA |
 | Anel e fundo verde no "Salvo" | Não achamos em nenhuma das 14 empresas que lemos. O botão branco virava um segundo bloco cheio, e o anel dobrava o trabalho do navegador |
-| Ondinha no toque (Android) | É a assinatura do Google. Dura 450 ms e não diz nada que escurecer na hora já não diga |
+| Ondinha no toque (Android) | É a assinatura do Google. Dura 450 ms e não diz nada que escurecer na hora já não diga. O próprio Google já a marca como aposentada |
 | Bloco que sobe ao aparecer na tela; cartão que se mexe com o mouse em cima | É o que mais parece feito por IA, e não diz nada a quem usa. Está no guia da própria Anthropic |
 | Botão em pílula e canto de 20px | Moda de 2026: não muda leitura nem velocidade |
 
@@ -732,7 +733,7 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 | `data-yn-text` numa célula | Dois cliques selecionam o texto, sem abrir a ficha |
 | `<dialog data-yn-guard="Descartar...?">` | Esc ou `data-yn-close` com algo escrito pergunta antes de jogar fora. Em React, mude o estado no `onClose`, que sai em todo jeito de fechar, não só no `onCancel` |
 | `data-yn-pref="tema"`, `"cor"`, `"vidro"` ou `"densidade"` | [Aparência](#aparência-o-que-a-pessoa-escolhe): aplica, guarda e acompanha as outras abas |
-| `data-yn-tabs` na fila de abas | Clique e setas trocam a aba e mostram o painel do `aria-controls`. Em React a aba é estado: deixe sem o `data-yn-tabs` e sem o `tabindex`, para o Tab passar por todas |
+| `data-yn-tabs` na fila de abas | Clique e setas trocam a aba e mostram o painel do `aria-controls`. Para guardar a aba no endereço, ouça `yn-tab` (`ev.detail.aba`), não o `click`. Em React a aba é estado: deixe sem o `data-yn-tabs` e sem o `tabindex`, para o Tab passar por todas |
 | `.yn-qty` e `.yn-grade` | Entrar no campo já seleciona o número: digitar 12 não vira 212 |
 | `data-yn-show-password` no botão de dentro do `.yn-password` | Mostra e esconde a senha sem perder o cursor; esconde de novo ao enviar. O revisor de texto do navegador fica desligado: ele manda o que está escrito para um servidor |
 | `data-yn-caps` num `.yn-hint` com `hidden`, no mesmo `.yn-field` | Aparece enquanto o Caps Lock está ligado |
@@ -752,7 +753,7 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 | `YNMovimento.sugerir(campo, { procurar, escolher, vazio })` | Busca com lista (`.yn-combobox`): espera parar de digitar, ignora resposta atrasada, marca o trecho achado e diz quantos achou. Devolve a função que desliga (o retorno do `useEffect`). Em React, a escolha fica no estado: `escolher: c => setPedido(p => ({ ...p, cliente: c }))`, e digitar de novo limpa a escolha |
 | `YNMovimento.anunciar(texto)` | Fala com o leitor de tela sem mexer na tela: "12 pedidos encontrados" |
 | `YNMovimento.confirmar(botao, "Salvo")` | Só o ✓ e a palavra |
-| `YNMovimento.pulsar(elemento)` | Pulso simples: contador do carrinho, etiqueta que mudou de status |
+| `YNMovimento.pulsar(elemento)` | Pulso. É extra: só no que acontece no máximo uma vez por dia, como a meta batida |
 | `YNMovimento.trocar(elemento, true)` | Liga ou desliga um `.yn-swap` |
 | `YNMovimento.expandir(card, dialog)` e `.recolher(dialog)` | O mesmo do atributo, quando quem abre é o código |
 | `YNMovimento.naHora({ aplicar, enviar, desfazer })` | Mostra o resultado na tela, envia e desfaz se o servidor recusar |
@@ -779,7 +780,7 @@ const sim = await YNMovimento.perguntar({
 
 // Carrinho: o contador sobe antes de o servidor responder
 YNMovimento.naHora({
-  aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
+  aplicar: () => { total.textContent = ++itens; },
   enviar: () => api.adicionarAoCarrinho(produto),
   desfazer: () => { total.textContent = --itens; }   // o aviso sai sozinho; falhou: "..." troca o texto
 });
@@ -818,7 +819,7 @@ Obrigatório no fim de todo sistema entregue a cliente (regras de marca em [01-m
 <footer class="yn-credit">Criado por <a href="https://cpdtech.com.br" rel="noopener" target="_blank">CPDTech</a></footer>
 ```
 
-Uma linha só, como marca d'água: texto de 12px, cinza, sem moldura, sem linhas dos lados e sem maiúsculas. O nome fica sublinhado ao passar o mouse. Quando o símbolo em vetor existir, ele entra antes do nome: `<img class="yn-credit__mark" src="simbolo-yn.svg" alt="">`.
+Uma linha só, como marca d'água: texto de 12px, cinza, sem moldura, sem linhas dos lados e sem maiúsculas. O nome fica sublinhado ao passar o mouse. Quando o símbolo em vetor existir, ele entra antes do nome: `<img class="yn-credit__mark" src="/simbolo-yn.svg" alt="">`.
 
 Em produto CPDTech, a assinatura do menu também leva ao site (sem sublinhado até passar o mouse, `.yn-sidebar__brand a`):
 

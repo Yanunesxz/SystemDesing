@@ -226,7 +226,7 @@
     var p;
     if (textos.direto) { try { p = Promise.resolve(rodar()); } catch (e) { p = Promise.reject(e); } } else p = depoisDePintar(rodar);
     return botao._ynTarefa = p.then(conferir).then(function (r) {
-      acabou(function () { if (botao.isConnected) confirmar(botao, textos.salvo || "Salvo", textos.ms, textos.pulso); });
+      acabou(function () { if (botao.isConnected) confirmar(botao, textos.salvo || "Salvo", textos.ms, textos.pulso); else if (botao._ynVoltar) botao._ynVoltar(); });
       return r;
     }, function (erro) { /* deu errado: volta e avisa sem esperar */
       clearTimeout(relogio);
@@ -384,18 +384,23 @@
     });
   }
 
-  /* Vigia: avisa a interação (clique, tecla, toque) que levou mais de 400 ms para mudar a tela.
+  /* Vigia: avisa a interação (clique, tecla, toque) que levou mais de 200 ms para mudar a tela.
      Para desenvolvimento e teste; em produção, passe uma função para registrar onde quiser. */
   function vigiar(aoDemorar) {
     if (!global.PerformanceObserver) return null;
     try {
-      var visto = 0, po = new PerformanceObserver(function (lista) {
+      var gestos = {}, po = new PerformanceObserver(function (lista) {
         lista.getEntries().forEach(function (e) {
-          if (!e.interactionId || e.duration <= LENTO || e.interactionId === visto) return;
-          visto = e.interactionId; /* apertar, soltar e clicar são o mesmo gesto: um aviso só */
-          var info = { tipo: e.name, alvo: e.target || null, ms: Math.round(e.duration) };
-          if (typeof aoDemorar === "function") aoDemorar(info);
-          else if (global.console) console.warn("[YNMovimento] " + info.tipo + " levou " + info.ms + " ms para mudar a tela (limite: " + LENTO + " ms).", info.alvo);
+          var id = e.interactionId, g = gestos[id];
+          if (!id || e.duration <= LENTO) return;
+          if (g) { if (e.duration > g.duration) gestos[id] = e; return; }
+          gestos[id] = e;
+          setTimeout(function () { /* apertar, soltar e clicar são o mesmo gesto: um aviso só, com a maior demora, como o Google conta */
+            var m = gestos[id], info = { tipo: m.name, alvo: m.target || null, ms: Math.round(m.duration) };
+            delete gestos[id];
+            if (typeof aoDemorar === "function") aoDemorar(info);
+            else if (global.console) console.warn("[YNMovimento] " + info.tipo + " levou " + info.ms + " ms para mudar a tela (limite: " + LENTO + " ms).", info.alvo);
+          }, 1000);
         });
       });
       po.observe({ type: "event", durationThreshold: LENTO, buffered: true });
@@ -476,7 +481,7 @@
     if (estavaAberto) fecharMenu(menu, false); else abrirMenu(menu, ev.detail === 0);
   }
 
-  var apertado = null, soFecha = false, fechouAgora = false, abriuAoApertar = null, abriuEm = 0;
+  var apertouEm = null, apertado = null, soFecha = false, fechouAgora = false, abriuAoApertar = null, abriuEm = 0;
 
   /* O menu ou a folha que está por cima. iPhone com iOS 16 não conhece popover, e o seletor quebraria o script */
   function flutuando() {
@@ -491,6 +496,7 @@
   /* Apertou fora: fecha já aqui, porque o iPhone até o iOS 18.2 não fecha sozinho */
   function apertou(ev) {
     var s = perto(ev.target, MENU + " > summary"), f = flutuando();
+    apertouEm = ev.target;
     apertado = s && s.parentNode.open ? s.parentNode : null;
     soFecha = fechouAgora = false;
     abriuAoApertar = null;
@@ -512,7 +518,7 @@
      Menos de 200 ms depois de abrir não vale: o item pode ter nascido embaixo do mouse */
   function soltou(ev) {
     var menu = abriuAoApertar, item = menu && perto(ev.target, ".yn-menu__list button, .yn-menu__list a[href]");
-    if (item && lista(menu).contains(item) && ev.timeStamp - abriuEm > 200) { abriuAoApertar = null; item.click(); }
+    if (item && lista(menu).contains(item) && ev.timeStamp - abriuEm > 200) { abriuAoApertar = null; setTimeout(function () { item.click(); }, 0); } /* depois de o navegador fechar o que estava aberto: senão a folha que o item abre fecha junto */
   }
 
   /* Com o fundo escuro à mostra, o toque fora só fecha: sem isto, ele abriria o pedido que está atrás */
@@ -942,7 +948,8 @@
   function cliqueNaLinha(ev) {
     if (fechouAgora || global.location.href !== endereco) return; /* o clique foi para fechar o menu, ou o sistema já navegou */
     var tr = !ev.defaultPrevented && perto(ev.target, ".yn-table tbody > tr"), a = tr && tr.querySelector(".yn-table__main a[href]");
-    if (!a || perto(ev.target, "a, button, input, label, select, textarea, summary, .yn-menu, dialog, [popover], [contenteditable], [data-yn-text]") || String(global.getSelection())) return;
+    var CLICA = "a, button, input, label, select, textarea, summary, .yn-menu, dialog, [popover], [contenteditable], [data-yn-text]";
+    if (!a || perto(ev.target, CLICA) || (ev.detail && perto(apertouEm, CLICA)) || (String(global.getSelection()) && !(ev.ctrlKey && perto(ev.target, "td")))) return; /* apertou no botão e soltou na linha: desistiu. No Firefox, Ctrl e clique seleciona a célula sozinho */
     if (ev.type === "auxclick" ? ev.button === 1 : ev.ctrlKey || ev.metaKey) global.open(a.href, "_blank", "noopener");
     else if (ev.type === "click") a.click();
   }
@@ -958,6 +965,7 @@
     var l = doc.getElementById(t.getAttribute("data-yn-peek")), antes = t.querySelector('tbody > tr[aria-current="true"]'), a = tr.querySelector(".yn-table__main a[href]"), ls = linhasDaFicha(t);
     if (antes) antes.removeAttribute("aria-current");
     tr.setAttribute("aria-current", "true");
+    t._ynLugar = ls.indexOf(tr);
     tr.dispatchEvent(new CustomEvent("yn-peek", { bubbles: true, detail: { href: a.href, linha: tr, lado: l, posicao: ls.indexOf(tr) + 1, total: ls.length } }));
     l.hidden = false;
     if (!fica) a.focus(teclado ? { preventScroll: true } : { preventScroll: true, focusVisible: false });
@@ -967,13 +975,15 @@
   function fecharFicha(l) {
     var t = listaDaFicha(l), tr = t && t.querySelector('tbody > tr[aria-current="true"]');
     l.hidden = true;
-    if (!tr) return;
-    tr.removeAttribute("aria-current");
-    tr.querySelector(".yn-table__main a[href]").focus({ preventScroll: true });
-    tr.dispatchEvent(new CustomEvent("yn-peek-close", { bubbles: true }));
+    if (!t) return;
+    var ls = linhasDaFicha(t), volta = ls.indexOf(tr) >= 0 ? tr : ls[Math.min(t._ynLugar || 0, ls.length - 1)];
+    if (tr) tr.removeAttribute("aria-current");
+    if (volta) volta.querySelector(".yn-table__main a[href]").focus({ preventScroll: true });
+    (tr || t).dispatchEvent(new CustomEvent("yn-peek-close", { bubbles: true }));
   }
   function andarNaFicha(t, d, fica) {
-    var ls = linhasDaFicha(t), n = ls[ls.indexOf(t.querySelector('tbody > tr[aria-current="true"]')) + d];
+    var ls = linhasDaFicha(t), i = ls.indexOf(t.querySelector('tbody > tr[aria-current="true"]'));
+    var n = ls[i < 0 ? (t._ynLugar || 0) + (d > 0 ? 0 : -1) : i + d]; /* a linha saiu da lista (liberou, aprovou): a seguinte está no lugar dela */
     if (n) espiar(t, n, true, fica);
   }
   function cliqueNaFicha(ev) {
@@ -989,7 +999,7 @@
   }
   function teclaNaFicha(ev) {
     var l = ev.defaultPrevented || !/^(Escape|ArrowUp|ArrowDown)$/.test(ev.key) ? null : doc.querySelector(".yn-peek:not([hidden])"), t = l && listaDaFicha(l);
-    if (!t || perto(ev.target, "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]") || flutuando() || janelaDeCima()) return;
+    if (!t || !l.getClientRects().length || perto(ev.target, "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]") || flutuando() || janelaDeCima()) return; /* janela estreita: a ficha não está à vista */
     if (ev.key === "Escape") { ev.preventDefault(); fecharFicha(l); }
     else if (ev.target.type !== "radio" && (t.contains(ev.target) || l.contains(ev.target))) { ev.preventDefault(); andarNaFicha(t, ev.key === "ArrowDown" ? 1 : -1); }
   }
@@ -1087,16 +1097,16 @@
      <input type="radio" name="cor" data-yn-pref="cor" value="petroleo">      value="" volta ao padrão do sistema
      <input type="checkbox" role="switch" data-yn-pref="vidro">               só no projeto com vidro: a pessoa desliga e liga */
   var PREF = { tema: "data-theme", cor: "data-accent", vidro: "data-glass", densidade: "data-density" };
-  var VALE = { tema: /^(light|dark)$/, cor: /^(tinta|marinho|petroleo|oliva|terracota|ameixa|#[0-9a-f]{6}( #[0-9a-f]{6}){2,3})$/i, vidro: /^(on|off)$/, densidade: /^(compact|touch)$/ };
+  var VALE = { tema: /^(light|dark)$/, cor: /^(tinta|vermelho|laranja|amarelo|verde|turquesa|azul|anil|roxo|rosa|ameixa|terracota|oliva|petroleo|marinho|grafite|#[0-9a-f]{6} #[0-9a-f]{6})$/i, vidro: /^(on|off)$/, densidade: /^(compact|touch)$/ };
   function guardada(nome) { try { return global.localStorage.getItem(nome) || ""; } catch (e) { return ""; } }
 
   function aplicar(nome, valor) {
     var raiz = doc.documentElement;
     if (!VALE[nome].test(valor)) valor = ""; /* valor que o padrão não conhece vale como nenhum */
     if (nome === "vidro" && !valor && raiz.hasAttribute("data-glass")) valor = "on"; /* o projeto tem vidro: sem escolha, vale o dele */
-    if (nome === "cor") ["light", "dark", "on", "on-dark"].forEach(function (t, i) {
+    if (nome === "cor") ["--accent", "--accent-on"].forEach(function (p, i) { /* a cor livre e a letra em cima dela */
       var c = valor.charAt(0) === "#" && valor.split(" ")[i];
-      if (c) raiz.style.setProperty("--accent-" + t, c); else raiz.style.removeProperty("--accent-" + t);
+      if (c) raiz.style.setProperty(p, c); else raiz.style.removeProperty(p);
     });
     if (valor) raiz.setAttribute(PREF[nome], valor); else raiz.removeAttribute(PREF[nome]);
     pintarTopo();
@@ -1156,7 +1166,7 @@
     /* Projeto com vidro, aparelho de entrada (até 3 GB de memória): barra cheia, a menos que a pessoa ligue */
     if (raiz.getAttribute("data-glass") === "on" && global.navigator.deviceMemory <= 2 && guardada("vidro") !== "on") raiz.setAttribute("data-glass", "off");
     var cor = raiz.getAttribute("data-accent") || "";
-    if (cor.charAt(0) === "#" && !raiz.style.getPropertyValue("--accent-light")) aplicar("cor", cor); /* <head> antigo: só pôs o atributo */
+    if (cor.charAt(0) === "#" && !raiz.style.getPropertyValue("--accent")) aplicar("cor", cor); /* <head> antigo: só pôs o atributo */
     pintarTopo();
     global.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", pintarTopo);
     global.addEventListener("storage", function (ev) { if (PREF[ev.key]) aplicar(ev.key, ev.newValue || ""); });

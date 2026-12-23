@@ -37,6 +37,7 @@ A mesma notificação **vai** chegar duas ou mais vezes. Processar de novo não 
 - Salvar pedido = **upsert** por `channel` + `external_id` (atualiza se existe, cria se não existe).
 - Guarde quais eventos já foram processados.
 - Baixa de estoque amarrada ao pedido: se o pedido já baixou estoque, não baixa de novo.
+- Do botão ao servidor também: travar o clique duplo não basta, porque a internet pode mandar o mesmo envio duas vezes. Gere um id no clique (`crypto.randomUUID()`), mande junto e grave com `unique`: o repetido devolve o que já existe.
 
 ## 4. Falhou? Tenta de novo, com calma
 

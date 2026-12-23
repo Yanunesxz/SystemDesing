@@ -409,6 +409,8 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 .yn-btn[data-state="done"] { pointer-events: none; }
 .yn-btn--icon[data-state="done"]:not(.yn-btn--primary) { color: var(--color-success); }
 .yn-btn[data-state="done"]:not(.yn-btn--primary, .yn-btn--danger-solid)::before { color: var(--color-success); }
+/* Botão cheio que não é o principal (ação em lote, Excluir da janela, botão do aviso): o ✓ fica na cor da letra */
+:is(.yn-bulk__actions > .yn-btn--ghost:first-child, .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger, :is(.yn-toast, .yn-banner:not([data-tone])) .yn-btn)[data-state="done"]::before { color: inherit; }
 .yn-btn[data-state="done"][data-pulse] { animation: yn-pop var(--duration-slow) var(--ease-spring); } /* só no que é raro: venda ganha, mês fechado */
 
 .yn-btn[data-state="done"]:not(.yn-btn--icon) > svg { display: none; }
@@ -503,7 +505,7 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
   transition: border-color var(--duration-fast), background-color var(--duration-fast);
 }
 
-.yn-card--action:active { background: color-mix(in srgb, var(--color-text) 5%, var(--color-surface-raised)); }
+.yn-card--action:active { background: color-mix(in srgb, var(--color-text) 5%, var(--color-surface-raised)); transition-duration: 0s; }
 
 @media (hover: hover) {
   .yn-card--action:hover { border-color: var(--color-border-strong); }
@@ -1514,12 +1516,14 @@ button.yn-filter { cursor: pointer; }
 .yn-bulk__actions { display: flex; gap: var(--space-1); margin-inline-start: var(--space-2); }
 .yn-bulk__actions > .yn-btn--icon:last-child { margin-inline-start: auto; }
 .yn-bulk > .yn-btn--link { color: var(--color-text-muted); }
-.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, [aria-disabled="true"]) { background: var(--color-brand); color: var(--color-brand-contrast); }
+.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, [aria-disabled="true"]:not([aria-busy="true"])) { background: var(--color-brand); color: var(--color-brand-contrast); }
 body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { background: var(--color-surface-raised); border-color: var(--color-border-strong); color: var(--color-text); }
 
 @media (hover: hover) {
   .yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, [aria-disabled="true"]):hover { background: var(--color-brand-hover); }
 }
+
+.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, [aria-disabled="true"]:not([aria-busy="true"])):is(:active, [data-wait]) { background: var(--color-brand-pressed); }
 
 @container (max-width: 48rem) {
   .yn-table-wrap:has(> .yn-bulk:not([hidden])) { display: flex; flex-direction: column; overflow: visible; }
@@ -1921,21 +1925,53 @@ textarea.yn-input {
   .yn-choice:hover:not(:has(> input:is(:checked, :disabled))) { border-color: var(--color-text-muted); }
 }
 
-/* A cor do sistema, escolhida pela pessoa: Configurações > Aparência. Lista fechada (tokens.css, parte 3).
-   <div class="yn-swatches" role="radiogroup" aria-label="Cor">
-     <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
-     <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label></div>
-   A primeira volta para a cor do cliente; diga qual é em style="--accent-light: #D7263D; --accent-dark: #FF8A95". */
+/* A cor que a pessoa escolhe (extra: só no projeto que deixa), em Configurações da conta > Aparência. As prontas em cima; embaixo
+   a cartela, com 19 cores em 9 tons (é só clicar), e a roda com todas (é só arrastar a bolinha: o ângulo é a cor, a distância do
+   meio é a força), com a régua que escurece até o preto. A cor é uma só, igual no claro e no escuro. Cada parte pode ficar de
+   fora: sem a cartela, as prontas ficam ao lado da roda.
+   <div class="yn-color">
+     <div class="yn-swatches" role="radiogroup" aria-label="Cor do sistema">
+       <label class="yn-swatch"><input type="radio" name="cor" value="" data-yn-pref="cor"><span>Padrão</span></label>
+       <label class="yn-swatch" data-accent="petroleo"><input type="radio" name="cor" value="petroleo" data-yn-pref="cor"><span>Petróleo</span></label></div>
+     <div class="yn-palette" data-yn-palette></div>
+     <div class="yn-wheel" data-yn-wheel></div>
+     <input class="yn-tone" type="range" data-yn-tone aria-label="Escurecer a cor">
+     <p class="yn-color__now"><strong data-yn-color-name></strong><input class="yn-input" data-yn-color-code aria-label="Código da cor"></p>
+   </div>
+   A primeira volta para a cor do sistema: no de um cliente, diga qual é em style="--accent: #D7263D". Quem pinta a cartela, a roda
+   e a régua e cria os campos do teclado e do leitor de tela, que não aparecem, é o ui/cor.js. */
+.yn-color {
+  --yn-cols: 4;
+  --yn-round: 160px;
+  display: grid;
+  grid-template: "prontas" auto "cartela" auto "agora" auto / minmax(0, 26rem);
+  justify-content: start; /* um bloco só, sem buraco no meio em tela larga */
+  gap: var(--space-3) var(--space-6);
+}
+
+.yn-color:has(> .yn-wheel) { grid-template: "prontas roda" auto "prontas tom" 1fr "agora agora" auto / minmax(0, 26rem) var(--yn-round); }
+.yn-color:has(> .yn-palette) { --yn-cols: 8; }
+.yn-color:has(> .yn-palette):has(> .yn-wheel) { grid-template: "prontas prontas" auto "cartela roda" auto "cartela tom" auto "agora agora" auto / minmax(0, 26rem) var(--yn-round); }
+
+@container (max-width: 32rem) {
+  .yn-color, .yn-color:has(> .yn-wheel), .yn-color:has(> .yn-palette):has(> .yn-wheel) {
+    --yn-cols: 4;
+    --yn-round: 208px;
+    grid-template: "prontas" auto "cartela" auto "roda" auto "tom" auto "agora" auto / minmax(0, 1fr);
+    justify-content: stretch;
+  }
+}
+@container (max-width: 15rem) { .yn-color, .yn-color:has(> .yn-wheel), .yn-color:has(> .yn-palette):has(> .yn-wheel) { --yn-cols: 2; } } /* letra do aparelho muito grande */
+
 .yn-swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  grid-template-columns: repeat(var(--yn-cols, auto-fit), minmax(min(4rem, 100%), 1fr));
   gap: 2px;
 }
 
-@container (max-width: 24rem) { .yn-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } } /* no celular, duas linhas cheias */
-@container (max-width: 15rem) { .yn-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* letra do aparelho muito grande */
+.yn-color > .yn-swatches { grid-area: prontas; align-content: start; grid-template-columns: repeat(var(--yn-cols), minmax(0, 1fr)); }
 
-:where(.yn-swatch) { --accent-light: var(--yn-black); --accent-dark: var(--yn-white); } /* peso zero: [data-accent] e o style="" vencem */
+:where(.yn-swatch) { --accent: initial; } /* a "Padrão" não herda a cor escolhida no <html>. Peso zero: [data-accent] e o style="" vencem */
 
 .yn-swatch {
   position: relative;
@@ -1955,81 +1991,37 @@ textarea.yn-input {
   appearance: none;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   margin: 0;
-  background: light-dark(var(--accent-light), var(--accent-dark));
+  background: var(--accent, linear-gradient(135deg, var(--yn-black) 48.5%, var(--yn-white) 51.5%)); /* sem cor própria: preto no claro, branco no escuro */
   border: 0;
   border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 16%, transparent); /* o amarelo não some no branco, nem o marinho no preto */
   outline-offset: 3px;
   cursor: inherit;
 }
 
-/* Navegador sem light-dark() (iPhone parado antes do 17.5) */
-@supports not (color: light-dark(red, red)) {
-  .yn-swatch > input { background: var(--accent-light); }
-  :root[data-theme="dark"] .yn-swatch > input { background: var(--accent-dark); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yn-swatch > input { background: var(--accent-dark); } }
-}
-
-.yn-swatch > input:checked::before {
-  content: "";
-  width: 14px;
-  aspect-ratio: 1;
-  background: var(--color-surface-raised);
-  clip-path: polygon(4% 54%, 17% 41%, 39% 63%, 83% 15%, 96% 27%, 40% 89%);
-}
-
-/* Cor de cliente clara (amarelo, laranja): o ✓ vira preto */
-@supports (color: oklch(from red l c h)) and (color: light-dark(red, red)) {
-  .yn-swatch > input:checked::before { background: oklch(from light-dark(var(--accent-light), var(--accent-dark)) clamp(0, (0.68 - l) * 1000, 1) 0 0); }
-}
-
-.yn-swatch:has(> input:checked) { background: var(--color-selected); font-weight: var(--weight-semibold); color: var(--color-text); }
+/* A escolhida: anel afastado e nome mais forte. A cor inteira continua à vista */
+.yn-swatch > input:checked { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 16%, transparent), 0 0 0 2px var(--color-surface-raised), 0 0 0 4px var(--color-text); }
+.yn-swatch:has(> input:checked) { font-weight: var(--weight-semibold); }
+.yn-swatch > input:focus-visible { outline-offset: 5px; }
 
 @media (hover: hover) {
-  .yn-swatch:hover:not(:active, :has(> input:checked)) { background: var(--color-hover); color: var(--color-text); }
+  .yn-swatch:hover:not(:active, :has(> input:checked)) { background: var(--color-hover); }
 }
 
 /* Só as bolinhas, numa barra com outros controles: <div class="yn-swatches yn-swatches--dots" ...>. O nome continua para o
    leitor de tela; ponha title="Petróleo" no <label> para quem usa mouse. Em Configurações, use a versão com nome. */
-.yn-swatches--dots { display: inline-flex; gap: 0; }
+.yn-swatches--dots { display: inline-flex; flex-wrap: wrap; gap: 0; }
 .yn-swatches--dots > .yn-swatch { place-items: center; min-width: var(--control-md); height: var(--control-md); padding: 0; }
-.yn-swatches--dots > .yn-swatch > input { width: 20px; height: 20px; }
-.yn-swatches--dots > .yn-swatch > input:checked::before { width: 10px; }
+.yn-swatches--dots > .yn-swatch > input { width: 18px; height: 18px; }
 .yn-swatches--dots > .yn-swatch > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-/* A cor que a pessoa escolhe (extra: só no projeto que deixa), em Configurações da conta. As principais em cima; embaixo a
-   cartela, com 19 cores em 9 tons (é só clicar), e a roda com todas (é só arrastar a bolinha: o ângulo é a cor, a distância do
-   meio é a força, e no meio fica o preto, ou o branco no escuro). Cada parte pode ficar de fora.
-   <div class="yn-color">
-     <div class="yn-swatches" role="radiogroup" aria-label="Cor do sistema">...as principais...</div>
-     <div class="yn-palette" data-yn-palette></div>
-     <div class="yn-wheel" data-yn-wheel></div>
-     <p class="yn-hint">Agora: <strong data-yn-color-name></strong></p>
-   </div>
-   Quem pinta as duas e cria os campos do teclado e do leitor de tela, que não aparecem, é o ui/cor.js. */
-.yn-color {
-  --yn-main: 210px;
-  --yn-cols: 3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center; /* no celular a roda desce e fica no meio */
-  gap: var(--space-4) var(--space-6);
-}
-
-.yn-color:has(> .yn-palette) { --yn-main: 100%; --yn-cols: 6; }
-.yn-color > .yn-swatches { flex: 1 1 var(--yn-main); grid-template-columns: repeat(var(--yn-cols), minmax(0, 1fr)); }
-.yn-color > p { flex: 1 0 100%; margin: 0; }
-
-@container (max-width: 28rem) { .yn-color:has(> .yn-palette) { --yn-cols: 3; } }
 
 .yn-palette {
   position: relative;
-  flex: 1 1 300px;
-  max-width: 405px; /* com 192px de altura, cada tom fica quadrado */
-  height: 192px;
+  grid-area: cartela;
+  min-height: 192px;
   background: var(--yn-table, var(--color-surface));
   border-radius: var(--radius-md);
   touch-action: pan-y pinch-zoom; /* de lado escolhe; para cima e para baixo a página rola */
@@ -2055,13 +2047,15 @@ textarea.yn-input {
 
 .yn-wheel {
   position: relative;
-  flex: none;
-  width: 192px;
+  grid-area: roda;
+  justify-self: center;
+  width: var(--yn-round, 160px);
   aspect-ratio: 1;
   background:
-    radial-gradient(circle closest-side, rgb(var(--yn-mid, 0 0 0)), rgb(var(--yn-mid, 0 0 0) / 0.42) calc((100% - 14px) * 0.45), rgb(var(--yn-mid, 0 0 0) / 0) calc(100% - 14px)),
+    radial-gradient(circle closest-side, #FFFFFF, rgb(255 255 255 / 0.42) calc((100% - 12px) * 0.45), rgb(255 255 255 / 0) calc(100% - 12px)),
     var(--yn-hues, var(--color-surface));
   border-radius: 50%;
+  contain: layout size; /* arrastar não refaz o encaixe da página */
   touch-action: pinch-zoom; /* um dedo escolhe a cor, sem rolar a página; dois continuam dando zoom */
   user-select: none;
   cursor: pointer;
@@ -2070,23 +2064,70 @@ textarea.yn-input {
 .yn-wheel::after {
   content: "";
   position: absolute;
-  top: calc(50% + var(--yn-y, 0) * (50% - 14px) - 14px);
-  left: calc(50% + var(--yn-x, 0) * (50% - 14px) - 14px);
+  top: calc(50% - 13px);
+  left: calc(50% - 13px);
+  translate: calc(var(--yn-x, 0) * (var(--yn-round, 160px) / 2 - 12px)) calc(var(--yn-y, 0) * (var(--yn-round, 160px) / 2 - 12px));
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   background: var(--yn-pick, var(--color-brand));
   border: 3px solid #FFFFFF;
   border-radius: 50%;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), var(--shadow-md);
 }
 
+/* A régua: da cor da roda até o preto. A bolinha mostra a cor que vai sair */
+.yn-tone {
+  --yn-track: linear-gradient(90deg, var(--yn-tones, var(--color-brand)) 10px, #000000 calc(100% - 10px));
+  grid-area: tom;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: none;
+  border-radius: 6px;
+  contain: layout size;
+  touch-action: pan-y pinch-zoom;
+  cursor: pointer;
+}
+
+.yn-tone::-webkit-slider-runnable-track { height: 12px; background: var(--yn-track); border-radius: 6px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 16%, transparent); }
+.yn-tone::-moz-range-track { height: 12px; background: var(--yn-track); border-radius: 6px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 16%, transparent); }
+.yn-tone::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: 20px; height: 20px; margin-top: -4px; background: var(--yn-pick, var(--color-brand)); border: 3px solid #FFFFFF; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), var(--shadow-md); }
+.yn-tone::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; background: var(--yn-pick, var(--color-brand)); border: 3px solid #FFFFFF; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), var(--shadow-md); }
+
+/* A cor de agora: amostra, nome e o código, que também dá para colar */
+.yn-color__now {
+  grid-area: agora;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-sm);
+  margin: 0;
+  contain: layout size;
+  font-size: var(--text-sm);
+}
+
+.yn-color__now::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: var(--yn-pick, var(--color-brand));
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 16%, transparent);
+}
+
+.yn-color__now > strong { font-weight: var(--weight-medium); }
+.yn-color__now > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yn-color__now > .yn-input { flex: none; width: 7rem; height: 100%; min-height: 0; margin-left: auto; font-variant-numeric: tabular-nums; }
+
 /* No dedo a marca some embaixo dele: a cor aparece também num círculo logo acima */
 :is(.yn-wheel, .yn-palette)[data-yn-finger]::before {
   content: "";
   position: absolute;
-  top: calc(50% + var(--yn-y, 0) * (50% - 14px) - 84px);
-  left: calc(50% + var(--yn-x, 0) * (50% - 14px) - 26px);
+  top: calc(50% + var(--yn-y, 0) * (50% - 12px) - 84px);
+  left: calc(50% + var(--yn-x, 0) * (50% - 12px) - 26px);
   z-index: 1;
   box-sizing: border-box;
   width: 52px;
@@ -2116,8 +2157,10 @@ textarea.yn-input {
 }
 
 @media (pointer: coarse) {
-  .yn-wheel { width: 224px; }
-  .yn-palette { height: 224px; }
+  .yn-palette { min-height: 224px; }
+  :is(.yn-tone, .yn-color__now) { height: var(--touch-min); }
+  .yn-tone::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -8px; }
+  .yn-tone::-moz-range-thumb { width: 28px; height: 28px; }
 }
 
 /* ---------- Pessoas e categorias ---------- */
@@ -2471,6 +2514,8 @@ button.yn-chip {
   box-shadow: var(--shadow-md);
   font-weight: var(--weight-regular);
   text-align: start;
+  -webkit-user-select: none; /* no Safari, o segundo aperto viraria arrasto de texto */
+  user-select: none;
   color: var(--color-text);
 }
 
@@ -2644,6 +2689,11 @@ button.yn-chip {
 
 @media (max-width: 480px) {
   .yn-toast-region { right: var(--space-4); left: var(--space-4); max-width: none; }
+}
+
+/* Com a folha aberta, o aviso vai para cima: embaixo ele taparia as opções */
+@media (max-width: 768px) {
+  .yn-sheet > .yn-toast-region.yn-toast-region { top: calc(var(--space-4) + env(safe-area-inset-top, 0px)); bottom: auto; }
 }
 
 /* O aviso sobe acima do que está preso embaixo: nunca cobre o Salvar, o carrinho nem as páginas da lista */
@@ -4737,8 +4787,8 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
    O CSS dá a cara; ui/movimento.js liga o que depende de clique, rolagem ou carga.
    Regras: nada passa de 400 ms, e o que se usa toda hora abre sem animação. */
 
-/* Pulso: um elemento que acabou de mudar (contador do carrinho, etiqueta de status) pulsa uma vez.
-   <span class="yn-count yn-pop">4</span>, ou YNMovimento.pulsar(elemento) para repetir. */
+/* Pulso (extra: só no que acontece no máximo uma vez por dia, como a meta batida).
+   <span class="yn-badge yn-pop" data-tone="success">Meta batida</span>, ou YNMovimento.pulsar(elemento) para repetir. */
 .yn-pop { animation: yn-pop var(--duration-slow) var(--ease-spring); }
 
 /* Troca de ícone: copiou, virou ✓.
@@ -5145,9 +5195,12 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     .yn-sidebar__brand,
     .yn-context__text,
     .yn-context > svg,
-    .yn-sidebar__user-text,
-    .yn-sidebar__user > .yn-menu
+    .yn-sidebar__user-text
   ) { display: none; }
+
+  /* A conta continua à mão: os três pontos descem para baixo da foto */
+  .yn-shell[data-sidebar="collapsed"] .yn-sidebar__user { flex-direction: column; gap: var(--space-1); }
+  .yn-shell[data-sidebar="collapsed"] .yn-sidebar__user > .yn-menu > .yn-menu__list:not([popover]) { right: auto; left: 0; }
 
   .yn-shell[data-sidebar="collapsed"] .yn-context { justify-content: center; padding: var(--space-1); }
   .yn-shell[data-sidebar="collapsed"] .yn-menu--block > .yn-menu__list { right: auto; min-width: 220px; }
@@ -5246,7 +5299,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   .yn-topbar:not(:has(> .yn-nav-toggle)) { padding-inline-start: var(--space-4); }
   .yn-topbar > :is(div:has(> h1), .yn-nav-toggle + :not(.yn-btn)) { flex-basis: 96px; }
 
-  .yn-topbar > .yn-btn--primary:has(> .lucide-plus) {
+  .yn-topbar > :is(.yn-btn--primary, .yn-btn--secondary):has(> .lucide-plus) {
     gap: 0;
     width: var(--touch-min);
     margin-inline: var(--space-1);
@@ -5254,8 +5307,8 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     font-size: 0;
   }
 
-  .yn-topbar > .yn-btn--primary > .lucide-plus { width: 20px; height: 20px; }
-  .yn-topbar > .yn-btn--primary > .yn-kbd { display: none; }
+  .yn-topbar > :is(.yn-btn--primary, .yn-btn--secondary) > .lucide-plus { width: 20px; height: 20px; }
+  .yn-topbar > :is(.yn-btn--primary, .yn-btn--secondary) > .yn-kbd { display: none; }
 
   /* Modelo gaveta */
   .yn-nav-toggle { display: inline-flex; }
@@ -5578,9 +5631,9 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   .yn-progress::-webkit-progress-value { forced-color-adjust: none; background: Highlight; }
   .yn-progress::-moz-progress-bar { background: Highlight; }
   .yn-btn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-  :is(.yn-swatch > input, .yn-wheel, .yn-palette) { forced-color-adjust: none; }
+  :is(.yn-swatch > input, .yn-wheel, .yn-palette, .yn-tone), .yn-color__now::before { forced-color-adjust: none; }
   .yn-swatch:has(> input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
-  :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-tabbar [aria-current="page"], .yn-inbox__item[aria-current="true"], .yn-table tr[aria-selected="true"], .yn-choice:has(> input:checked), .yn-listbox [role="option"]:is([data-active], [aria-selected="true"])) { outline: 2px solid Highlight; outline-offset: -2px; }
+  :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-tabbar [aria-current="page"], .yn-inbox__item[aria-current="true"], .yn-table tr:is([aria-selected="true"], [aria-current="true"]), .yn-choice:has(> input:checked), .yn-listbox [role="option"]:is([data-active], [aria-selected="true"])) { outline: 2px solid Highlight; outline-offset: -2px; }
   :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-tabbar [aria-current="page"], .yn-inbox__item[aria-current="true"]):focus-visible { outline: 4px double CanvasText; } /* escolhido e com foco não é igual a só escolhido */
   .yn-tab:is([aria-selected="true"], [aria-current="page"]) { border-bottom: 2px solid Highlight; }
   .yn-badge::before,
@@ -5676,6 +5729,9 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 a.yn-kpi:active { background-color: var(--color-hover); transition-duration: 0s; }
 .yn-kanban__card-title a:active, .yn-as-table > summary:active { color: var(--color-text-muted); }
 .yn-accordion > summary { user-select: none; }
+.yn-table__sort:active, button.yn-filter:active, .yn-filter[data-applied] > button:active, .yn-dropzone:active, .yn-chip button:active,
+.yn-listbox [role="option"]:not([aria-disabled="true"]):active,
+.yn-audit__item > summary:active { background-color: var(--color-pressed); transition-duration: 0s; }
 
 :is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label):active > input:is([type="checkbox"], [type="radio"]):not(.yn-switch, :checked, :disabled) { background-color: var(--color-pressed); }
 :is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label):active > input:is(:checked, .yn-switch):not(:disabled) { opacity: 0.75; }
@@ -5686,8 +5742,8 @@ a.yn-kpi:active { background-color: var(--color-hover); transition-duration: 0s;
 /* iPhone: ali o :active acende a linha até quando a pessoa só rola a lista (WebKit 138816). Quem acende é o próprio aparelho, que
    espera 0,12 s e desiste quando a tela rola. Android e computador não entram aqui: neles o :active já faz isso */
 @supports (-webkit-touch-callout: none) {
-  :is(.yn-inbox__item, .yn-links a, .yn-nav a, .yn-menu__list :is(button, a), .yn-sheet__actions :is(button, a), .yn-accordion > summary, .yn-choice, .yn-card--action) { -webkit-tap-highlight-color: color-mix(in srgb, var(--color-text) 12%, transparent); }
-  :is(.yn-inbox__item, .yn-links a, .yn-nav a, .yn-menu__list :is(button, a), .yn-sheet__actions :is(button, a), .yn-accordion > summary, .yn-choice):active { --color-pressed: transparent; --color-hover: transparent; }
+  :is(.yn-inbox__item, .yn-links a, .yn-nav a, .yn-menu__list :is(button, a), .yn-sheet__actions :is(button, a), .yn-accordion > summary, .yn-choice, .yn-card--action, .yn-listbox [role="option"], .yn-audit__item > summary) { -webkit-tap-highlight-color: color-mix(in srgb, var(--color-text) 12%, transparent); }
+  :is(.yn-inbox__item, .yn-links a, .yn-nav a, .yn-menu__list :is(button, a), .yn-sheet__actions :is(button, a), .yn-accordion > summary, .yn-choice, .yn-listbox [role="option"], .yn-audit__item > summary):active { --color-pressed: transparent; --color-hover: transparent; }
 }
 
 /* No dedo, o toque dura menos que um piscar: quem mostra que valeu é a volta */

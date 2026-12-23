@@ -21,13 +21,19 @@ const ESCALA = [12, 14, 16, 18, 20, 24, 30, 36, 48];
 
 /* Extras vêm desligados e só entram com o sim do dono, escrito na linha "Extras ligados" do CLAUDE.md do sistema */
 const ficha = ["CLAUDE.md", "../CLAUDE.md", "../../CLAUDE.md"].find(f => existsSync(f));
-const LIGADOS = (/extras ligados[^:\n]*:\**([^\n]*)/i.exec(ficha ? readFileSync(ficha, "utf8") : "")?.[1] || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const LIGADOS = (/extras ligados[^:\n]*:\**([^\n]*)/i.exec(ficha ? readFileSync(ficha, "utf8") : "")?.[1] || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/\([^)]*\)/g, " ").split(/\b(?:nenhum|de fora|nem|menos|exceto)\b/)[0].split(/[,;.]/).filter(p => !/\b(?:nao|sem)\b/.test(p)).join(","); /* o motivo e o que ficou de fora não ligam nada */
 const EXTRAS = [
-  [/\bdata-yn-(?:wheel|palette)\b|\bdata-yn-pref=["'{\s]*cor["']|\bdata-accent=[^>]*\b(?:tinta|marinho|petroleo|oliva|terracota|ameixa)\b/, /\bcor(?:es)?\b/],
+  [/\bdata-yn-(?:wheel|palette|tone)\b|\bdata-yn-pref=["'{\s]*cor["']|\bdata-accent=[^>]*\b(?:tinta|vermelho|laranja|amarelo|verde|turquesa|azul|anil|roxo|rosa|ameixa|terracota|oliva|petroleo|marinho|grafite)\b/, /\bcor(?:es)?\b/],
   [/\bdata-glass=(?!["'{\s]*off)|\byn-glass\b|\byn-btn--glass\b/, /vidro/],
   [/\bdata-density=[^>]*\b(?:compact|touch)\b|\bdata-yn-pref=["'{\s]*densidade/, /altura|densidade|toque grande|compacta/],
   [/\bdata-yn-peek=/, /ficha ao lado/],
   [/\bdata-yn-expand\b|\byn-reveal\b/, /movimento|cartao que cresce|foto que se revela/],
+  [/\byn-kanban\b/, /quadro|kanban/],
+  [/\byn-inbox\b/, /mensagens/],
+  [/\byn-(?:catalog|grade|qty)\b/, /catalogo|grade|quantidade/],
+  [/\byn-(?:ranking|meter)\b/, /ranking|meta/],
+  [/\byn-shell--tabs\b/, /abas/],
 ];
 
 const REGRAS = [

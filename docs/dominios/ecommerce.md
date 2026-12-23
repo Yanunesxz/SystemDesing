@@ -3,7 +3,7 @@
 Regras que valem **só** para sistemas de loja: loja virtual, Mercado Livre, Shopee, atendimento ao consumidor final.
 O núcleo (formatos de dado, integrações, segurança, visual) continua valendo; este arquivo acrescenta o que é específico de loja.
 
-> Outros domínios (CRM, representantes, produção) ganham um arquivo próprio nesta pasta quando o primeiro sistema daquele tipo for construído.
+> Outros domínios: [representantes](representantes.md), [CRM](crm.md) e [atendimento](atendimento.md). Produção ganha o arquivo dela quando o primeiro sistema desse tipo for construído.
 
 ## Canais
 

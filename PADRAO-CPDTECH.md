@@ -44,8 +44,8 @@ Pergunte só o que **não** estiver claro no pedido:
 | **Catálogo, quantidade e grade** | Alguém monta pedido ou vende | O pedido chega pronto de outro sistema | Quem digita o pedido? | `.yn-catalog`, `.yn-qty`, `.yn-grade` |
 | **Ranking e régua de meta** | Tem time de vendas com meta combinada | Não tem meta: ranking só expõe as pessoas | A meta já é combinada com cada um? | `.yn-ranking`, `.yn-meter` |
 | **Ficha ao lado da lista** | Alguém confere um registro atrás do outro, no computador: liberar pedido, cobrar, aprovar cadastro | A pessoa abre um e fica nele, a ficha é comprida, ou a equipe usa mais o celular | Quantos pedidos você abre um atrás do outro, só para conferir? | [ficha-ao-lado.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/ficha-ao-lado.md) |
-| **Movimento de vitrine** (cartão que cresce, foto que se revela) | Foto de produto em página de venda; detalhe curto que se abre poucas vezes por dia | Lista de trabalho: o clique abre a ficha direto | Essa foto vende, ou só ajuda a achar o item? | [movimento-de-vitrine.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/movimento-de-vitrine.md) |
-| **Aviso de cookies e rodapé legal** | Página aberta ao público (cookies, só com rastreamento) | Sistema com login | Não pergunte: o perfil do item 6 já diz | `.yn-consent`, `.yn-legal` |
+| **Movimento de vitrine** (cartão que cresce, foto que se revela) | Foto de produto em página de venda; poucos cartões grandes, com foto | Lista de trabalho: o clique abre a ficha direto | Essa foto vende, ou só ajuda a achar o item? | [movimento-de-vitrine.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/movimento-de-vitrine.md) |
+| **Aviso de cookies e rodapé legal** | Página aberta ao público (cookies, só com rastreamento) | Sistema com login | Não pergunte: o perfil do item 7 já diz | `.yn-consent`, `.yn-legal` |
 
 Leia o arquivo só do extra que entrou. Não conseguiu abrir? Peça ao dono.
 
@@ -183,17 +183,11 @@ A cor do sinal, do ponto e da barra é mais viva que a do texto: `--color-succes
 |---|---|---|
 | Produto CPDTech, tema claro | `#000000` | `#FFFFFF` |
 | Produto CPDTech, tema escuro | `#FFFFFF` | `#000000` |
-| Sistema de cliente | **cor do cliente** | branco ou preto, o que der mais contraste (mínimo 4,5:1) |
+| Sistema de cliente | **cor do cliente**, a mesma no claro e no escuro | branco ou preto, o que der mais contraste (mínimo 4,5:1) |
 
 A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio da tela, e botão flutuante), **é aqui** (ícone da página atual, linha da aba aberta, etapa de agora) e **escolhido ou quanto já foi** (caixa marcada, opção, chave ligada, progresso, barra em destaque do gráfico). Bem clara, tinge o balão da equipe nas mensagens. **Nunca** em fundo de menu, filtro ou linha escolhida, texto corrido, título, status, anel de foco ou crédito. Tudo isso lê o mesmo token: troque só `--color-brand`.
-Se a cor do cliente sumir no fundo do tema escuro (contraste abaixo de 3:1 com `#0A0A0A`), use uma versão mais clara dela no tema escuro. São duas regras, senão quem força o tema vê a cor errada:
 
-```css
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-brand: #E3A3C2; --color-brand-contrast: #000000; } }
-:root[data-theme="dark"] { --color-brand: #E3A3C2; --color-brand-contrast: #000000; }
-```
-
-Entram no mesmo `<style>` da seção 5, depois do `:root` do cliente.
+**A cor é uma só, igual nos dois temas.** Quem vê o botão azul no claro vê o mesmo azul no escuro; um tom para cada tema confunde. O resto se acerta sozinho: a cor escura no fundo escuro (marinho) e a clara no branco (amarelo) ganham contorno, e as marcas finas (linha da aba, caixa, chave, progresso) usam `--color-brand-mark`, que ajusta o tom para não sumir. Quer ver antes? Cole o código da marca em **A cor do cliente**, na [vitrine](https://systemdesing.vercel.app).
 
 ---
 
@@ -221,11 +215,11 @@ Entram no mesmo `<style>` da seção 5, depois do `:root` do cliente.
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-TaTmwtvONA17MZjf8OwbWLlUdQ7D/ZD9ZJw/JdtQz/v8NjOuqI8hMBkyMzNJzGG4" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-jrj2r04tBFbQgvXyPwFG3ebO/DwPM2IgZT+z8t1Gk+vQvFzokljbTj4kaTITTZgr" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-vPEX3a/g7VKsnm5/dNeJiQslFHB4FORaKMN8A2EqUjGcbc8dPg6n3RThbZGIb7u5" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-+Ut0RQ+n4Rpy6xp1J3UszBe7aiOgPoflOaqtwwjeSNsqcgZzdTvZSDl7mMkvpBxR" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-gwxXdmdCPd3k4H63FCVFO6Ou4q8X3E/cpNV8AyZkcHiBTtACUvZqYDdXOaL/mRoy" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-5Uo59JA5mTH0UJOWYVrk0vJ9ydS03nBbM8VtdgfuInsM04oo8+YQjphL6LbQpbIC" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -382,7 +376,7 @@ Todo sistema tem a mesma casca. Quem usa um sistema da CPDTech acha tudo no mesm
     <button type="button"><i data-lucide="ellipsis"></i>Mais</button>
   </nav> -->
 </div>
-<script src="sistema.js"></script>  <!-- o script abaixo -->
+<script src="/sistema.js"></script>  <!-- o script abaixo, na pasta pública -->
 </body>
 </html>
 ```
@@ -443,22 +437,24 @@ No computador os dois são iguais: menu lateral fixo, que recolhe para só ícon
 
 ### Configurações da conta e Aparência
 
-**Todo sistema com login tem Configurações da conta,** aberta pelo nome da pessoa no fim do menu, com quatro abas (`?aba=` no endereço): **Perfil** (nome, foto, telefone; tem Salvar), **Aparência** (vale na hora, sem Salvar), **Avisos** (o que recebe e por onde) e **Segurança** (trocar a senha, segundo fator, sair dos outros aparelhos). Aba sem nada para mostrar não aparece. Configuração da empresa é outra tela, só para quem administra. Pronta em https://github.com/Yanunesxz/SystemDesing/blob/main/ui/exemplos/configuracoes.html
+**Todo sistema com login tem Configurações da conta,** aberta no "⋮" ao lado do nome da pessoa, no fim do menu, com quatro abas (`?aba=` no endereço): **Perfil** (nome, foto, telefone; tem Salvar), **Aparência** (vale na hora, sem Salvar), **Avisos** (o que recebe e por onde) e **Segurança** (trocar a senha, segundo fator, sair dos outros aparelhos). Aba sem nada para mostrar não aparece. Configuração da empresa é outra tela, só para quem administra. Pronta em https://github.com/Yanunesxz/SystemDesing/blob/main/ui/exemplos/configuracoes.html
 
 **Aparência é o que a pessoa escolhe para ela.** O `movimento.js` aplica, guarda no aparelho, marca a opção certa e acompanha as outras abas; em React é o mesmo HTML em JSX, sem `checked`: quem marca a opção certa é o script.
 
 **Em todo sistema, só o tema:**
 
 ```html
-<div class="yn-field"><span class="yn-label" id="tema">Tema</span>
+<section class="yn-form-section">
+  <div class="yn-form-section__intro"><h2 id="tema">Tema</h2><p>Igual ao aparelho, ou sempre o mesmo.</p></div>
   <div class="yn-segmented" role="group" aria-labelledby="tema">
     <button type="button" data-yn-pref="tema" value="" aria-pressed="true"><i data-lucide="monitor"></i>Aparelho</button>
     <button type="button" data-yn-pref="tema" value="light" aria-pressed="false"><i data-lucide="sun"></i>Claro</button>
     <button type="button" data-yn-pref="tema" value="dark" aria-pressed="false"><i data-lucide="moon"></i>Escuro</button>
-  </div></div>
+  </div>
+</section>
 ```
 
-Cor, altura das linhas e vidro são extras (seção 0): só o projeto que ligou põe a escolha aqui, embaixo do tema, com o HTML do arquivo do extra. A escolha de cor completa tem as principais prontas, a cartela (19 cores em 9 tons, de clicar) e a roda (de arrastar). Nunca o seletor de cor do navegador nem campo de código: o padrão acerta a claridade e a letra de cada cor, e ali não teria como.
+Cor, altura das linhas e vidro são extras (seção 0): só o projeto que ligou põe a escolha aqui, embaixo do tema, com o HTML do arquivo do extra. A escolha de cor completa tem 15 cores prontas, a cartela (19 cores em 9 tons, de clicar), a roda (de arrastar), a régua (de escurecer) e o código. Nunca o seletor de cor do navegador (`<input type="color">`): ali o texto do botão pode sumir; aqui a letra sai branca ou preta, a que se lê em cada cor.
 
 Pelo código: `YNMovimento.preferir("tema", "dark")` (`""` volta ao padrão). Para guardar no perfil, ouça `yn-preference` no `document` (`ev.detail.nome`, `ev.detail.valor`).
 
@@ -588,11 +584,11 @@ A única tela fora da casca. **À esquerda o que está acontecendo, à direita o
 | Quem vê | Só papel de gestão (dono, gerente, administrador). Os outros papéis abrem na tela de trabalho deles |
 | Topo | `<div><p class="yn-eyebrow" role="status">Atualizado às 14:32</p><h1>Visão geral</h1></div>` (o horário fica ao lado do título; no celular, embaixo) e um botão de atualizar (`refresh-cw`, com `aria-label`) |
 | Abas | Se dividir, `.yn-segmented` com **Hoje** primeiro e depois o período (**Mês** ou **Semana**). No máximo 3 |
-| Blocos | De 3 a 6 por aba, cada um num `.yn-block`: pendências em `.yn-links`, meta em `.yn-meter`, equipe em `.yn-ranking`; números em `.yn-kpis` e aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` |
+| Blocos | De 3 a 6 por aba, cada um num `.yn-block`: pendências em `.yn-links` e, só no projeto com o extra "Ranking e régua de meta" (seção 0), meta em `.yn-meter` e equipe em `.yn-ranking`; números em `.yn-kpis` e aprovação em `.yn-decision`. Uma coluna no celular; no monitor, `.yn-cols` |
 | Instalar | `.yn-next` com "Deixe a Visão geral na tela do celular" e, num `.yn-row`, os botões "Instalar" e "Agora não" |
 
 1. **Feita para 375px.** Uma coluna, sem tabela, sem quadro, sem rolagem lateral. No computador a mesma rota se abre em dois lados (`.yn-cols`); lá quem manda é o Painel.
-2. **Primeiro o que pede decisão** (aprovação parada, prazo vencido, integração com erro), depois o número do dia, depois a meta.
+2. **Primeiro o que pede decisão** (aprovação parada, prazo vencido, integração com erro), depois o número do dia e, se houver meta combinada, a meta.
 3. **Cada bloco é um número ou uma lista curta** (até 5 linhas), com comparação ("vs. ontem", "62% da meta") e **um toque que leva à tela que trabalha aquele número, já filtrada**. Número que não leva a lugar nenhum sai.
 4. **Só leitura e ação de um toque** (Aprovar ou Recusar). Nada de formulário aqui.
 5. **De 3 a 6 blocos por aba.** O sétimo vai para o Painel.
@@ -604,10 +600,10 @@ A única tela fora da casca. **À esquerda o que está acontecendo, à direita o
 
 - Manifesto (`vite-plugin-pwa`, modo `prompt`): `name`, `short_name` (até 12 letras), `start_url: "/"`, `display: "standalone"`, `theme_color` e `background_color` dos tokens, ícones de 192px e 512px e um `maskable`. iPhone: `<link rel="apple-touch-icon">` de 180px, sem transparência.
 - A rota `/` decide: gestor no celular (ou no app instalado) vai para `/visao-geral`; os outros papéis, para a tela de trabalho deles.
-- Convite para instalar na Visão geral e em Configurações, nunca em janela que pula sozinha. Android (Chrome): o botão chama o pedido do navegador (`beforeinstallprompt`). iPhone (Safari): não existe botão; mostre "Compartilhar → Adicionar à Tela de Início". Some depois de instalado (`display-mode: standalone`) ou no "Agora não".
+- Convite para instalar na Visão geral e em Configurações, nunca em janela que pula sozinha. Android (Chrome): o botão chama o pedido do navegador (`beforeinstallprompt`). iPhone (Safari): não existe botão; mostre "No Safari: toque em Compartilhar e depois em Adicionar à Tela de Início." Some depois de instalado (`display-mode: standalone`) ou no "Agora não".
 - Teste em Android e iPhone de verdade. Os critérios de instalação mudam: confira na documentação oficial do Chrome e do Safari.
 
-**Sugestão de partida por tipo de negócio** (proponha, o dono aprova):
+**Sugestão de partida por tipo de negócio** (proponha, o dono aprova; meta e ranking, só com o extra da seção 0):
 
 | Tipo | Hoje | Período |
 |---|---|---|
@@ -616,7 +612,7 @@ A única tela fora da casca. **À esquerda o que está acontecendo, à direita o
 | Atendimento | Casos vencidos ou vencendo hoje; exceções para aprovar; fila sem responsável; tempo da primeira resposta; WhatsApp desconectado | Abertos e resolvidos; motivos mais comuns; fila de cada pessoa |
 | Loja e marketplaces | Vendas do dia por canal; pedidos para enviar hoje e atrasados; perguntas e reclamações sem resposta; anúncios pausados ou sem estoque; integração com erro | Faturamento contra a meta; mais vendidos; cancelamentos e devoluções |
 
-Outro tipo de negócio: use a mesma lógica (o que trava hoje → o número do dia → a meta). Tela de exemplo: https://github.com/Yanunesxz/SystemDesing/blob/main/ui/exemplos/visao-geral.html
+Outro tipo de negócio: use a mesma lógica (o que trava hoje → o número do dia → como foi o período). Tela de exemplo: https://github.com/Yanunesxz/SystemDesing/blob/main/ui/exemplos/visao-geral.html
 
 ### Lista de trabalho (pedidos, clientes, casos, anúncios)
 
@@ -652,7 +648,7 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
     </div>
     <!-- Largura em TODAS as colunas. data-col="support" aparece com 960px de área; "extra", com 1.200px -->
     <table class="yn-table yn-table--list yn-table--fixed">
-      <colgroup><col style="width: 40px"><col style="width: 200px"><col style="width: 80px"><col data-col="support" style="width: 120px"><col style="width: 160px"><col style="width: 136px"><col style="width: 116px"><col style="width: 44px"></colgroup>
+      <colgroup><col style="width: 40px"><col style="width: 190px"><col style="width: 80px"><col data-col="support" style="width: 120px"><col style="width: 160px"><col style="width: 136px"><col style="width: 116px"><col style="width: 44px"></colgroup>
       <thead><tr>
         <th class="yn-table__check"><label><input type="checkbox" data-yn-all aria-label="Selecionar todos"></label></th>
         <th scope="col">Cliente</th><th scope="col">Pedido</th><th scope="col" data-col="support">Canal</th><th scope="col">Status</th>
@@ -687,7 +683,8 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 - **Filtros:** até cinco campos no `.yn-filters`; o que passar vira aba ou sai. No computador o campo ligado fica marcado e o "Limpar" aparece ao lado; no celular o botão "Filtros" mostra quantos: não repita em etiqueta. "Ordenar por" só no celular: `<div class="yn-field yn-field--sheet">`. A primeira opção de todo `<select>` é "todos".
 - **Tela sem barra de filtros** (quadro, relatório): etiquetas num `.yn-row`. Ligada: `<span class="yn-filter" data-applied><button type="button">Canal <strong>Shopee</strong></button><button type="button" aria-label="Tirar o filtro Canal"><i data-lucide="x"></i></button></span>`; disponível, tracejada: `<button class="yn-filter" type="button">Status</button>`.
 - **Carregar:** primeira vez, `<table aria-busy="true">` com linhas vazias, mantendo o `data-cell` nas células que aparecem no celular. Trocar de página, filtro ou ordem: as linhas ficam, mais claras (`aria-busy="true"`).
-- **Cinco vazios diferentes:** vazia de verdade (diz como o primeiro item entra), filtro sem resultado (repete o filtro e oferece "Limpar filtros"), erro (o que houve e "Tentar de novo") tudo resolvido ("Nada esperando você hoje.") e sem permissão ("Você não vê os pedidos da Loja Joinville. Peça ao gestor."): a RLS esconde as linhas sem dar erro, então o sistema confere o papel antes de dizer que está vazio. Embaixo do cabeçalho da lista: `yn-empty yn-empty--start`.
+- **Cinco vazios diferentes:** vazia de verdade (diz como o primeiro item entra), filtro sem resultado (repete o filtro e oferece "Limpar filtros"), erro (o que houve e "Tentar de novo"), tudo resolvido ("Nada esperando você hoje.") e sem permissão ("Você não vê os pedidos da Loja Joinville. Peça ao gestor."): a RLS esconde as linhas sem dar erro, então o sistema confere o papel antes de dizer que está vazio. Embaixo do cabeçalho da lista: `yn-empty yn-empty--start`.
+- **"Mostrar mais" ou páginas?** Lista de que se lê o começo (conversas, histórico, resultado de busca): `<button class="yn-btn yn-btn--secondary" type="button">Mostrar mais 50</button>` no `.yn-data__foot`, ao lado de "50 de 312"; as que já estão na tela ficam. Lista que a pessoa percorre até o fim ou onde volta ao mesmo ponto: `.yn-pagination`. Nunca carregar sozinho ao rolar: o rodapé foge e ninguém sabe quanto falta.
 - Total e contagem saem do banco, com o mesmo filtro. Aba, filtro, ordem e página ficam na URL.
 
 ### Ficha (pedido, cliente, ordem de serviço)
@@ -777,10 +774,10 @@ Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "
 | Grupo de caixas | `<fieldset class="yn-fieldset"><legend>O que ficou junto</legend><label class="yn-check"><input type="checkbox"> Capinha</label>...</fieldset>` |
 | Escolha com explicação | `<label class="yn-choice"><input type="radio" name="frete"><span><strong>Mercado Envios</strong><span>Etiqueta pronta, coleta às 15:00</span></span></label>` |
 | Escolha de visão | `<div class="yn-segmented" role="group" aria-label="Ver como"><button aria-pressed="true">Lista</button><button aria-pressed="false">Quadro</button></div>` |
-| Escolha de cor (extra) | `.yn-color` > `.yn-swatches` (as principais), `.yn-palette` com `data-yn-palette` (a cartela, de clicar) e `.yn-wheel` com `data-yn-wheel` (a roda, de arrastar), com o `ui/cor.js`: HTML em cor-por-pessoa.md (seção 0). `yn-swatches--dots` são só as bolinhas, para uma barra |
+| Escolha de cor (extra) | `.yn-color` > `.yn-swatches` (as prontas), `.yn-palette` com `data-yn-palette` (a cartela, de clicar), `.yn-wheel` com `data-yn-wheel` (a roda, de arrastar), `.yn-tone` com `data-yn-tone` (a régua, de escurecer) e `.yn-color__now` (nome e código), com o `ui/cor.js`: HTML em cor-por-pessoa.md (seção 0). `yn-swatches--dots` são só as bolinhas, para uma barra |
 | Busca com lista | `<div class="yn-combobox"><input class="yn-input" id="cliente" role="combobox" aria-expanded="false" aria-controls="l1"><ul class="yn-listbox" role="listbox" id="l1"></ul></div>` + `YNMovimento.sugerir(campo, { procurar: texto => api.clientes(texto), escolher: cliente => {} })`. `procurar` devolve `[{ nome, apoio }]` ou uma promessa; setas movem, Enter escolhe, Esc fecha. Sem resultado, `vazio: { acao: "Cadastrar cliente", executar }` põe o botão. Em React: `useEffect(() => YNMovimento.sugerir(ref.current, { procurar: t => api.clientes(t), escolher: cliente => setPedido(p => ({ ...p, cliente })) }), [])`, com as dependências vazias e sempre `p => ...`: `{ ...pedido }` ali dentro é o pedido da primeira tela e apaga o que a pessoa já digitou. Mudou o texto depois de escolher, a escolha não vale mais: `onChange={() => setPedido(p => ({ ...p, cliente: null }))}` no campo; em HTML, `campo.addEventListener("input", () => pedido.cliente = null)` |
 | Filtro rápido fora de lista | `<div class="yn-chips"><button class="yn-chip" aria-pressed="true">Atrasados <span class="yn-count">3</span></button></div>` |
-| Abas / trilha / paginação | `<div class="yn-tabs" role="tablist" data-yn-tabs><button class="yn-tab" type="button" role="tab" aria-selected="true" aria-controls="resumo">Resumo</button>...</div>`: com `data-yn-tabs`, clique e setas mostram o painel do `aria-controls` (os outros começam com `hidden`). Em React a aba é estado: deixe sem o `data-yn-tabs` e sem o `tabindex`, para o Tab passar por todas · `<nav class="yn-breadcrumb"><ol><li><a>Clientes</a></li>...</ol></nav>` · `<nav class="yn-pagination">...<button aria-current="page">3</button></nav>` |
+| Abas / trilha / paginação | `<div class="yn-tabs" role="tablist" data-yn-tabs><button class="yn-tab" type="button" role="tab" aria-selected="true" aria-controls="resumo">Resumo</button>...</div>`: com `data-yn-tabs`, clique e setas mostram o painel do `aria-controls` (os outros começam com `hidden`). Para guardar a aba no endereço, ouça `yn-tab` na `.yn-tabs` (`ev.detail.aba`), não o `click`: a seta troca de aba sem clicar. Em React a aba é estado: deixe sem o `data-yn-tabs` e sem o `tabindex`, para o Tab passar por todas · `<nav class="yn-breadcrumb"><ol><li><a>Clientes</a></li>...</ol></nav>` · `<nav class="yn-pagination">...<button aria-current="page">3</button></nav>` |
 | Menu de ações | `<details class="yn-menu"><summary class="yn-btn yn-btn--secondary">Ações</summary><div class="yn-menu__list" data-title="Pedido 4817"><button>Editar</button><hr><button class="yn-menu__item--danger">Excluir</button></div></details>`. Com estado em React: `<details className="yn-menu" open={aberto} onToggle={e => setAberto(e.currentTarget.open)}>` |
 | Dica | `<button class="yn-btn yn-btn--ghost yn-btn--icon yn-tooltip" data-tooltip="Exportar" aria-label="Exportar">...</button>`. Não aparece no celular: o que a pessoa precisa ler vai na tela |
 | Perguntar antes do que não volta | `await YNMovimento.perguntar({ titulo: "Excluir o pedido 4821?", texto: "O histórico some para todos.", acao: "Excluir pedido", perigo: true, fazendo: "Excluindo", feito: "Pedido 4821 excluído.", executar: () => api.excluir(4821) })`. Nunca `confirm()` |
@@ -834,7 +831,7 @@ Vale em todo sistema, com ou sem extra. **Os quatro prazos de um clique:**
 5. **Escureceu, travou:** `showModal()` só quando a pessoa não pode mexer no resto. Precisa olhar a lista para preencher? Não é gaveta: é a página, ou a ficha ao lado se o projeto tem esse extra. Fechou? Some na hora; quem anima é a abertura.
 6. **Nada gira escondido.** Tire o esqueleto e o "carregando" da página quando o dado chega; escondido com `opacity` ou fora da tela, ele continua gastando.
 7. **Janela, ficha e troca de página sem `startViewTransition`, sem `<ViewTransition>` do React e sem `viewTransition` no link:** o navegador fotografa a página inteira, segura a tela (medimos de 0,05 a 0,4 s) e perde o clique dado nesse meio. O `conferir-padrao.mjs` barra.
-8. **Página comprida desenha só o que está à vista:** `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada bloco repetido (card, dia, coluna). Em linha de tabela não ajuda: pagine de 50 em 50.
+8. **Página comprida desenha só o que está à vista:** `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada bloco repetido (card, dia, coluna), a partir de umas mil peças na tela. Em linha de tabela não ajuda: pagine de 50 em 50.
 9. **Leia tudo, depois escreva.** Medir e mudar elemento por elemento num laço refaz a conta da página a cada volta.
 10. **Arrastar mexe só na peça.** Arrastou, digitou, escolheu cor: a tela inteira muda quando a mão para ou solta.
 11. **Confira num computador fraco:** no Chrome, Performance com CPU 4 vezes mais lenta, clique nas cinco ações mais usadas. Passou de 200 ms, conserte. `YNMovimento.vigiar()` avisa no console.
@@ -843,7 +840,7 @@ Vale em todo sistema, com ou sem extra. **Os quatro prazos de um clique:**
 
 O movimento serve para **confirmar** que deu certo, **guiar o olho** quando a tela muda e **mostrar o que está na frente**. Fora isso, não existe. *Se eu tirar esta animação, a pessoa perde alguma informação?* Se não perde, tire.
 
-1. **Quanto mais se usa, menos se mexe.** Menu, busca com lista, abas, filtro e troca de tema abrem sem animação. Janela e aviso, até 200 ms. Nada passa de 400 ms, e isso é teto, não meta. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
+1. **Quanto mais se usa, menos se mexe.** Dezenas de vezes por dia (menu, busca, aba, filtro, tema, salvar): sem animação, ou até 120 ms. Algumas vezes por hora (janela, aviso): até 200 ms. Raro (venda ganha): até 400 ms, que é teto, não meta. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
 2. **A animação nunca segura o clique.** A tela responde primeiro.
 3. **Quem pede menos movimento é atendido.** O CSS já segue o "reduzir movimento" do aparelho; `<html data-motion="off">` desliga para quem escolheu isso no sistema. Só o "carregando" continua girando.
 
@@ -879,7 +876,7 @@ O movimento serve para **confirmar** que deu certo, **guiar o olho** quando a te
 | `avisar(texto, { desfazer })` | Aviso rápido. Com Desfazer fica 10 s, `Ctrl+Z` também desfaz e, se a volta falhar, diz e oferece "Tentar de novo" |
 | `sugerir(campo, { procurar, escolher, vazio })` | Busca com lista (`.yn-combobox`): espera a pessoa parar de digitar, ignora resposta atrasada, marca o trecho achado e diz quantos achou. Devolve a função que desliga |
 | `anunciar(texto)` | Fala com o leitor de tela sem mexer na tela: "12 pedidos encontrados" |
-| `confirmar(botao, "Salvo")`, `pulsar(elemento)`, `trocar(elemento, true)` | Só a confirmação, pulso simples, liga um `.yn-swap` |
+| `confirmar(botao, "Salvo")`, `pulsar(elemento)`, `trocar(elemento, true)` | Só a confirmação; pulso (extra: só no que acontece no máximo uma vez por dia); liga um `.yn-swap` |
 | `expandir(card, dialog)`, `recolher(dialog)` | O mesmo de `data-yn-expand` e `data-yn-collapse`, pelo código |
 | `preferir(nome, valor)` | Tema, cor, vidro ou densidade pelo código; `""` volta ao padrão |
 | `naHora({ aplicar, enviar, desfazer })` | Mostra o resultado na tela, envia e desfaz se o servidor recusar |
@@ -892,7 +889,7 @@ YNMovimento.avisar(ids.length + " pedidos arquivados.", { desfazer: () => api.de
 
 // Resultado na tela antes de o servidor confirmar
 YNMovimento.naHora({
-  aplicar: () => { total.textContent = ++itens; YNMovimento.pulsar(total); },
+  aplicar: () => { total.textContent = ++itens; },
   enviar: () => api.adicionarAoCarrinho(produto),
   desfazer: () => { total.textContent = --itens; }   // o aviso sai sozinho; falhou: "..." troca o texto
 });
@@ -1094,7 +1091,7 @@ Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de
 | 14. Postel (aceite qualquer formato) | CPF com ou sem ponto, CNPJ com letra minúscula, telefone com ou sem 55, valor com vírgula ou ponto; grava padronizado; o erro mostra o formato certo e não apaga o que foi digitado |
 | 15. Murphy (vai dar errado) | Fila sem internet, botão que trava enquanto grava, "A cadastrar", faixa de integração parada, confirmação com o nome do item e "Desfazer" |
 | 16. Semelhança | Mesma ação, mesmo visual (`yn-*`), em todo o sistema |
-| 17. Conectividade uniforme | O que é do mesmo assunto fica no mesmo card ou ligado por linha (`.yn-steps`, `.yn-timeline`) |
+| 17. Conectividade uniforme | O que é do mesmo assunto fica no mesmo bloco (`.yn-block`) ou ligado por linha (`.yn-steps`, `.yn-timeline`). Caixa (`.yn-card`) só se for um objeto |
 | 18. Parkinson (a tarefa ocupa todo o tempo) | Prazo visível e verdadeiro (`.yn-deadline`); nada de urgência falsa |
 | 19. Carga cognitiva | Um assunto por tela, texto curto com verbo, palavras do negócio, valor padrão, avançado escondido |
 | 20. Gradiente de meta | Mostrar quanto falta: `.yn-meter`, etapas, "Faltam R$ 40,00 para o frete grátis" |
@@ -1159,7 +1156,7 @@ Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de
 
 Modelos (troque o que está entre colchetes; preço e valor ficam fora):
 
-1. **Entendimento (fase 1):** "Oi, [nome]! Resumo do que entendi, para você confirmar. Problema: [uma frase]. Quem usa: [papéis]. Vamos medir: [número, hoje e meta]. A primeira versão faz: [tarefas]. Fica para depois: [lista]. Está certo? Se estiver, responde "ok" que eu sigo para as telas."
+1. **Entendimento (fase 1):** "Oi, [nome]! Resumo do que entendi, para você confirmar. Problema: [uma frase]. Quem usa: [papéis]. Vamos medir: [número, hoje e meta]. A primeira versão faz: [tarefas]. Fica para depois: [lista]. Extras: [o que entra e por quê; o que deixei de fora, ou "nenhum"]. Está certo? Se estiver, responde "ok" que eu sigo para as telas."
 2. **Prévia para testar:** "[nome], a prévia de [tela] está pronta: [link]. Abre no celular e tenta [tarefa]. Os dados são de exemplo. Me conta onde travou. Preciso do retorno até [dia] para manter o prazo."
 3. **Resumo da semana:** "Feito: [itens]. Próxima semana: [itens]. Preciso de você: [decisão ou acesso] até [dia]. Entrega: [mantida / nova data e por quê]."
 4. **Pedido fora do combinado:** "[pedido] não estava no combinado da primeira versão. Dá para fazer depois da entrega, ou agora tirando [item] ou passando a entrega para [data]. Qual você prefere?"
@@ -1280,7 +1277,7 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-Ad5c6q5mDodK+LVvt94U+s8ZRsdREx9KujWhJ6orLyGQn6+yP802RsFs8QSNUmNh" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-LKWyk/qzhKuYwmi/PZ7si250PlngliJI/1z2+ZjefYXZTxGRW+o2Zxn8JnPYW2/3" crossorigin="anonymous" defer></script>
 <script src="/diagnostico-tela.js" defer></script>
 ```
 

@@ -168,7 +168,7 @@
   --shadow-md: 0 2px 4px rgb(0 0 0 / 0.05), 0 10px 24px -6px rgb(0 0 0 / 0.16);
 
   /* Movimento (docs/02-visual.md, "Movimento").
-     Nada passa de 400 ms: acima disso a pessoa acha que travou (limiar de Doherty).
+     Nada passa de 400 ms: é o teto de animação grande. A resposta do clique é outra conta: até 200 ms.
      O que se usa toda hora (menu, busca, abas) abre sem animação. */
   --duration-fast: 120ms;    /* cor, borda, toque do botão, ficha ao lado */
   --duration-normal: 200ms;  /* janela, aviso, troca de ícone, cartão que cresce */
@@ -368,24 +368,34 @@
 
 /* ---------- 3. ESCOLHA DA PESSOA ---------- */
 /* Cor escolhida pela pessoa. Extra, desligado de fábrica: sem o atributo vale a cor do sistema (a do cliente, ou preto e
-   branco), e é assim na maioria dos projetos. Quem liga mostra o seletor (.yn-color). São seis prontas (data-accent="petroleo")
-   e todas as outras, na cartela e na roda (data-accent="#claro #escuro #texto-no-claro #texto-no-escuro", que o ui/cor.js escreve).
-   Tudo que usa a marca acompanha: botão principal, página atual, aba, caixa marcada, etapa, gráfico e seleção. Status, foco e
-   texto não mudam. O valor claro e o escuro ficam na própria peça também: a amostra do seletor se pinta sozinha. */
-[data-accent="tinta"] { --accent-light: #000000; --accent-dark: #FFFFFF; }
-[data-accent="marinho"] { --accent-light: #213966; --accent-dark: #A5BFEC; }
-[data-accent="petroleo"] { --accent-light: #065765; --accent-dark: #7EC9D1; }
-[data-accent="oliva"] { --accent-light: #494A26; --accent-dark: #BDC393; }
-[data-accent="terracota"] { --accent-light: #8E371B; --accent-dark: #E8AA8B; }
-[data-accent="ameixa"] { --accent-light: #6B2B61; --accent-dark: #D8A8D8; }
+   branco), e é assim na maioria dos projetos. Quem liga mostra o seletor (.yn-color). A cor é UMA SÓ e vale igual no claro e no
+   escuro: a que a pessoa vê na escolha é a que sai no botão. São quinze prontas (data-accent="petroleo") e todas as outras, na
+   cartela, na roda e na régua (data-accent="#2563d9 #ffffff", a cor e a letra em cima dela, que o ui/cor.js escreve).
+   Tudo que usa a marca acompanha: botão principal, página atual, aba, caixa marcada, etapa, gráfico e seleção. Nas marcas finas
+   o tom se ajusta sozinho para não sumir no fundo (--color-brand-mark). Status, foco e texto não mudam. O valor fica na própria
+   peça também: a amostra do seletor se pinta sozinha. */
+[data-accent="vermelho"] { --accent: #C62A3C; }
+[data-accent="laranja"] { --accent: #EE7A1C; --accent-on: #000000; }
+[data-accent="amarelo"] { --accent: #F2B90F; --accent-on: #000000; }
+[data-accent="verde"] { --accent: #1F7A4C; }
+[data-accent="turquesa"] { --accent: #0E7C86; }
+[data-accent="azul"] { --accent: #2563D9; }
+[data-accent="anil"] { --accent: #3F4FC4; }
+[data-accent="roxo"] { --accent: #6C47C6; }
+[data-accent="rosa"] { --accent: #D13C78; }
+[data-accent="ameixa"] { --accent: #6B2B61; }
+[data-accent="terracota"] { --accent: #8E371B; }
+[data-accent="oliva"] { --accent: #5B5F2C; }
+[data-accent="petroleo"] { --accent: #065765; }
+[data-accent="marinho"] { --accent: #213966; }
+[data-accent="grafite"] { --accent: #3F4650; }
 
-html:root:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"], [data-accent^="#"]) { --color-brand: var(--accent-light, var(--yn-black)); --color-brand-contrast: var(--accent-on, #FFFFFF); }
+html:root[data-accent] { --color-brand: var(--accent, var(--yn-black)); --color-brand-contrast: var(--accent-on, #FFFFFF); }
 
-@media (prefers-color-scheme: dark) {
-  html:root:not([data-theme="light"]):is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"], [data-accent^="#"]) { --color-brand: var(--accent-dark, var(--yn-white)); --color-brand-contrast: var(--accent-on-dark, #0A0A0A); }
-}
-
-html:root[data-theme="dark"]:is([data-accent="tinta"], [data-accent="marinho"], [data-accent="petroleo"], [data-accent="oliva"], [data-accent="terracota"], [data-accent="ameixa"], [data-accent^="#"]) { --color-brand: var(--accent-dark, var(--yn-white)); --color-brand-contrast: var(--accent-on-dark, #0A0A0A); }
+/* Preto (em sistema de cliente com cor): o único que troca de lado, porque preto no preto some */
+[data-accent="tinta"] { --accent: var(--yn-black); --accent-on: var(--yn-white); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [data-accent="tinta"], :root[data-accent="tinta"]:not([data-theme="light"]) { --accent: var(--yn-white); --accent-on: var(--yn-black); } }
+:root[data-theme="dark"] [data-accent="tinta"], :root[data-accent="tinta"][data-theme="dark"] { --accent: var(--yn-white); --accent-on: var(--yn-black); }
 
 /* Vidro: <html data-glass="on">, ou só na área com foto ou mapa (<div data-glass="on">). Continua cheio para quem desligou
    em Aparência (data-glass="off" no <html>), em aparelho fraco, com "reduzir transparência" ou "aumentar contraste" ligado e

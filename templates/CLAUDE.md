@@ -26,7 +26,7 @@ Siga o processo de criação da seção 0 do padrão: veja em `ESTADO.md` a fase
 - **Fica fora da primeira versão:** TODO
 - **Produto CPDTech ou cliente:** TODO
 - **Se for de cliente, cor principal:** TODO (ex.: `#D7263D`)
-- **Extras ligados:** TODO (os que o dono aprovou, cada um com o motivo, ou "nenhum"; ver "Base e extras" na seção 0 do padrão). Não ligue outro sem o dono aprovar
+- **Extras ligados:** TODO (os que o dono aprovou: nomes separados por vírgula, com o motivo entre parênteses, ou "nenhum"; ver "Base e extras" na seção 0 do padrão). Não ligue outro sem o dono aprovar
 - **Domínio:** TODO (representantes, CRM, atendimento, e-commerce ou outro; ver `docs/dominios/` do SystemDesing)
 - **Menu no celular:** TODO (gaveta = escritório; abas embaixo = quem trabalha na rua)
 - **Visão geral (o que o gestor vê no celular):** TODO (blocos de "Hoje" e do período, na ordem, e para onde cada um leva; aprovado pelo dono na fase 2)

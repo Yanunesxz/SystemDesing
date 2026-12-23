@@ -17,14 +17,14 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 | 7 | Efeito Von Restorff | O diferente é lembrado | Só uma coisa se destaca por tela; janela aberta escurece o resto |
 | 8 | Lei de Fitts (distância) | Alvo longe demora mais | Ações em sequência ficam juntas; ação principal colada no último campo e no alcance do polegar |
 | 9 | Efeito de posição serial | Lembra-se do primeiro e do último | O mais usado vai no começo do menu; o que pede ação vai no topo da lista |
-| 10 | Regra do pico-fim | Vale o momento mais forte e o fim | Confirmação de sucesso caprichada (o botão pulsa uma vez), com o próximo passo |
+| 10 | Regra do pico-fim | Vale o momento mais forte e o fim | Confirmação de sucesso caprichada (✓ e a palavra no próprio botão), com o próximo passo |
 | 11 | Efeito Zeigarnik | O que ficou pela metade gruda na cabeça | Mostrar rascunho, progresso e o que falta |
 | 12 | Navalha de Occam | O mais simples que resolve é o melhor | Campo, tela ou etapa sem motivo sai |
 | 13 | Lei de Tesler | A complexidade não some, muda de lado | O sistema faz o trabalho chato (CEP, cálculo, valor padrão) |
 | 14 | Lei de Postel | Aceite qualquer formato, guarde no formato certo | CPF com ou sem ponto; telefone com ou sem 55 |
 | 15 | Lei de Murphy | Se pode dar errado, vai dar | Sem internet, clique duplo e integração parada pensados antes |
 | 16 | Lei da semelhança | O que é parecido parece ter a mesma função | Mesma ação, mesmo visual, em todo o sistema |
-| 17 | Conectividade uniforme | O que está ligado parece relacionado | O que é do mesmo assunto fica no mesmo card ou ligado por linha |
+| 17 | Conectividade uniforme | O que está ligado parece relacionado | O que é do mesmo assunto fica no mesmo bloco ou ligado por linha |
 | 18 | Lei de Parkinson | A tarefa ocupa todo o tempo que tiver | Prazo visível e verdadeiro |
 | 19 | Carga cognitiva | Esforço mental para usar a tela | Um assunto por tela, texto curto, valor padrão |
 | 20 | Efeito gradiente de meta | Perto da meta, a pessoa acelera | Mostrar quanto falta |
@@ -153,7 +153,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 17. Conectividade uniforme
 - **O que diz:** coisas ligadas por linha ou dentro da mesma caixa parecem relacionadas, mais até do que coisas só próximas.
-- **Regra:** o que é do mesmo assunto fica no mesmo card (`.yn-card`) ou ligado por linha (`.yn-steps`, `.yn-timeline`). Para separar assuntos, use outra caixa ou um divisor.
+- **Regra:** o que é do mesmo assunto fica no mesmo bloco (`.yn-block`) ou ligado por linha (`.yn-steps`, `.yn-timeline`). Caixa (`.yn-card`) só para um objeto: um pedido, um cliente. Para separar assuntos, espaço e o risco do bloco, nunca outra caixa ([10](10-acabamento.md)).
 - **Exemplo:** o histórico do pedido usa uma linha ligando as etapas, do recebido ao entregue.
 
 ### 18. Lei de Parkinson

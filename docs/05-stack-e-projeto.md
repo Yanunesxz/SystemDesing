@@ -107,7 +107,7 @@ Todo sistema pode ser colocado na tela inicial do celular, com ícone próprio, 
 - **O ícone abre a [Visão geral](02-visual.md#visão-geral-a-tela-do-gestor-no-celular) para o gestor.** A rota `/` decide: gestor no celular (ou no app instalado) vai para `/visao-geral`; os outros papéis, para a tela de trabalho deles.
 - **Convite para instalar** na Visão geral e em Configurações, nunca em janela que pula sozinha:
   - Android (Chrome): botão "Instalar", que chama o pedido do navegador (`beforeinstallprompt`);
-  - iPhone (Safari): não existe botão; mostre o caminho "Compartilhar → Adicionar à Tela de Início";
+  - iPhone (Safari): não existe botão; mostre "No Safari: toque em Compartilhar e depois em Adicionar à Tela de Início.";
   - some depois de instalado (`display-mode: standalone`) ou quando a pessoa toca em "Agora não".
 - **Atualização:** modo `prompt`, igual ao resto. Sistema de escritório não guarda dado no aparelho: só os arquivos do app ficam em cache.
 - **Login igual:** o ícone não pula a senha nem estica a sessão.
