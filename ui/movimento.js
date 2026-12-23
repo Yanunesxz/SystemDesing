@@ -436,26 +436,27 @@
   /* Onde a pessoa clicou por último. É dali que a janela sai, e é com ele que o clique duplo se confere: a pessoa arquiva o pedido, a
      linha some e a de baixo sobe para o mesmo lugar. O segundo clique, no mesmo ponto e em menos de 350 ms, cairia no pedido errado, no
      botão da janela que acabou de abrir ou no passo seguinte: ninguém leu nada nesse tempo. Pelo teclado vale o meio do botão */
-  var LINHA = "tbody > tr, .yn-kanban__card, .yn-decision, .yn-inbox__item", DUPLO = 350, toque = null;
-  function sumiu(e) { return !e.isConnected || !e.getClientRects().length; }
+  var LINHA = "tbody > tr, .yn-kanban__card, .yn-decision, .yn-inbox__item", DUPLO = 350, rolou = 0, toque = null, aperto = 0, bisou = false; /* aperto: conta de apertos. bisou: apertou de novo dentro do prazo, mesmo que solte depois dele */
+  function sumiu(e) { return !e.isConnected || !e.getClientRects().length || !!perto(e, "details:not([open]) > :not(summary)"); } /* dentro do menu fechado o navegador ainda diz que há lugar */
   function quemE(t) {
     var l = perto(t, LINHA), b = perto(t, "button, a[href]");
     return l ? (l.querySelector(".yn-table__main, .yn-kanban__card-title, .yn-decision__title") || l).textContent : b ? b.getAttribute("aria-label") || b.textContent : "";
   }
-  function repetiu(u, ev) {
-    if (!u || !u.dedo || !ev.isTrusted || !ev.detail || ev.timeStamp - u.em > DUPLO || Math.abs(ev.clientX - u.x) + Math.abs(ev.clientY - u.y) > 8) return false;
+  function repetiu(u, ev, apertando) {
+    if (!u || !u.dedo || !ev.isTrusted || (!apertando && !ev.detail) || ev.timeStamp - u.em > DUPLO || Math.abs(ev.clientX - u.x) + Math.abs(ev.clientY - u.y) > 8) return false;
     if (u.mudou || (u.caixa && sumiu(u.caixa))) return true; /* o primeiro abriu ou fechou uma janela, ou passou o passo */
     return !!u.el && sumiu(u.el) && quemE(ev.target) !== u.quem; /* o que ela clicou sumiu, e o que está ali não é a mesma linha desenhada de novo */
   }
   function anotarToque(ev) {
     var t = ev.target, u = toque, dedo = ev.isTrusted && !!ev.detail, x = ev.clientX, y = ev.clientY, r;
     if (!t || !t.closest || (u && !ev.isTrusted && ev.timeStamp - u.em < 50)) return; /* a linha que clica no próprio link: vale onde o dedo tocou */
-    if (repetiu(u, ev)) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+    if (u && dedo && u.dedo && u.aperto === aperto) return; /* sem apertar de novo não é o segundo clique: é o <label> repassando o primeiro para a caixinha dele */
+    if (repetiu(u, ev) || (bisou && dedo)) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
     if (!ev.detail || (!x && !y)) {
       r = (perto(t, "button, a, summary, label") || t).getBoundingClientRect();
       x = r.left + r.width / 2; y = r.top + r.height / 2;
     }
-    toque = { x: x, y: y, em: ev.timeStamp, dedo: dedo, de: t, el: perto(t, "button, a[href], " + LINHA), quem: quemE(t), caixa: perto(t, "dialog, [popover]"), mudou: false };
+    toque = { x: x, y: y, em: ev.timeStamp, dedo: dedo, tecla: ev.isTrusted && (ev.pointerType === undefined ? !ev.detail : !ev.pointerType), de: t, el: perto(t, "button, a[href], " + LINHA), quem: quemE(t), caixa: perto(t, "dialog, [popover]"), mudou: false, aperto: aperto };
   }
 
   /* ---------- 12. Menu de ações ---------- */
@@ -471,12 +472,23 @@
     if (!l.matches(":popover-open")) return;
     l.style.setProperty("--yn-menu-width", menu.classList.contains("yn-menu--block") ? b.width + "px" : "0px");
     var m = l.getBoundingClientRect(), folga = 4, borda = 8;
+    var pe = Math.max(borda, parseFloat(global.getComputedStyle(l).getPropertyValue("--yn-menu-foot")) || 0);
     var x = b.right - m.width;                       /* alinhado pela direita do botão... */
     if (x < borda) x = b.left;                       /* ...ou pela esquerda, se não couber */
     x = Math.max(borda, Math.min(x, raiz.clientWidth - m.width - borda));
-    var emCima = b.top - folga - m.height, embaixo = b.bottom + folga;
-    var cabeEmCima = emCima >= borda, cabeEmbaixo = embaixo + m.height <= raiz.clientHeight - borda;
+    var alto = l.scrollHeight + m.height - l.clientHeight; /* a lista inteira, mesmo quando já está encolhida */
+    var emCima = b.top - folga - alto, embaixo = b.bottom + folga, sobra = raiz.clientHeight - pe - embaixo;
+    var cabeEmCima = emCima >= borda, cabeEmbaixo = alto <= sobra;
     var sobe = l.classList.contains("yn-menu__list--up") ? cabeEmCima || !cabeEmbaixo : !cabeEmbaixo && cabeEmCima;
+    /* Não cabe de lado nenhum (celular deitado, janela baixa): vai para onde há mais espaço, do tamanho dele, e rola por dentro.
+       Sem isto o fim da lista ficava embaixo da tela, e ninguém chegava nele */
+    if (!cabeEmCima && !cabeEmbaixo) {
+      sobe = b.top - folga - borda > sobra;
+      l.style.setProperty("--yn-menu-room", Math.max(160, Math.floor(sobe ? b.top - folga - borda : sobra)) + "px"); /* três linhas e meia, no mínimo */
+      alto = l.getBoundingClientRect().height; /* a lista de marcar tem o limite dela: vale a altura que ficou */
+      emCima = b.top - folga - alto;
+      embaixo = Math.min(embaixo, raiz.clientHeight - pe - alto);
+    } else l.style.removeProperty("--yn-menu-room");
     l.style.setProperty("--yn-menu-left", Math.round(x) + "px");
     l.style.setProperty("--yn-menu-top", Math.round(Math.max(borda, sobe ? emCima : embaixo)) + "px");
   }
@@ -534,12 +546,13 @@
   /* Apertou fora: fecha já aqui, porque o iPhone até o iOS 18.2 não fecha sozinho */
   function apertou(ev) {
     var s = perto(ev.target, MENU + " > summary"), f = flutuando();
-    apertouEm = ev.target;
+    apertouEm = ev.target; aperto++;
     apertado = s && s.parentNode.open ? s.parentNode : null;
     soFecha = fechouAgora = false;
     abriuAoApertar = null;
+    bisou = repetiu(toque, ev, true); /* o segundo clique cairia no "…" da linha que ficou embaixo, e este menu abre ao apertar */
     /* Mouse: o menu abre ao apertar, como no Windows e no Mac. Dedo: ao soltar, senão abriria ao rolar */
-    if (s && !s.parentNode.open && !s.matches('[aria-disabled="true"], [aria-busy="true"]') && ev.pointerType === "mouse" && ev.button === 0 && !ev.ctrlKey && lista(s.parentNode) && lista(s.parentNode).showPopover) {
+    if (s && !bisou && !s.parentNode.open && !s.matches('[aria-disabled="true"], [aria-busy="true"]') && ev.pointerType === "mouse" && ev.button === 0 && !ev.ctrlKey && lista(s.parentNode) && lista(s.parentNode).showPopover) {
       if (f && !f.contains(s)) { if (perto(f, MENU)) fecharMenu(perto(f, MENU), false); else f.hidePopover(); }
       abriuAoApertar = s.parentNode; abriuEm = ev.timeStamp;
       abrirMenu(abriuAoApertar, false);
@@ -695,13 +708,13 @@
      <dialog class="yn-modal" data-yn-guard="Descartar o motivo?"> */
   function escreveu(ev) { var d = perto(ev.target, "dialog[data-yn-guard]"); if (d) d._ynMexeu = true; }
   function fecharJanela(d) {
-    if (!d._ynMexeu) return d.close();
+    if (!d._ynMexeu || !d.hasAttribute("data-yn-guard")) return d.close();
     perguntar({ titulo: valor(d, "data-yn-guard") || "Descartar o que você escreveu?", acao: "Descartar", cancelar: "Continuar", perigo: true })
       .then(function (sim) { if (sim) { d._ynMexeu = false; if (d.hasAttribute("data-expanded")) recolher(d); else d.close(); } });
   }
   function guardar(ev) {
     var d = ev.target;
-    if (!d._ynMexeu || ev.defaultPrevented) return;
+    if (!d._ynMexeu || !d.hasAttribute("data-yn-guard") || ev.defaultPrevented) return;
     ev.stopImmediatePropagation(); /* o onCancel do sistema fecharia a janela por baixo da pergunta */
     if (!ev.cancelable) { d._ynReabre = true; return; } /* Esc segurado: o Chrome fecha sem perguntar. Reabre no close */
     ev.preventDefault();
@@ -953,7 +966,7 @@
     var janela = janelaDeCima() || janelaPropria();
     if (janela && !mod) return;
     var alvo = [].filter.call(doc.querySelectorAll("[aria-keyshortcuts]"), function (e) {
-      return e.getAttribute("aria-keyshortcuts").toLowerCase().split(" ").indexOf(combo) >= 0 && e.getClientRects().length && !e.disabled && (!janela || janela.contains(e));
+      return e.getAttribute("aria-keyshortcuts").toLowerCase().split(" ").indexOf(combo) >= 0 && e.getClientRects().length && !e.disabled && !perto(e, "[inert]") && (!janela || janela.contains(e)); /* o aviso que está clareando já foi usado: Ctrl+Z de novo é do outro */
     });
     alvo = alvo[combo === "control+z" ? alvo.length - 1 : 0];
     if (!alvo) return;
@@ -1530,27 +1543,34 @@
     antes.forEach(function (d) { if (abertas.indexOf(d) < 0) fechou(d); });
   }
 
-  function abrindo(d) { return abertas.indexOf(d) < 0 || Date.now() - d._ynEm < 100; }
+  function abrindo(d) { return d.tagName === "DIALOG" && (abertas.indexOf(d) < 0 || Date.now() - d._ynEm < 100); } /* a janela feita com <div> (Radix, Headless UI) não diz quando abriu */
+  function medir(d) { d._ynTam = d.matches(".yn-drawer") ? d.offsetWidth : d.matches(".yn-sheet") && global.innerWidth <= 768 ? d.offsetHeight : 0; }
+  var cresce = global.ResizeObserver && new ResizeObserver(function (l) { l.forEach(function (x) { if (x.target.open) medir(x.target); }); }); /* aqui a página já está medida: não custa */
   function nasceu(d) {
     var vale = toque && global.performance.now() - toque.em < 1000; /* depois de 1 s ela abriu sozinha: vem do meio */
     if (vale) toque.mudou = true;
     d._ynItem = vale && perto(toque.de, ITEM);
     if (veu && veu.getAttribute("data-on")) veu.setAttribute("data-on", ""); /* o menu do celular abriu esta janela: a folha dele não desce por trás, só o escuro emenda */
     d._ynEm = Date.now();
+    d._ynParado = parado(d); /* fora da página, já não dá para saber se a área dela pede tudo na hora */
     if (fotoQueEspera && d.contains(fotoQueEspera[1])) crescer(fotoQueEspera[0], fotoQueEspera[1]);
     if (!d.matches(JANELA)) return;
     /* O painel e a folha do celular saem por onde entraram: guarda o tamanho. O showModal acabou de medir a página, sai de graça */
-    d._ynTam = d.matches(".yn-drawer") ? d.offsetWidth : d.matches(".yn-sheet") && global.innerWidth <= 768 ? d.offsetHeight : 0;
+    medir(d);
+    if (cresce) cresce.observe(d); /* a lista chegou depois, ou a pessoa girou o aparelho: sai do tamanho que está na tela */
     d.style.transformOrigin = vale && !d.hasAttribute("data-expanded") ? "calc(50% + " + Math.round(toque.x - global.innerWidth / 2) + "px) calc(50% + " + Math.round(toque.y - global.innerHeight / 2) + "px)" : "";
   }
 
   /* A janela some na hora e a tela já aceita o próximo clique; só a luz volta aos poucos. Saída por CSS no próprio <dialog> só
      apareceria no Chrome, e nunca quando o React tira a janela da página */
   function fechou(d) {
-    if (d._ynItem && d._ynItem.isConnected) apontar(d._ynItem, { rolar: false });
+    /* Duplicou ou moveu pela janela, e o sistema já levou a lista até outra linha: a marca é dela, e não da linha de onde a janela saiu */
+    if (d._ynItem && d._ynItem.isConnected && !(marcada && levouEm >= d._ynEm)) apontar(d._ynItem, { rolar: false });
     d._ynItem = null;
+    if (cresce) cresce.unobserve(d);
     d.style.animationName = "";
-    if (pilha.length || parado(d) || doc.querySelector("[data-yn-sheet]")) return; /* há outra janela: o escuro é dela */
+    [].forEach.call(d.querySelectorAll(".yn-flow"), limparPassos); /* fechou no meio de um passo e abriu de novo: o passo não termina de sair na frente da pessoa */
+    if (pilha.length || d._ynParado || parado(d) || doc.querySelector("[data-yn-sheet]")) return; /* há outra janela: o escuro é dela */
     if (d.matches(JANELA)) clarear(!d._ynTam ? "" : d.matches(".yn-drawer") ? "side" : "down", d._ynTam);
     else if (d.matches(".yn-viewer:not([data-closing])")) clarear("photo", 0, d.style.getPropertyValue("--yn-veil")); /* arrastada para baixo, o preto já clareou um tanto no dedo */
   }
@@ -1573,7 +1593,9 @@
   /* Filtros e menu do celular também descem por onde subiram */
   function folhaFechou(ev) {
     var f = ev.target;
-    if (ev.newState === "closed" && f.matches && f.matches(".yn-filters, .yn-menu__list") && global.innerWidth <= 768 && !pilha.length) clarear("down", f.offsetHeight);
+    if (!f.matches || !f.matches(".yn-filters, .yn-menu__list")) return;
+    if (ev.newState === "open") { if (toque) toque.mudou = true; } /* no celular a folha sobe para baixo do dedo: o segundo toque escolheria a linha que acabou de aparecer */
+    else if (global.innerWidth <= 768 && !pilha.length) clarear("down", f.offsetHeight);
   }
 
   function sumir(a) { /* o aviso clareia em 120 ms em vez de sumir num corte */
@@ -1588,28 +1610,37 @@
      instante. É o que falta depois de criar (cadê o que eu fiz?), de mudar o cartão de coluna e de chegar por um link. A linha pode
      nascer depois (React, busca no banco): ele espera até 3 s. Devolve uma promessa: false é que ela não apareceu, e quase sempre é
      o filtro da lista; diga isso no aviso. O que chega sozinho leva { rolar: false }: marca sem tirar a pessoa de onde ela está. */
-  var esperas = [], marcada = null, relogioDaMarca = null;
-  function achar(alvo) { var e = typeof alvo === "string" ? doc.getElementById(alvo.replace(/^#/, "")) : alvo; return e && !sumiu(e) ? e : null; }
+  var esperas = [], marcada = null, relogioDaMarca = null, levouEm = 0;
+  function achar(alvo) { /* a tabela do computador e os cartões do celular podem ter o mesmo id: vale o que está na tela */
+    var id = typeof alvo === "string" && alvo.replace(/^#/, ""), l = id === false ? [alvo] : id ? doc.querySelectorAll("#" + global.CSS.escape(id)) : [];
+    return [].find.call(l, function (e) { return e && !sumiu(e); }) || null;
+  }
 
   function mostrar(alvo, o) {
     o = o || {};
     return new Promise(function (ok) {
-      var e = achar(alvo), w = { alvo: alvo, o: o, ok: ok };
-      if (e) { apontar(e, o); return ok(true); }
-      esperas.push(w);
-      setTimeout(function () { var i = esperas.indexOf(w); if (i >= 0) { esperas.splice(i, 1); ok(false); } }, o.espera == null ? 3000 : o.espera);
+      var w = { alvo: alvo, o: o, ok: ok };
+      largar(); esperas.push(w); conferirEsperas();
+      [120, 400, 1000].forEach(function (ms) { setTimeout(conferirEsperas, ms); }); /* linha reaproveitada (key pelo índice, lista virtual): só o id e o texto mudam, e nada entra na página */
+      setTimeout(function () { var i = esperas.indexOf(w); if (!w.ja) conferirEsperas(); if (i >= 0) esperas.splice(i, 1); if (!w.ja) ok(false); }, o.espera == null ? 3000 : o.espera);
     });
   }
   function conferirEsperas() {
-    esperas = esperas.filter(function (w) { var e = achar(w.alvo); if (e) { apontar(e, w.o); w.ok(true); } return !e; });
+    esperas.forEach(function (w) {
+      var e = achar(w.alvo);
+      if (!e) return;
+      if (e !== w.ja) { w.ja = e; apontar(e, w.o); w.ok(true); } /* nasceu, ou o React pôs outro no lugar: logo depois do setState, o cartão ainda é o da coluna velha */
+      else if (w.o.rolar !== false) trazer(e); /* é o mesmo, que mudou de lugar na lista */
+    });
   }
+  function largar() { esperas = esperas.filter(function (w) { return !w.ja; }); } /* já mostrou: a pessoa mexeu, ou há outro para mostrar */
 
   function apontar(e, o) { /* uma marca por vez: duas acesas não dizem onde é */
     if (marcada) marcada.removeAttribute("data-here");
     clearTimeout(relogioDaMarca);
     marcada = e;
     e.setAttribute("data-here", "");
-    if (o.rolar !== false) trazer(e, o.topo);
+    if (o.rolar !== false) { levouEm = Date.now(); trazer(e, o.topo); }
     relogioDaMarca = setTimeout(function () {
       e.setAttribute("data-here", "out");
       relogioDaMarca = setTimeout(function () { e.removeAttribute("data-here"); marcada = null; }, LIMITE);
@@ -1618,7 +1649,7 @@
 
   /* Já à vista, nada rola. Fora da vista, só a caixa que precisou rolar põe a linha no meio: a página em volta fica quieta. Com topo, a
      linha volta para a mesma altura da tela em que estava */
-  function rolar(caixa, quanto) { caixa.scrollBy({ top: quanto, behavior: "instant" }); } /* o sistema pode ter scroll-behavior: smooth */
+  function rolar(caixa, quanto) { if (Math.abs(quanto) >= 1) caixa.scrollBy({ top: quanto, behavior: "instant" }); } /* meio pixel de conta não mexe a lista; e o sistema pode ter scroll-behavior: smooth */
   function trazer(e, topo) {
     var caixas = [], p;
     tabelas(); /* a tabela que acabou de chegar muda de altura quando cabe: mede já */
@@ -1638,34 +1669,41 @@
        <a href="/pedidos" data-yn-back>Pedidos</a>                    o caminho de volta, com o filtro e a posição de antes
        <Link to={YNMovimento.voltarPara("/pedidos")} data-yn-back>    o mesmo, no roteador do React */
   var FICHA = ".yn-table__main a[href], .yn-kanban__card-title a[href], [data-yn-return] a[href]", CHAVE = "yn-lugar" + (global.name ? "-" + global.name : "");
-  var aqui = "", volta = null, segura = null;
+  var aqui = "", volta = null, segura = null, velhos = new WeakSet(), refez = false;
   function lembrar(g) {
     if (global.parent !== global && !global.name) return g || {}; /* a página aberta pelo Diagnóstico não é a pessoa andando */
     try {
       if (g) global.sessionStorage.setItem(CHAVE, JSON.stringify(g));
-      return g || JSON.parse(global.sessionStorage.getItem(CHAVE)) || {};
+      if (!g) g = JSON.parse(global.sessionStorage.getItem(CHAVE));
+      return g && typeof g === "object" ? g : {}; /* valor estranho na chave não derruba o script inteiro */
     } catch (e) { return g || {}; }
   }
   function semHash(u) { return u.split("#")[0]; }
   function comum(ev) { return !(ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey); }
 
+  function caixaDe(e) { /* a lista rola dentro de uma caixa */
+    for (e = e.parentElement; e && e !== doc.body && e !== doc.scrollingElement; e = e.parentElement) if (e.scrollHeight > e.clientHeight && /auto|scroll/.test(global.getComputedStyle(e).overflowY)) return e;
+    return null;
+  }
+
   function anotarSaida(ev) {
-    var a = perto(ev.target, FICHA), g;
-    if (!a || !comum(ev) || a.target === "_blank") return;
+    var a = perto(ev.target, FICHA), g, c;
+    if (!a || !comum(ev) || a.target === "_blank" || semHash(a.href) === semHash(global.location.href)) return; /* href="#" e rota no #: não sai do endereço da lista, e trocar o filtro pareceria uma volta */
     g = lembrar();
     g.listas = g.listas || {};
-    g.listas[global.location.pathname] = { busca: global.location.search, ficha: semHash(a.href), topo: Math.round((perto(a, ITEM) || a).getBoundingClientRect().top), y: Math.round(global.pageYOffset) };
+    c = caixaDe(a);
+    g.listas[global.location.pathname] = { busca: global.location.search, ficha: semHash(a.href), topo: Math.round((perto(a, ITEM) || a).getBoundingClientRect().top), y: Math.round(global.pageYOffset), dentro: c ? Math.round(c.scrollTop) : 0, tecla: ev.isTrusted && (ev.pointerType === undefined ? !ev.detail : !ev.pointerType) };
     lembrar(g);
   }
 
   function chegou(soAnota) { /* outra página, ou o roteador trocou o endereço */
-    var g = lembrar(), agora = semHash(global.location.href), l = (g.listas || {})[global.location.pathname];
+    var g = doc.querySelector(".yn-login") ? {} : lembrar(), agora = semHash(global.location.href), l = (g.listas || {})[global.location.pathname]; /* no login a memória zera: quem entra agora pode ser outra pessoa */
     aqui = global.location.href;
     if (g.aqui === agora) return; /* recarregou, ou só mudou o # */
-    g.antes = g.aqui; g.aqui = agora;
+    g.antes = g.aqui; g.aqui = agora; g.refez = refez; /* veio pelo Voltar ou Avançar: a página anterior do histórico pode não ser a que a pessoa acabou de ver */
     lembrar(g);
     if (soAnota === true) return;
-    volta = l && g.antes ? { de: g.antes, l: l, ate: Date.now() + 5000 } : null;
+    volta = l && g.antes ? { de: g.antes, l: l, ate: Date.now() + 5000, fim: Date.now() + 5000 } : null;
     tentarVoltar();
   }
 
@@ -1676,16 +1714,16 @@
     var v = volta, a, links;
     if (!v) return;
     links = [].filter.call(doc.querySelectorAll(FICHA), function (a) { return a.getClientRects().length; });
-    a = links.find(function (a) { return eDa(v.de, semHash(a.href)); });
+    a = links.filter(function (a) { return eDa(v.de, semHash(a.href)); }).sort(function (x, y) { return y.href.length - x.href.length; })[0]; /* /categorias/roupas/camisetas também começa com /categorias/roupas: vale o endereço mais comprido */
     if (a) {
       volta = null;
       assentar(perto(a, ITEM) || a, semHash(a.href) === v.l.ficha ? v.l.topo : null);
-      if (!doc.activeElement || doc.activeElement === doc.body) a.focus({ preventScroll: true, focusVisible: false }); /* o teclado e o leitor de tela continuam dali */
+      if (!doc.activeElement || doc.activeElement === doc.body) a.focus({ preventScroll: true, focusVisible: !!v.l.tecla }); /* o teclado e o leitor de tela continuam dali. Quem abriu com Enter vê o contorno: a marca some em 2 s, e o foco ficaria sem lugar à vista */
     } else if (Date.now() > v.ate) {
       volta = null;
       /* Aprovou e o pedido saiu da lista: o seguinte está no lugar dele. Em lista que só desenha o que se vê, a linha aparece agora */
-      if (v.viu && !v.rolou && eDa(v.de, v.l.ficha)) { volta = v; v.rolou = true; v.ate = Date.now() + 300; rolar(global, v.l.y - global.pageYOffset); setTimeout(tentarVoltar, 320); }
-    } else if (links.length && !v.viu) {
+      if (v.viu && !v.rolou && eDa(v.de, v.l.ficha)) { volta = v; v.rolou = true; v.ate = v.fim; rolar(global, v.l.y - global.pageYOffset); /* e continua esperando até os 5 s: a lista da linha pode ser outra, que ainda não chegou */ if (v.l.dentro && links[0] && (a = caixaDe(links[0]))) rolar(a, v.l.dentro - a.scrollTop); setTimeout(tentarVoltar, 320); }
+    } else if (!v.viu && links.some(function (a) { return !velhos.has(a); })) { /* a lista chegou, sem a linha. Com loader ou rota que carrega depois, o endereço troca antes da tela: os links da ficha não contam */
       v.viu = true; v.ate = Date.now() + 300;
       setTimeout(tentarVoltar, 320);
     }
@@ -1700,9 +1738,11 @@
     setTimeout(soltar, 200);
   }
   function soltar() { global.removeEventListener("scroll", segura, true); segura = null; }
-  function desistir() { /* a pessoa mexeu: quem manda é ela */
+  function desistir(ev) { /* a pessoa mexeu: quem manda é ela */
+    if (ev.key !== "Enter") rolou = ev.timeStamp;
     if (global.location.href !== aqui) chegou(true); /* de um pedido para o vizinho o React só troca o texto, e ninguém viu passar */
     volta = null;
+    if (esperas.length) largar();
     if (segura) soltar();
   }
 
@@ -1711,11 +1751,12 @@
   function cliqueNaVolta(ev) {
     var a = perto(ev.target, "a[data-yn-back]"), g, l, u, n, e;
     if (!a || !comum(ev)) return;
+    velhos = new WeakSet(doc.querySelectorAll(FICHA));
     g = lembrar(); l = (g.listas || {})[a.pathname];
     if (!l) return;
     u = a.origin + a.pathname + l.busca; n = global.navigation; e = n && n.currentEntry && n.entries()[n.currentEntry.index - 1];
     /* A página anterior é a própria lista: o Voltar do navegador devolve tudo como estava, até o que não está no endereço */
-    if (n ? e && e.url && semHash(e.url) === u : g.antes === u && global.history.length > 1) { ev.preventDefault(); global.history.back(); }
+    if (n ? e && e.url && semHash(e.url) === u : !g.refez && g.antes === u && global.history.length > 1) { ev.preventDefault(); global.history.back(); }
     else if (!a.search || a._ynVolta) { a.href = u; a._ynVolta = true; }
   }
 
@@ -1725,7 +1766,7 @@
      e o foco vai para o título do passo novo. Na janela, o novo cobre o velho, que anda só um quarto; na página, que não tem beira de
      onde sair, ele anda a margem. Passo que o React põe e tira diz o número dele: <section key={passo} data-step={passo}>.
      Os momentos do login (.yn-login__box) fazem igual, sozinhos. */
-  var FLUXO = ".yn-flow, .yn-login__box";
+  var FLUXO = ".yn-flow, .yn-login__box", PASSO = ".yn-flow > section, .yn-flow > div, .yn-flow > form, .yn-flow > fieldset, [data-momento]";
   function limparPassos(caixa) {
     caixa.removeAttribute("data-push");
     [].forEach.call(caixa.children, function (e) { e.removeAttribute("data-enter"); e.removeAttribute("data-leave"); });
@@ -1738,7 +1779,7 @@
       if (p !== pai) { pai = p; casa = !!p && !!p.matches && p.matches(FLUXO); }
       if (!casa) return;
       if (!atributo) { [].forEach.call(x.addedNodes, guardar(entra)); [].forEach.call(x.removedNodes, guardar(sai)); }
-      else if (t.matches(".yn-flow > *, [data-momento]") && (x.oldValue === null) === !!t.hidden) (t.hidden ? sai : entra).push(t); /* esconder o que já estava escondido não é passo */
+      else if (t.matches(PASSO) && (x.oldValue === null) === !!t.hidden) (t.hidden ? sai : entra).push(t); /* esconder o que já estava escondido não é passo */
     });
     entra = entra.filter(function (e) { return e.isConnected; });
     if (!entra.length || !sai.length) return;
@@ -1770,8 +1811,15 @@
 
   /* Conversa no celular: ela entra da direita por cima da lista, que anda só um quarto. Voltar faz o contrário. O dedo que arrasta a
      página da beira (iPhone, Android) já mostrou esse movimento: aí não repete */
+  function focoJunto(caixa, conversa, abre) { /* no estreito uma parte some: o foco vai com a pessoa, em vez de cair no começo da página */
+    var sai = abre ? caixa.querySelector(".yn-inbox__list") : conversa, vai = caixa.querySelector(abre ? ".yn-thread__back" : '.yn-inbox__item[aria-current="true"]'), f = doc.activeElement;
+    if (!sai || !vai || (f && f !== doc.body && !sai.contains(f))) return;
+    caixa.removeAttribute("data-turn"); /* virou no meio da virada: as duas partes ainda estavam à vista */
+    if (global.getComputedStyle(sai).display === "none") vai.focus({ preventScroll: true, focusVisible: !toque || toque.tecla });
+  }
   function virou(caixa) {
     var conversa = caixa.matches(".yn-inbox") && caixa.querySelector(".yn-thread"), abre = caixa.getAttribute("data-view") === "thread";
+    if (conversa) focoJunto(caixa, conversa, abre);
     if (!conversa || parado(caixa) || Date.now() - doAparelho < 200) return;
     if (toque) toque.mudou = true;
     if (abre) acompanhadas(conversa); /* escondida, ela não rola: reaparece no fim */
@@ -1783,8 +1831,9 @@
   /* A mesma foto no mesmo ponto da tela: só o tamanho muda, sem esticar. Chame ao abrir e antes de fechar:
        janela.showModal();  YNMovimento.crescer(miniatura, fotoGrande);
        YNMovimento.encolher(fotoGrande, miniatura);  janela.close();
-     Aceita a <img> ou a caixa em volta dela. Miniatura quadrada de foto em pé ou deitada: a parte que faltava abre junto. No React,
-     chame no useLayoutEffect: se a janela ainda não abriu, ele espera por ela.
+     Aceita a <img> ou a caixa em volta dela. Miniatura quadrada de foto em pé ou deitada: a parte que faltava abre junto. A grande
+     precisa ter tamanho antes de chegar (width e height na <img>): sem isso ela só abre. No React, chame no useLayoutEffect: se a
+     janela ainda não abriu, ele espera por ela.
      Quem anda é uma cópia por cima de tudo, que não se clica: firme desde o primeiro quadro, enquanto a janela ainda clareia. */
   var fotoQueEspera = null, voando = null;
   function visivel(img, irma) { /* o pedaço da foto que se vê: o contain deixa sobra em volta, o cover corta */
@@ -1792,7 +1841,15 @@
     var k = /contain|scale-down/.test(modo) ? Math.min(c.width / nw, c.height / nh) : 0;
     return { x: c.left + c.width / 2, y: c.top + c.height / 2, w: k ? nw * k : c.width, h: k ? nh * k : c.height };
   }
-  function foraDaTela(f) { return !f.w || f.y + f.h / 2 < 0 || f.y - f.h / 2 > global.innerHeight || f.x + f.w / 2 < 0 || f.x - f.w / 2 > global.innerWidth; }
+  function foraDaTela(f) { return !f.w || !f.h || f.y + f.h / 2 < 0 || f.y - f.h / 2 > global.innerHeight || f.x + f.w / 2 < 0 || f.x - f.w / 2 > global.innerWidth; }
+
+  function doisQuadros(f) { global.requestAnimationFrame(function () { global.requestAnimationFrame(f); }); } /* a de verdade pinta antes de a outra sair: sem piscar */
+
+  /* Internet lenta: a pequena fica no lugar, borrada, até a grande chegar */
+  function emprestar(grande, src) {
+    grande.style.background = "url(" + JSON.stringify(src) + ") center / contain no-repeat";
+    ["load", "error"].forEach(function (n) { grande.addEventListener(n, function () { doisQuadros(function () { grande.style.background = ""; }); }, { once: true }); });
+  }
 
   function voar(pequena, grande, jeito, espera) {
     var a = visivel(pequena, grande), b = visivel(voando && jeito === "out" ? voando : grande, pequena), de = grande.complete && grande.naturalWidth ? grande : pequena, c, s;
@@ -1800,17 +1857,19 @@
     if (foraDaTela(a) || foraDaTela(b) || (jeito === "in" && !grande.showPopover)) return; /* iPhone parado no 16 não põe a cópia por cima da janela: abre direto */
     s = Math.max(a.w / b.w, a.h / b.h);
     c = voando = doc.createElement("img");
-    c.decoding = "sync"; c.alt = ""; c.src = de.currentSrc || de.src;
+    c.decoding = "sync"; c.alt = ""; c.crossOrigin = de.crossOrigin; c.src = de.currentSrc || de.src; /* o mesmo endereço, do mesmo jeito: sai da memória, sem baixar de novo */
     c.setAttribute("data-yn-photo", jeito); c.setAttribute("aria-hidden", "true");
     c.style.cssText = "left:" + (b.x - b.w / 2) + "px;top:" + (b.y - b.h / 2) + "px;width:" + b.w + "px;height:" + b.h + "px";
     c.style.setProperty("--yn-from", "translate(" + (a.x - b.x) + "px, " + (a.y - b.y) + "px) scale(" + s + ")");
     c.style.setProperty("--yn-cut", "inset(" + Math.max(0, (b.h - a.h / s) / 2) + "px " + Math.max(0, (b.w - a.w / s) / 2) + "px)");
-    if (espera) espera.setAttribute("data-grow", "");
+    if (espera) espera.setAttribute("data-yn-grow", "");
     c._ynFim = function () {
       if (voando === c) voando = null;
-      if (espera) espera.removeAttribute("data-grow");
-      global.requestAnimationFrame(function () { global.requestAnimationFrame(function () { c.remove(); }); }); /* a de verdade pinta antes de a cópia sair: sem piscar */
+      if (espera) espera.removeAttribute("data-yn-grow");
+      if (espera && !grande.complete) emprestar(grande, c.src);
+      doisQuadros(function () { c.remove(); });
     };
+    c.onerror = c._ynFim; /* foto recém-escolhida no aparelho: o sistema pode já ter soltado o endereço. Mostra a grande e pronto */
     doc.body.appendChild(c);
     if (jeito === "in" || (c.showPopover && perto(pequena, "dialog"))) { c.setAttribute("popover", "manual"); c.showPopover(); } /* por cima da janela */
     aoFim(c, c._ynFim);
@@ -1849,10 +1908,13 @@
         return x.type === "attributes" ? !x.target.hidden && x.target.contains(fim) : [].some.call(x.addedNodes, function (n) { return n.contains(fim); });
       });
       /* foco numa caixa em volta do fim (o body, a janela do Radix) é foco perdido, não é escolha da pessoa */
-      if (!agora || !titulo || !fim.getClientRects().length || (a && !a.contains(fim) && a.getClientRects().length)) return;
+      if (!agora || !fim.getClientRects().length) return;
+      var janela = perto(fim, "dialog");
+      if (janela) janela._ynMexeu = false; /* já foi: fechar agora não descarta nada, então não pergunta */
+      if (!titulo || (a && !a.contains(fim) && a.getClientRects().length)) return;
       if (!titulo.hasAttribute("tabindex")) titulo.setAttribute("tabindex", "-1");
       titulo.focus({ preventScroll: true });
-      fim.scrollIntoView({ block: "nearest" }); /* mandou lá do pé de um formulário comprido: o fim aparece inteiro */
+      if (rolou <= (toque ? toque.em : 0)) fim.scrollIntoView({ block: "nearest" }); /* mandou lá do pé de um formulário comprido: o fim aparece inteiro. Rolou a tela depois de mandar? Está lendo: não sai de onde está */
     });
   }
 
@@ -1866,7 +1928,7 @@
   var ATRASO = 280;    /* ms: a palavra que mais espera começa até aqui. Com os 120 dela, fecha no teto */
   function receber(el) {
     if (!el) throw new Error("YNMovimento.receber precisa do elemento.");
-    var tudo = "", posto = 0, livre = 0, relogio = null, acabou = false, eu = {};
+    var tudo = "", posto = 0, livre = 0, relogio = null, fecho = null, acabou = false, eu = {};
     el._ynVem = eu; /* pediram de novo antes de acabar: o pedido velho não escreve mais aqui */
     el.textContent = "";
     el.setAttribute("aria-busy", "true"); /* o leitor de tela espera o fim: palavra solta não ajuda ninguém */
@@ -1907,7 +1969,7 @@
       if (t != null) chegou(String(t));
       acabou = true;
       if (posto) soltar(tudo.length); else { clearTimeout(relogio); el.textContent = tudo; } /* veio inteira: aparece de uma vez */
-      setTimeout(function () { /* a última palavra apareceu. Sem o aria-busy o CSS desliga a animação: sair desta aba e voltar não escreve tudo de novo */
+      fecho = setTimeout(function () { /* a última palavra apareceu. Sem o aria-busy o CSS desliga a animação: sair desta aba e voltar não escreve tudo de novo */
         if (el._ynVem !== eu) return;
         el._ynVem = null;
         el.removeAttribute("aria-busy");
@@ -1916,7 +1978,12 @@
       return tudo;
     }
 
-    return { mais: function (p) { chegou(tudo + p); }, texto: function (t) { chegou(String(t)); }, fim: fim };
+    return { mais: function (p) { chegou(tudo + p); }, texto: function (t) {
+      t = String(t);
+      /* Já tinha acabado e veio outro texto: no React a peça é a mesma, e a conversa agora é de outro cliente. Começa de novo */
+      if (acabou && t !== tudo && (!el._ynVem || el._ynVem === eu)) { clearTimeout(fecho); acabou = false; el._ynVem = eu; el.setAttribute("aria-busy", "true"); }
+      chegou(t);
+    }, fim: fim };
   }
 
   /* ---------- Liga sozinho pelo atributo ---------- */
@@ -1998,8 +2065,8 @@
     doc.addEventListener("click", anotarSaida, true);
     doc.addEventListener("click", cliqueNaVolta, true);
     ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (t) { global.addEventListener(t, desistir, { capture: true, passive: true }); });
-    global.addEventListener("pageshow", function (ev) { if (ev.persisted) chegou(); });
-    global.addEventListener("popstate", function (ev) { if (ev.hasUAVisualTransition) doAparelho = Date.now(); setTimeout(function () { if (global.location.href !== aqui) chegou(); }, 0); }, true);
+    global.addEventListener("pageshow", function (ev) { if (ev.persisted) { refez = true; chegou(); refez = false; } });
+    global.addEventListener("popstate", function (ev) { if (ev.hasUAVisualTransition) doAparelho = Date.now(); velhos = new WeakSet(doc.querySelectorAll(FICHA)); refez = true; setTimeout(function () { if (global.location.href !== aqui) chegou(); refez = false; }, 0); }, true);
     doc.addEventListener("focusout", focoSaiu);
     doc.addEventListener("click", cliqueNaAba);
     doc.addEventListener("keydown", teclaNaAba);
@@ -2026,7 +2093,7 @@
     doc.addEventListener("change", escolheu);
     global.addEventListener("scroll", reposicionar, { capture: true, passive: true });
     global.addEventListener("resize", reposicionar);
-    var aoAbrir = function () { prepararPreferencias(); vigiarPagina(); vigiarTela(); casaDosAvisos(); mostrarAbas(); chegou(); };
+    var aoAbrir = function () { prepararPreferencias(); vigiarPagina(); vigiarTela(); casaDosAvisos(); mostrarAbas(); refez = (global.performance.getEntriesByType("navigation")[0] || {}).type === "back_forward"; chegou(); refez = false; };
     if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", aoAbrir);
     else aoAbrir();
   }

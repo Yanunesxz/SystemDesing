@@ -311,7 +311,7 @@
       if (ev.inputType === "insertFromPaste" || c.value.indexOf(",") < 0) c._ynPronto = false; /* é outro número, não o arrumado */
       if (doc.activeElement !== c) { fechar(c); return; } /* escrito por código */
       c._ynDeFora = false; /* o que veio de fora antes desta letra não passa por cima dela */
-      reagrupar(c, ev.inputType === "deleteContentForward");
+      if (!ev.isComposing) reagrupar(c, ev.inputType === "deleteContentForward"); /* o teclado do Android ainda segura o que foi escrito: mexer agora faz ele escrever de novo, e 12 vira 112 */
       a = atualizar(c);
       clearTimeout(c._ynEspera);
       clearTimeout(c._ynFala);
@@ -345,6 +345,7 @@
       if (dinheiroLigado) return;
       dinheiroLigado = true;
       doc.addEventListener("input", digitou);
+      doc.addEventListener("compositionend", function (ev) { var c = ev.target; if (c.matches && c.matches(DINHEIRO) && c === doc.activeElement) { reagrupar(c); atualizar(c); } });
       doc.addEventListener("click", function (ev) { if (perto(ev.target, 'button, a[href], [role="button"], [type="submit"], [type="button"], [type="image"]')) mandar(); }, true); /* o Enter no formulário também chega como clique no Salvar */
       doc.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey || ev.target.tagName !== "TEXTAREA")) mandar(); }, true);
       doc.addEventListener("pointerdown", function (ev) { apertado = ev.pointerType === "mouse"; }, true); /* no dedo o clique vem inteiro, de uma vez */
@@ -794,10 +795,12 @@
 
     /* O menu nunca é mais alto que o espaço que tem: quem encolhe é a lista, e o Aplicar fica sempre à vista */
     function caber(ev) {
-      var p = ev.target, s = ev.newState === "open" && p.matches && p.matches(PICK) && perto(p, "details.yn-menu"), r;
+      var p = ev.target, s = ev.newState === "open" && p.matches && p.matches(PICK) && perto(p, "details.yn-menu"), r, alt;
       if (!s) return;
       r = s.querySelector("summary").getBoundingClientRect();
-      p.style.maxHeight = global.matchMedia("(max-width: 768px)").matches ? "" : Math.floor(Math.max(r.top, doc.documentElement.clientHeight - r.bottom) - 12) + "px";
+      alt = doc.documentElement.clientHeight;
+      /* Celular deitado, com o botão no meio: sobrava uma linha só, e parecia que só havia uma opção. Com 240px cabem três, mesmo cobrindo o botão */
+      p.style.maxHeight = global.matchMedia("(max-width: 768px)").matches ? "" : Math.floor(Math.max(r.top - 12, alt - r.bottom - 12, Math.min(240, alt - 16))) + "px";
     }
 
     var pickLigado = false;

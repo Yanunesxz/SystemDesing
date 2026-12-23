@@ -33,7 +33,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - `ui/tailwind.css`: raio `lg` com 8px e classes novas (`bg-overlay`, `bg-backdrop`, `bg-veil*`, `border-line-field`, `text-disabled`, `bg-primary-pressed`, `bg-mark-*`, `fill-chart*`). Troque o bloco `@theme` inteiro.
   - **Param de funcionar, sem erro no build:** `shadow` sozinho, `shadow-xs` e de `shadow-lg` a `shadow-2xl`, `drop-shadow-*`, `blur-*`, `backdrop-blur-*`, `tracking-*` (menos `tracking-tight`) e de `text-6xl` para cima. É de propósito: são os enfeites que a tela gerada mais usa. Procure por elas antes de subir.
 - Visão geral se abre em dois lados no monitor (`.yn-cols`), em vez de parar em 960px.
-- **Toque mais leve no celular e no tablet:** em lista comprida, cada toque num botão fazia o navegador refazer a lista inteira. Numa página de teste com 40 pedidos, o trabalho de cada toque caiu de 66 para 7 ms com o processador 4 vezes mais lento. Para isso o `.yn-main` deixou de ser esticado pela grade: se o seu sistema dá altura própria a ele, confira.
+- **Toque mais leve no celular e no tablet:** em lista comprida, cada toque num botão fazia o navegador refazer a lista inteira. Numa página de teste com 40 pedidos, o trabalho de cada toque caiu de 66 para 7 ms com o processador 4 vezes mais lento. Para isso o `.yn-main` deixou de ser esticado pela grade. Tela com altura travada (`h-dvh overflow-hidden` na casca) continua rolando por dentro dele. Faixa sua vai dentro do `.yn-main`, não solta na casca.
 
 ### Adicionado
 
@@ -54,13 +54,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Janela que não perde o que foi escrito:** `data-yn-guard` no `<dialog>` pergunta antes de descartar; `data-yn-close` no × e no Cancelar. Na lista, `data-yn-rest` marca o que falta da página, `data-yn-text` deixa copiar o número sem abrir a ficha, e o evento `yn-select-many` marca mil linhas em React de uma vez.
 - **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer e **`YNMovimento.anunciar`** (leitor de tela).
 - **Encerrar com o motivo** ([docs/03](docs/03-dados.md)): `YNMovimento.perguntar` com `motivos` pede o motivo de lista fechada antes de cancelar, recusar, perder ou inativar. Até 6 ficam à vista, mais que isso vira lista, "Outro" pede uma frase, e o banco recebe o código.
-- **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 29.606 peças, com metade do peso: 59 KB no lugar de 126, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
+- **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 36.900 peças, com metade do peso: 60 KB no lugar de 130, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
 - **Conversa que não puxa quem está lendo:** `data-yn-follow` no `.yn-thread__body`. Abre no fim, acompanha, e quem está lá em cima fica onde está e vê "2 novas". Antes cada sistema rolava para o fim a cada mensagem.
 - **Clique duplo não pega o que apareceu no lugar:** a linha arquivada some e a de baixo sobe, a janela abre ou fecha, o passo avança. O segundo clique, em menos de 350 ms, não vale. Funciona sozinho.
 - **Acabamento de movimento** ([decisão 0022](decisoes/0022-acabamento-de-movimento.md)): a tela muda e a pessoa não perde o fio.
   - **A janela sai de onde a pessoa clicou,** fecha sem corte e deixa marcada a linha em que ela estava. Vale para a pergunta, o painel e a folha, sem mudar código.
   - **Voltou da ficha, está no mesmo lugar da lista:** `data-yn-back` no link de volta. Mesma altura, mesmo filtro, linha marcada, com páginas separadas ou com roteador.
-  - **`YNMovimento.mostrar("pedido-4821")`:** leva a lista até o que acabou de ser criado, movido ou de chegar, e avisa quando o filtro esconde.
+  - **`YNMovimento.mostrar("pedido-4821")`:** leva a lista até o que acabou de ser criado, movido ou de chegar, e devolve `false` quando o filtro esconde, para o sistema dizer no aviso.
   - **Passos numa janela** (`.yn-flow`): avançar vem da direita, voltar vem da esquerda, a altura não muda e o foco vai para o título. O login faz igual, e a conversa no celular entra por cima da lista.
   - **O fim de um fluxo fica na tela** (`.yn-done`): o que aconteceu, o número, o que vem depois e o próximo passo, no lugar do formulário. O risco que abre os blocos termina num ✓.
   - **A abertura** (`.yn-opening`): no login e na primeira tela de uma proposta, o risco corre e o título sai de trás dele, uma vez só.
@@ -98,6 +98,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Item escolhido, aviso e conversa atual ficavam mais escuros que o fundo no tema escuro.
 - Contorno de campo com 1,48:1 (o mínimo é 3:1).
 - Menu "…" da última linha saía cortado pela tabela, não fechava no Esc nem ao clicar fora.
+- **Menu que não cabia na tela** (celular deitado, janela baixa) passava do fim, e ninguém chegava nas últimas opções. Agora vai para o lado com mais espaço e rola por dentro.
+- No celular, dois toques rápidos num menu ou filtro abriam a folha e já escolhiam o que apareceu embaixo do dedo.
+- Janela com `data-yn-guard` perguntava "Descartar o que você escreveu?" mesmo depois de tirar o atributo.
+- No celular, abrir e fechar a conversa jogava o foco no começo da página. Agora vai para o Voltar e, na volta, para a conversa que estava aberta.
+- Clique duplo em Arquivar no menu "…" abria o menu da linha de baixo.
+- Conversa com o texto para leitor de tela em cada balão deixava mais de uma tela em branco no fim da página.
 - Aviso rápido cobria o botão Salvar e ficava atrás da janela aberta.
 - Campo ao lado de um com erro descia até 29px; "Cancelar" andava 46px ao clicar em "Salvar".
 - Página inteira rolava de lado por causa de tabela dentro de card, dica na borda e texto só para leitor de tela.
@@ -141,6 +147,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | Cartão `.yn-card` em volta de texto, gráfico ou atalhos | `.yn-block` |
 | `data-yn-expand` em lista de pedidos, clientes ou casos | A ficha em página, ou a [ficha ao lado](docs/extras/ficha-ao-lado.md) se o dono aprovar. O cartão que cresce é só para vitrine com foto |
 | Teste ou código que espera "Salvando" no mesmo instante do clique | O botão já está travado (`aria-busy="true"`); o texto muda depois de 300 ms |
+| Teste que lê ou clica no menu "…" fechado | Abra o menu antes: fechado, ele não ocupa mais lugar na página |
 | Peça própria que se clica, com `:hover` e sem `:active` | `:active { background: var(--color-pressed) }`, e o `:hover` com `:not(:active)` |
 
 3. Confira as telas em 375, 1280 e 1920px, claro e escuro, e rode o Diagnóstico. No iPhone com o app instalado, olhe o topo e o pé da tela.

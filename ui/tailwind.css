@@ -28,7 +28,7 @@
  *  - Fonte Manrope e raios do padrão (rounded-sm 4px, rounded-md 6px, rounded-lg 8px, rounded-float 12px, rounded-full).
  *  - Sombra só shadow-sm e shadow-md, as do padrão, que mudam no escuro. Letra até text-5xl. tracking-tight nos títulos;
  *    tracking-wide deixa de existir (é o do texto espaçado). Desfoque também: barra que flutua usa a classe .yn-glass.
- *  - Movimento: ease-out e ease-spring passam a ser as curvas do padrão (ease-in e ease-in-out deixam de
+ *  - Movimento: ease-out, ease-move e ease-spring são as curvas do padrão (ease-in e ease-in-out deixam de
  *    existir) e "transition" sozinho dura 120ms na curva padrão. Duração só duration-120, duration-200 ou
  *    duration-400: nada passa de 400ms.
  *  - O espaçamento do Tailwind já é de 4 em 4px (p-4 = 16px), igual ao padrão: não muda.

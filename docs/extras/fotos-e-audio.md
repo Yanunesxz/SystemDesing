@@ -52,6 +52,9 @@ Todas do mesmo tamanho, quantas couberem na largura. O link abre a foto grande m
 - Ao fechar, o foco volta para a miniatura que estava sendo vista, e não para a primeira.
 - Fica por cima de janela aberta. Esc fecha uma coisa por vez.
 - PDF não abre aqui: em outra aba, o navegador já tem busca, página e impressão.
+- **Passam de uma para a outra** as fotos da mesma `.yn-gallery`, ou de uma área com `data-yn-view-group` (a conversa inteira).
+- **Foto que não está na tela:** `<button type="button" data-yn-view data-full="comprovante.jpg" data-name="comprovante.jpg">Ver comprovante</button>`. Por código: `YNPecas.ver(el)`.
+- **Baixar de outro endereço:** `<a href="https://..." download="nota.pdf" data-yn-download>`. Arquivo do Supabase baixa com o nome certo, em vez de abrir por cima do sistema.
 
 ## Ouvir
 
@@ -239,5 +242,6 @@ useEffect(() => setMontado(true), []);
 
 - [WhatsApp](https://blog.whatsapp.com/making-voice-messages-better): ouvir o recado antes de mandar, o desenho do som, 1,5x e 2x. O ponto se arrasta, como na [ajuda](https://faq.whatsapp.com/1165411581043811/?cms_platform=web) dele. [Slack](https://slack.com/help/articles/4406235165587-Create-audio-and-video-clips-in-Slack): grava até 5 minutos.
 - [Apple](https://support.apple.com/guide/iphone/view-photos-iph3d267610/ios): no app Fotos, deslizar em cima da foto passa para a do lado. [PhotoSwipe](https://photoswipe.com/options/), visor de código aberto: carrega as vizinhas antes, fecha arrastando para baixo, devolve o foco. Nele também o [clique amplia](https://photoswipe.com/click-and-tap-actions/), e no celular, dois toques.
+- A foto que cresce da miniatura e volta para ela: [Apple](https://developer.apple.com/documentation/uikit/enhancing-your-app-with-fluid-transitions), [Microsoft](https://learn.microsoft.com/en-us/windows/apps/design/motion/connected-animation) e [Ant Design](https://raw.githubusercontent.com/react-component/image/master/src/Image.tsx) (`mousePosition`, no código).
 - [Slack](https://slack.com/help/articles/201330736-Add-files-to-Slack): a prévia do arquivo vai na própria mensagem, até dez de uma vez. [Shopify](https://help.shopify.com/en/manual/products/product-media/add-media): foto e vídeo do produto juntos, e o botão de apagar aparece com o mouse em cima.
 - [Addpipe](https://blog.addpipe.com/duration-in-webm-videos-produced-by-chrome/): a gravação do navegador sai sem dizer quanto dura. Aqui a duração é escrita no arquivo.

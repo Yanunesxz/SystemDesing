@@ -48,6 +48,7 @@ A aba **Diagnóstico** confere parte disto sozinha (regra 18, em [07](07-diagnos
 - Cadastro aberto desligado: quem cria usuário é o admin, com **senha provisória** mostrada **uma vez** e troca obrigatória no primeiro acesso.
 - Senha provisória sem caracteres ambíguos (`0/O`, `1/l`).
 - Quem perde o acesso tem a sessão derrubada.
+- **O Sair limpa a aba:** além do `signOut`, apague os dados que o sistema guardou no aparelho e a memória da lista (`sessionStorage.removeItem("yn-lugar")`), que leva o filtro e a busca. Computador de balcão e de depósito é de todo mundo.
 - **Nunca guardar senha no navegador**, nem em hash. App offline: desbloqueio local por PIN com derivação de chave (PBKDF2 ou Argon2, com *salt*), ou exigir estar online no primeiro acesso do dia.
 - Link compartilhável (convite, vitrine): token aleatório guardado **só como hash** no banco, com validade e, se for convite, uso único.
 - Limite de tentativas no login (ex.: 10 por minuto). O Supabase já limita por endereço de internet; confira o valor atual na documentação, porque o escritório inteiro divide o mesmo endereço.

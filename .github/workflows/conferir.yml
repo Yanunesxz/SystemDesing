@@ -86,6 +86,16 @@ jobs:
           PY
 
       # Token citado na documentação que não existe no CSS vira instrução errada para a IA
+      - name: Bloco tema.js do PADRAO-CPDTECH.md igual ao de templates/tema.js
+        run: |
+          python3 - <<'EOF'
+          import re, sys
+          bloco = re.search(r"```js\n(try \{.*?)```", open("PADRAO-CPDTECH.md", encoding="utf-8").read(), re.S)
+          arquivo = open("templates/tema.js", encoding="utf-8").read().split("*/", 1)[1]
+          if not bloco or bloco[1].strip() != arquivo.strip():
+              print("O bloco tema.js da seção 5 do PADRAO-CPDTECH.md não está igual ao templates/tema.js.")
+              sys.exit(1)
+          EOF
       - name: Tokens e classes citados existem no CSS
         run: |
           python3 - <<'PY'

@@ -32,7 +32,7 @@ Vídeo é cinema; aqui se faz ferramenta, que alguém usa oito horas por dia. Ca
 ## Consequências
 
 - Quem troca os links ganha a janela que sai do clique, a marca na linha, a gaveta e a conversa do celular sem mudar código. O caminho de volta pede um atributo no link da ficha; o fim de fluxo e os passos, a marcação nova.
-- O `.yn-main` deixa de ser esticado pela grade e passa a ter a altura mínima da casca. O desenho é o mesmo, e em lista comprida o toque no celular ficou bem mais leve, porque o navegador não refaz mais a lista inteira. Sistema que dá altura própria ao `.yn-main` deve conferir.
-- O `sessionStorage` da aba guarda o endereço da lista e a altura da linha (`yn-lugar`). Nenhum dado de cliente vai junto, a não ser que o sistema ponha dado no endereço.
+- O `.yn-main` deixa de ser esticado pela grade e passa a ter a altura mínima da casca. O desenho é o mesmo, e em lista comprida o toque no celular ficou bem mais leve, porque o navegador não refaz mais a lista inteira. Tela com altura travada na casca (`h-dvh overflow-hidden`) continua rolando por dentro dele; faixa solta na casca, fora do `.yn-main`, ganha uma sobra de rolagem no celular: ponha dentro.
+- O `sessionStorage` da aba guarda (`yn-lugar`) o endereço da lista com o filtro e a busca, a altura da linha e os endereços das duas últimas telas. O nome de cliente digitado na busca vai junto, porque a busca fica no endereço. O login do padrão zera essa memória; sistema com login próprio apaga no Sair, com `sessionStorage.removeItem("yn-lugar")`.
 - A abertura no login não tem empresa grande que faça igual: é escolha de marca. Se cansar, sai tirando uma classe.
-- O `movimento.js` leve vai de 15 para 19 KB, já comprimido, e o `som.js`, só para quem usa, pesa 2.
+- O `movimento.js` leve vai de 15 para 20 KB, já comprimido, e o `som.js`, só para quem usa, pesa 2.

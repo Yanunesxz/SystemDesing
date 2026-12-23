@@ -70,8 +70,8 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro 
 
    ```html
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-+N8gyTsT1iA30LyWjVt5N3npc2+usCcmovB53ztaqPAxdmr7K/NhLK3flh8vtyvY" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-+ErbsTVfN3JDNcOnUYLzL9W8AXdCEGG+YdFNFOTSjcZ/4HTVXmc4L9nRyuxj1hQr" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-IFnaeA0QJ/P0yBW7arW/AQdx26nqiiqpvK81ao12rHj2cbkTf2ijG4zSckgzdS7X" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-07WXIme3LWpOcbPrL5lk5jye91bhb9IHBigd6fCTx3BBVQ5Oq1zzp5vTVb1fQ5Hi" crossorigin="anonymous" defer></script>
    ```
 
    Os links são da versão leve ([`ui/min/`](ui/min/)), gerada dos arquivos de [`ui/`](ui/), que têm os comentários: metade do peso, o mesmo desenho.

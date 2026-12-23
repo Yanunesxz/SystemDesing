@@ -11,7 +11,7 @@
 | Nenhuma | Nada. Vale a cor do cliente (ou o preto e branco) | É o de fábrica |
 | Uma cor fixa para todos | `<html data-accent="petroleo">` e nenhum seletor | Dois produtos parecidos abertos ao lado |
 | Uma cor por empresa ou loja | O dono dá a cada uma uma das prontas (nunca vermelho, amarelo ou verde: parecem status), em `data-accent`, com o nome dela sempre escrito no `.yn-context` | A mesma pessoa troca de empresa no mesmo dia e já lançou pedido na errada. Aí ninguém escolhe a própria cor: ela deixaria de avisar |
-| A pessoa escolhe entre as prontas | Só `.yn-swatches`, sem o `ui/cor.js` | Cada um tem login e passa horas por dia ali |
+| A pessoa escolhe entre as prontas | Só `.yn-swatches`, sem o `ui/cor.js`. Numa barra com outros controles, `yn-swatches yn-swatches--dots`: só as bolinhas | Cada um tem login e passa horas por dia ali |
 | As prontas, a cartela, a roda e a régua | `.yn-color` completa, com o `ui/cor.js` | O dono quer dar todas as cores |
 
 O dono travou a cor depois de já ter deixado escolher? A linha fica em Configurações com o texto "A cor é definida pela empresa." e o seletor sai.

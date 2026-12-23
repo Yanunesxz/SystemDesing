@@ -2497,7 +2497,8 @@ button.yn-chip {
   inset: var(--yn-menu-top, 0) auto auto var(--yn-menu-left, 0);
   min-width: max(180px, var(--yn-menu-width, 0px));
   max-width: min(320px, calc(100vw - 16px));
-  max-height: calc(100dvh - 16px);
+  --yn-menu-foot: env(safe-area-inset-bottom, 0px); /* a barra de gestos do iPhone: o movimento.js lê, e a última opção fica acima dela */
+  max-height: min(var(--yn-menu-room, 100dvh), 100dvh - 16px); /* --yn-menu-room: quanto há de espaço quando ela não cabe, do movimento.js */
   margin: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -2509,6 +2510,7 @@ button.yn-chip {
     inset: auto 0 0;
     width: 100%;
     max-width: none;
+    max-height: calc(100dvh - 16px);
     padding: var(--space-2) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
     background: var(--color-surface-overlay);
     border-width: 1px 0 0;
@@ -2621,7 +2623,7 @@ button.yn-chip {
   .yn-sheet > .yn-toast-region.yn-toast-region {
     top: calc(var(--space-4) + env(safe-area-inset-top, 0px));
     bottom: auto;
-    animation: yn-fade var(--duration-fast) ease-out var(--duration-normal) backwards;
+    animation: yn-fade var(--duration-fast) var(--ease-out) var(--duration-normal) backwards;
   }
 }
 
@@ -3467,6 +3469,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 .yn-thread__back { display: none; }
 
 .yn-thread__body {
+  position: relative; /* o texto só para leitor de tela de cada balão fica preso aqui, senão estica a página */
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -5040,7 +5043,8 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   flex-direction: column;
   align-self: start; /* esticada pela grade, o Chrome refazia a lista inteira a cada toque no celular e no tablet */
   min-width: 0;
-  min-height: inherit; /* a da casca: a tela inteira */
+  min-height: inherit; /* a da casca: a tela inteira. Não é 100%: no Safari a coluna crescia e não encolhia mais quando a lista diminuía */
+  max-height: 100%; /* a da linha da grade: na casca com altura travada (h-dvh overflow-hidden), quem rola continua sendo esta coluna */
   container-type: inline-size;
 }
 
@@ -6497,6 +6501,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
   --relief-plate-hover: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.42), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.6);
   --relief-in: inset 0 2px 3px rgb(0 0 0 / 0.6), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.2);
   --focus-gap: 0 0 0 2px var(--color-bg);
+  --yn-edge: max(var(--space-3), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* celular deitado: a seta sai de baixo do recorte da câmera */
   color-scheme: dark;
   position: fixed;
   inset: 0;
@@ -6586,7 +6591,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
 
 .yn-viewer__media {
   grid-area: 1 / 1;
-  max-width: calc(100% - 2 * var(--space-16) - 2 * var(--space-3)); /* as setas ficam ao lado da foto, nunca em cima dela */
+  max-width: calc(100% - 2 * var(--space-16) - 2 * var(--yn-edge)); /* as setas ficam ao lado da foto, nunca em cima dela */
   max-height: calc(100% - var(--space-5));
   margin-block-end: var(--space-5);
   border-radius: var(--radius-sm);
@@ -6595,7 +6600,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
 /* A miniatura segura o lugar, do tamanho certo, até a grande chegar. O vídeo também ocupa tudo: o de celular é pequeno */
 .yn-viewer__thumb,
 video.yn-viewer__media {
-  width: calc(100% - 2 * var(--space-16) - 2 * var(--space-3));
+  width: calc(100% - 2 * var(--space-16) - 2 * var(--yn-edge));
   height: calc(100% - var(--space-5));
   object-fit: contain;
 }
@@ -6622,7 +6627,7 @@ video.yn-viewer__media {
   grid-area: foto;
   align-self: center;
   justify-self: start;
-  margin: 0 var(--space-3) var(--space-5);
+  margin: 0 var(--yn-edge) var(--space-5);
 }
 
 .yn-viewer__step--next { justify-self: end; }
@@ -6868,6 +6873,7 @@ video.yn-viewer__media {
   .yn-gallery__item[data-more]::after { content: ""; background: none; }
   .yn-gallery > li { break-inside: avoid; }
   .yn-audio__line, .yn-viewer { display: none; }
+  .yn-audio:has(> .yn-audio__time)::before { content: "Áudio de"; } /* no papel sobrava só "0:09", e ninguém sabia do quê */
 }
 /* ---------- Período ---------- */
 /* De quando a quando: hoje, últimos 7 dias, este mês, este ano ou datas escolhidas. As setas andam um período do mesmo tamanho e
@@ -7217,7 +7223,7 @@ video.yn-viewer__media {
 }
 
 /* Letra grande em pouco espaço: o nome fica com a linha inteira e os números descem. Sem isto, em 200% ele quebraria letra por letra */
-@container (max-width: 15rem) {
+@container (max-width: 17rem) {
   .yn-parts__legend { grid-template-columns: 8px auto minmax(0, 1fr); }
   .yn-parts__legend > li { grid-template-columns: 8px auto minmax(0, 1fr); }
   .yn-parts__legend > li > :first-child { grid-column: 2 / -1; }
@@ -7225,7 +7231,7 @@ video.yn-viewer__media {
 }
 
 @supports (grid-template-columns: subgrid) {
-  @container (max-width: 15rem) { .yn-parts__legend > li { grid-template-columns: subgrid; } }
+  @container (max-width: 17rem) { .yn-parts__legend > li { grid-template-columns: subgrid; } }
 }
 
 /* Com espaço, a lista deita embaixo da barra: o nome em cima, a parte em destaque e o valor ao lado. Até quatro numa fila; cinco e
@@ -7353,35 +7359,21 @@ video.yn-viewer__media {
 @keyframes yn-open { from { opacity: 0; transform: scale(0.96); } 40% { opacity: 1; } } /* a letra fica firme antes: texto meio transparente em cima de texto não se lê */
 @keyframes yn-leave { to { opacity: 0; } }
 @keyframes yn-away { to { transform: translateX(100%); } }
-@keyframes yn-put-away { from { transform: none; } } /* daqui até onde a peça fica guardada, fora da tela */
+@keyframes yn-put-away { from { transform: var(--yn-from); } } /* de onde a peça estava até o lugar em que ela fica guardada, fora da tela */
 
-/* Fechou: a janela some na hora e a tela já responde. O que clareia é este véu, que não se clica. Ele mora na página e liga por
-   visibility: por display, o navegador refazia as medidas da página. O painel, e a folha no celular, ainda saem por onde entraram,
-   numa placa vazia (::after): o conteúdo já foi embora. Ela sai firme, enquanto o escuro (::before) clareia. */
+/* Fechou: a janela some na hora e a tela já responde. O que clareia é este véu, que não se clica. O painel, e a folha no celular, ainda
+   saem por onde entraram, numa placa vazia (::after): o conteúdo já foi embora. Ela sai firme, enquanto o escuro (::before) clareia.
+   O véu e a placa moram na página, sempre do tamanho da tela, e só ligam: criar, tirar ou mudar de tamanho faria o navegador medir a
+   página de novo a cada janela fechada. */
 [data-yn-veil] { position: fixed; inset: 0; z-index: 70; overflow: hidden; visibility: hidden; pointer-events: none; }
 [data-yn-veil][data-on] { visibility: visible; }
-[data-yn-veil]::before { content: ""; position: absolute; inset: 0; background: var(--color-scrim); }
-[data-yn-veil][data-on]::before { animation: yn-leave var(--duration-fast) var(--ease-out) forwards; }
+[data-yn-veil]::before { content: ""; position: absolute; inset: 0; background: var(--color-scrim); opacity: 0; } /* apagado de fábrica: se outra regra desligar a animação, a tela não fica escura */
+[data-yn-veil]::after { content: ""; position: absolute; inset: 0; background: var(--color-surface-overlay); transform: translateX(100%); }
+[data-yn-veil][data-on]::before { animation: yn-dawn var(--duration-fast) var(--ease-out); }
+@keyframes yn-dawn { from { opacity: 1; } }
 [data-yn-veil][data-on="photo"]::before { background: var(--yn-black); }
-
-[data-yn-veil][data-on="side"]::after,
-[data-yn-veil][data-on="down"]::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: var(--yn-size);
-  background: var(--color-surface-overlay);
-  transform: translateX(100%);
-  animation: yn-put-away var(--duration-fast) var(--ease-out);
-}
-
-[data-yn-veil][data-on="down"]::after {
-  inset: auto 0 0;
-  width: auto;
-  height: var(--yn-size);
-  border-radius: var(--radius-float) var(--radius-float) 0 0;
-  transform: translateY(100%);
-}
+[data-yn-veil][data-on="side"]::after { --yn-from: translateX(calc(100% - var(--yn-size))); animation: yn-put-away var(--duration-fast) var(--ease-out); }
+[data-yn-veil][data-on="down"]::after { --yn-from: translateY(calc(100% - var(--yn-size))); border-radius: var(--radius-float) var(--radius-float) 0 0; transform: translateY(100%); animation: yn-put-away var(--duration-fast) var(--ease-out); }
 
 .yn-toast[data-out] { pointer-events: none; animation: yn-leave var(--duration-fast) var(--ease-out) forwards; }
 
@@ -7429,7 +7421,7 @@ video.yn-viewer__media {
 
 /* Na janela, os passos escondidos seguram a altura do maior: Voltar e Continuar não fogem do mouse. E os passos vão de beira a beira */
 :is(.yn-modal, .yn-drawer, .yn-sheet) .yn-flow { --yn-gutter: var(--space-6); margin-inline: calc(var(--yn-gutter) * -1); }
-:is(.yn-modal, .yn-drawer, .yn-sheet) .yn-flow > [hidden] { display: grid !important; visibility: hidden; }
+:is(.yn-modal, .yn-drawer, .yn-sheet) .yn-flow > :where(section, div, form, fieldset)[hidden] { display: grid !important; visibility: hidden; }
 @media (max-width: 768px) { .yn-sheet .yn-flow { --yn-gutter: var(--space-4); } }
 
 /* Aí o novo entra por cima do velho, que anda só um quarto; voltar descobre o de trás. A beira marcada separa as duas frases */
@@ -7443,18 +7435,23 @@ video.yn-viewer__media {
   .yn-flow[data-push] > [data-leave="prev"] { z-index: 1; background: var(--color-surface-overlay); box-shadow: -1px 0 0 var(--color-border-strong); }
 }
 
+/* O "…" fechado de cada linha some por display. Do jeito do navegador (content-visibility), abrir ou fechar qualquer janela desmontava e
+   remontava os 40 menus da lista: era um oitavo do custo de fechar */
+.yn-menu:not([open])::details-content { display: none; }
+
 /* A foto que cresce da miniatura e volta para ela: YNMovimento.crescer e encolher. Quem anda é uma cópia; a de verdade espera no lugar */
-[data-grow] { visibility: hidden; }
+[data-yn-grow] { visibility: hidden; }
 
 [data-yn-photo] {
   position: fixed;
-  z-index: 70;
+  z-index: 71; /* acima do véu: no primeiro fechar da página ele nasce depois da foto, e a cobria de preto */
   inset: auto;
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
+  object-fit: contain; /* miniatura quadrada no lugar de uma foto deitada não estica */
   background: none;
   border: 0;
   pointer-events: none;
@@ -7523,7 +7520,7 @@ video.yn-viewer__media {
    Este bloco toma o lugar do formulário e fica: o que aconteceu, o número, o que vem depois e o próximo passo. O risco que abre o bloco
    termina num ✓, de um traço só. Serve na tela, numa coluna e na janela.
    <section class="yn-done" aria-labelledby="fim">
-     <header class="yn-done__head"><h1 class="yn-done__title" id="fim">Pedido enviado</h1><p class="yn-done__value">R$ 3.480,00</p></header>
+     <header class="yn-done__head"><h2 class="yn-done__title" id="fim">Pedido enviado</h2><p class="yn-done__value">R$ 3.480,00</p></header>
      <p class="yn-done__text">A loja confere o estoque e confirma por WhatsApp ainda hoje.</p>
      <dl class="yn-dl yn-dl--rows"><div><dt>Pedido</dt><dd>48213</dd></div>...</dl>
      <div class="yn-done__actions"><button class="yn-btn yn-btn--primary">Novo pedido</button><button class="yn-btn yn-btn--secondary">...</button></div>

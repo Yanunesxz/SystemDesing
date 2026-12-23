@@ -3,7 +3,7 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto em que alguém precisa saber de alguma coisa sem olhar para a tela: conferindo pedido com leitor de código na expedição, esperando pedido no balcão, atendendo o WhatsApp com a aba atrás. Pede o `ui/som.js`, carregado depois do `ui/movimento.js`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/som.js" integrity="sha384-ESeVE/hBnONP8voXIjSAZAbeVLqc/+RKnlMaBZuZjMN/3SDUtvBEnvSa12iuD89x" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/som.js" integrity="sha384-safa+ydi2p270CIzoWjV1Yg3LE+lhXXExHe2rk73Q3gOul12ahP9o9u+z7e212st" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
 
 ## Os quatro sons
@@ -49,4 +49,4 @@ Em React é a mesma chamada, no evento ou no `useEffect` que recebe a mensagem. 
 
 ## Quem faz assim
 
-O leitor de código da [Honeywell](https://www.manualsdir.com/manuals/91621/honeywell-voyager-1200g.html?page=53) sai de fábrica com um apito agudo para leitura boa e um ronco grave para erro. O painel do [Uber Eats](https://merchants.ubereats.com/ca/en/academy/orders/) e o da [Goomer](https://ajuda.goomer.com.br/goomergo/painel/pedidos/opcoes/alerta-sonoro) tocam quando entra pedido. A [Shopify](https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/design/sounds.mdx) pede som de até 0,25 s, com outro sinal sempre junto, e avisa que som de toda hora irrita depois de dez vezes.
+O leitor de código da [Honeywell](https://www.manualsdir.com/manuals/91621/honeywell-voyager-1200g.html?page=53) sai de fábrica com um apito agudo para leitura boa e um ronco grave para erro. O painel do [Uber Eats](https://merchants.ubereats.com/ca/en/academy/orders/) e o da [Goomer](https://ajuda.goomer.com.br/goomergo/painel/pedidos/opcoes/alerta-sonoro) tocam quando entra pedido. A [Shopify](https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/design/sounds.mdx) pede som curto de até 0,25 s e longo de até 1 s, com outro sinal sempre junto, e avisa que som de toda hora irrita depois de dez vezes.

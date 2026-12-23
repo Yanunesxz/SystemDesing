@@ -1,4 +1,4 @@
-// Padrão CPDTech v0.10.0: o que o TypeScript não conhece. Copie para src/padrao.d.ts, sem mudar.
+// Padrão CPDTech v0.10.0: o que o TypeScript não conhece. Copie para src/padrao.d.ts, sem mudar (no React 19, tire só as duas linhas do popover, no fim).
 import "react";
 
 type Tarefa = () => unknown;

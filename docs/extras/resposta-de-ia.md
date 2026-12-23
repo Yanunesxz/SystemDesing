@@ -36,11 +36,19 @@ import { useEffect, useRef } from "react";
 export function Resumo({ texto, pronto }: { texto: string; pronto: boolean }) {
   const p = useRef<HTMLParagraphElement>(null);
   const r = useRef<ReturnType<typeof YNMovimento.receber> | null>(null);
-  useEffect(() => { if (p.current) r.current = YNMovimento.receber(p.current); }, []);
-  useEffect(() => { r.current?.texto(texto); if (pronto) r.current?.fim(); }, [texto, pronto]); // texto é tudo o que chegou até agora
+  const antes = useRef("");
+  useEffect(() => {
+    if (!p.current) return;
+    if (!r.current || !texto.startsWith(antes.current)) r.current = YNMovimento.receber(p.current); // começou outra resposta: a de antes sai
+    antes.current = texto;
+    r.current.texto(texto); // texto é tudo o que chegou até agora
+    if (pronto) r.current.fim();
+  }, [texto, pronto]);
   return <p ref={p} className="yn-stream" data-placeholder="Lendo a conversa" style={{ "--yn-lines": 4 }} />;
 }
 ```
+
+Na tela que troca de conversa sem fechar a ficha, dê uma chave a cada uma: `<Resumo key={conversa.id} ... />`. O resumo de um cliente nunca fica na tela do outro.
 
 ## Regras
 

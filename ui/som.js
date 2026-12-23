@@ -154,11 +154,14 @@
   });
   doc.addEventListener("yn-preference", function (ev) { /* mudou aqui ou em outra aba */
     if (ev.detail.nome !== "som") return;
+    var ligou = ligado() && !estava; /* o sistema repõe a escolha do perfil a cada entrada: já estava ligado, fica quieto */
+    estava = ligado();
     escutar(ligado() && !livre);
     if (!ligado()) { if (acordado()) ctx.suspend(); }
-    else if (doc.hasFocus()) { ultimo = 0; agora("aviso", true); } /* ligou: ouve na hora se o volume está bom */
+    else if (ligou && doc.hasFocus()) { ultimo = 0; agora("aviso", true); } /* ligou: ouve na hora se o volume está bom */
   });
-  function comecar() { escutar(ligado()); }
+  var estava = false;
+  function comecar() { estava = ligado(); escutar(estava); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", comecar); else comecar();
 
   P.tocar = tocar;

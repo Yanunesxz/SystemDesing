@@ -22,7 +22,7 @@ const ESCALA = [12, 14, 16, 18, 20, 24, 30, 36, 48];
 /* Extras vêm desligados e só entram com o sim do dono, escrito na linha "Extras ligados" do CLAUDE.md do sistema: os nomes separados
    por vírgula, com o motivo entre parênteses. O motivo e o que o dono não quis não ligam nada */
 const ficha = ["CLAUDE.md", "../CLAUDE.md", "../../CLAUDE.md"].find(f => existsSync(f));
-const FORA = /\b(?:nao|sem|fora|(?:recus|neg|dispens|deslig)(?:ad[oa]s?|ou))\b/;
+const FORA = /\b(?:nao|sem(?! internet)|fora|(?:recus|neg|dispens|deslig)(?:ad[oa]s?|ou))\b/;
 const LIGADOS = (/extras ligados[^:\n]*:\**([^\n]*)/i.exec(ficha ? readFileSync(ficha, "utf8") : "")?.[1] || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/\([^)]*\)/g, " ").split(/\b(?:nenhum|de fora|nem|menos|exceto)\b/)[0].split(/[,;.]/).filter(p => !FORA.test(p)).map(p => p.split(/\s[\u2013\u2014-]\s/)[0]).join(",");
 const EXTRAS = [
@@ -40,7 +40,7 @@ const EXTRAS = [
   [/\bdata-yn-pick=/, /escolher varios/],
   [/\byn-gallery\b|\bdata-yn-view\b/, /fotos|arquivos|miniaturas/],
   [/\byn-audio\b|\bdata-yn-record\b/, /audio/],
-  [/\bdata-yn-period\b|\byn-lines\b/, /periodo|linha no tempo/],
+  [/\bdata-yn-period\b|(?<!-)\byn-lines\b/, /periodo|linha no tempo/],
   [/(?<!data-)\byn-copy\b/, /copiar|mandar/],
   [/\bYNSom\b|\bdata-yn-sound\b|\bdata-yn-pref=["'{\s]*som["']/, /\bsom\b|\bsons\b/],
   [/\byn-stream\b|\bYNMovimento\.receber\b/, /resposta de ia|\bia aos pedacos\b/],

@@ -33,7 +33,6 @@
      Layout desta página: menu lateral fixo + biblioteca em cards (Fundamentos, Componentes básicos, Componentes de sistema).
      Cores, fontes e componentes vêm de tokens.css e componentes.css; aqui só há o arranjo da vitrine (prefixo sc-). */
 
-
   /* Menu lateral: o mesmo .yn-sidebar dos sistemas (gaveta no celular) */
   .sc-brand { display: grid; gap: var(--space-2); padding: 0 var(--space-3); }
   .sc-brand__name { font-size: var(--text-lg); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
@@ -242,7 +241,6 @@
   .sc-phone-fig figcaption a { display: inline-flex; align-items: center; gap: var(--space-1); margin-top: var(--space-1); font-weight: var(--weight-medium); color: var(--color-text); }
   .sc-phone-fig figcaption svg { width: 14px; height: 14px; }
 
-
   /* Tema do cliente */
   .sc-theme { display: grid; grid-template-columns: minmax(0, 37.5rem) minmax(0, 1fr); gap: var(--space-8); }
   @media (max-width: 960px) { .sc-theme { grid-template-columns: minmax(0, 1fr); } }
@@ -255,7 +253,6 @@
   .sc-noresults { padding: var(--space-12) var(--space-4); text-align: center; color: var(--color-text-muted); }
   .sc-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-6); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-text-muted); }
   .sc-footer a { color: inherit; }
-
 
   /* Acabamento: o vício à esquerda, o padrão à direita. As classes sc-ia-* existem só para mostrar o que não fazer. */
   .sc-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-6); align-items: start; }
@@ -2103,7 +2100,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   </div>
                 </div>
               </div>
-              <p class="yn-hint sc-mercado"><a href="https://support.apple.com/guide/iphone/view-photos-iph3d267610/ios" target="_blank" rel="noopener">Apple</a>: no app Fotos, deslizar em cima da foto passa para a do lado. <a href="https://photoswipe.com/options/" target="_blank" rel="noopener">PhotoSwipe</a>, visor de código aberto: carrega as vizinhas antes, fecha arrastando para baixo e devolve o foco. Nele também o <a href="https://photoswipe.com/click-and-tap-actions/" target="_blank" rel="noopener">clique amplia</a>, e no celular, dois toques.</p>
+              <p class="yn-hint sc-mercado"><a href="https://support.apple.com/guide/iphone/view-photos-iph3d267610/ios" target="_blank" rel="noopener">Apple</a>: no app Fotos, deslizar em cima da foto passa para a do lado. <a href="https://photoswipe.com/options/" target="_blank" rel="noopener">PhotoSwipe</a>, visor de código aberto: carrega as vizinhas antes, fecha arrastando para baixo e devolve o foco. Nele também o <a href="https://photoswipe.com/click-and-tap-actions/" target="_blank" rel="noopener">clique amplia</a>, e no celular, dois toques. A foto cresce da miniatura e volta para ela na <a href="https://developer.apple.com/documentation/uikit/enhancing-your-app-with-fluid-transitions" target="_blank" rel="noopener">Apple</a>, na <a href="https://learn.microsoft.com/en-us/windows/apps/design/motion/connected-animation" target="_blank" rel="noopener">Microsoft</a> e no <a href="https://raw.githubusercontent.com/react-component/image/master/src/Image.tsx" target="_blank" rel="noopener">Ant Design</a>.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <!-- Todo link com data-yn-view abre por cima da tela. Dentro de uma .yn-gallery, as fotos passam de uma para a outra -->
@@ -2776,7 +2773,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 <tbody id="mv-criados"></tbody>
               </table></div>
               <p class="yn-hint">A lista está em ordem de nome, então o pedido novo cai no meio. Com o filtro em "Enviados" ele não aparece: a função avisa, e a tela diz por quê e leva até lá.</p>
-              <p class="yn-hint sc-mercado">A <a href="https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines" target="_blank" rel="noopener">Atlassian</a> acende o cartão que acabou de mudar de lugar no Jira e no Trello.</p>
+              <p class="yn-hint sc-mercado">A <a href="https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines" target="_blank" rel="noopener">Atlassian</a> manda acender o fundo do item que acabou de mudar de lugar.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <tr id="pedido-4821">...</tr>
@@ -2784,8 +2781,9 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
               <script>
                 const pedido = await api.criar(dados);
                 recarregarLista();                                             // a linha pode nascer depois: ele espera até 3 s
-                const apareceu = await YNMovimento.mostrar("pedido-" + pedido.numero);
-                YNMovimento.avisar("Pedido " + pedido.numero + " criado." + (apareceu ? "" : " O filtro da lista esconde ele."));
+                YNMovimento.avisar("Pedido " + pedido.numero + " criado.");   // na hora: não espera a lista
+                if (!(await YNMovimento.mostrar("pedido-" + pedido.numero)))
+                  YNMovimento.avisar("O filtro da lista esconde o pedido " + pedido.numero + ".");
 
                 // Chegou sozinho, com a pessoa lendo outra coisa: marca sem rolar
                 YNMovimento.mostrar("pedido-4822", { rolar: false });
@@ -2880,7 +2878,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
               <form id="pedido">...</form>
 
               <section class="yn-done" id="fim" aria-labelledby="fim-t" hidden>
-                <header class="yn-done__head"><h1 class="yn-done__title" id="fim-t">Pedido enviado</h1><p class="yn-done__value">R$ 3.455,20</p></header>
+                <header class="yn-done__head"><h2 class="yn-done__title" id="fim-t">Pedido enviado</h2><p class="yn-done__value">R$ 3.455,20</p></header>
                 <p class="yn-done__text">A loja confere o estoque e confirma por WhatsApp ainda hoje.</p>
                 <dl class="yn-dl yn-dl--rows"><div><dt>Pedido</dt><dd>48214</dd></div></dl>
                 <div class="yn-done__actions"><button class="yn-btn yn-btn--primary" type="button">Novo pedido</button><button class="yn-btn yn-btn--secondary" type="button">Mandar o comprovante</button></div>
@@ -3082,7 +3080,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                   <tr><td class="yn-table__main">Camadas em velocidades diferentes (parallax)</td><td data-label="Por que não">Depende de rolar a página, enjoa parte das pessoas e não diz nada sobre o pedido. Ficou só o que o iPhone faz na conversa do celular: a tela de trás anda menos.</td></tr>
                   <tr><td class="yn-table__main">Palavra com outra cena ou brilho correndo por dentro (track matte)</td><td data-label="Por que não">Repete sem parar e gasta o aparelho o tempo todo. Aqui a página parada gasta zero.</td></tr>
                   <tr><td class="yn-table__main">Imagem que pica (glitch)</td><td data-label="Por que não"><span>Num sistema parece erro de verdade, e a pessoa liga para o suporte. E tela que pisca <a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html" target="_blank" rel="noopener">põe em risco quem tem epilepsia</a>.</span></td></tr>
-                  <tr><td class="yn-table__main">Granulado de filme (grain)</td><td data-label="Por que não"><span>Atrás de letra de 14px, disputa com o número que a pessoa precisa ler. A <a href="https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials" target="_blank" rel="noopener">Microsoft</a>, que usa, deixa só no menu que abre e fecha.</span></td></tr>
+                  <tr><td class="yn-table__main">Granulado de filme (grain)</td><td data-label="Por que não"><span>Atrás de letra de 14px, disputa com o número que a pessoa precisa ler. A <a href="https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic" target="_blank" rel="noopener">Microsoft</a>, que usa, deixa só no menu que abre e fecha.</span></td></tr>
                   <tr><td class="yn-table__main">Brilho em volta (glow)</td><td data-label="Por que não"><span>Quem usa a sério usa como sinal de que a IA está escrevendo, e avisa: <a href="https://atlassian.design/rovo-ui/generative-border" target="_blank" rel="noopener">não é enfeite</a>. Em botão e fundo é o que mais parece feito por IA.</span></td></tr>
                   <!-- fim: Efeitos do cinema -->
                   <tr><td class="yn-table__main">Botão em pílula e canto de 20px</td><td data-label="Por que não">Moda de 2026. Não muda leitura nem velocidade.</td></tr>
@@ -3628,17 +3626,6 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
             </textarea>
           </article>
 
-
-
-
-
-
-
-
-
-
-
-
           <!-- Dinheiro digitado e escolher vários (ui/campos.js) -->
           <article class="sc-card sc-card--wide" id="dinheiro">
             <div class="sc-card__head">
@@ -4174,10 +4161,10 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-+N8gyTsT1iA30LyWjVt5N3npc2+usCcmovB53ztaqPAxdmr7K/NhLK3flh8vtyvY" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-IFnaeA0QJ/P0yBW7arW/AQdx26nqiiqpvK81ao12rHj2cbkTf2ijG4zSckgzdS7X" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-+ErbsTVfN3JDNcOnUYLzL9W8AXdCEGG+YdFNFOTSjcZ/4HTVXmc4L9nRyuxj1hQr" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-07WXIme3LWpOcbPrL5lk5jye91bhb9IHBigd6fCTx3BBVQ5Oq1zzp5vTVb1fQ5Hi" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/movimento.js"></script>

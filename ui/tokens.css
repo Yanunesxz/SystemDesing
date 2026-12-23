@@ -215,9 +215,9 @@
      O que se usa toda hora (menu, busca, abas) abre sem animação. */
   --duration-fast: 120ms;    /* cor, borda, toque do botão, ficha ao lado */
   --duration-normal: 200ms;  /* janela, aviso, troca de ícone, cartão que cresce */
-  --duration-slow: 400ms;    /* o teto: a foto que se revela e o pulso do que é raro */
+  --duration-slow: 400ms;    /* o teto: a abertura, o fim de um fluxo, a marca que clareia e o que é raro */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);        /* sai rápido e pousa devagar: a curva padrão */
-  --ease-move: cubic-bezier(0.2, 0, 0, 1);           /* começa e termina na tela: a foto que cresce, a placa que desliza */
+  --ease-move: cubic-bezier(0.2, 0, 0, 1);           /* começa e termina na tela: a foto que cresce */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* passa um pouco do ponto e volta: só o pulso */
   --ease-draw: cubic-bezier(0.5, 0.5, 0.2, 1);        /* a mão que risca: pega velocidade e freia. Só da assinatura: .yn-opening e .yn-done */
 
