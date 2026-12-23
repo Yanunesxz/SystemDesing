@@ -466,7 +466,7 @@
       if (/mono|menlo|consolas|courier/i.test(familia)) { if (!el.closest("code, pre, kbd, samp, .yn-empty__code, .yn-copy__code")) s.numerada.push(frase(el)); }
       else if (!/manrope/i.test(familia)) s.fora.push("letra " + familia);
       if (t !== "—" && / · | — |^[·—] |\S\s*[→➜➔]\s*$/.test(" " + direto(el) + " ")) s.ponto.push(frase(el));
-      if (!escala.some(function (e) { return Math.abs(e - tam) < 0.6; })) s.fora.push(String(Math.round(tam * 10) / 10).replace(".", ",") + "px em " + frase(el));
+      if (!escala.some(function (e) { return Math.abs(e - tam) < 0.6; }) && !el.closest(".yn-kpi--lead > .yn-kpi__value")) s.fora.push(String(Math.round(tam * 10) / 10).replace(".", ",") + "px em " + frase(el));
       if (GENERICO.test(t) && !el.closest("td, option, .yn-bubble, .yn-product")) s.generico.push(frase(el));
       if (EMOJI.test(t) && el.closest("button, a, h1, h2, h3, h4, label, th, nav, summary, strong, b") && !el.closest("td, .yn-inbox__item, .yn-thread, .yn-timeline, .yn-listbox")) s.enfeite.push("emoji em " + frase(el));
       if (c.fontStyle === "italic") s.enfeite.push("itálico em " + frase(el));

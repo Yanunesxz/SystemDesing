@@ -1326,7 +1326,7 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-bQcqJBmfYQ1zO81AUBPwb9vln3XPFFFLT12M3geHio8hX2wrb5J9KOxXD8AbngD/" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-F8DympZXOKvXDNPwlp7nLSCNVktPVAzByZAlV+6/6Yczscs3cqf4Kk4C/bddq1+a" crossorigin="anonymous" defer></script>
 <script src="/diagnostico-tela.js" defer></script>
 ```
 
