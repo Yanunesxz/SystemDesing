@@ -985,7 +985,7 @@ button.yn-card--action {
 .yn-table .yn-btn--icon:not(.yn-btn--sm) { width: var(--control-sm); }
 
 @media (hover: hover) {
-  .yn-table tbody > tr:not(:hover, :focus-within) > .yn-table__actions .yn-btn--ghost { color: var(--color-silver); }
+  .yn-table tbody > tr:not(:hover, :focus-within) > .yn-table__actions .yn-btn--ghost.yn-btn--icon { color: var(--color-silver); } /* só o ícone: palavra em prata não se lê */
 }
 
 /* Linha que dá nome ao grupo: <tr class="yn-table__group"><th colspan="6" scope="rowgroup">Curitiba <span class="yn-count">12</span></th></tr> */
@@ -1230,7 +1230,7 @@ button.yn-card--action {
     text-align: left;
   }
 
-  .yn-table--stack td > .yn-badge { min-width: 0; white-space: normal; }
+  .yn-table--stack td > :is(.yn-badge, .yn-deadline) { min-width: 0; white-space: normal; }
   .yn-table--stack td > .yn-badge::before { align-self: start; margin-block-start: calc((1lh - 10px) / 2); } /* em duas linhas, o sinal fica na primeira */
 
   /* O valor encosta no nome do campo: com um em cada ponta, o olho atravessa a tela a cada linha */
