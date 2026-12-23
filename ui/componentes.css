@@ -248,6 +248,7 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 /* No rodapé de janela sem botão principal, o --danger fica cheio sozinho */
 .yn-btn--danger-solid,
 .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger {
+  --yn-done: currentColor; /* em cima de cor cheia, o ✓ é da cor da letra */
   background: var(--color-danger);
   border-color: transparent;
   color: var(--color-bg);
@@ -408,9 +409,7 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
    O botão ganha o ✓ e a palavra no passado. Dura pouco e volta (YNMovimento.salvar cuida disso). */
 .yn-btn[data-state="done"] { pointer-events: none; }
 .yn-btn--icon[data-state="done"]:not(.yn-btn--primary) { color: var(--color-success); }
-.yn-btn[data-state="done"]:not(.yn-btn--primary, .yn-btn--danger-solid)::before { color: var(--color-success); }
-/* Botão cheio que não é o principal (ação em lote, Excluir da janela, botão do aviso): o ✓ fica na cor da letra */
-:is(.yn-bulk__actions > .yn-btn--ghost:first-child, .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger, :is(.yn-toast, .yn-banner:not([data-tone])) .yn-btn)[data-state="done"]::before { color: inherit; }
+.yn-btn[data-state="done"]:not(.yn-btn--primary, .yn-btn--danger-solid)::before { color: var(--yn-done, var(--color-success)); }
 .yn-btn[data-state="done"][data-pulse] { animation: yn-pop var(--duration-slow) var(--ease-spring); } /* só no que é raro: venda ganha, mês fechado */
 
 .yn-btn[data-state="done"]:not(.yn-btn--icon) > svg { display: none; }
@@ -1516,14 +1515,14 @@ button.yn-filter { cursor: pointer; }
 .yn-bulk__actions { display: flex; gap: var(--space-1); margin-inline-start: var(--space-2); }
 .yn-bulk__actions > .yn-btn--icon:last-child { margin-inline-start: auto; }
 .yn-bulk > .yn-btn--link { color: var(--color-text-muted); }
-.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, [aria-disabled="true"]:not([aria-busy="true"])) { background: var(--color-brand); color: var(--color-brand-contrast); }
+.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])) { --yn-done: currentColor; background: var(--color-brand); color: var(--color-brand-contrast); }
 body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { background: var(--color-surface-raised); border-color: var(--color-border-strong); color: var(--color-text); }
 
 @media (hover: hover) {
-  .yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, [aria-disabled="true"]):hover { background: var(--color-brand-hover); }
+  .yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])):hover { background: var(--color-brand-hover); }
 }
 
-.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, [aria-disabled="true"]:not([aria-busy="true"])):is(:active, [data-wait]) { background: var(--color-brand-pressed); }
+.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])):is(:active, [data-wait]) { background: var(--color-brand-pressed); }
 
 @container (max-width: 48rem) {
   .yn-table-wrap:has(> .yn-bulk:not([hidden])) { display: flex; flex-direction: column; overflow: visible; }
@@ -2691,9 +2690,13 @@ button.yn-chip {
   .yn-toast-region { right: var(--space-4); left: var(--space-4); max-width: none; }
 }
 
-/* Com a folha aberta, o aviso vai para cima: embaixo ele taparia as opções */
+/* Folha aberta no celular: o aviso vai para cima, porque embaixo ele taparia as opções. Espera a folha acabar de subir */
 @media (max-width: 768px) {
-  .yn-sheet > .yn-toast-region.yn-toast-region { top: calc(var(--space-4) + env(safe-area-inset-top, 0px)); bottom: auto; }
+  .yn-sheet > .yn-toast-region.yn-toast-region {
+    top: calc(var(--space-4) + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    animation: yn-fade var(--duration-fast) ease-out var(--duration-normal) backwards;
+  }
 }
 
 /* O aviso sobe acima do que está preso embaixo: nunca cobre o Salvar, o carrinho nem as páginas da lista */
@@ -2707,7 +2710,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 }
 
 /* Fundo invertido (aviso rápido e faixa preta): botão e foco herdam a cor de cima */
-:is(.yn-toast, .yn-banner:not([data-tone])) { --color-focus: var(--color-bg); }
+:is(.yn-toast, .yn-banner:not([data-tone])) { --color-focus: var(--color-bg); --yn-done: currentColor; }
 :is(.yn-toast, .yn-banner:not([data-tone])) :is(.yn-btn--ghost, .yn-btn--link, .yn-btn--secondary) { background: none; border-color: transparent; color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
 
 @media (hover: hover) {
@@ -5727,11 +5730,12 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 :is(.yn-tab, .yn-accordion > summary):not([aria-selected="true"], [aria-current]):active,
 .yn-choice:active:not(:has(> input:disabled)) { background-color: var(--color-hover); transition-duration: 0s; }
 a.yn-kpi:active { background-color: var(--color-hover); transition-duration: 0s; }
-.yn-kanban__card-title a:active, .yn-as-table > summary:active { color: var(--color-text-muted); }
+.yn-kanban__card-title a:active { color: var(--color-text-muted); }
+.yn-as-table > summary:active { opacity: 0.6; } /* no dedo ela já é cinza: a cor não mudava */
 .yn-accordion > summary { user-select: none; }
-.yn-table__sort:active, button.yn-filter:active, .yn-filter[data-applied] > button:active, .yn-dropzone:active, .yn-chip button:active,
-.yn-listbox [role="option"]:not([aria-disabled="true"]):active,
-.yn-audit__item > summary:active { background-color: var(--color-pressed); transition-duration: 0s; }
+:is(.yn-table__sort, button.yn-filter, .yn-filter[data-applied] > button, button.yn-chip[aria-pressed="true"], .yn-dropzone:not(:has(> :disabled)), .yn-listbox [role="option"], .yn-audit__item > summary):not(:disabled, [aria-disabled="true"]):active,
+.yn-chip button:not(:disabled):active { background-color: var(--color-pressed); transition-duration: 0s; }
+@media (pointer: coarse) { .yn-chip button:not(:disabled):active { background: none; opacity: 0.5; } } /* no dedo a área do × é maior que a etiqueta */
 
 :is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label):active > input:is([type="checkbox"], [type="radio"]):not(.yn-switch, :checked, :disabled) { background-color: var(--color-pressed); }
 :is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label):active > input:is(:checked, .yn-switch):not(:disabled) { opacity: 0.75; }
@@ -5748,5 +5752,317 @@ a.yn-kpi:active { background-color: var(--color-hover); transition-duration: 0s;
 
 /* No dedo, o toque dura menos que um piscar: quem mostra que valeu é a volta */
 @media (hover: none) {
-  :is(button.yn-chip, .yn-segmented button, .yn-pagination :is(a, button), .yn-nav a, .yn-context, .yn-inbox__item, .yn-tab, .yn-accordion > summary, .yn-qty button, .yn-fab, .yn-swatch, .yn-choice) { transition: background-color var(--duration-fast); }
+  :is(button.yn-chip, .yn-segmented button, .yn-pagination :is(a, button), .yn-nav a, .yn-context, .yn-inbox__item, .yn-tab, .yn-accordion > summary, .yn-qty button, .yn-fab, .yn-swatch, .yn-choice, .yn-table__sort, button.yn-filter, .yn-filter > button, .yn-dropzone, .yn-audit__item > summary) { transition: background-color var(--duration-fast); }
+}
+/* ==================== ACABAMENTO ====================
+   A matéria das peças, num lugar só e por último: os arquivos de cima dizem o tamanho e o lugar, este diz do que a peça é feita.
+   As medidas (luz, contorno, sombra, aperto) são tokens: ui/tokens.css, "Acabamento". Peça nova que se aperta usa
+   --plate, --plate-line e --relief-plate parada, --relief-plate-hover com o mouse e --plate-press e --relief-in apertada.
+   Peça que se preenche usa --relief-well. O que só se lê não usa nada. Nenhuma animação e nenhum script. */
+
+/* ---------- Acabamento: Botão ---------- */
+/* As sombras são medidas prontas na raiz e nenhuma peça declara variável: como a regra ::selection lê uma, o Chrome refaz a conta
+   de tudo o que está dentro da peça que tem variável própria, a cada clique */
+.yn-btn {
+  background-origin: border-box;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.yn-btn--primary {
+  background: var(--brand-light) var(--brand-fill) border-box;
+  border-color: var(--brand-line-top) var(--brand-line-top) var(--brand-line);
+  box-shadow: var(--relief-brand);
+}
+
+:is(.yn-btn--secondary, .yn-btn--danger) {
+  background-color: var(--plate);
+  border-color: var(--plate-line);
+  box-shadow: var(--relief-plate);
+}
+
+.yn-btn--danger-solid,
+.yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger {
+  background-color: var(--color-danger-fill);
+  border-color: var(--fill-line-top) var(--fill-line-top) var(--fill-line);
+  box-shadow: var(--relief-danger);
+  color: var(--color-on-danger);
+}
+
+/* Ícone e palavra: o desenho do ícone já traz ar em volta, então o lado dele tem 12px e o da palavra, 16. Os dois parecem iguais.
+   Seta que vai no fim (ou data-icon="end") inverte. No botão que não é cheio, o ícone fica um tom abaixo da palavra */
+.yn-btn:where(:not(.yn-btn--icon, .yn-btn--link):has(> svg)) { padding-inline: var(--space-3) var(--space-4); }
+.yn-btn--sm:where(:not(.yn-btn--icon, .yn-btn--link):has(> svg)) { padding-inline: var(--space-2) 10px; }
+.yn-btn:where(:not(.yn-btn--icon, .yn-btn--link):is([data-icon="end"], :has(> svg:is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-chevron-down, .lucide-chevron-right, .lucide-external-link):last-child))) { padding-inline: var(--space-4) var(--space-3); }
+.yn-btn:where(:not(.yn-btn--primary, .yn-btn--danger-solid, .yn-btn--icon, [aria-busy="true"])) > svg { opacity: 0.8; }
+
+/* Acende na hora e apaga em 120 ms: a tela responde antes de a pessoa notar, e se acalma sozinha */
+@media (hover: hover) {
+  .yn-btn:hover { transition-duration: 0s; }
+  .yn-btn:hover > svg { opacity: 1; }
+
+  .yn-btn--primary:hover {
+    background: var(--brand-light) var(--color-brand-hover) border-box;
+    border-color: var(--brand-line-top) var(--brand-line-top) var(--brand-line);
+    box-shadow: var(--relief-brand-hover);
+  }
+
+  .yn-btn--secondary:hover {
+    background-color: color-mix(in srgb, var(--color-text) 3%, var(--plate));
+    border-color: var(--plate-line-hover);
+    box-shadow: var(--relief-plate-hover);
+  }
+
+  .yn-btn--danger:hover {
+    background-color: color-mix(in srgb, var(--color-danger) 6%, var(--plate));
+    border-color: color-mix(in srgb, var(--color-danger) 50%, transparent);
+    box-shadow: var(--relief-plate-hover);
+  }
+
+  /* O discreto só mostra o fio quando o mouse chega */
+  .yn-btn--ghost:hover {
+    background-color: color-mix(in srgb, currentColor 6%, transparent);
+    border-color: color-mix(in srgb, currentColor 6%, transparent);
+  }
+
+  .yn-btn--danger-solid:hover,
+  .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger:hover {
+    background-color: var(--color-danger-fill-hover);
+    border-color: var(--fill-line-top) var(--fill-line-top) var(--fill-line);
+    box-shadow: var(--relief-danger-hover);
+  }
+}
+
+/* Apertar: a luz apaga e a sombra entra, no mesmo instante em que a peça desce 1px. Com o mouse, nada anima entre apertar e soltar */
+.yn-btn:where(:not(.yn-btn--link)):is(:active, [data-wait], [aria-pressed="true"], [aria-haspopup][aria-expanded="true"]),
+.yn-menu[open] > .yn-btn:where(:not(.yn-btn--link)) { box-shadow: var(--relief-in); }
+.yn-btn--primary:is(:active, [data-wait], [aria-haspopup][aria-expanded="true"]),
+.yn-menu[open] > .yn-btn--primary { background: var(--color-brand-pressed) border-box; border-color: var(--fill-line); box-shadow: var(--relief-in-fill); }
+.yn-btn--secondary:is(:active, [data-wait], [aria-haspopup][aria-expanded="true"]),
+.yn-menu[open] > .yn-btn--secondary { background-color: var(--plate-press); border-color: var(--plate-line-hover); }
+.yn-btn--danger:is(:active, [data-wait], [aria-haspopup][aria-expanded="true"]) { background-color: color-mix(in srgb, var(--color-danger) 10%, var(--plate-press)); border-color: color-mix(in srgb, var(--color-danger) 60%, transparent); }
+.yn-btn--ghost:is(:active, [data-wait], [aria-haspopup][aria-expanded="true"]),
+.yn-menu[open] > .yn-btn--ghost { background-color: color-mix(in srgb, currentColor 11%, transparent); border-color: color-mix(in srgb, currentColor 12%, transparent); }
+:is(.yn-btn--danger-solid, .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger):is(:active, [data-wait]) { background-color: var(--color-danger-fill-pressed); border-color: var(--fill-line); box-shadow: var(--relief-in-fill); }
+
+/* Liga e desliga: a tecla que ficou embaixo. O contorno em tinta não sai nem com o mouse, nem no aperto */
+.yn-btn[aria-pressed="true"]:is(*, :active) { background-color: color-mix(in srgb, var(--color-text) 8%, var(--plate)); border-color: var(--color-text); }
+@media (hover: hover) { .yn-btn[aria-pressed="true"]:hover { background-color: color-mix(in srgb, var(--color-text) 12%, var(--plate)); } }
+.yn-btn[aria-pressed="true"]:active { background-color: color-mix(in srgb, var(--color-text) 17%, var(--plate)); }
+
+/* Foco: o contorno de sempre, com o vão pintado. Aparece igual em cima de qualquer fundo */
+.yn-btn--primary:is(:focus-visible, :focus-visible:hover) { box-shadow: var(--focus-gap), var(--relief-brand); }
+:is(.yn-btn--secondary, .yn-btn--danger):is(:focus-visible, :focus-visible:hover) { box-shadow: var(--focus-gap), var(--relief-plate); }
+:is(.yn-btn--danger-solid, .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger):focus-visible { box-shadow: var(--focus-gap), var(--relief-danger); }
+.yn-btn:not(.yn-btn--ghost, .yn-btn--link, [aria-disabled="true"], [aria-busy="true"]:not([data-wait])):focus-visible:is(:active, [data-wait], [aria-pressed="true"], [aria-haspopup][aria-expanded="true"]) { box-shadow: var(--focus-gap), var(--relief-in); }
+
+/* Desligado é chapado: sem fio, sem luz e sem sombra. É o que diz que não dá para apertar */
+.yn-btn.yn-btn:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background: var(--color-fill); border-color: transparent; box-shadow: none; color: var(--color-text-disabled); }
+.yn-btn.yn-btn:is(.yn-btn--ghost, .yn-btn--link):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background: none; }
+
+/* Salvando: o trilho do círculo aparece inteiro e só um quarto dele anda */
+.yn-spinner,
+.yn-btn[aria-busy="true"]:not([data-wait], :has(> svg))::before,
+.yn-btn[aria-busy="true"]:not([data-wait]) > svg:first-of-type { border: 2px solid color-mix(in srgb, currentColor 26%, transparent); border-top-color: currentColor; }
+
+/* Salvando não é convite: nem o mouse nem o clique acendem */
+.yn-btn--primary[aria-busy="true"]:not([data-wait]):is(:hover, :active) { background: var(--brand-light) var(--brand-fill) border-box; border-color: var(--brand-line-top) var(--brand-line-top) var(--brand-line); box-shadow: var(--relief-brand); }
+.yn-btn--secondary[aria-busy="true"]:not([data-wait]):is(:hover, :active) { background-color: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); }
+
+/* Salvo: o ✓ dos ícones, do tamanho exato do girando. Nada anda de lugar entre salvar, salvando e salvo */
+.yn-btn[data-state="done"]:not(.yn-btn--icon)::before {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  background: currentColor;
+  border: 0;
+  transform: none;
+  -webkit-mask: var(--icon-check) center / contain no-repeat;
+  mask: var(--icon-check) center / contain no-repeat;
+}
+.yn-btn[data-state="done"]:not(.yn-btn--icon):has(> svg)::before { width: 16px; height: 16px; }
+.yn-btn--icon[data-state="done"] .lucide-check { stroke-width: 3; } /* no botão só de ícone o ✓ é da biblioteca: mesmo peso dos outros */
+
+/* Link: o risco acende na hora e apaga em 120 ms */
+.yn-btn--link { transition: text-decoration-color var(--duration-fast), opacity var(--duration-fast); }
+@media (hover: hover) { .yn-btn--link:hover { transition-duration: 0s; } }
+
+/* Quem vira botão cheio fora do .yn-btn--primary usa o mesmo corpo: a primeira ação da seleção e o botão flutuante */
+.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
+  background: var(--brand-light) var(--brand-fill) border-box;
+  border-color: var(--brand-line-top) var(--brand-line-top) var(--brand-line);
+  box-shadow: var(--relief-brand);
+}
+@media (hover: hover) { .yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])):hover { background: var(--brand-light) var(--color-brand-hover) border-box; box-shadow: var(--relief-brand-hover); } }
+.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])):is(:active, [data-wait]) { background: var(--color-brand-pressed) border-box; box-shadow: var(--relief-in-fill); }
+
+/* E o principal da barra do topo, que cede a vez à seleção, vira peça de contorno */
+body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { background: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); }
+body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary:is(:active, [data-wait]) { background: var(--plate-press); box-shadow: var(--relief-in); }
+
+.yn-fab:where(:not([data-glass="on"] *)) { background: var(--brand-light) var(--brand-fill) border-box; } /* com o vidro ligado, o fundo é o dele */
+.yn-fab {
+  border-color: var(--brand-line-top) var(--brand-line-top) var(--brand-line);
+  box-shadow: inset 0 var(--hairline) 0 var(--brand-shine), var(--relief-foot), var(--shadow-md);
+}
+@media (hover: hover) { .yn-fab:hover:not(:active) { background: var(--brand-light) var(--color-brand-hover) border-box; } }
+.yn-fab:active { background: var(--color-brand-pressed) border-box; box-shadow: var(--relief-in-fill), var(--shadow-md); }
+
+/* Em cima da tinta (aviso rápido e faixa preta) o botão é uma placa da própria letra, sem sublinhado */
+:is(.yn-toast, .yn-banner:not([data-tone])) .yn-btn:not(.yn-btn--primary, .yn-btn--link, .yn-btn--icon) {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border-color: transparent;
+  box-shadow: inset 0 var(--hairline) 0 color-mix(in srgb, currentColor 34%, transparent);
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) { :is(.yn-toast, .yn-banner:not([data-tone])) .yn-btn:not(.yn-btn--primary, .yn-btn--link, .yn-btn--icon):hover { background: color-mix(in srgb, currentColor 22%, transparent); } }
+:is(.yn-toast, .yn-banner:not([data-tone])) .yn-btn:not(.yn-btn--primary, .yn-btn--link, .yn-btn--icon):is(:active, [data-wait]) { background: color-mix(in srgb, currentColor 30%, transparent); box-shadow: var(--relief-in); }
+
+/* ---------- Acabamento: Campo ---------- */
+/* Quem se preenche é um rebaixo. A lista de opções se aperta, então é peça, como o botão */
+.yn-input,
+.yn-affix,
+.yn-qty { box-shadow: var(--relief-well); transition: border-color var(--duration-fast), box-shadow var(--duration-fast), background-color var(--duration-fast); }
+select.yn-input:where(:not([multiple], [size], :disabled)) { background-color: var(--plate); box-shadow: var(--relief-plate); } /* :where(): o foco precisa vencer esta */
+.yn-affix > .yn-input,
+.yn-input:is(:disabled, [readonly]) { box-shadow: none; }
+.yn-input:is(:autofill, :-webkit-autofill) { --yn-cover: inset 0 0 0 100vmax var(--color-surface-raised); box-shadow: var(--yn-cover); } /* o navegador pinta o campo que ele preenche: a cor do campo cobre, com foco ou sem */
+
+@media (hover: hover) {
+  .yn-input:hover { transition-duration: 0s; }
+  select.yn-input:where(:not([multiple], [size], :disabled)):hover { background-color: color-mix(in srgb, var(--color-text) 3%, var(--plate)); }
+}
+
+/* Foco em duas camadas: fio de 1,5px em tinta e um halo calmo. Dez campos na tela e nenhum grita. Com erro, as duas ficam vermelhas */
+.yn-input:focus-visible,
+.yn-affix:has(> .yn-input:focus-visible) {
+  outline: 2px solid transparent; /* no contraste forçado do Windows a sombra some, e ele aparece */
+  outline-offset: 1px;
+  border-color: var(--yn-focus, var(--color-focus));
+  box-shadow: 0 0 0 var(--hairline) var(--yn-focus, var(--color-focus)), 0 0 0 3.5px color-mix(in srgb, var(--yn-focus, var(--color-focus)) 15%, transparent), var(--yn-cover, var(--relief-well));
+  transition-duration: 0s;
+}
+.yn-affix > .yn-input:focus-visible { box-shadow: var(--yn-cover, 0 0 transparent); }
+.yn-input[aria-invalid="true"],
+.yn-affix:has(> [aria-invalid="true"]) { --yn-focus: var(--color-danger); }
+@media (prefers-contrast: more) { .yn-input:focus-visible, .yn-affix:has(> .yn-input:focus-visible) { outline-color: var(--color-focus); } }
+
+/* ---------- Acabamento: Caixa, opção, chave e escolha ---------- */
+/* Vazia é um furo; marcada é uma peça cheia. O ✓ é o dos ícones, de ponta redonda, e tudo cai em pixel inteiro: a bolinha é redonda */
+:is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label) > input:is([type="checkbox"], [type="radio"]):not(.yn-switch) { box-shadow: var(--relief-well); }
+:is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label) > input:is([type="checkbox"], [type="radio"]):not(.yn-switch):is(:checked, :where([type="checkbox"]):indeterminate) { box-shadow: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.5), 0 1px 1px rgb(0 0 0 / 0.18); }
+:is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label) > input[type="checkbox"]:not(.yn-switch):checked::before { width: round(80%, 2px); clip-path: none; -webkit-mask: var(--icon-check) center / contain no-repeat; mask: var(--icon-check) center / contain no-repeat; }
+:is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label) > input[type="radio"]:not(.yn-switch):checked::before { width: round(40%, 2px); }
+@media (hover: hover) {
+  :is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label):hover > input:is([type="checkbox"], [type="radio"]):not(:checked, :disabled) { border-color: var(--color-text-muted); }
+  :is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label):hover > input:is([type="checkbox"], [type="radio"]):checked:not(:disabled) { background-color: color-mix(in oklab, var(--color-brand-mark) 88%, var(--color-bg)); }
+  .yn-check:hover > .yn-switch:not(:checked, :disabled) { background-color: color-mix(in oklab, var(--color-border-field) 84%, var(--color-text)); }
+}
+:is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label):active > input:is([type="checkbox"], [type="radio"]):not(.yn-switch, :checked) { box-shadow: var(--relief-in); }
+:is(.yn-check, .yn-choice, .yn-table__check > label, .yn-bulk > label) > input:is([type="checkbox"], [type="radio"]):not(.yn-switch):disabled { box-shadow: none; }
+
+/* Chave: trilho fundo e bolinha com contato */
+.yn-switch { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.26), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.18); }
+.yn-switch::before { box-shadow: 0 0 0 var(--hairline) rgb(0 0 0 / 0.14), 0 1px 2px rgb(0 0 0 / 0.32); }
+.yn-switch:disabled, .yn-switch:disabled::before { box-shadow: none; }
+.yn-switch:disabled:is(*, :checked)::before { background: color-mix(in srgb, var(--yn-white) 45%, var(--color-bg)); } /* no escuro a bolinha branca acendia justo a chave desligada */
+
+/* Escolha com explicação: a mesma peça do botão de contorno */
+.yn-choice { background: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast); }
+.yn-choice:has(> input:checked) { border-color: var(--color-brand-mark); box-shadow: inset 0 0 0 var(--hairline) var(--color-brand-mark), var(--relief-plate); }
+.yn-choice:has(> input:disabled) { background: var(--color-fill); border-color: transparent; box-shadow: none; }
+@media (hover: hover) { .yn-choice:hover { transition-duration: 0s; } .yn-choice:hover:not(:has(> input:is(:checked, :disabled))) { border-color: var(--plate-line-hover); box-shadow: var(--relief-plate-hover); } }
+
+/* ---------- Acabamento: Escolha de visão, abas, filtro e página ---------- */
+/* Trilho fundo, placa em cima e um risco entre os que não foram escolhidos. Do lado da placa, o risco some */
+.yn-segmented { box-shadow: var(--relief-well); }
+.yn-segmented button { position: relative; }
+.yn-segmented button[aria-pressed="true"] { background: var(--plate-on); box-shadow: var(--relief-on); }
+.yn-segmented button + button::after { content: ""; position: absolute; inset-block: calc(50% - 6px); inset-inline-start: -1px; width: 1px; background: var(--color-border-strong); }
+.yn-segmented button[aria-pressed="true"]::after,
+.yn-segmented button[aria-pressed="true"] + button::after { opacity: 0; }
+
+@media (hover: hover) {
+  .yn-segmented button:hover:not([aria-pressed="true"], :active) { background-color: var(--color-hover); }
+  .yn-segmented button:hover::after,
+  .yn-segmented button:hover + button::after { opacity: 0; }
+}
+
+/* O risco da aba é fundo, não sombra: em largura quebrada, o Firefox desenhava a sombra de dentro também na lateral.
+   Com o mouse em cima, um risco claro mostra onde ele vai pousar */
+.yn-tab { background: no-repeat 0 100% / 100% 2px; }
+.yn-tab:is([aria-selected="true"], [aria-current="page"]) { background-image: linear-gradient(var(--color-brand-mark) 0 0); box-shadow: none; }
+.yn-tab:is(:focus-visible, :active) { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+@media (hover: hover) { .yn-tab:hover:not([aria-selected="true"], [aria-current="page"]) { background-image: linear-gradient(var(--color-border-strong) 0 0); } }
+
+/* Filtro ligado, página atual e aba de baixo no celular: véu com fio. Dá para contar quantos estão ligados sem procurar, e o ligado também reage */
+.yn-chip[aria-pressed="true"] { border-color: var(--line-on); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.05); }
+:is(.yn-pagination, .yn-tabbar) [aria-current="page"] { box-shadow: inset 0 0 0 1px var(--line-on); }
+@media (hover: hover) { button.yn-chip[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--color-text) 11%, transparent); } }
+button.yn-chip[aria-pressed="true"]:active { background: color-mix(in srgb, var(--color-text) 16%, transparent); transition-duration: 0s; }
+:is(button.yn-chip, .yn-segmented button):is(:disabled, [aria-disabled="true"]):is(*, :hover, :active) { background: none; border-color: transparent; box-shadow: none; color: var(--color-text-disabled); cursor: not-allowed; }
+button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { background: var(--color-fill); }
+.yn-pagination :is(a, button):focus-visible { outline-offset: -2px; } /* o contorno não sobe no número do lado */
+
+/* ---------- Acabamento: Menu lateral ---------- */
+/* Onde a pessoa está é a mesma placa da escolha de visão */
+.yn-nav a[aria-current="page"] { background: var(--plate-on); box-shadow: var(--relief-on); }
+
+/* ---------- Acabamento: O que flutua ---------- */
+:is(.yn-menu__list, .yn-listbox, .yn-modal, .yn-sheet, .yn-consent):where(:not([data-glass="on"] *)) { border-color: var(--float-line); }
+@media (hover: hover) {
+  .yn-menu__list :is(button, a):hover:not(.yn-menu__item--danger) > svg { color: var(--color-text); }
+  .yn-menu__list .yn-menu__item--danger:hover:not(:active, :disabled) { background: color-mix(in srgb, var(--color-danger) 9%, transparent); } /* o que apaga avisa antes do clique */
+}
+.yn-menu__list .yn-menu__item--danger:active { background: color-mix(in srgb, var(--color-danger) 16%, transparent); }
+.yn-menu__list :is(button, a):is(:disabled, [aria-disabled="true"]) > svg { color: inherit; }
+
+/* Aviso rápido e dica são a mesma peça em tinta, com o fio de luz no alto */
+.yn-toast { box-shadow: inset 0 var(--hairline) 0 color-mix(in srgb, currentColor 30%, transparent), var(--shadow-md); }
+.yn-tooltip:is(:hover, :focus-visible)::after { box-shadow: inset 0 var(--hairline) 0 color-mix(in srgb, currentColor 30%, transparent); }
+
+/* ---------- Acabamento: Cartão, número, lista e o resto ---------- */
+/* Só o cartão que abre tem relevo: é o que o separa do cartão que só se lê */
+.yn-card--action { background: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast); }
+@media (hover: hover) { .yn-card--action:hover { border-color: var(--plate-line-hover); box-shadow: var(--relief-plate-hover); transition-duration: 0s; } }
+@supports not (-webkit-touch-callout: none) { /* no iPhone quem acusa o toque é o aparelho: ali, rolar a tela acenderia cada cartão */
+  :is(.yn-card--action, .yn-choice:not(:has(> input:disabled))):active { background: color-mix(in srgb, var(--plate-press) 55%, var(--plate)); box-shadow: var(--relief-in); transition-duration: 0s; }
+  .yn-choice:has(> input:checked):active { box-shadow: inset 0 0 0 var(--hairline) var(--color-brand-mark), var(--relief-in); }
+}
+
+/* Dinheiro: o "R$" e os centavos ficam um tom abaixo do número. Número que leva a outra tela engrossa o risco de cima */
+.yn-kpi__value > small { color: var(--color-text-muted); }
+@media (hover: hover) { .yn-kpis > a.yn-kpi:hover { background-image: linear-gradient(var(--color-text) 0 0); background-size: 100% 2px; background-repeat: no-repeat; } }
+
+/* Contador vermelho: o mesmo vermelho do botão, com número branco nos dois temas */
+.yn-count[data-tone="danger"]:not(.yn-links a > :first-child),
+.yn-tabbar .yn-count[data-tone="danger"] { background: var(--color-danger-fill); color: var(--color-on-danger); }
+
+/* Tabela: o risco do cabeçalho é mais forte que o das linhas. O olho acha onde os dados começam */
+.yn-table > thead th { border-bottom-color: var(--color-border-strong); }
+
+/* Sanfona: o sinal é desenhado no traço dos ícones, não é letra */
+.yn-accordion > summary::after,
+.yn-audit__item > summary::after {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
+}
+.yn-accordion[open] > summary::after,
+.yn-audit__item[open] > summary::after { content: ""; background-size: 100% 1.5px, 0 0; }
+
+/* Progresso: trilho com fio. Atalho: uma tecla. Rosto: fio de 10% por dentro, e a foto de fundo branco não some no cartão branco */
+.yn-progress { box-shadow: inset 0 0 0 var(--hairline) var(--line-on); }
+.yn-kbd:not(.yn-menu__list .yn-kbd, .yn-btn > .yn-kbd) { background: var(--plate); box-shadow: inset 0 0 0 var(--hairline) var(--plate-line-hover), 0 1px 0 var(--plate-line); }
+.yn-avatar > img { outline: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); outline-offset: -1px; border-radius: inherit; }
+
+/* Contraste forçado do Windows apaga sombra e degradê e troca o fundo: o que é desenho volta na cor do sistema */
+@media (forced-colors: active) {
+  .yn-btn[data-state="done"]:not(.yn-btn--icon)::before { background: ButtonText; }
+  .yn-accordion > summary::after,
+  .yn-audit__item > summary::after { forced-color-adjust: none; color: CanvasText; }
+  .yn-btn[aria-pressed="true"]:is(*, :active) { background: Highlight; color: HighlightText; }
 }

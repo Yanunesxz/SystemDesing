@@ -19,10 +19,12 @@ const PALETA = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green
 const PINTA = "bg|text|border(?:-[trblxyse])?|ring|ring-offset|fill|stroke|outline|divide|accent|caret|decoration|placeholder|shadow|from|via|to";
 const ESCALA = [12, 14, 16, 18, 20, 24, 30, 36, 48];
 
-/* Extras vêm desligados e só entram com o sim do dono, escrito na linha "Extras ligados" do CLAUDE.md do sistema */
+/* Extras vêm desligados e só entram com o sim do dono, escrito na linha "Extras ligados" do CLAUDE.md do sistema: os nomes separados
+   por vírgula, com o motivo entre parênteses. O motivo e o que o dono não quis não ligam nada */
 const ficha = ["CLAUDE.md", "../CLAUDE.md", "../../CLAUDE.md"].find(f => existsSync(f));
+const FORA = /\b(?:nao|sem|fora|(?:recus|neg|dispens|deslig)(?:ad[oa]s?|ou))\b/;
 const LIGADOS = (/extras ligados[^:\n]*:\**([^\n]*)/i.exec(ficha ? readFileSync(ficha, "utf8") : "")?.[1] || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-  .replace(/\([^)]*\)/g, " ").split(/\b(?:nenhum|de fora|nem|menos|exceto)\b/)[0].split(/[,;.]/).filter(p => !/\b(?:nao|sem)\b/.test(p)).join(","); /* o motivo e o que ficou de fora não ligam nada */
+  .replace(/\([^)]*\)/g, " ").split(/\b(?:nenhum|de fora|nem|menos|exceto)\b/)[0].split(/[,;.]/).filter(p => !FORA.test(p)).map(p => p.split(/\s[\u2013\u2014-]\s/)[0]).join(",");
 const EXTRAS = [
   [/\bdata-yn-(?:wheel|palette|tone)\b|\bdata-yn-pref=["'{\s]*cor["']|\bdata-accent=[^>]*\b(?:tinta|vermelho|laranja|amarelo|verde|turquesa|azul|anil|roxo|rosa|ameixa|terracota|oliva|petroleo|marinho|grafite)\b/, /\bcor(?:es)?\b/],
   [/\bdata-glass=(?!["'{\s]*off)|\byn-glass\b|\byn-btn--glass\b/, /vidro/],

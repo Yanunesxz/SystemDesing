@@ -25,7 +25,7 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 | A cor diz | Aparece em | Nunca aparece em |
 |---|---|---|
 | **Faça isto** | Botão principal (o único bloco cheio da tela) e botão flutuante | Texto corrido, título, número |
-| **É aqui** | Ícone da página atual, linha embaixo da aba aberta, etapa de agora | Fundo de menu, filtro, aba ou linha escolhida (é véu de tinta) |
+| **É aqui** | Ícone da página atual, linha embaixo da aba aberta, etapa de agora | Fundo de menu, filtro, aba ou linha escolhida (é placa ou véu de tinta) |
 | **Escolhido** | Caixa marcada, opção única, cartão de opção, chave ligada | Status, prazo, saldo: esses têm a cor deles |
 | **Quanto já foi** | Barra de progresso e a barra em destaque do gráfico ("você", o mês atual) | Anel de foco: sempre na cor do texto |
 | **Um sopro** | Balão da equipe nas mensagens e trecho de texto selecionado | Crédito "Criado por" |
@@ -45,9 +45,9 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-vPEX3a/g7VKsnm5/dNeJiQslFHB4FORaKMN8A2EqUjGcbc8dPg6n3RThbZGIb7u5" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-+Ut0RQ+n4Rpy6xp1J3UszBe7aiOgPoflOaqtwwjeSNsqcgZzdTvZSDl7mMkvpBxR" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-5Uo59JA5mTH0UJOWYVrk0vJ9ydS03nBbM8VtdgfuInsM04oo8+YQjphL6LbQpbIC" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-4vtWnM6v1WAY0ueqnUHzioc5snkLpHZewOTzMv7LxT16oOYe4fey1vGsSLjeCcwM" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-b6yM6s5vKnSFKF8pPrt10iK01n6/xIUd0hG7Ad8/v0OthQKCJL0+jgwbTj03voDG" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
@@ -233,12 +233,13 @@ Mouse em cima, escolhido e apertado são a cor do texto com transparência. Por 
 | Token | Dose | Onde |
 |---|---|---|
 | `--color-hover` | 5% | Mouse em cima do que se clica |
-| `--color-selected` | 8% | Linha marcada, página atual, aba de visão, filtro ligado |
+| `--color-selected` | 8% | Linha marcada, filtro ligado, página da lista |
 | `--color-pressed` | 12% | Enquanto aperta |
 | `--color-fill` | 5% | Fundo de peça pequena: contador, categoria, campo travado |
 
 - **Só existe um bloco cheio por tela:** o botão principal. Menu, filtro e página atual nunca usam a cor cheia.
-- **O botão principal reage ao mouse se afastando da cor do texto:** o preto clareia para `#262626`, o azul do cliente escurece. O contraste sobe em vez de cair. Medido em 5.832 cores: nenhuma fica abaixo de 4,5:1.
+- **O botão principal sai inteiro da cor do cliente:** contorno, luz, mouse em cima e aperto. O preto clareia com o mouse, o azul fica mais fundo, o amarelo mais vivo. Medido em 6.003 cores, nos dois temas, com a luz por cima: a letra nunca fica abaixo de 4,5:1, em nenhum estado.
+- **Botão, campo e placa têm acabamento** (luz, contorno, sombra curta, aperto que afunda): as medidas e quem faz assim estão em [10](10-acabamento.md#a-matéria-das-peças).
 
 ### Status
 
@@ -644,7 +645,7 @@ O padrão já faz os quatro: o primeiro no `componentes.css`, os outros no `YNMo
 | **A tela muda antes de o trabalho começar** | Uma conta de meio segundo congela a tela e nem o "Salvando" aparece | `YNMovimento.salvar(botao, tarefa)` já espera a tela pintar. Fora dele: `await new Promise(r => setTimeout(r))` e só então calcule |
 | **Peça sua também reage no aperto** | No celular não há mouse em cima: sem estado apertado, a pessoa toca de novo | `:active` com `var(--color-pressed)`, e a regra do mouse em cima leva `:not(:active)`, senão ela ganha. Item de lista no iPhone é o aparelho que acende (`-webkit-tap-highlight-color`): ali o `:active` acende até quando a pessoa só rola |
 | **Menu abre no aperto; ação, no soltar** | Menu que espera soltar parece lento. Ação que não espera tira a chance de desistir arrastando para fora | O `.yn-menu` já abre assim, e apertar, arrastar e soltar em cima do item também vale, como no Mac e no Windows. Botão que grava continua no `click` |
-| **Anime só `transform` e `opacity`** | Largura, altura e margem refazem a página a cada quadro; sombra e filtro redesenham a peça | As do padrão já são assim. As exceções são pequenas e tocam uma vez: a cor do botão, do card e da chave (120 ms) e a cortina da foto (extra) |
+| **Anime só `transform` e `opacity`** | Largura, altura e margem refazem a página a cada quadro; sombra e filtro redesenham a peça | As do padrão já são assim. As exceções são pequenas e tocam uma vez: a cor e a sombra curta do botão, do card que abre e da chave (120 ms, só na volta) e a cortina da foto (extra) |
 | **Uma animação por propriedade** | Duas na mesma propriedade saem da placa de vídeo e gastam o processador enquanto a tela está aberta | Precisa de atraso antes de aparecer? Use `visibility`, não `opacity` |
 | **Fechou? Some primeiro, anima depois** | Quem fecha já está indo para o próximo clique | Janela e menu fecham na hora; quem anima é a abertura |
 | **Escureceu, travou** | Fundo escuro em algo que não trava faz a pessoa clicar fora sem precisar | `showModal()` só quando ela não pode mexer no resto. Ficha ao lado, menu e aviso não escurecem. Precisa olhar a lista para preencher? Não é gaveta: é a página, ou a ficha ao lado se o projeto tem esse extra |
@@ -694,8 +695,8 @@ Cada um está funcionando na [vitrine](https://systemdesing.vercel.app/#moviment
 | Ícone que troca | Copiou, ligou, marcou: o ícone diz o estado | `.yn-swap` com dois ícones; liga com `data-on`, `aria-pressed="true"` ou `data-state="done"` no botão. `data-yn-copy="texto"` copia e troca | Vercel e Linear. GitHub, Radix e shadcn trocam sem animar, e também serve |
 | Escurecer só quando trava | Fundo escuro quer dizer "resolva isto antes" | `.yn-modal`, `.yn-drawer` e `.yn-sheet` abertos com `showModal()` | Apple, Stripe, Atlassian |
 | O que se usa toda hora não anima | Animação repetida trinta vezes por hora vira espera | `.yn-menu`, `.yn-combobox` e `.yn-tabs` abrem secos: não acrescente animação neles | Apple, Material, Atlassian |
-| Botão grande e perto (lei de Fitts) | Alvo longe ou pequeno erra e cansa | `.yn-btn--block` logo abaixo do último campo, em formulário curto (login, pagamento); 44px no dedo | |
-| Poucas opções (lei de Hick) | Quanto mais opção, mais a pessoa demora | No menu ficam as ações mais usadas, com ícone; o resto vai para "Mais opções" ou sai | |
+| Botão grande e perto (lei de Fitts) | Alvo longe ou pequeno erra e cansa | `.yn-btn--block` logo abaixo do último campo, em formulário curto (login, pagamento); 44px no dedo | Apple |
+| Poucas opções (lei de Hick) | Quanto mais opção, mais a pessoa demora | No menu ficam as ações mais usadas, com ícone; o resto vai para "Mais opções" ou sai | Apple |
 | Resposta em até 200 ms | Passou disso, parece que travou | [Resposta na hora](#resposta-na-hora-o-clique-não-trava); `YNMovimento.naHora(...)` mostra o resultado antes de o servidor confirmar | Google |
 
 **Extra, só no projeto que pede** ([base e extras](00-processo-de-criacao.md#base-e-extras)):
@@ -802,7 +803,7 @@ YNMovimento.naHora({
 - Transição de página inteira.
 - `naHora` em pagamento, emissão de nota, envio de mensagem ou qualquer coisa que não dá para desfazer: nesses, o botão trava e espera o servidor.
 - Segurar para confirmar, deslizar para revelar, digitar o nome para liberar o botão: gesto escondido, que ninguém descobre sem alguém ensinar.
-- Card que sobe, cresce ou ganha sombra no mouse. O mouse em cima muda o fundo, nunca a posição.
+- Card que sobe ou cresce no mouse. O mouse em cima acende a peça, nunca muda o lugar nem o tamanho dela.
 - Bloco que sobe ou clareia ao aparecer na tela enquanto a pessoa rola.
 - Botão que se enche sozinho como barra de progresso sem saber quanto falta.
 
@@ -832,12 +833,12 @@ Em produto CPDTech, a assinatura do menu também leva ao site (sem sublinhado at
 
 ## Regras de interface
 
-1. **Um botão principal por tela e um por janela aberta**, e ele é o único bloco cheio. Tela só de ler não precisa de nenhum. O resto é secundário ou discreto; menu, filtro e página atual marcam com véu.
+1. **Um botão principal por tela e um por janela aberta**, e ele é o único bloco cheio. Tela só de ler não precisa de nenhum. O resto é secundário ou discreto; menu, filtro e página atual nunca usam a cor cheia.
 2. **Contraste mínimo 4,5:1** entre texto e fundo, e 3:1 no contorno de campo, no sinal de status e no foco. A vitrine confere isso para a cor do cliente.
 3. **Mobile primeiro.** Representante de vendas usa o sistema no celular, na rua. Funciona em 375px sem rolagem lateral (ver [Responsivo](#responsivo)).
 4. **Espaçamento só na escala** (`--space-1` a `--space-16`, múltiplos de 4px): 12px dentro do assunto, 24px entre blocos, 48px entre seções.
 5. **Bordas pouco arredondadas** (4, 6 e 8px; 12px só na barra que flutua). Visual sóbrio, nada de "bolha".
-6. **Sem efeitos:** sem degradê, brilho ou sombra pesada. Sombra só no que flutua; vidro, só no projeto que pede ([Vidro](extras/vidro.md)). A versão 3D do logo nunca entra em sistema.
+6. **Sem efeitos:** sem degradê, brilho ou sombra pesada. A única luz é a do [acabamento](10-acabamento.md#a-matéria-das-peças): neutra, fraca e só no que se aperta. Sombra grande só no que flutua; vidro, só no projeto que pede ([Vidro](extras/vidro.md)). A versão 3D do logo nunca entra em sistema.
 7. **Tema claro e escuro em todo sistema, sem exceção.** Começa igual ao aparelho, a pessoa troca pelo botão do topo e a escolha fica guardada (ver [Tema claro e escuro](#tema-claro-e-escuro-obrigatório)). O tema escuro vem **só dos tokens**: proibido remapear a paleta do framework ou sobrescrever classe por classe (`.dark .bg-white {…}`).
 8. **Foco do teclado sempre visível** (contorno na cor do texto). Proibido `outline: none` sem substituto.
 9. **Nada de cor crua:** nem `#2563eb` no código, nem `bg-blue-600` do Tailwind. Só tokens e as classes da ponte.

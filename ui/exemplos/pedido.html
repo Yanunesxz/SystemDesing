@@ -188,7 +188,7 @@
       postar: ["Entregar na coleta", "Marcar como postado", "truck", "Imprimir etiqueta de novo"],
       enviado: [p[4] === "enviado" ? "Chega " + p[5].toLowerCase() : "A caminho do comprador", "", "", "Abrir o rastreio"],
       entregue: ["Entregue. Não falta nada", "", "", "Ver a nota fiscal"],
-      cancelado: ["Pedido cancelado", "", "", "Ver o estorno"]
+      cancelado: ["Pedido cancelado", "", "", p[4] === "pagar" ? "" : "Ver o estorno"]
     };
     var ETAPAS = [["pagar", "Pago"], ["separar", "Separado"], ["postar", "Postado"], ["enviado", "Entregue"]], ORDEM = ["pagar", "separar", "postar", "enviado", "entregue"];
 
@@ -200,7 +200,7 @@
       var a = $("[data-principal]"), b = $("[data-segundo]");
       a.hidden = !x[1]; a.replaceChildren(); if (x[1]) a.append(icone(x[2]), x[1]);
       b.hidden = !x[3]; b.textContent = x[3];
-      $("[data-cancelar]").hidden = $("[data-cancelar]").previousElementSibling.hidden = fim; /* entregue ou cancelado não se cancela */
+      $("[data-cancelar]").hidden = $("[data-cancelar]").previousElementSibling.hidden = fim || etapa === "enviado"; /* só se cancela antes do envio; depois é devolução */
       $("[data-etapas]").replaceChildren.apply($("[data-etapas]"), ETAPAS.map(function (e, i) {
         var agora = ORDEM.indexOf(etapa), feito = i < agora, li = no("li", "yn-step"), dot = no("span", "yn-step__dot"), corpo = no("div");
         li.dataset.state = etapa === "cancelado" ? "pending" : feito ? "done" : i === agora ? "current" : "pending";
@@ -234,9 +234,8 @@
     var voltas = []; /* avisos com Desfazer na tela: cancelar fecha todos, senão o Ctrl+Z traz o pedido de volta */
     function avancar(botao, para, verbo, aviso) {
       var antes = etapa, tinha = novo.slice();
-      YNMovimento.salvar(botao, servidor, { salvando: "Salvando", salvo: "Feito" }).then(function () {
+      YNMovimento.salvar(botao, servidor, { salvando: "Salvando", salvo: "Feito", ms: 500 }).then(function () { /* ms: o "Feito" sai junto com a troca do botão */
         setTimeout(function () { /* deixa ver o "Feito" e só então mostra o próximo passo */
-          if (botao._ynVoltar) botao._ynVoltar(); /* solta a largura e o ✓ antes de trocar o rótulo */
           if (etapa !== antes) return; /* cancelou enquanto gravava: vale o cancelamento */
           etapa = para; novo = [["check", "Juliana R.", verbo, agora()]].concat(novo);
           desenhar(); $("[data-passo-titulo]").focus({ preventScroll: true });

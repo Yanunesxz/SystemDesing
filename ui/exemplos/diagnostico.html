@@ -116,11 +116,13 @@
     abrirMenu.addEventListener("click", function () { definirGaveta(casca.dataset.nav !== "open"); });
     document.querySelector(".yn-scrim").addEventListener("click", function () { definirGaveta(false); });
     addEventListener("keydown", function (e) { if (e.key === "Escape" && casca.dataset.nav === "open") { definirGaveta(false); abrirMenu.focus(); } });
-    recolher.addEventListener("click", function () {
-      var sim = casca.dataset.sidebar !== "collapsed";
+    function definirRecolhido(sim) {
       if (sim) casca.dataset.sidebar = "collapsed"; else delete casca.dataset.sidebar;
       recolher.setAttribute("aria-expanded", String(!sim));
       recolher.setAttribute("aria-label", sim ? "Abrir menu" : "Recolher menu");
-    });
+      try { localStorage.setItem("menu-recolhido", sim ? "1" : ""); } catch (e) {}
+    }
+    try { if (localStorage.getItem("menu-recolhido")) definirRecolhido(true); } catch (e) {}
+    recolher.addEventListener("click", function () { definirRecolhido(casca.dataset.sidebar !== "collapsed"); });
   });
 </script>

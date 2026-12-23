@@ -39,7 +39,7 @@
       </summary>
       <div class="yn-menu__list">
         <button type="button"><i data-lucide="check"></i>Acme Matriz</button>
-        <button type="button"><i data-lucide="building-2"></i>Acme Filial Sul</button>
+        <button type="button" data-avisar="Aqui a tela trocaria para a Acme Filial Sul."><i data-lucide="building-2"></i>Acme Filial Sul</button>
       </div>
     </details>
 
@@ -61,7 +61,7 @@
       <details class="yn-menu">
         <summary class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" aria-label="Opções da conta"><i data-lucide="ellipsis-vertical"></i></summary>
         <div class="yn-menu__list yn-menu__list--up">
-          <button type="button"><i data-lucide="user"></i>Meu perfil</button>
+          <a href="configuracoes.html?aba=perfil"><i data-lucide="user"></i>Meu perfil</a>
           <button type="button" data-aparencia><i data-lucide="palette"></i>Aparência</button>
           <a href="entrar.html"><i data-lucide="log-out"></i>Sair</a>
         </div>
@@ -77,7 +77,7 @@
         <p class="yn-eyebrow">Acme Matriz</p>
         <h1>Painel</h1>
       </div>
-      <button class="yn-btn yn-btn--secondary" type="button"><i data-lucide="plus"></i>Nova<span class="yn-only-wide"> oportunidade</span></button>
+      <button class="yn-btn yn-btn--secondary" type="button" data-avisar="Aqui abriria a oportunidade nova."><i data-lucide="plus"></i>Nova oportunidade</button>
       <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
     </header>
 
@@ -152,6 +152,7 @@
 <script>
   addEventListener("DOMContentLoaded", function () {
     if (window.lucide) lucide.createIcons();
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-avisar]"); if (b) YNMovimento.avisar(b.dataset.avisar); });
 
     document.querySelector("[data-aparencia]").addEventListener("click", function () { document.getElementById("aparencia").showModal(); });
 

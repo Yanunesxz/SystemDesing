@@ -943,13 +943,14 @@
   /* ---------- 18. A linha inteira abre a ficha ---------- */
   /* <td class="yn-table__main"><a href="/pedidos/4817">...</a></td>. Botão, caixa, menu, janela e texto selecionado não
      abrem; Ctrl, Cmd e o botão do meio abrem em outra aba. Linha com onClick próprio: chame ev.preventDefault() nele. */
+  var CLICA = "a, button, input, label, select, textarea, summary, .yn-menu, dialog, [popover], [contenteditable], [data-yn-text]";
   var endereco = "";
   function anotarEndereco() { endereco = global.location.href; }
   function cliqueNaLinha(ev) {
     if (fechouAgora || global.location.href !== endereco) return; /* o clique foi para fechar o menu, ou o sistema já navegou */
     var tr = !ev.defaultPrevented && perto(ev.target, ".yn-table tbody > tr"), a = tr && tr.querySelector(".yn-table__main a[href]");
-    var CLICA = "a, button, input, label, select, textarea, summary, .yn-menu, dialog, [popover], [contenteditable], [data-yn-text]";
-    if (!a || perto(ev.target, CLICA) || (ev.detail && perto(apertouEm, CLICA)) || (String(global.getSelection()) && !(ev.ctrlKey && perto(ev.target, "td")))) return; /* apertou no botão e soltou na linha: desistiu. No Firefox, Ctrl e clique seleciona a célula sozinho */
+    if (!a || perto(ev.target, CLICA) || (ev.detail && perto(apertouEm, CLICA))) return; /* apertou no botão e soltou na linha: desistiu */
+    if (String(global.getSelection()) && !((ev.ctrlKey || ev.metaKey) && perto(ev.target, "td"))) return; /* no Firefox, Ctrl (Cmd no Mac) e clique seleciona a célula sozinho */
     if (ev.type === "auxclick" ? ev.button === 1 : ev.ctrlKey || ev.metaKey) global.open(a.href, "_blank", "noopener");
     else if (ev.type === "click") a.click();
   }
@@ -961,11 +962,23 @@
      Enter na linha que já está aberta entra na ficha. */
   function listaDaFicha(l) { return doc.querySelector('[data-yn-peek="' + l.id + '"]'); }
   function linhasDaFicha(t) { return [].filter.call(t.querySelectorAll("tbody > tr"), function (r) { return !r.hidden && r.querySelector(".yn-table__main a[href]"); }); }
+  function linkDa(r) { return r.querySelector(".yn-table__main a[href]"); }
+  function enderecoDa(r) { var a = linkDa(r); return a ? a.href : ""; }
+  /* A linha d casas adiante da aberta. A aberta saiu da lista (liberou, aprovou, filtrou) ou a tabela foi desenhada de novo? Conta a
+     partir da vizinha mais perto que ficou. Não ficou nenhuma? É outra página: a primeira */
+  function aoLado(l, t, ls, d) {
+    var k = ls.indexOf(t.querySelector('tbody > tr[aria-current="true"]')), fila = l._ynFila || [], de = fila.indexOf(l._ynAberta), n, aqui;
+    if (k >= 0) return ls[k + d];
+    aqui = ls.map(enderecoDa);
+    for (n = de; fila[n]; n -= d) if ((k = aqui.indexOf(enderecoDa(fila[n]))) >= 0) return ls[k + d];
+    for (n = de; fila[n]; n += d) if ((k = aqui.indexOf(enderecoDa(fila[n]))) >= 0) return ls[k];
+    return d > 0 ? ls[0] : null;
+  }
   function espiar(t, tr, teclado, fica) {
-    var l = doc.getElementById(t.getAttribute("data-yn-peek")), antes = t.querySelector('tbody > tr[aria-current="true"]'), a = tr.querySelector(".yn-table__main a[href]"), ls = linhasDaFicha(t);
+    var l = doc.getElementById(t.getAttribute("data-yn-peek")), antes = t.querySelector('tbody > tr[aria-current="true"]'), a = linkDa(tr), ls = linhasDaFicha(t);
     if (antes) antes.removeAttribute("aria-current");
     tr.setAttribute("aria-current", "true");
-    t._ynLugar = ls.indexOf(tr);
+    l._ynFila = ls; l._ynAberta = tr;
     tr.dispatchEvent(new CustomEvent("yn-peek", { bubbles: true, detail: { href: a.href, linha: tr, lado: l, posicao: ls.indexOf(tr) + 1, total: ls.length } }));
     l.hidden = false;
     if (!fica) a.focus(teclado ? { preventScroll: true } : { preventScroll: true, focusVisible: false });
@@ -973,22 +986,21 @@
     anunciar("Ao lado: " + a.textContent.trim());
   }
   function fecharFicha(l) {
-    var t = listaDaFicha(l), tr = t && t.querySelector('tbody > tr[aria-current="true"]');
+    var t = listaDaFicha(l), ls = t ? linhasDaFicha(t) : [], tr = t && t.querySelector('tbody > tr[aria-current="true"]');
+    var volta = ls.indexOf(tr) >= 0 ? tr : t && (aoLado(l, t, ls, 1) || aoLado(l, t, ls, -1)); /* saiu da lista: a que ficou no lugar dela */
     l.hidden = true;
-    if (!t) return;
-    var ls = linhasDaFicha(t), volta = ls.indexOf(tr) >= 0 ? tr : ls[Math.min(t._ynLugar || 0, ls.length - 1)];
     if (tr) tr.removeAttribute("aria-current");
-    if (volta) volta.querySelector(".yn-table__main a[href]").focus({ preventScroll: true });
-    (tr || t).dispatchEvent(new CustomEvent("yn-peek-close", { bubbles: true }));
+    if (volta) linkDa(volta).focus({ preventScroll: true });
+    l._ynFila = l._ynAberta = null;
+    (tr || t || l).dispatchEvent(new CustomEvent("yn-peek-close", { bubbles: true }));
   }
-  function andarNaFicha(t, d, fica) {
-    var ls = linhasDaFicha(t), i = ls.indexOf(t.querySelector('tbody > tr[aria-current="true"]'));
-    var n = ls[i < 0 ? (t._ynLugar || 0) + (d > 0 ? 0 : -1) : i + d]; /* a linha saiu da lista (liberou, aprovou): a seguinte está no lugar dela */
+  function andarNaFicha(l, d, fica) {
+    var t = listaDaFicha(l), n = t && aoLado(l, t, linhasDaFicha(t), d);
     if (n) espiar(t, n, true, fica);
   }
   function cliqueNaFicha(ev) {
     var b = perto(ev.target, "[data-yn-peek-go], [data-yn-peek-close]"), l = b && perto(b, ".yn-peek");
-    if (l) { if (b.hasAttribute("data-yn-peek-close")) fecharFicha(l); else andarNaFicha(listaDaFicha(l), +b.getAttribute("data-yn-peek-go"), true); return; } /* o foco fica no botão: Enter de novo anda de novo */
+    if (l) { if (b.hasAttribute("data-yn-peek-close")) fecharFicha(l); else andarNaFicha(l, +b.getAttribute("data-yn-peek-go"), true); return; } /* o foco fica no botão: Enter de novo anda de novo */
     var a = perto(ev.target, "[data-yn-peek] .yn-table__main a[href]"), t = a && perto(a, "[data-yn-peek]"), area = t && perto(t, ".yn-cols");
     if (!area || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || area.clientWidth < 70 * parseFloat(global.getComputedStyle(doc.documentElement).fontSize)) return;
     ev.preventDefault();
@@ -999,9 +1011,9 @@
   }
   function teclaNaFicha(ev) {
     var l = ev.defaultPrevented || !/^(Escape|ArrowUp|ArrowDown)$/.test(ev.key) ? null : doc.querySelector(".yn-peek:not([hidden])"), t = l && listaDaFicha(l);
-    if (!t || !l.getClientRects().length || perto(ev.target, "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]") || flutuando() || janelaDeCima()) return; /* janela estreita: a ficha não está à vista */
+    if (!l || !l.getClientRects().length || perto(ev.target, "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]") || flutuando() || janelaDeCima()) return; /* janela estreita esconde a ficha: as setas voltam a ser da página */
     if (ev.key === "Escape") { ev.preventDefault(); fecharFicha(l); }
-    else if (ev.target.type !== "radio" && (t.contains(ev.target) || l.contains(ev.target))) { ev.preventDefault(); andarNaFicha(t, ev.key === "ArrowDown" ? 1 : -1); }
+    else if (ev.target.type !== "radio" && ((t && t.contains(ev.target)) || l.contains(ev.target))) { ev.preventDefault(); andarNaFicha(l, ev.key === "ArrowDown" ? 1 : -1); }
   }
 
   /* Quantidade: entrar no campo seleciona o número */

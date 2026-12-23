@@ -145,7 +145,8 @@
       </div>
 
       <div class="yn-empty yn-empty--start" data-nada hidden>
-        <p class="yn-empty__title">Nenhum produto com esse filtro</p>
+        <p class="yn-empty__title"></p>
+        <p>Limpe os filtros para ver os 8 produtos.</p>
         <button class="yn-btn yn-btn--secondary" type="button" data-limpar>Limpar filtros</button>
       </div>
 
@@ -200,19 +201,20 @@
     document.querySelector("[data-open-sheet]").addEventListener("click", function () { sheet.showModal(); });
     sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("[data-close]")) sheet.close(); });
 
-    /* Abas: a marca anda e o título troca. Neste exemplo só o Catálogo está pronto; as outras dizem isso */
+    /* Abas: a marca anda, o título e a tela trocam. Num sistema cada aba é um endereço; aqui só o Catálogo está pronto */
     var conteudo = document.getElementById("conteudo"), abas = document.querySelectorAll(".yn-tabbar a, .yn-sidebar .yn-nav a"), outra = document.createElement("div");
     outra.className = "yn-empty"; outra.hidden = true;
-    outra.innerHTML = '<p class="yn-empty__title"></p><p>Neste exemplo, só o Catálogo está pronto.</p>';
+    outra.innerHTML = '<p class="yn-empty__title">Neste exemplo, só o Catálogo está pronto</p><button class="yn-btn yn-btn--secondary" type="button">Voltar ao Catálogo</button>';
     conteudo.append(outra);
     function nomeDa(a) { return Array.from(a.childNodes).map(function (n) { return n.nodeType === 3 ? n.nodeValue.trim() : ""; }).join(""); }
     function ir(nome) {
       abas.forEach(function (a) { if (nomeDa(a) === nome) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-      document.querySelector("h1").textContent = outra.firstChild.textContent = nome;
+      document.querySelector("h1").textContent = nome;
       Array.from(conteudo.children).forEach(function (x) { x.hidden = (x === outra) === (nome === "Catálogo"); });
       scrollTo(0, 0);
     }
     abas.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); ir(nomeDa(a)); }); });
+    outra.querySelector("button").addEventListener("click", function () { ir("Catálogo"); });
     document.querySelector(".yn-form-footer .yn-btn").addEventListener("click", function () { ir("Pedidos"); });
 
     /* Quantidade: − e + mudam o número, o − trava no zero e o total acompanha */
@@ -244,7 +246,7 @@
     somar();
 
     /* Categoria e busca filtram juntas. O que saiu da vista continua no pedido */
-    var CATEGORIA = { 2031: "Básicas", 2032: "Básicas", 2047: "Promoção", 2060: "Lançamentos", 2071: "Lançamentos", 2085: "Oversized", 2086: "Oversized" };
+    var CATEGORIA = { 2031: "Básicas", 2032: "Básicas", 2047: "Promoção", 2052: "Básicas", 2060: "Lançamentos", 2071: "Lançamentos", 2085: "Oversized", 2086: "Oversized" };
     var busca = document.querySelector('input[type="search"]'), chips = Array.from(document.querySelectorAll("button.yn-chip")), nada = document.querySelector("[data-nada]");
     function plano(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
     function filtrar() {
@@ -255,6 +257,7 @@
         n += !p.hidden;
       });
       nada.hidden = n > 0;
+      nada.firstElementChild.textContent = "Nenhum produto" + (busca.value.trim() ? " com \u201c" + busca.value.trim() + "\u201d" : "") + (cat === "Todos" ? "" : " em " + cat); /* o vazio diz qual filtro está ligado (docs/10) */
     }
     function categoria(b) { chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); }); filtrar(); }
     chips.forEach(function (b) { b.addEventListener("click", function () { categoria(b); }); });

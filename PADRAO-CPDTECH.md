@@ -155,9 +155,27 @@ Mouse em cima, escolhido e apertado são a cor do texto com transparência. Serv
 | Token | Dose | Onde |
 |---|---|---|
 | `--color-hover` | 5% | Mouse em cima do que se clica |
-| `--color-selected` | 8% | Linha marcada, página atual, filtro ligado |
+| `--color-selected` | 8% | Linha marcada, filtro ligado, página da lista |
 | `--color-pressed` | 12% | Enquanto aperta |
 | `--color-fill` | 5% | Fundo de contador, categoria e campo travado |
+
+### Acabamento: a matéria das peças
+
+**O que se aperta tem relevo, o que se preenche tem rebaixo e o que só se lê é liso.** Já vem nas classes `yn-*`: não escreva luz, sombra nem degradê na mão.
+
+| Estado | O que a peça faz |
+|---|---|
+| Parada | Contorno um tom mais escuro que ela, fio de luz de 0,5px no alto, sombra de 1 a 2px embaixo |
+| Mouse em cima | A luz acende e a sombra cresce 1px, na hora; apaga em 120 ms |
+| Apertada | A luz apaga, a sombra entra 2px, a peça escurece e desce 1px, em 0 ms |
+| Ligada (`aria-pressed`) | Fica embaixo, com o contorno em tinta |
+| Desligada | Chapada: sem fio, sem luz, sem sombra |
+
+- **Peça sua que se aperta:** `background: var(--plate); border: 1px solid var(--plate-line); box-shadow: var(--relief-plate)`. Com o mouse, `--plate-line-hover` e `--relief-plate-hover`; apertada, `--plate-press` e `--relief-in`. Peça que se preenche: `--relief-well`.
+- **Onde a pessoa está** (menu lateral, escolha de visão) é uma placa: `--plate-on` com `--relief-on`.
+- **Vermelho cheio** é `--color-danger-fill` com letra branca, nos dois temas. `--color-danger` é de texto.
+- **Sem relevo nenhum:** cartão de ler, tabela, faixa de números, etiqueta, aviso e vazio. Relevo em tudo volta a não dizer nada.
+- A luz é neutra (branco ou preto transparente, até 16% no corpo): é a única exceção do "sem degradê".
 
 ### Status (iguais em todo sistema)
 
@@ -215,11 +233,11 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-vPEX3a/g7VKsnm5/dNeJiQslFHB4FORaKMN8A2EqUjGcbc8dPg6n3RThbZGIb7u5" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-+Ut0RQ+n4Rpy6xp1J3UszBe7aiOgPoflOaqtwwjeSNsqcgZzdTvZSDl7mMkvpBxR" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-4vtWnM6v1WAY0ueqnUHzioc5snkLpHZewOTzMv7LxT16oOYe4fey1vGsSLjeCcwM" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-5Uo59JA5mTH0UJOWYVrk0vJ9ydS03nBbM8VtdgfuInsM04oo8+YQjphL6LbQpbIC" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-b6yM6s5vKnSFKF8pPrt10iK01n6/xIUd0hG7Ad8/v0OthQKCJL0+jgwbTj03voDG" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -1005,7 +1023,8 @@ Use as tabelas da seção 3 e estas medidas:
 
 | Elemento | Especificação |
 |---|---|
-| Botão | 36px de altura no computador, 44px no dedo; 16px de padding lateral (12px do lado do ícone), borda arredondada 6px, texto 14px Medium. Um cheio por tela; o resto com contorno `#CFCFCF`/`#454545` ou sem fundo |
+| Botão | 36px de altura no computador, 44px no dedo; 16px de padding lateral (12px do lado do ícone), borda arredondada 6px, texto 14px Medium. Um cheio por tela; o resto com contorno ou sem fundo |
+| Acabamento do botão | Cheio: contorno de 1px mais escuro que ele, linha de luz de 0,5px no alto (branco 42%), sombra `0 1px 2px` preta a 22%; o preto é `#1F1F1F` e o branco, `#F0F0F0`. De contorno: borda preta a 20% (branca a 17% no escuro) e sombra `0 1px 2px` a 8%. Apertado: sem luz, sombra de 2px por dentro e 1px para baixo. Desligado: chapado |
 | Campo | 36px de altura (44px no dedo, com letra de 16px), 12px de padding lateral, borda 1px `#8A8A8A`/`#747474`, arredondada 6px, texto 14px Regular |
 | Bloco de leitura | Risco de 2px em tinta em cima, sem caixa; 16px até o título |
 | Card | Borda 1px, arredondada 8px, padding 16px. Só o que é um objeto; nunca um dentro do outro |
@@ -1013,7 +1032,7 @@ Use as tabelas da seção 3 e estas medidas:
 | Lista no celular | Duas linhas de texto por item, 64 a 70px: nome e valor em cima, apoio e status embaixo |
 | Status | Sinal de 9px com forma (○ ◐ ● ✓ ×) e a palavra em 14px, na cor do texto. Sem fundo, sem pílula |
 | Indicadores | Uma faixa que abre com o risco de 2px, com risco fino entre os números: 30px no que manda, 24px nos outros; número em Bold, "R$" e centavos em Regular |
-| Menu lateral | 240px de largura (64px recolhido, só ícones), fundo secundário; página atual com véu de 8% e peso 600. No celular: gaveta que desliza da esquerda (até 300px) ou abas embaixo |
+| Menu lateral | 240px de largura (64px recolhido, só ícones), fundo secundário; página atual numa placa branca (no escuro, um cinza mais claro) com fio e sombra curta, peso 600. No celular: gaveta que desliza da esquerda (até 300px) ou abas embaixo |
 | Barra do topo | 56px, uma linha: título 18px SemiBold e ações |
 | Abas embaixo | Barra de 64px de ponta a ponta, encostada no pé (no iPhone, mais a folga do traço do sistema), com risco de 1px em cima; 3 a 5 destinos, ícone de 20px e nome de 12px; o atual com fundo próprio, ícone na cor principal e nome em tinta |
 | Vidro (extra, seção 0) | Só no que flutua (abas, ações presas no pé, menu aberto, botão em cima de foto), com a barra solta a 8px das bordas e canto de 12px. Texto em tinta. Fundo do card a 82% na barra e 93% no menu (97% no escuro), com desfoque de 20px; sem desfoque, fundo cheio |
@@ -1026,11 +1045,11 @@ Use as tabelas da seção 3 e estas medidas:
 
 ## 7. Regras de interface
 
-1. **Um botão principal por tela e um por janela aberta**, e ele é o único bloco cheio. Tela só de ler não precisa de nenhum. O resto é secundário ou discreto; menu, filtro e página atual marcam com véu.
+1. **Um botão principal por tela e um por janela aberta**, e ele é o único bloco cheio. Tela só de ler não precisa de nenhum. O resto é secundário ou discreto; menu, filtro e página atual nunca usam a cor cheia.
 2. **Mobile primeiro.** Funciona em 375px de largura, sem rolagem lateral (seção 5, Responsivo).
 3. **Contraste mínimo de 4,5:1** em todo texto e de 3:1 em contorno de campo, sinal de status e foco.
 4. **Bordas pouco arredondadas** (4, 6 e 8px; 12px só na barra que flutua). Nada de bolha.
-5. **Sem degradê, brilho, sombra pesada, emoji como ícone** ou ilustração genérica. Vidro só no projeto que pede, e só no que flutua (seções 0 e 5).
+5. **Sem degradê, brilho, sombra pesada, emoji como ícone** ou ilustração genérica. A luz do acabamento (seção 3) é neutra, já vem na peça e é a única exceção. Vidro só no projeto que pede, e só no que flutua (seções 0 e 5).
 6. **Tema claro e escuro em todo sistema, sem exceção.** Começa igual ao aparelho, tem botão para trocar e a escolha fica guardada. Cor escolhida pela pessoa é extra (seção 0).
 7. **Estado vazio explica o próximo passo:** "Nenhum pedido ainda. Lance o primeiro em Novo pedido."
 8. **Falha ≠ vazio ≠ sem dado:** erro ao carregar mostra "Não deu para carregar" + "Tentar de novo"; lista vazia mostra o próximo passo; métrica sem base mostra "Sem dados" (nunca 0 ou NaN).
@@ -1058,7 +1077,7 @@ O que denuncia tela feita por IA não é uma cor errada: é a falta de decisão.
 6. Ícone solto, na altura do texto. Nunca em quadradinho ou círculo.
 7. Nenhuma faixa colorida num lado só. Sem "A · B · C", sem travessão (—) nem seta (→) no texto, sem "01", sem emoji, sem letra de máquina fora de código.
 8. Texto que explica a tela sai. Nada de "Bem-vindo", "em tempo real", "insights", "clique aqui" ou "Gerencie seus...". Botão diz verbo e objeto ("Salvar pedido"); o aviso repete o verbo ("Pedido salvo.").
-9. Nada anima ao abrir. O mouse em cima muda o fundo, nunca a posição.
+9. Nada anima ao abrir. O mouse em cima acende a peça, nunca muda o lugar nem o tamanho dela. Botão chapado, sem o acabamento da seção 3, é o que vem pronto nos modelos de IA.
 10. Texto da mesma linha na mesma base; nada pula ao salvar, marcar ou carregar.
 11. Vazio, filtro sem resultado, sem permissão, erro e carregando são telas diferentes.
 12. Tinta no que se lê: no máximo 60% do texto em cinza.

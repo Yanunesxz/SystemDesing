@@ -65,25 +65,18 @@
   .sc-tela { display: grid; gap: var(--space-3); margin: 0; }
   .sc-tela__barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
   .sc-tela__barra > a { margin-left: auto; }
-  .sc-tela .sc-window { width: 100%; height: min(720px, calc(100dvh - 240px)); min-height: 440px; margin-inline: auto; } /* o aviso com Desfazer nasce no pé: tem que caber na tela de quem olha */
-  @media (max-width: 768px) { .sc-tela .sc-window { height: min(720px, calc(100dvh - 320px)); } }
-  /* A ficha ao lado pede 1.120px: no notebook o exemplo encolhe um pouco, para funcionar também ali */
-  @media (min-width: 1240px) and (max-width: 1407px) {
-    .sc-lado { width: 1120px; zoom: .88; container-type: inline-size; }
-    .sc-lado > .yn-cols:has(> .yn-peek:not([hidden])) { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
-    .sc-lado > .yn-cols > .yn-peek.yn-peek:not([hidden]) { display: grid; }
+  .sc-tela .sc-window { width: 100%; height: clamp(400px, 100svh - 240px, 720px); margin-inline: auto; } /* a moldura inteira cabe na tela: o aviso com "Desfazer" nasce no pé dela */
+  @media (max-width: 768px) { .sc-tela .sc-window { height: clamp(400px, 100svh - 320px, 720px); } }
+  /* A ficha ao lado pede 1.120px de área. No notebook o exemplo encolhe um pouco, para funcionar também ali */
+  @supports (zoom: 0.9) {
+    @container (min-width: 60.7rem) and (max-width: 69.99rem) { .sc-lado { width: 70.5rem; container-type: inline-size; zoom: 0.86; } }
+    @container (min-width: 66.3rem) and (max-width: 69.99rem) { .sc-lado { zoom: 0.94; } }
   }
-  @media (min-width: 769px) { .sc-filters { display: none; } } /* no computador o menu ao lado já faz isso */
-  .sc-resize .yn-split__aside { position: static; }
-  @media (min-width: 769px) { #matriz .yn-table-wrap { max-width: 760px; } }
-  @media (min-width: 1181px) { #quadro .yn-kanban { grid-auto-columns: minmax(200px, 1fr); } }
-  @media (max-width: 768px) {
-    .sc-filters .yn-chips { flex-wrap: wrap; }
-    .sc-altura td:first-child { white-space: normal; }
-    /* No celular, uma peça colorida fica à vista junto das cores */
-    .sc-efeitos { order: -1; }
-    .sc-efeitos > :nth-child(n + 3) { display: none; }
-  }
+  @media (min-width: 769px) { main > .sc-filters { display: none; } } /* no computador o menu do lado já leva a cada parte e tem a busca */
+  .sc-resize .yn-split__aside { position: static; } /* presa, ela nascia 11px abaixo da tabela ao lado */
+  @media (min-width: 769px) { #matriz .yn-table-wrap { max-width: 760px; } } /* o cartão mostra a tabela que não cabe */
+  @media (min-width: 1181px) { #quadro .yn-kanban { grid-auto-columns: minmax(180px, 1fr); } } /* as 5 colunas à vista no notebook */
+  @media (max-width: 768px) { .sc-radii + .yn-table-wrap td:first-child { white-space: normal; } }
   /* Monitor largo: a mesma tela no computador e no celular, lado a lado. Sem espaço, fica a do tamanho de quem olha */
   .sc-dupla { display: grid; grid-template-columns: minmax(0, 1fr) 375px; gap: var(--space-6); }
   @container (max-width: 1240px) { .sc-dupla { grid-template-columns: minmax(0, 1fr); } .sc-dupla > :last-child { display: none; } }
@@ -181,6 +174,11 @@
   .sc-efeitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--space-5) var(--space-8); align-items: start; }
   .sc-efeitos > div { display: grid; gap: var(--space-2); min-width: 0; }
   .sc-efeitos .yn-nav { width: min(100%, 220px); }
+  /* Celular: duas peças coloridas ficam presas embaixo da barra, para a pessoa ver a cor mudar enquanto toca ou arrasta */
+  @media (max-width: 768px) {
+    .sc-efeitos { position: sticky; top: var(--yn-sticky-top, 0px); z-index: 2; order: -1; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-2) var(--space-3); background: var(--color-bg); }
+    .sc-efeitos > :nth-child(n + 3) { display: none; }
+  }
   @container (max-width: 960px) { .sc-aparencia { grid-template-columns: minmax(0, 1fr); } }
 
   /* Vidro: uma foto rolando por trás de uma barra e de dois botões */
@@ -232,7 +230,7 @@
   .sc-frame-title { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); }
   .sc-phones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); }
   .sc-phone-fig { display: grid; gap: var(--space-3); width: min(100%, 360px); margin: 0; }
-  .sc-phone { height: 680px; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+  .sc-phone { height: clamp(420px, 100svh - 220px, 680px); overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
   .sc-phone iframe { display: block; width: 100%; height: 100%; border: 0; }
   .sc-window { height: 760px; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); }
   .sc-window iframe { display: block; width: 100%; height: 100%; border: 0; }
@@ -262,11 +260,19 @@
   /* Acabamento: o vício à esquerda, o padrão à direita. As classes sc-ia-* existem só para mostrar o que não fazer. */
   .sc-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-6); align-items: start; }
   .sc-card--wide .sc-par { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
-  .sc-card--wide .sc-par--largo { grid-template-columns: minmax(0, 1fr); }
+  .sc-card--wide .sc-par--largo { grid-template-columns: minmax(0, 1fr); } /* um embaixo do outro: a faixa de números e o botão ao lado só aparecem como são na largura toda */
+  @container (min-width: 800px) { .sc-par--largo .sc-ia-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .sc-par__lado { display: grid; align-content: start; gap: var(--space-3); min-width: 0; }
   .sc-par__nome { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-text-muted); }
   .sc-par .yn-nav a { min-width: 160px; }
   .sc-mercado { max-width: 100ch; margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+  /* Acabamento, card "O que se aperta tem matéria": o lado do vício, com as peças chapadas */
+  .sc-chapado .yn-btn, .sc-chapado .yn-input { box-shadow: none; }
+  .sc-chapado .yn-btn--primary { background: var(--color-brand); border-color: transparent; }
+  .sc-chapado .yn-btn--primary:is(:hover, :active) { background: color-mix(in srgb, var(--color-brand) 80%, transparent); border-color: transparent; box-shadow: none; }
+  .sc-chapado .yn-btn--danger-solid, .sc-chapado .yn-btn--danger-solid:is(:hover, :active) { background: var(--color-danger); border-color: transparent; box-shadow: none; color: var(--color-bg); }
+  .sc-chapado .yn-btn--secondary:not(:disabled), .sc-chapado .yn-btn--secondary:not(:disabled):is(:hover, :active) { background: var(--color-surface-raised); border-color: var(--color-border-strong); box-shadow: none; }
+  .sc-chapado .yn-btn--secondary[aria-pressed="true"] { background: var(--color-selected); }
   .sc-mercado::before { content: "Quem faz assim. "; font-weight: var(--weight-semibold); color: var(--color-text); }
   .sc-ia-cheio { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4); background: var(--color-text); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-bg); }
   .sc-ia-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 50% - var(--space-3))), 1fr)); gap: var(--space-3); } /* 2 por linha; com letra grande, 1 */
@@ -324,7 +330,7 @@
     .sc-doc-link span, .sc-tela__barra [data-tela] { display: none; }
     .sc-card__head { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
     .sc-card__titles { flex: 1 1 100%; }
-    .sc-phone { height: 600px; }
+    .sc-phone { height: clamp(420px, 100svh - 250px, 600px); }
   }
 </style>
 
@@ -520,7 +526,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="yn-hint">Sombra só no que flutua: menu, janela e aviso rápido. Bloco parado tem só a borda.</p>
+              <p class="yn-hint">Sombra grande só no que flutua: menu, janela e aviso rápido. O que se aperta tem uma sombra curta, de 1 a 2px. Bloco de ler tem só a borda.</p>
             </div>
           </article>
 
@@ -1115,7 +1121,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
           </article>
           <article class="sc-card sc-card--wide">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Trocar a visão</h3><p>De 2 a 4 jeitos de ver a mesma coisa. Tema e cor ficam em <a href="#aparencia">Aparência</a>.</p></div>
+              <div class="sc-card__titles"><h3>Trocar a visão</h3><p>De 2 a 4 jeitos de ver a mesma coisa. O tema fica em <a href="#aparencia">Claro e escuro</a>.</p></div>
             </div>
             <div class="sc-demo">
               <div class="sc-cols">
@@ -1547,7 +1553,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                     <div class="yn-columns__col" data-value="12" style="--value: 30"><span class="yn-columns__bar"></span><span>Sáb</span></div>
                     <div class="yn-columns__col" data-value="9" data-tone="muted" style="--value: 23"><span class="yn-columns__bar"></span><span>Hoje</span></div>
                   </div>
-                  <p class="yn-hint">Barra só com contorno: dia que ainda não fechou.</p>
+                  <p class="yn-hint">Barra clara com contorno: dia que ainda não fechou.</p>
                 </div>
               </div>
               <details class="yn-as-table">
@@ -1587,7 +1593,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   <div class="yn-meter" data-state="behind" style="--value: 62; --expected: 70">
                     <div class="yn-meter__head"><p class="yn-label">Faturamento</p><p class="yn-meter__value">62%</p></div>
                     <div class="yn-meter__track" role="img" aria-label="62% da meta; o esperado para hoje é 70%"><span class="yn-meter__fill"></span><span class="yn-meter__mark"></span></div>
-                    <div class="yn-meter__legend"><span>R$&nbsp;124.000,00 de R$&nbsp;200.000,00</span><span>Esperado hoje: 70%</span></div>
+                    <div class="yn-meter__legend"><span>R$&nbsp;82.400,00 de R$&nbsp;132.900,00</span><span>Esperado hoje: 70%</span></div>
                   </div>
                   <div class="yn-meter" data-state="ahead" style="--value: 84; --expected: 70">
                     <div class="yn-meter__head"><p class="yn-label">Clientes que compraram</p><p class="yn-meter__value">42 de 50</p></div>
@@ -2066,7 +2072,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   </div>
                 </section>
                 <section class="yn-form-section">
-                  <div class="yn-form-section__intro"><h4>Endereço</h4><p>O CEP preenche rua e cidade.</p></div>
+                  <div class="yn-form-section__intro"><h4>Endereço</h4><p>O CEP preenche a rua.</p></div>
                   <div class="yn-form-grid">
                     <div class="yn-field yn-field--short"><label class="yn-label" for="lf-cep">CEP</label><input class="yn-input" id="lf-cep" inputmode="numeric" value="80010-000"></div>
                     <div class="yn-field yn-field--short"><label class="yn-label" for="lf-num">Número</label><input class="yn-input" id="lf-num" inputmode="numeric" value="1200"></div>
@@ -2349,6 +2355,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 <p class="yn-hint yn-num" data-mov-medida></p>
               </div>
               <p class="yn-hint">Formulário curto (login, pagamento): o botão principal ocupa a largura toda, logo abaixo do último campo. No celular, fica no alcance do polegar.</p>
+              <p class="yn-hint sc-mercado"><a href="https://developer.apple.com/design/human-interface-guidelines/buttons" target="_blank" rel="noopener">Apple</a>: no dedo, todo botão tem pelo menos 44 por 44 pontos.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <div class="yn-field"><label class="yn-label" for="senha">Senha</label><input class="yn-input" id="senha" type="password"></div>
@@ -2368,6 +2375,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 <p class="yn-hint yn-num">3 opções + Mais</p>
               </div>
               <p class="yn-hint">As ações mais usadas ficam à vista, com ícone. O que quase ninguém usa vai para trás de "Mais opções" ou sai.</p>
+              <p class="yn-hint sc-mercado"><a href="https://developer.apple.com/design/human-interface-guidelines/menus" target="_blank" rel="noopener">Apple</a>: menu comprido demora a ler, e a pessoa pode não ver o que procura. O mais usado vem primeiro.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <details class="yn-menu">
@@ -2414,6 +2422,27 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
         </div>
         <div class="sc-grid">
 
+          <article class="sc-card sc-card--wide" data-nocode id="materia">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>O que se aperta tem matéria</h3><p>Botão chapado é o que vem pronto nos modelos que as IAs usam. Aqui, o que se aperta tem relevo, o que se preenche tem rebaixo e o que só se lê é liso. Passe o mouse e aperte.</p></div>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-par">
+                <div class="sc-par__lado sc-chapado"><span class="sc-par__nome"><i data-lucide="x"></i>Vício</span>
+                  <div class="yn-row"><button class="yn-btn yn-btn--primary" type="button">Salvar pedido</button><button class="yn-btn yn-btn--secondary" type="button"><i data-lucide="download"></i>Exportar</button><button class="yn-btn yn-btn--danger-solid" type="button">Excluir</button></div>
+                  <div class="yn-row"><button class="yn-btn yn-btn--secondary" type="button" aria-pressed="true">Só os meus</button><button class="yn-btn yn-btn--secondary" type="button" disabled>Desligado</button></div>
+                  <div class="yn-row"><input class="yn-input" type="text" aria-label="Cliente, exemplo chapado" value="Mercado São Jorge" style="max-width: 200px"><select class="yn-input" aria-label="Canal, exemplo chapado" style="width: auto"><option>Todos os canais</option><option>Shopee</option></select></div>
+                </div>
+                <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
+                  <div class="yn-row"><button class="yn-btn yn-btn--primary" type="button">Salvar pedido</button><button class="yn-btn yn-btn--secondary" type="button"><i data-lucide="download"></i>Exportar</button><button class="yn-btn yn-btn--danger-solid" type="button">Excluir</button></div>
+                  <div class="yn-row"><button class="yn-btn yn-btn--secondary" type="button" aria-pressed="true" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">Só os meus</button><button class="yn-btn yn-btn--secondary" type="button" disabled>Desligado</button></div>
+                  <div class="yn-row"><input class="yn-input" type="text" aria-label="Cliente" value="Mercado São Jorge" style="max-width: 200px"><select class="yn-input" aria-label="Canal" style="width: auto"><option>Todos os canais</option><option>Shopee</option></select></div>
+                </div>
+              </div>
+              <p class="yn-hint sc-mercado">Fio de luz e sombra curta: <a href="https://catalyst.tailwindui.com/docs/button" target="_blank" rel="noopener">Tailwind</a>, <a href="https://raw.githubusercontent.com/clerk/javascript/main/packages/ui/src/foundations/shadows.ts" target="_blank" rel="noopener">Clerk</a>, <a href="https://raw.githubusercontent.com/calcom/cal.com/main/packages/config/theme/tokens.css" target="_blank" rel="noopener">Cal.com</a> e <a href="https://raw.githubusercontent.com/microsoft/microsoft-ui-xaml/main/controls/dev/CommonStyles/Common_themeresources_any.xaml" target="_blank" rel="noopener">Windows 11</a>. Aperto que afunda: <a href="https://unpkg.com/@shopify/polaris-tokens@9.4.2/dist/css/styles.css" target="_blank" rel="noopener">Shopify</a> e <a href="https://raw.githubusercontent.com/radix-ui/themes/main/packages/radix-ui-themes/src/components/_internal/base-button.css" target="_blank" rel="noopener">Radix</a>. Vermelho fundo no escuro: <a href="https://unpkg.com/@primer/primitives@11.10.1/dist/css/functional/themes/dark.css" target="_blank" rel="noopener">GitHub</a>.</p>
+            </div>
+          </article>
+
           <article class="sc-card sc-card--wide" data-nocode>
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Um bloco cheio por tela</h3><p>Se o menu, o filtro e o botão gritam juntos, ninguém sabe onde clicar. Só a ação principal é cheia.</p></div>
@@ -2424,7 +2453,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                   <div class="yn-row"><span class="sc-ia-cheio"><i data-lucide="shopping-cart"></i>Pedidos</span><span class="sc-ia-cheio">Para separar</span><span class="sc-ia-cheio"><i data-lucide="plus"></i>Novo pedido</span></div>
                 </div>
                 <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
-                  <div class="yn-row"><nav class="yn-nav" aria-label="Exemplo de menu"><a href="#acabamento" aria-current="page"><i data-lucide="shopping-cart"></i>Pedidos</a></nav><button class="yn-chip" type="button" aria-pressed="true">Para separar <span class="yn-count">12</span></button><button class="yn-btn yn-btn--primary" type="button">Novo pedido</button></div>
+                  <div class="yn-row"><nav class="yn-nav" aria-label="Exemplo de menu"><a href="#acabamento" aria-current="page"><i data-lucide="shopping-cart"></i>Pedidos</a></nav><button class="yn-chip" type="button" aria-pressed="true">Para separar <span class="yn-count">7</span></button><button class="yn-btn yn-btn--primary" type="button">Novo pedido</button></div>
                 </div>
               </div>
               <p class="yn-hint sc-mercado">Regra escrita em <a href="https://primer.style/product/components/button/guidelines/" target="_blank" rel="noopener">GitHub</a>, <a href="https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/page" target="_blank" rel="noopener">Shopify</a>, <a href="https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines" target="_blank" rel="noopener">IBM</a>, <a href="https://tangram.rdstation.com.br/en/docs/components/button/" target="_blank" rel="noopener">RD Station</a> e <a href="https://nuvemshop.dev/en-US/apps/admin/design-guidelines/concept-usage" target="_blank" rel="noopener">Nuvemshop</a>.</p>
@@ -2447,7 +2476,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 </div>
                 <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
                   <div class="yn-container"><div class="yn-kpis">
-                    <a class="yn-kpi yn-kpi--lead" href="ui/exemplos/pedidos.html?status=separar" target="_blank" rel="noopener"><p class="yn-eyebrow">Para separar</p><p class="yn-kpi__value">7</p><p class="yn-kpi__delta">3 saem até 15:00</p></a>
+                    <a class="yn-kpi yn-kpi--lead" href="ui/exemplos/pedidos.html?status=separar" target="_blank" rel="noopener"><p class="yn-eyebrow">Para separar</p><p class="yn-kpi__value">7</p><p class="yn-kpi__delta">3 saem hoje</p></a>
                     <a class="yn-kpi" href="ui/exemplos/pedidos.html?status=atrasado" target="_blank" rel="noopener"><p class="yn-eyebrow">Atrasados</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">1 a mais que ontem</p></a>
                     <div class="yn-kpi"><p class="yn-eyebrow">Vendido hoje</p><p class="yn-kpi__value"><small>R$&nbsp;</small>18.430<small>,20</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre ontem</p></div>
                   </div></div>
@@ -2571,6 +2600,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
           <div>
             <h2 id="ext-title">Extras</h2>
             <p>Vêm desligados. Cada um entra no projeto que tem o motivo; sem motivo, fica de fora.</p>
+            <p>Seis moram junto das outras telas e peças: <a href="#dois-modelos">Abas embaixo</a>, <a href="#quadro">Quadro</a>, <a href="#mensagens">Caixa de mensagens</a>, <a href="#catalogo">Catálogo e grade</a>, <a href="#ranking">Ranking e meta</a>, <a href="#rodape-legal">Cookies e rodapé legal</a>.</p>
           </div>
         </div>
         <div class="sc-grid">
@@ -2710,7 +2740,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 </div>
               </div>
               <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>Lê bem mesmo sem o desfoque: 11:1 no claro e 7:1 no escuro com o pior fundo atrás. Desliga sozinho em aparelho fraco e para quem pediu mais contraste. No app de iPhone, é o <code>expo-glass-effect</code> (docs/extras/vidro.md).</span></p>
-              <p class="yn-hint sc-mercado"><a href="https://developer.apple.com/design/human-interface-guidelines/materials" target="_blank" rel="noopener">Apple</a>: vidro só no que flutua, como abas e menus. Nunca no conteúdo.</p>
+              <p class="yn-hint sc-mercado"><a href="https://developer.apple.com/design/human-interface-guidelines/materials" target="_blank" rel="noopener">Apple</a>: vidro só no que flutua por cima, como barras e abas. Nunca no conteúdo.</p>
               <textarea data-code hidden>
 <!-- No sistema todo (abas embaixo, barra do topo no celular, menus, ações presas no pé, avisos):
      escreva no <html> da página, <html lang="pt-BR" data-glass="on"> -->
@@ -2867,7 +2897,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 </div>
                 <img class="sc-mov-grande" src="ui/exemplos/fotos/camiseta-verde.svg" alt="Camiseta raglan verde de frente" width="400" height="400" data-origem="propria">
                 <dl class="yn-dl yn-dl--rows">
-                  <div><dt>Preço</dt><dd>R$&nbsp;59,90</dd></div>
+                  <div><dt>Preço</dt><dd>R$&nbsp;62,90</dd></div>
                   <div><dt>Tamanhos</dt><dd>P, M, G e GG</dd></div>
                 </dl>
                 <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" data-yn-collapse>Fechar</button></div>
@@ -2909,7 +2939,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 </article>
               </div>
               <div class="yn-row"><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-mov="foto">Carregar de novo</button><span class="yn-hint">Só na primeira vez: imagem que já estava carregada aparece direto.</span></div>
-              <p class="yn-hint">Só site de propaganda e de lançamento usa. Em ferramenta de trabalho não achamos nenhuma, e por isso não entra em sistema com login.</p>
+              <p class="yn-hint">Só site de propaganda e de lançamento usa. Em ferramenta de trabalho não achamos nenhuma: por isso ela não entra em sistema com login.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
               <div class="yn-product__media"><img class="yn-reveal" src="/produtos/10482.jpg" alt="Camiseta básica preta" loading="lazy"></div>
@@ -2939,14 +2969,13 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-vPEX3a/g7VKsnm5/dNeJiQslFHB4FORaKMN8A2EqUjGcbc8dPg6n3RThbZGIb7u5" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-+Ut0RQ+n4Rpy6xp1J3UszBe7aiOgPoflOaqtwwjeSNsqcgZzdTvZSDl7mMkvpBxR" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-4vtWnM6v1WAY0ueqnUHzioc5snkLpHZewOTzMv7LxT16oOYe4fey1vGsSLjeCcwM" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-5Uo59JA5mTH0UJOWYVrk0vJ9ydS03nBbM8VtdgfuInsM04oo8+YQjphL6LbQpbIC" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-b6yM6s5vKnSFKF8pPrt10iK01n6/xIUd0hG7Ad8/v0OthQKCJL0+jgwbTj03voDG" crossorigin="anonymous" defer></script>
 </textarea>
 
-<script src="ui/diagnostico.js"></script>
 <script src="ui/movimento.js"></script>
 <script src="ui/cor.js"></script>
 <script>
@@ -3236,13 +3265,13 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
       if (visible) anyVisible = true;
     });
     document.getElementById("no-results").hidden = anyVisible;
-    var primeiro = q && document.querySelector(".sc-section:not([hidden]) .sc-card:not([hidden])");
-    if (primeiro) mirar(primeiro); /* o primeiro resultado vem para a tela */
   }
   searchInputs.forEach(function (input) {
     input.addEventListener("input", function () {
       searchInputs.forEach(function (other) { if (other !== input) other.value = input.value; });
       applyFilters();
+      /* O primeiro resultado vem para a tela. Quem digita no campo do meio da página continua vendo o campo */
+      if (input.value.trim()) mirar(input.id === "lib-search" ? document.querySelector(".sc-filters") : document.querySelector(".sc-section:not([hidden]) .sc-card:not([hidden])") || document.getElementById("no-results"));
     });
   });
   document.querySelectorAll("[data-filter]").forEach(function (b) {
@@ -3260,17 +3289,16 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
     }
   });
 
-  /* Link de exemplo fica no exemplo. O que leva mesmo a outro cartão tem data-vai */
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest('.sc-demo a[href^="#"]:not([data-vai])'), grupo = a && a.closest(".yn-nav, .yn-tabs");
-    if (!a) return;
-    e.preventDefault();
-    if (grupo) grupo.querySelectorAll("a").forEach(function (o) { if (o === a) o.setAttribute("aria-current", "page"); else o.removeAttribute("aria-current"); });
-  }, true);
-
-  /* Link para uma seção que o filtro ou a busca escondeu: mostra tudo antes de ir */
+  /* Link para uma seção que o filtro ou a busca escondeu: mostra tudo antes de ir. Link de demonstração fica na demonstração;
+     o que leva mesmo a outro cartão tem data-vai */
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]'), alvo = a && document.getElementById(a.getAttribute("href").slice(1));
+    if (a && a.matches(".sc-demo a:not([data-vai])")) {
+      var grupo = !e.defaultPrevented && a.closest(".yn-nav, .yn-tabs");
+      e.preventDefault();
+      if (grupo) grupo.querySelectorAll("a").forEach(function (o) { if (o === a) o.setAttribute("aria-current", "page"); else o.removeAttribute("aria-current"); });
+      return;
+    }
     if (!alvo) return;
     if (alvo.closest("[hidden]")) {
       searchInputs.forEach(function (i) { i.value = ""; });
@@ -3468,9 +3496,9 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
     refresh();
   });
 
-  /* Caixa de mensagens: no celular, uma coisa por vez */
+  /* Caixa de mensagens: no celular, uma coisa por vez. Cada conversa volta como ficou */
   document.querySelectorAll("[data-inbox]").forEach(function (box) {
-    var corpo = box.querySelector(".yn-thread__body"), apoio = box.querySelector(".yn-thread__title .yn-hint"), prazo = box.querySelector(".yn-thread__head .yn-deadline"), primeira = box.querySelector(".yn-inbox__item"), inteira = Array.from(corpo.childNodes), caso = apoio.textContent;
+    var corpo = box.querySelector(".yn-thread__body"), apoio = box.querySelector(".yn-thread__title .yn-hint"), prazo = box.querySelector(".yn-thread__head .yn-deadline"), primeira = box.querySelector(".yn-inbox__item"), aberta = primeira, guardadas = new Map(), escrever = box.querySelector(".yn-composer textarea"), caso = apoio.textContent;
     /* A primeira conversa é o exemplo inteiro; as outras mostram só a última mensagem, com o nome certo em cima */
     function mostrar(item) {
       var quem = item.querySelector(".yn-inbox__name").textContent, texto = item.querySelector(".yn-inbox__preview").textContent, nossa = texto.indexOf("Você: ") === 0;
@@ -3478,31 +3506,30 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
       box.querySelector(".yn-thread__head .yn-avatar").textContent = item.querySelector(".yn-avatar").textContent;
       [corpo, corpo.parentElement].forEach(function (o) { o.setAttribute("aria-label", "Conversa com " + quem); });
       prazo.hidden = item !== primeira; apoio.textContent = item === primeira ? caso : "WhatsApp";
-      if (item === primeira) { corpo.replaceChildren.apply(corpo, inteira); return; }
+      guardadas.set(aberta, Array.from(corpo.childNodes)); aberta = item;
+      if (guardadas.has(item)) { corpo.replaceChildren.apply(corpo, guardadas.get(item)); return; }
       var balao = document.createElement("div"); balao.className = "yn-bubble"; if (nossa) balao.dataset.from = "me";
       balao.innerHTML = '<span class="yn-sr-only">' + (nossa ? "Você:" : "Cliente:") + '</span><p></p><div class="yn-bubble__meta"></div>';
       balao.querySelector("p").textContent = nossa ? texto.slice(6) : texto; balao.querySelector(".yn-bubble__meta").textContent = item.querySelector(".yn-inbox__time").textContent;
       corpo.replaceChildren(balao);
     }
-    /* Enviar e "Tentar de novo" mudam o balão, não só o aviso */
-    var escrever = box.querySelector(".yn-composer textarea");
+    /* Enviar põe o balão na conversa e na lista. "Tentar de novo" troca o "Não enviada" pelo sinal de enviada */
     function saiu(balao, hora) {
-      var pe = balao.querySelector(".yn-bubble__meta");
-      delete balao.dataset.state;
-      pe.innerHTML = hora + ' <i data-lucide="check"></i><span class="yn-sr-only">Enviada</span>';
-      createIcons(pe);
+      var pe = balao.querySelector(".yn-bubble__meta"); delete balao.dataset.state;
+      pe.innerHTML = '<i data-lucide="check"></i><span class="yn-sr-only">Enviada</span>'; pe.prepend(hora + " "); createIcons(pe);
     }
     box.querySelector('.yn-composer [aria-label="Enviar"]').addEventListener("click", function () {
-      var texto = escrever.value.trim(), balao = document.createElement("div");
-      if (!texto) { escrever.focus(); return; }
-      balao.className = "yn-bubble"; balao.dataset.from = "me";
-      balao.innerHTML = '<span class="yn-sr-only">Você:</span><p></p><div class="yn-bubble__meta"></div>';
-      balao.querySelector("p").textContent = texto;
-      corpo.appendChild(balao);
-      saiu(balao, new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
-      escrever.value = ""; corpo.scrollTop = corpo.scrollHeight;
+      var texto = escrever.value.trim(), hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), balao = document.createElement("div");
+      escrever.focus(); if (!texto) return;
+      balao.className = "yn-bubble"; balao.dataset.from = "me"; balao.innerHTML = '<span class="yn-sr-only">Você:</span><p></p><div class="yn-bubble__meta"></div>';
+      balao.querySelector("p").textContent = texto; saiu(balao, hora); corpo.append(balao); corpo.scrollTop = corpo.scrollHeight; escrever.value = "";
+      aberta.querySelector(".yn-inbox__preview").textContent = "Você: " + texto; aberta.querySelector(".yn-inbox__time").textContent = hora;
+      if (aberta === primeira) prazo.remove(); /* respondeu: o prazo acabou */
     });
-    corpo.addEventListener("click", function (e) { if (e.target.closest("[data-toast]")) saiu(e.target.closest(".yn-bubble"), "14:35"); });
+    corpo.addEventListener("click", function (e) {
+      if (!e.target.closest("[data-toast]")) return;
+      var balao = e.target.closest(".yn-bubble"); saiu(balao, balao.querySelector(".yn-bubble__meta").firstChild.nodeValue.trim()); corpo.focus({ preventScroll: true });
+    });
     box.addEventListener("click", function (e) {
       var item = e.target.closest(".yn-inbox__item");
       if (item) {

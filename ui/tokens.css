@@ -77,6 +77,11 @@
   --color-warning: #7A5200;
   --color-danger: #B3121F;
   --color-info: #0550AE;
+  /* Fundo cheio de perigo, com letra branca nos dois temas. Texto e campo com erro continuam em --color-danger */
+  --color-danger-fill: #B3121F;
+  --color-danger-fill-hover: #9F101B;
+  --color-danger-fill-pressed: #8A0D17;
+  --color-on-danger: #FFFFFF;
   --color-success-mark: #1A8A3E;
   --color-warning-mark: #B87100;
   --color-danger-mark: #D4232F;
@@ -165,7 +170,45 @@
 
   /* Sombras: só no que flutua */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.05), 0 10px 24px -6px rgb(0 0 0 / 0.16);
+  --shadow-md: 0 1px 1px rgb(0 0 0 / 0.04), 0 4px 8px -4px rgb(0 0 0 / 0.1), 0 16px 24px -8px rgb(0 0 0 / 0.16);
+
+  /* Acabamento (docs/10-acabamento.md, "A matéria das peças"). O que se aperta tem relevo, o que se preenche tem rebaixo e o que só
+     se lê é liso: assim o relevo diz alguma coisa. A luz é neutra, fraca e vem sempre de cima; a sombra é curta e fica embaixo.
+     Mouse em cima, a luz acende. Apertou, ela apaga e a sombra entra. Desligou, some tudo. As peças estão no fim do componentes.css. */
+  /* A linha mais fina que a tela desenha: um ponto na tela boa, meio tom na comum */
+  --hairline: 0.5px;
+
+  /* Peça clara: botão de contorno, lista de opções, cartão que abre */
+  --plate: var(--color-surface-raised);
+  --plate-line: rgb(0 0 0 / 0.2);
+  --plate-line-hover: rgb(0 0 0 / 0.36);
+  --relief-plate: inset 0 -1px 0 rgb(0 0 0 / 0.06), 0 1px 0 rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.08);
+  --relief-plate-hover: inset 0 -1px 0 rgb(0 0 0 / 0.06), 0 1px 0 rgb(0 0 0 / 0.05), 0 2px 5px rgb(0 0 0 / 0.12);
+  /* Apertada, ou que ficou ligada: a luz apaga, a sombra entra 2px e a peça escurece. Afunda igual nos dois temas */
+  --plate-press: color-mix(in srgb, #000 9%, var(--plate));
+  --relief-in: inset 0 2px 3px rgb(0 0 0 / 0.18), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.08);
+  --relief-in-fill: inset 0 2px 3px rgb(0 0 0 / 0.34), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.12);
+  /* Rebaixo: campo, caixa vazia, trilho */
+  --relief-well: inset 0 1px 2px rgb(0 0 0 / 0.08);
+  /* Botão cheio: a espessura dele e o contato com a tela */
+  --relief-foot: inset 0 0 0 var(--hairline) rgb(255 255 255 / 0.1), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+  --relief-contact: 0 1px 0 rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.22);
+  --relief-contact-hover: 0 1px 0 rgb(0 0 0 / 0.08), 0 2px 5px rgb(0 0 0 / 0.26);
+  /* Botão cheio inteiro: a luz do alto, a espessura e o contato */
+  --relief-brand: inset 0 var(--hairline) 0 var(--brand-shine), var(--relief-foot), var(--relief-contact);
+  --relief-brand-hover: inset 0 var(--hairline) 0 color-mix(in srgb, var(--brand-shine), #fff 50%), var(--relief-foot), var(--relief-contact-hover);
+  --relief-danger: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.46), var(--relief-foot), var(--relief-contact);
+  --relief-danger-hover: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.74), var(--relief-foot), var(--relief-contact-hover);
+  /* O vão pintado entre a peça e o contorno do foco */
+  --focus-gap: 0 0 0 2px var(--color-bg);
+  /* A placa que diz "é aqui": a visão escolhida e a página atual. O fio de quem fica ligado sem subir: filtro, número da página */
+  --plate-on: var(--color-surface-overlay);
+  --relief-on: 0 0 0 var(--hairline) rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.1);
+  --line-on: rgb(0 0 0 / 0.13);
+  /* O que flutua: fio nítido e sombra que só desce */
+  --float-line: rgb(0 0 0 / 0.13);
+
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 6 9.5 17.5 4 12'/%3E%3C/svg%3E");
 
   /* Movimento (docs/02-visual.md, "Movimento").
      Nada passa de 400 ms: é o teto de animação grande. A resposta do clique é outra conta: até 200 ms.
@@ -232,6 +275,17 @@
   --color-brand-subtle: color-mix(in srgb, var(--color-brand) 5%, color-mix(in srgb, var(--color-text) 5%, var(--color-surface-raised)));
   --color-brand-edge: color-mix(in oklab, var(--color-brand), var(--color-text) 20%);
 
+  /* O contorno do botão cheio é preto transparente em cima do próprio corpo: acompanha qualquer cor, o mouse e o aperto */
+  --fill-line: rgb(0 0 0 / 0.26);
+  --fill-line-top: var(--fill-line);
+
+  /* Botão principal: tudo sai da cor do cliente. Navegador antigo fica com a cor chapada, o fio e a luz */
+  --brand-fill: var(--color-brand);
+  --brand-light: none;
+  --brand-line: var(--fill-line);
+  --brand-line-top: var(--brand-line);
+  --brand-shine: rgb(255 255 255 / 0.42);
+
   /* Navegador sem cor relativa (Safari antes do 18): escurece um pouco, e o preto clareia */
   --color-brand-hover: color-mix(in srgb-linear, color-mix(in oklab, var(--color-brand) 84%, #000) 98.8%, #fff);
   --color-brand-pressed: color-mix(in srgb-linear, color-mix(in oklab, var(--color-brand) 72%, #000) 97.5%, #fff);
@@ -246,21 +300,34 @@
   --glass-ink-fill: var(--color-text);
 }
 
-/* Botão principal com o mouse em cima: a cor se AFASTA do texto (texto branco: escurece; texto preto: clareia), e o
-   contraste sobe em vez de cair. Preto e branco não têm para onde se afastar: #000 -> #262626 -> #3A3A3A.
-   Medido em 5.832 cores: nenhuma fica abaixo de 4,5:1. */
+/* Botão principal: tudo sai da cor do cliente. Com o mouse, a cor se afasta da letra (letra branca: fica mais funda; letra
+   preta: mais viva) e o quase preto clareia. Apertado, toda cor fica mais funda. Medido em 6.003 cores, nos dois temas, com a
+   luz por cima: a letra nunca fica abaixo de 4,5:1, e o mouse sempre muda alguma coisa. */
 @supports (color: oklch(from red calc(l + 0.1) c h)) and (color: light-dark(red, red)) { /* light-dark tira o Chrome 119 a 122, que errava a conta */
   :root {
     --color-brand-away: oklch(from var(--color-brand-contrast) clamp(0, (0.6 - l) * 1000, 1) 0 0);
     --color-brand-hover: oklch(from color-mix(in oklab, var(--color-brand) 88%, var(--color-brand-away))
-      calc(l + clamp(0, (0.3 - l) * 1000, 1) * max(0.12, 0.27 - l) - clamp(0, (l - 0.74) * 1000, 1) * 0.1) c h);
-    --color-brand-pressed: oklch(from color-mix(in oklab, var(--color-brand) 78%, var(--color-brand-away))
-      calc(l + clamp(0, (0.266 - l) * 1000, 1) * max(0.2, 0.35 - l) - clamp(0, (l - 0.77) * 1000, 1) * 0.17) c h);
+      calc(l + clamp(0, (0.3 - l) * 1000, 1) * max(0.1, 0.33 - l) - clamp(0, (l - 0.8) * 1000, 1) * 0.1)
+      calc(c * (1 + clamp(0, (l - 0.8) * 1000, 1) * 0.136)) h);
+    /* Depois de afastar 10%, letra branca dá sempre menos que 0,57 de claridade e letra preta, mais. O 0,61 é o piso da letra preta */
+    --color-brand-pressed: oklch(from color-mix(in oklab, var(--color-brand) 90%, var(--color-brand-away))
+      max(0.61 * clamp(0, (l - 0.57) * 1000, 1), max(l, 0.21) - 0.09 - 0.05 * clamp(0, (l - 0.57) * 1000, 1))
+      min(c * 1.45, max(c * 1.075, 0.09)) h);
 
     /* A claridade fica presa numa faixa: marca amarela não some no branco, marinho não some no preto (3:1 no card e no
        item do menu, medido nas mesmas 5.832 cores), e a barra em destaque não se confunde com o cinza das outras. */
     --color-brand-mark: oklch(from var(--color-brand) clamp(var(--mark-l-min), l, var(--mark-l-max)) c h);
     --chart-highlight: oklch(from var(--color-brand-mark) max(l, var(--chart-l-min)) c h);
+
+    /* Acabamento do botão cheio: tudo sai da cor da marca */
+    /* O corpo nunca encosta no preto nem no branco puro: é a folga de que o fio escuro e a luz precisam para aparecer */
+    --brand-fill: oklch(from var(--color-brand) clamp(0.24, l, 0.955) c h);
+    --brand-line: oklch(from var(--color-brand) 0 0 0 / max(0.24 - max(0, l - 0.7) * 0.36, (0.42 - l) * 3)); /* em volta do preto, preto puro; em volta do rosa claro, só um tom */
+    --brand-shine: oklch(from var(--color-brand) 1 0 0 / clamp(0.42, l * 0.85, 0.85)); /* quanto mais clara a cor, mais luz para se ver */
+    /* Luz neutra no corpo, até 16%. Vai sempre para o lado que ajuda a letra: escurece embaixo quando ela é branca, clareia em cima quando é preta */
+    --brand-light: linear-gradient(
+      oklch(from var(--color-brand) 1 0 0 / calc(clamp(0, (l - 0.66) * 0.9, 0.16) + max(0, (0.34 - l) * 0.18))), transparent 50%,
+      oklch(from var(--color-brand) 0 0 0 / clamp(0, (0.56 - l) * 0.5, 0.12)));
   }
 }
 
@@ -308,7 +375,30 @@
     --glass-shine: rgb(255 255 255 / 0.08);
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
+    --shadow-md: 0 0 0 1px rgb(0 0 0 / 0.7), 0 4px 8px -4px rgb(0 0 0 / 0.5), 0 16px 32px -8px rgb(0 0 0 / 0.6);
+
+    /* Acabamento: no escuro a sombra quase não aparece, quem dá o relevo é a luz de cima */
+    --plate: color-mix(in srgb, var(--color-surface-raised), #fff 4%);
+    --plate-line: rgb(255 255 255 / 0.17);
+    --plate-line-hover: rgb(255 255 255 / 0.3);
+    --relief-plate: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.22), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.5);
+    --relief-plate-hover: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.42), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.6);
+    --plate-press: color-mix(in srgb, #000 42%, var(--plate));
+    --relief-in: inset 0 2px 3px rgb(0 0 0 / 0.6), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.2);
+    --relief-in-fill: inset 0 2px 3px rgb(0 0 0 / 0.42), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.16);
+    --relief-well: inset 0 1px 2px rgb(0 0 0 / 0.5);
+    --relief-contact: 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.6);
+    --relief-contact-hover: 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.7);
+    --plate-on: color-mix(in srgb, var(--color-surface-overlay), #fff 7%);
+    --relief-on: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.24), 0 0 0 var(--hairline) rgb(0 0 0 / 0.7), 0 1px 3px rgb(0 0 0 / 0.5);
+    --line-on: rgb(255 255 255 / 0.14);
+    --float-line: rgb(255 255 255 / 0.14);
+    --color-danger-fill: #C4202D;
+    --color-danger-fill-hover: #D02A37;
+    --color-danger-fill-pressed: #A01722;
+    --fill-line-top: transparent;
+    --brand-line: var(--fill-line);
+    --brand-line-top: transparent; /* no fundo preto o contorno escuro só come 1px da peça: ele fica no pé, e em cima manda a luz */
   }
 
   :where(:root:not([data-theme="light"])) {
@@ -358,12 +448,42 @@
   --glass-shine: rgb(255 255 255 / 0.08);
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -6px rgb(0 0 0 / 0.6);
+  --shadow-md: 0 0 0 1px rgb(0 0 0 / 0.7), 0 4px 8px -4px rgb(0 0 0 / 0.5), 0 16px 32px -8px rgb(0 0 0 / 0.6);
+
+  --plate: color-mix(in srgb, var(--color-surface-raised), #fff 4%);
+  --plate-line: rgb(255 255 255 / 0.17);
+  --plate-line-hover: rgb(255 255 255 / 0.3);
+  --relief-plate: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.22), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.5);
+  --relief-plate-hover: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.42), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.6);
+  --plate-press: color-mix(in srgb, #000 42%, var(--plate));
+  --relief-in: inset 0 2px 3px rgb(0 0 0 / 0.6), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.2);
+  --relief-in-fill: inset 0 2px 3px rgb(0 0 0 / 0.42), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.16);
+  --relief-well: inset 0 1px 2px rgb(0 0 0 / 0.5);
+  --relief-contact: 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.6);
+  --relief-contact-hover: 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.7);
+  --plate-on: color-mix(in srgb, var(--color-surface-overlay), #fff 7%);
+  --relief-on: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.24), 0 0 0 var(--hairline) rgb(0 0 0 / 0.7), 0 1px 3px rgb(0 0 0 / 0.5);
+  --line-on: rgb(255 255 255 / 0.14);
+  --float-line: rgb(255 255 255 / 0.14);
+  --color-danger-fill: #C4202D;
+  --color-danger-fill-hover: #D02A37;
+  --color-danger-fill-pressed: #A01722;
+  --fill-line-top: transparent;
+  --brand-line: var(--fill-line);
+  --brand-line-top: transparent;
 }
 
 :where(:root[data-theme="dark"]) {
   --color-brand: var(--yn-white);
   --color-brand-contrast: var(--yn-black);
+}
+
+/* O Firefox arredonda a sombra de dentro: com meio pixel, ela some em metade dos lugares */
+@supports (-moz-appearance: none) { :root { --hairline: 1px; } }
+
+/* Quem pede mais contraste ganha o contorno em tinta */
+@media (prefers-contrast: more) {
+  :root:root { --plate-line: var(--color-border-strong); --plate-line-hover: var(--color-text); --line-on: var(--color-text); --float-line: var(--color-text); }
 }
 
 /* ---------- 3. ESCOLHA DA PESSOA ---------- */

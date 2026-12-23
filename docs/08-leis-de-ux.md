@@ -81,7 +81,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 7. Efeito Von Restorff
 - **O que diz:** o que é diferente do resto é o que a pessoa lembra.
-- **Regra:** só uma coisa se destaca por tela. A cor cheia vai só na ação principal: menu, filtro e página atual marcam com véu. Um número manda na faixa de indicadores (`.yn-kpi--lead`). Status é sinal e palavra; cor no texto só quando pede atenção. Nada piscando. Quando uma janela, gaveta ou folha abre, o resto da tela escurece (o `componentes.css` já faz): o destaque passa a ser ela.
+- **Regra:** só uma coisa se destaca por tela. A cor cheia vai só na ação principal: menu, filtro e página atual marcam com placa ou véu. Um número manda na faixa de indicadores (`.yn-kpi--lead`). Status é sinal e palavra; cor no texto só quando pede atenção. Nada piscando. Quando uma janela, gaveta ou folha abre, o resto da tela escurece (o `componentes.css` já faz): o destaque passa a ser ela.
 - **Exemplo:** na lista de pedidos, só "Atrasado" fica em vermelho; o resto fica neutro. Ao confirmar o cancelamento de um pedido, a lista atrás escurece e sobra só a pergunta.
 
 ### 8. Lei de Fitts (distância)

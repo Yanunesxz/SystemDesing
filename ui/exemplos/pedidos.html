@@ -179,7 +179,7 @@
                 <td data-ordem="7"><span class="yn-deadline">Chega qui, 24/12</span></td>
                 <td class="yn-num" data-col="extra">96</td>
                 <td class="yn-num" data-cell="value" data-ordem="1291540">R$&nbsp;12.915,40</td>
-                <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48204"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48204"><a href="pedido.html?n=48204"><i data-lucide="file-text"></i>Abrir pedido</a><button type="button" data-avisar="1 etiqueta na fila da impressora."><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button" data-avisar="Aqui abriria a conversa."><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar="48204"><i data-lucide="x"></i>Cancelar pedido</button></div></details></td>
+                <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48204"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48204"><a href="pedido.html?n=48204"><i data-lucide="file-text"></i>Abrir pedido</a><button type="button" data-avisar="1 etiqueta na fila da impressora."><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button" data-avisar="Aqui abriria a conversa."><i data-lucide="message-circle"></i>Falar com o cliente</button></div></details></td>
               </tr>
               <tr data-filtro="">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48203"></label></td>
@@ -263,7 +263,7 @@
                 <td data-ordem="8"><span class="yn-deadline">Chega sex, 25/12</span></td>
                 <td class="yn-num" data-col="extra">1</td>
                 <td class="yn-num" data-cell="value" data-ordem="21780">R$&nbsp;217,80</td>
-                <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48188"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48188"><a href="pedido.html?n=48188"><i data-lucide="file-text"></i>Abrir pedido</a><button type="button" data-avisar="1 etiqueta na fila da impressora."><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button" data-avisar="Aqui abriria a conversa."><i data-lucide="message-circle"></i>Falar com o cliente</button><hr><button type="button" class="yn-menu__item--danger" data-cancelar="48188"><i data-lucide="x"></i>Cancelar pedido</button></div></details></td>
+                <td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48188"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48188"><a href="pedido.html?n=48188"><i data-lucide="file-text"></i>Abrir pedido</a><button type="button" data-avisar="1 etiqueta na fila da impressora."><i data-lucide="printer"></i>Imprimir etiqueta</button><button type="button" data-avisar="Aqui abriria a conversa."><i data-lucide="message-circle"></i>Falar com o cliente</button></div></details></td>
               </tr>
               <tr data-filtro="separar">
                 <td class="yn-table__check"><label><input type="checkbox" data-yn-row aria-label="Selecionar pedido 48187"></label></td>
@@ -302,7 +302,7 @@
         <footer class="yn-data__foot">
           <p data-conta></p>
           <p>Total do filtro <strong data-soma></strong></p>
-          <nav class="yn-pagination" aria-label="Páginas"><button type="button" aria-label="Página anterior" disabled><i data-lucide="chevron-left"></i></button><button type="button" aria-label="Próxima página"><i data-lucide="chevron-right"></i></button></nav>
+          <nav class="yn-pagination" aria-label="Páginas"><button type="button" aria-label="Página anterior" disabled><i data-lucide="chevron-left"></i></button><button type="button" aria-label="Próxima página" data-avisar="Aqui viria a página 2."><i data-lucide="chevron-right"></i></button></nav>
         </footer>
       </section>
     </main>
@@ -356,6 +356,7 @@
     function visiveis() { return linhas.filter(function (l) { return !l.hidden; }); }
 
     function filtrar() {
+      if (estado === "erro") { estado = ""; delete vazio.dataset.state; vazio.removeAttribute("role"); vazio.children[2].textContent = "Limpar filtros"; } /* buscou ou trocou de aba: a lista voltou, o erro sai */
       var q = semAcento(busca.value.trim());
       linhas.forEach(function (l) {
         l.hidden = !((!q || semAcento(l.textContent).includes(q)) && (!canal.value || l.cells[4].textContent === canal.value) &&
@@ -368,7 +369,7 @@
       tabela.tBodies[0].hidden = pe.hidden = !v.length;
       vazio.hidden = v.length > 0;
       if (!v.length) { /* o vazio repete o filtro em palavras e diz como sair dele */
-        vazio.children[0].textContent = "Nenhum pedido" + (canal.value ? " de " + canal.value : "") + (q ? " com \u201c" + busca.value.trim() + "\u201d" : "") + (aba ? " em " + abas.find(function (b) { return b.dataset.filtro === aba; }).firstChild.nodeValue.trim() : "");
+        vazio.children[0].textContent = "Nenhum pedido" + (canal.value ? " de " + canal.value : "") + ({ 0: " feito hoje", 6: " nos últimos 7 dias" }[periodo.value] || "") + (q ? " com \u201c" + busca.value.trim() + "\u201d" : "") + (aba ? " em " + abas.find(function (b) { return b.dataset.filtro === aba; }).firstChild.nodeValue.trim() : "");
         vazio.children[1].textContent = "Limpe os filtros para ver os 4.812 pedidos.";
         /* Fila de trabalho zerada é boa notícia: uma linha, sem botão */
         var pronto = !q && !filtros && { separar: "Nada para separar agora.", atrasado: "Nenhum pedido atrasado.", pagamento: "Nenhum pagamento pendente." }[aba];
@@ -447,7 +448,7 @@
       antes.forEach(function (x) { delete x.s.dataset.tone; x.s.textContent = "Para postar"; x.l.dataset.filtro = x.filtro.replace("separar", "").trim(); });
       YNMovimento.limparSelecao(area);
       numeros();
-      YNMovimento.avisar(pedidos(antes.length, "separado.", "separados.") + (fora ? " " + pedidos(fora, "não estava para separar.", "não estavam para separar.") : ""), { desfazer: function () {
+      YNMovimento.avisar(pedidos(antes.length, "separado.", "separados.") + (fora ? " " + fora + (fora === 1 ? " não estava" : " não estavam") + " para separar." : ""), { desfazer: function () {
         antes.forEach(function (x) { if (x.s.textContent !== "Para postar") return; /* mudou depois (foi cancelado): não volta */ if (x.tom) x.s.dataset.tone = x.tom; else delete x.s.dataset.tone; x.s.textContent = x.texto; x.l.dataset.filtro = x.filtro; });
         numeros();
       } });
@@ -465,10 +466,13 @@
       var l = b.closest("tr"), s = l.querySelector(".yn-badge");
       if (await YNMovimento.perguntar({
         titulo: "Cancelar o pedido " + b.dataset.cancelar + "?",
-        texto: l.cells[1].textContent + " recebe o aviso e o estorno. Isso não pode ser desfeito.",
+        texto: l.cells[1].textContent + (l.dataset.filtro === "pagamento" ? " recebe o aviso e o estoque volta." : " recebe o aviso e o estorno.") + " Isso não pode ser desfeito.",
         acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true,
         executar: function () { return new Promise(function (ok) { setTimeout(ok, 700); }); }, feito: "Pedido " + b.dataset.cancelar + " cancelado."
-      })) { delete s.dataset.tone; s.dataset.status = "cancelled"; s.textContent = "Cancelado"; l.dataset.filtro = ""; b.hidden = b.previousElementSibling.hidden = true; numeros(); }
+      })) { delete s.dataset.tone; s.dataset.status = "cancelled"; s.textContent = "Cancelado"; l.dataset.filtro = ""; b.hidden = b.previousElementSibling.hidden = true;
+        /* Cancelado não tem prazo. E no celular a linha mostra uma coisa só, o prazo ou o status: passa a ser o status */
+        var prazo = l.cells[6]; prazo.replaceChildren(); prazo.dataset.ordem = 99; prazo.dataset.label = "Enviar até"; delete prazo.dataset.cell; l.cells[5].dataset.cell = "status";
+        numeros(); }
     });
 
     /* ---------- Os outros estados da tela ---------- */
