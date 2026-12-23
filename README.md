@@ -70,7 +70,7 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro 
 
    ```html
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-UAPs7W/8bhRITLzMR1b+K3D1a8c2FtoR6dg5uIuBq7m/NTI7Dpnapvu8JgJ2BcPU" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-Omlwh01qtv/RCux1Rh+iewZiWyChorsnW3D16wEp6OlFJ5lVw+MOVjD85I18Wazz" crossorigin="anonymous">
    <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
    ```
 

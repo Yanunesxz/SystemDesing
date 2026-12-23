@@ -674,8 +674,8 @@ button.yn-card--action {
 
 /* Coluna apertada (notebook com quatro números, ou cinco e seis lado a lado): o ícone diminui e vai para a linha do nome,
    e o número fica com a coluna inteira */
-@container (min-width: 56.01rem) and (max-width: 70.99rem) {
-  .yn-kpis:has(> .yn-kpi:nth-child(4)) { --yn-kpi-tile: 28px; --yn-kpi-draw: 16px; --yn-kpi-gap: var(--space-2); --yn-kpi-rows: 1; --yn-kpi-text: 1 / -1; --yn-kpi-name: center; }
+@container (min-width: 56.01rem) and (max-width: 70.99rem) { /* com 5, 6 e 9 são três colunas largas: ali não precisa */
+  .yn-kpis:has(> .yn-kpi:nth-child(4)):not(:has(> .yn-kpi:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child)) { --yn-kpi-tile: 28px; --yn-kpi-draw: 16px; --yn-kpi-gap: var(--space-2); --yn-kpi-rows: 1; --yn-kpi-text: 1 / -1; --yn-kpi-name: center; }
 }
 
 @container (min-width: 64rem) and (max-width: 79.99rem) {
@@ -710,17 +710,20 @@ button.yn-card--action {
     padding-block: 10px;
   }
 
+  /* Sem comparação é uma linha só: com duas, o nome e o número ficavam 6px acima do meio do ícone */
+  .yn-kpis > .yn-kpi:not(:has(> .yn-kpi__delta:not(:empty))) { --yn-kpi-lines: 1; }
+  .yn-kpis > .yn-kpi > .yn-kpi__delta:empty { display: none; }
+
   /* Letra do navegador aumentada: o número para de crescer antes de encostar no nome ou sair do cartão */
   .yn-kpis > .yn-kpi--lead > .yn-kpi__value:not(.yn-kpi__value--empty) { font-size: min(var(--text-3xl), 11cqi); }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > :not(.yn-kpi__value) { grid-column: 1; overflow-wrap: anywhere; }
-  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__value { grid-area: 1 / 2 / span 2; align-self: center; font-size: min(var(--text-xl), 7.5cqi); text-align: right; }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__value { grid-area: 1 / 2 / span var(--yn-kpi-lines, 2); align-self: center; font-size: min(var(--text-xl), 7.5cqi); text-align: right; }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__value--empty { font-size: var(--text-sm); }
-  .yn-kpis > .yn-kpi:not(.yn-kpi--lead):not(:has(> .yn-kpi__delta)) > .yn-kpi__value { grid-row: 1; }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__delta { font-size: var(--text-xs); }
 
   /* Com ícone: ele abre a linha, o nome no meio, o número no fim */
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead):has(> .yn-kpi__icon) { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-3); }
-  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon { grid-area: 1 / 1 / span 2; width: 36px; height: 36px; }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon { grid-area: 1 / 1 / span var(--yn-kpi-lines, 2); width: 36px; height: 36px; }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon ~ :not(.yn-kpi__value) { grid-column: 2; }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon ~ .yn-kpi__value { grid-column: 3; }
 }
