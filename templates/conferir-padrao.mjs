@@ -67,7 +67,7 @@ const REGRAS = [
   { id: "movimento", nome: "Movimento longo ou que pisca", certo: "duration-120, 200 ou 400",
     re: /\bduration-(?:[5-9]\d{2}|\d{4,})\b|\banimate-(?:bounce|ping|pulse)\b/g },
   { id: "congela", nome: "Transição que congela a tela", certo: "showModal(), ou data-yn-expand no extra; página troca seca",
-    re: /\bstartViewTransition\s*\(|<ViewTransition\b|\bviewTransition(?=[\s=:}>\/])|@view-transition\b/g },
+    re: /\bstartViewTransition\s*\(|<ViewTransition\b|\bviewTransition(?=[\s=:}>/])|@view-transition\b/g },
   { id: "janela", nome: "Janela do navegador", certo: "YNMovimento.perguntar (não volta) ou avisar com desfazer (volta)",
     re: /\bwindow\.(?:confirm|alert|prompt)\(|(?<![\w.$])(?<!function\s)(?:confirm|alert|prompt)\((?!\s*[){])/g },
   { id: "emoji", nome: "Emoji no lugar de ícone", certo: "ícone do Lucide",
@@ -127,7 +127,7 @@ if (opc.has("--anotar")) {
 }
 
 const teto = existsSync(ARQUIVO) ? JSON.parse(readFileSync(ARQUIVO, "utf8")) : {};
-let piorou = 0, melhorou = 0;
+const passaram = new Set(); let melhorou = 0;
 console.log("Padrão CPDTech · acabamento\n");
 for (const r of REGRAS) {
   const agora = soma(hoje[r.id]), antes = soma(teto[r.id]);
@@ -139,7 +139,7 @@ for (const r of REGRAS) {
   if (!agora && !antes) continue;
   console.log(`${novos.length ? "FALHA" : "ok   "} ${r.nome}: ${agora}${antes ? ` (teto ${antes})` : ""}`);
   if (novos.length) {
-    piorou += novos.length;
+    novos.forEach(([a]) => passaram.add(a));
     console.log(`      O certo: ${r.certo}`);
     for (const [a, n] of novos.slice(0, 8)) console.log(`      ${a}: ${n}, o teto é ${teto[r.id]?.[a] || 0}`);
     if (novos.length > 8) console.log(`      e mais ${novos.length - 8} arquivo(s)`);
@@ -148,7 +148,7 @@ for (const r of REGRAS) {
 }
 if (melhorou) console.log(`\nA dívida caiu ${melhorou} ponto(s). Rode com --anotar para o teto acompanhar.`);
 /* exitCode, e não process.exit: quando a saída vai para outro programa, sair na hora corta o texto no meio */
-if (piorou) {
-  console.log(`\n${piorou} arquivo(s) passaram do teto. Troque pelo certo; exceção pede o comentário "padrao-ok: motivo".`);
+if (passaram.size) {
+  console.log(`\n${passaram.size} arquivo(s) passaram do teto. Troque pelo certo; exceção pede o comentário "padrao-ok: motivo".`);
   process.exitCode = 1;
 } else console.log("\nNada novo fora do padrão.");

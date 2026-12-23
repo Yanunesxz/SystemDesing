@@ -1213,14 +1213,14 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card sc-card--wide" id="indicadores">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Indicadores</h3><p>Abre com um risco em tinta, separa com risco fino e tem um número que manda. O dinheiro tem dois pesos, como a assinatura CPDTech. Cada número abre a lista dele. No celular, um embaixo do outro.</p></div>
+              <div class="sc-card__titles"><h3>Indicadores</h3><p>Uma faixa só, com um número que manda. A cor do ícone diz a situação: verde entrou, azul está andando, âmbar pede atenção, vermelho atrasou ou perdeu. Cada número abre a lista dele. No celular, um embaixo do outro.</p></div>
             </div>
             <div class="sc-demo">
               <div class="yn-kpis">
-                <a class="yn-kpi yn-kpi--lead" href="#indicadores"><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value"><small>R$&nbsp;</small>248.930<small>,50</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a>
-                <a class="yn-kpi" href="#indicadores"><p class="yn-eyebrow">Pedidos no mês</p><p class="yn-kpi__value">312</p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+28</strong> sobre novembro</p></a>
-                <a class="yn-kpi" href="#indicadores"><p class="yn-eyebrow">Ticket médio</p><p class="yn-kpi__value"><small>R$&nbsp;</small>797<small>,85</small></p><p class="yn-kpi__delta yn-kpi__delta--down"><strong>−3,1%</strong> sobre novembro</p></a>
-                <a class="yn-kpi" href="#indicadores"><p class="yn-eyebrow">Devoluções</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">O primeiro número sai em 01/01</p></a>
+                <a class="yn-kpi yn-kpi--lead" href="#indicadores"><span class="yn-kpi__icon" data-tone="success"><i data-lucide="chart-column"></i></span><p class="yn-eyebrow">Vendas do mês</p><p class="yn-kpi__value"><small>R$&nbsp;</small>248.930<small>,50</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre novembro</p></a>
+                <a class="yn-kpi" href="#indicadores"><span class="yn-kpi__icon" data-tone="info"><i data-lucide="shopping-cart"></i></span><p class="yn-eyebrow">Pedidos no mês</p><p class="yn-kpi__value">312</p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+28</strong> sobre novembro</p></a>
+                <a class="yn-kpi" href="#indicadores"><span class="yn-kpi__icon" data-tone="warning"><i data-lucide="tag"></i></span><p class="yn-eyebrow">Ticket médio</p><p class="yn-kpi__value"><small>R$&nbsp;</small>797<small>,85</small></p><p class="yn-kpi__delta yn-kpi__delta--down"><strong>−3,1%</strong> sobre novembro</p></a>
+                <a class="yn-kpi" href="#indicadores"><span class="yn-kpi__icon"><i data-lucide="package"></i></span><p class="yn-eyebrow">Devoluções</p><p class="yn-kpi__value yn-kpi__value--empty">Sem dados</p><p class="yn-kpi__delta">Sai em 01/01</p></a>
               </div>
             </div>
           </article>
@@ -2449,7 +2449,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
               <div class="sc-window"><iframe src="ui/exemplos/diagnostico.html" title="Exemplo: aba Diagnóstico" loading="lazy"></iframe></div>
               <p class="yn-hint">Escolha "Sistema interno" ou "Loja pública" e clique em Rodar diagnóstico: no sistema interno, 8 das 19 regras não se aplicam. <a href="ui/exemplos/diagnostico.html" target="_blank" rel="noopener">Abrir a tela inteira</a></p>
               <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico" aria-label="Diagnóstico"&gt;&lt;/section&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-KAyOvQVhbk/E9aF8b58yVzEJRzgI9GMCWXbZ7l8sTVNbT73bBDicrmE4guidOTcd" crossorigin="anonymous" defer&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-bQcqJBmfYQ1zO81AUBPwb9vln3XPFFFLT12M3geHio8hX2wrb5J9KOxXD8AbngD/" crossorigin="anonymous" defer&gt;&lt;/script&gt;
 &lt;script src="/diagnostico-tela.js" defer&gt;&lt;/script&gt;
 
 // diagnostico-tela.js: num arquivo próprio, porque a CSP bloqueia script escrito dentro do HTML
@@ -3174,7 +3174,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 
           <article class="sc-card sc-card--wide" data-nocode>
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Uma faixa, não quatro cartões, e o número leva à lista</h3><p>Rótulo em maiúscula espaçada, ícone em quadradinho e quatro caixas do mesmo peso são o retrato do painel de template. Clicou em "Atrasados 2", abre os 2.</p></div>
+              <div class="sc-card__titles"><h3>O ícone colorido entra, os quatro cartões não</h3><p>Os dois têm ícone e cor. No de cima, quatro caixas iguais, rótulo em maiúscula e cor sorteada: ticket médio em âmbar parece aviso. No de baixo, uma faixa só, a cor diz a situação, a linha de baixo compara com ontem, e "Atrasados 2" abre os 2.</p></div>
             </div>
             <div class="sc-demo">
               <div class="sc-par sc-par--largo">
@@ -3188,9 +3188,10 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 </div>
                 <div class="sc-par__lado"><span class="sc-par__nome"><i data-lucide="check"></i>Padrão</span>
                   <div class="yn-container"><div class="yn-kpis">
-                    <a class="yn-kpi yn-kpi--lead" href="ui/exemplos/pedidos.html?status=separar" target="_blank" rel="noopener"><p class="yn-eyebrow">Para separar</p><p class="yn-kpi__value">7</p><p class="yn-kpi__delta">3 saem hoje</p></a>
-                    <a class="yn-kpi" href="ui/exemplos/pedidos.html?status=atrasado" target="_blank" rel="noopener"><p class="yn-eyebrow">Atrasados</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">1 a mais que ontem</p></a>
-                    <div class="yn-kpi"><p class="yn-eyebrow">Vendido hoje</p><p class="yn-kpi__value"><small>R$&nbsp;</small>18.430<small>,20</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre ontem</p></div>
+                    <a class="yn-kpi" href="ui/exemplos/pedidos.html?status=separar" target="_blank" rel="noopener"><span class="yn-kpi__icon" data-tone="info"><i data-lucide="package"></i></span><p class="yn-eyebrow">Para separar</p><p class="yn-kpi__value">7</p><p class="yn-kpi__delta">3 saem hoje</p></a>
+                    <a class="yn-kpi" href="ui/exemplos/pedidos.html?status=atrasado" target="_blank" rel="noopener"><span class="yn-kpi__icon" data-tone="danger"><i data-lucide="clock"></i></span><p class="yn-eyebrow">Atrasados</p><p class="yn-kpi__value">2</p><p class="yn-kpi__delta">1 a mais que ontem</p></a>
+                    <div class="yn-kpi"><span class="yn-kpi__icon" data-tone="success"><i data-lucide="chart-column"></i></span><p class="yn-eyebrow">Vendido hoje</p><p class="yn-kpi__value"><small>R$&nbsp;</small>18.430<small>,20</small></p><p class="yn-kpi__delta yn-kpi__delta--up"><strong>+12,4%</strong> sobre ontem</p></div>
+                    <div class="yn-kpi"><span class="yn-kpi__icon"><i data-lucide="tag"></i></span><p class="yn-eyebrow">Ticket médio</p><p class="yn-kpi__value"><small>R$&nbsp;</small>143<small>,90</small></p><p class="yn-kpi__delta">Igual a ontem</p></div>
                   </div></div>
                 </div>
               </div>
@@ -3283,7 +3284,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                     <tr><td data-label="Sinal">Cartões iguais em fila</td><td data-label="No lugar">Uma faixa (.yn-kpis) com um número que manda</td></tr>
                     <tr><td data-label="Sinal">Caixa dentro de caixa</td><td data-label="No lugar">Um risco ou só espaço</td></tr>
                     <tr><td data-label="Sinal">Pílula colorida em todo status</td><td data-label="No lugar">.yn-badge: sinal e palavra, sem fundo</td></tr>
-                    <tr><td data-label="Sinal">Ícone dentro de quadradinho ou círculo</td><td data-label="No lugar">Ícone solto, da cor do texto</td></tr>
+                    <tr><td data-label="Sinal">Ícone dentro de quadradinho ou círculo</td><td data-label="No lugar">Ícone solto, da cor do texto. Só o ícone do número tem fundo, com a cor da situação</td></tr>
                     <tr><td data-label="Sinal">Numeração 01, 02, 03 e letra de máquina de enfeite</td><td data-label="No lugar">Nome da seção; letra de máquina só em código</td></tr>
                     <tr><td data-label="Sinal">"A · B · C", travessão e seta colada no texto</td><td data-label="No lugar">Frase, vírgula ou espaço (.yn-meta)</td></tr>
                     <tr><td data-label="Sinal">Texto quase todo cinza</td><td data-label="No lugar">Tinta no que se lê, cinza no que apoia</td></tr>
@@ -3848,9 +3849,9 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                 <div class="yn-period" data-yn-period="mes" data-yn-compare data-yn-options="hoje ontem 7-dias 30-dias mes mes-passado ano" data-yn-url="off" id="demo-periodo"></div>
               </div>
               <div class="yn-kpis" id="demo-periodo-kpis" aria-live="polite">
-                <div class="yn-kpi yn-kpi--lead"><p class="yn-eyebrow">Vendas</p><p class="yn-kpi__value"><small>R$&nbsp;</small><span>84.260</span></p><p class="yn-kpi__delta"></p></div>
-                <div class="yn-kpi"><p class="yn-eyebrow">Pedidos</p><p class="yn-kpi__value">112</p><p class="yn-kpi__delta"></p></div>
-                <div class="yn-kpi"><p class="yn-eyebrow">Ticket médio</p><p class="yn-kpi__value"><small>R$&nbsp;</small><span>752</span></p><p class="yn-kpi__delta"></p></div>
+                <div class="yn-kpi yn-kpi--lead"><span class="yn-kpi__icon" data-tone="success"><i data-lucide="chart-column"></i></span><p class="yn-eyebrow">Vendas</p><p class="yn-kpi__value"><small>R$&nbsp;</small><span>84.260</span></p><p class="yn-kpi__delta"></p></div>
+                <div class="yn-kpi"><span class="yn-kpi__icon" data-tone="info"><i data-lucide="shopping-cart"></i></span><p class="yn-eyebrow">Pedidos</p><p class="yn-kpi__value">112</p><p class="yn-kpi__delta"></p></div>
+                <div class="yn-kpi"><span class="yn-kpi__icon"><i data-lucide="tag"></i></span><p class="yn-eyebrow">Ticket médio</p><p class="yn-kpi__value"><small>R$&nbsp;</small><span>752</span></p><p class="yn-kpi__delta"></p></div>
               </div>
               <p class="yn-hint sc-mercado"><a href="https://docs.stripe.com/payments/checkout-studio/analytics" target="_blank" rel="noopener">Stripe</a> põe o período de antes, do mesmo tamanho, por cima do de agora. O <a href="https://docs.cloud.google.com/looker/docs/period-over-period" target="_blank" rel="noopener">Looker</a>, do Google, compara só até onde o período de agora chegou. A <a href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/custom-reports/time-ranges" target="_blank" rel="noopener">Shopify</a> traz os nomes prontos e as datas livres.</p>
             </div>
@@ -4195,7 +4196,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xTDtTNM5jECyybV39HQplWfSKeJYAOKG9xxO6EARh8ECbEP9tInIlxX6HmFICP+S" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-vOsjSncjtGn264SdnRuU5UgkwV7jpCR5sauKqFhDMD/DFok3j/ZaFm2yaIBBAQNE" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>

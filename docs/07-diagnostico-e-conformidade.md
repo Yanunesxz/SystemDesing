@@ -193,7 +193,7 @@ O que qualquer pessoa vê abrindo o código da página (F12) não pode abrir a b
 Mede se a tela parece ter sido decidida por alguém ou montada de molde. Regras, medidas e o que fazer no lugar em [10-acabamento.md](10-acabamento.md).
 - **Teste:** automático, em 1.280px, na página inteira (só "tudo dentro de caixa" e os blocos cheios olham a primeira tela). Conta 16 sinais:
   - rótulo em maiúscula espaçada, faixa colorida num lado só, cartões iguais em fila, caixa dentro de caixa, pílula colorida em todo status;
-  - ícone em quadradinho, numeração 01/02/03, "A · B · C", texto quase todo cinza, mais de um bloco cheio;
+  - ícone em quadradinho (o do número, `.yn-kpi__icon`, não conta), numeração 01/02/03, "A · B · C", texto quase todo cinza, mais de um bloco cheio;
   - tudo dentro de caixa, título colado no que vem embaixo, texto que serve para qualquer sistema, coisa se mexendo sozinha, enfeite (degradê, brilho, emoji, itálico, vidro fora do que flutua), letra, tamanho ou cor fora do padrão.
 - **0 ou 1 sinal passa; 2 ou 3 é Atenção; 4 ou mais é Falhou.** O resultado diz quais sinais e onde estão. Número quebrado em duas linhas também vira Atenção.
 - Exemplo do que não fazer, numa página de documentação: `data-sinal-ok="motivo"` no elemento em volta tira o trecho da conta. Não use para passar no teste.
@@ -214,7 +214,7 @@ Mede se a tela parece ter sido decidida por alguém ou montada de molde. Regras,
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-KAyOvQVhbk/E9aF8b58yVzEJRzgI9GMCWXbZ7l8sTVNbT73bBDicrmE4guidOTcd" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-bQcqJBmfYQ1zO81AUBPwb9vln3XPFFFLT12M3geHio8hX2wrb5J9KOxXD8AbngD/" crossorigin="anonymous" defer></script>
 <script src="/diagnostico-tela.js" defer></script>
 ```
 

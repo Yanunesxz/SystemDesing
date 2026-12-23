@@ -130,7 +130,8 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 }
 
 /* No topo de um card ele é o título: não pode ter a mesma letra do cabeçalho da tabela que vem embaixo */
-.yn-card:not(.yn-kpi) > .yn-eyebrow:first-child {
+.yn-card:not(.yn-kpi) > .yn-eyebrow:first-child,
+.yn-card:not(.yn-kpi) > :is(header, .yn-row, .yn-head, div:not([class*="yn-"])):first-child > .yn-eyebrow:first-child { /* título com uma etiqueta ou um botão ao lado */
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   line-height: 20px;
@@ -166,7 +167,7 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
    Nome comprido na barra do topo: <a class="yn-btn yn-btn--primary">...Abrir funil<span class="yn-only-wide"> no CRM</span></a> */
 @media (min-width: 769px) { .yn-only-narrow { display: none !important; } }
 @media (max-width: 768px) { .yn-only-wide { display: none !important; } }
-.yn-btn > .yn-only-wide { margin-inline-start: -4px; } /* o espaço de uma palavra, não o vão entre ícone e texto */
+.yn-btn > .yn-only-wide:not(svg) { margin-inline-start: -4px; } /* o espaço de uma palavra, não o vão entre ícone e texto */
 
 /* Número em coluna: largura fixa e alinhado à direita */
 .yn-num {
@@ -581,6 +582,29 @@ button.yn-card--action {
 .yn-kpi__delta--down > strong { color: var(--color-danger); }
 .yn-kpi__delta > [data-tone] { color: var(--yn-tone); }
 
+/* Ícone do número: ajuda a achar o número certo de relance. A cor diz a situação (data-tone), nunca enfeita: vermelho perdeu ou
+   atrasou, âmbar pede atenção, verde entrou ou bateu, azul está andando. Sem data-tone, a cor do sistema.
+   <a class="yn-kpi" href="/atrasados"><span class="yn-kpi__icon" data-tone="danger"><i data-lucide="clock"></i></span><p class="yn-eyebrow">Atrasados</p>...</a> */
+.yn-kpi:has(> .yn-kpi__icon) { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--yn-kpi-gap, var(--space-3)); }
+.yn-kpi__icon ~ * { grid-column: var(--yn-kpi-text, 2); }
+.yn-kpi__icon ~ .yn-eyebrow { grid-column: 2; align-self: var(--yn-kpi-name, auto); }
+
+.yn-kpi__icon {
+  display: grid;
+  grid-row: var(--yn-kpi-rows, 1 / span 2);
+  place-content: center;
+  align-self: center;
+  width: var(--yn-kpi-tile, 40px);
+  height: var(--yn-kpi-tile, 40px);
+  background: color-mix(in srgb, var(--yn-mark) 12%, transparent);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yn-mark) 20%, transparent);
+  color: var(--yn-mark);
+}
+
+.yn-kpi__icon:not([data-tone]) { --yn-mark: var(--color-brand-mark); }
+.yn-kpi__icon > svg.lucide { width: var(--yn-kpi-draw, 20px); height: var(--yn-kpi-draw, 20px); }
+
 /* Indicador num cartão estreito: o número diminui, nunca quebra nem vaza */
 .yn-card.yn-kpi { container-type: inline-size; }
 @container (max-width: 12rem) { .yn-card.yn-kpi > .yn-kpi__value:not(.yn-kpi__value--empty) { font-size: var(--text-lg); } }
@@ -648,6 +672,20 @@ button.yn-card--action {
 @container (min-width: 64rem) { .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @container (min-width: 76rem) { .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
+/* Coluna apertada (notebook com quatro números, ou cinco e seis lado a lado): o ícone diminui e vai para a linha do nome,
+   e o número fica com a coluna inteira */
+@container (min-width: 56.01rem) and (max-width: 70.99rem) {
+  .yn-kpis:has(> .yn-kpi:nth-child(4)) { --yn-kpi-tile: 28px; --yn-kpi-draw: 16px; --yn-kpi-gap: var(--space-2); --yn-kpi-rows: 1; --yn-kpi-text: 1 / -1; --yn-kpi-name: center; }
+}
+
+@container (min-width: 64rem) and (max-width: 79.99rem) {
+  .yn-kpis:has(> .yn-kpi:nth-child(5):last-child) { --yn-kpi-tile: 28px; --yn-kpi-draw: 16px; --yn-kpi-gap: var(--space-2); --yn-kpi-rows: 1; --yn-kpi-text: 1 / -1; --yn-kpi-name: center; }
+}
+
+@container (min-width: 76rem) and (max-width: 95.99rem) {
+  .yn-kpis:has(> .yn-kpi:nth-child(6):last-child) { --yn-kpi-tile: 28px; --yn-kpi-draw: 16px; --yn-kpi-gap: var(--space-2); --yn-kpi-rows: 1; --yn-kpi-text: 1 / -1; --yn-kpi-name: center; }
+}
+
 @container (max-width: 56rem) {
   .yn-kpis,
   .yn-kpis:has(> .yn-kpi--lead:first-child) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
@@ -679,6 +717,12 @@ button.yn-card--action {
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__value--empty { font-size: var(--text-sm); }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead):not(:has(> .yn-kpi__delta)) > .yn-kpi__value { grid-row: 1; }
   .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__delta { font-size: var(--text-xs); }
+
+  /* Com ícone: ele abre a linha, o nome no meio, o número no fim */
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead):has(> .yn-kpi__icon) { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-3); }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon { grid-area: 1 / 1 / span 2; width: 36px; height: 36px; }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon ~ :not(.yn-kpi__value) { grid-column: 2; }
+  .yn-kpis > .yn-kpi:not(.yn-kpi--lead) > .yn-kpi__icon ~ .yn-kpi__value { grid-column: 3; }
 }
 
 /* Principal + apoio: em área larga, dois lados; no espaço estreito, um embaixo do outro, na ordem do HTML.
@@ -808,7 +852,7 @@ button.yn-card--action {
 
 .yn-table tbody:last-child > tr:last-child > * { border-bottom: 0; }
 
-/* Barra do topo fixa no sistema? Diga a altura dela em --yn-sticky-top. */
+/* Barra do topo fixa no sistema? Diga a altura dela em --yn-sticky-top. Moldura com altura própria (max-height)? Ponha --yn-sticky-top: 0px nela. */
 .yn-table-wrap[data-fits] > .yn-table > thead th {
   position: sticky;
   top: var(--yn-sticky-top, 0px);
@@ -824,7 +868,7 @@ button.yn-card--action {
 /* Tabela dentro de card: sem segunda moldura. Vai de borda a borda, entre dois riscos, com o texto na margem do card. */
 .yn-card > .yn-table-wrap { margin-inline: calc(var(--yn-card-pad) * -1); background: none; border-width: 1px 0; border-radius: 0; }
 .yn-card > .yn-table-wrap:first-child { margin-top: calc(var(--yn-card-pad) * -1); border-top: 0; border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0; }
-.yn-card > .yn-table-wrap:last-child { margin-bottom: calc(var(--yn-card-pad) * -1); border-bottom: 0; border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); }
+.yn-card > .yn-table-wrap:nth-last-child(1 of :not(dialog, template, script)) { /* janela fechada depois da tabela não conta */ margin-bottom: calc(var(--yn-card-pad) * -1); border-bottom: 0; border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); }
 
 @container (min-width: 48.01rem) {
   .yn-card > .yn-table-wrap > .yn-table :is(th, td):first-child:not(.yn-table__check) { padding-inline-start: var(--yn-card-pad); }
@@ -1164,6 +1208,7 @@ button.yn-card--action {
   .yn-table--stack tbody > tr {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* apelido comprido sem espaço quebra, em vez de alargar a ficha e sumir na borda */
     row-gap: 2px;
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--color-border);
@@ -1181,8 +1226,12 @@ button.yn-card--action {
     padding: 0;
     border-bottom: 0;
     white-space: normal;
+    overflow-wrap: anywhere;
     text-align: left;
   }
+
+  .yn-table--stack td > .yn-badge { min-width: 0; white-space: normal; }
+  .yn-table--stack td > .yn-badge::before { align-self: start; margin-block-start: calc((1lh - 10px) / 2); } /* em duas linhas, o sinal fica na primeira */
 
   /* O valor encosta no nome do campo: com um em cada ponta, o olho atravessa a tela a cada linha */
   .yn-table--stack td::before {
@@ -1333,6 +1382,7 @@ html:has(.yn-data) { scroll-padding-block: calc(var(--row-height) + var(--space-
   .yn-toolbar:has(> .yn-input) { --yn-search: 100%; } /* com listas soltas do lado, a busca fica com a linha inteira e elas dividem a de baixo */
   .yn-toolbar > .yn-input-wrap { flex-basis: var(--yn-search, 0); max-width: none; }
   .yn-toolbar > .yn-input { flex: 1 1 calc(50% - var(--space-2)); }
+  .yn-toolbar > select.yn-input { flex-basis: auto; max-width: 100%; field-sizing: content; } /* o nome mais comprido fica com mais espaço, em vez de cortar no meio */
   .yn-filters__toggle { display: inline-flex; }
 
   .yn-filters[popover] {
@@ -1523,6 +1573,7 @@ body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { color: var(--colo
 .yn-badge {
   display: inline-flex;
   align-items: baseline;
+  height: fit-content; /* esticada por uma grade, o sinal descia para o meio e a palavra ficava em cima */
   gap: 7px;
   font-size: var(--text-sm);
   white-space: nowrap;
@@ -2563,6 +2614,9 @@ button.yn-chip {
   color: var(--color-text-muted);
 }
 
+/* 72 letras é medida de texto: a tabela dentro da sanfona perdia a última coluna */
+.yn-accordion > :is(.yn-table-wrap, .yn-data, .yn-cols, .yn-kpis, .yn-kanban, .yn-form-grid) { max-width: none; }
+
 /* ---------- Avisos e sobreposições ---------- */
 /* Aviso: <div class="yn-alert" data-tone="success" role="status"><i data-lucide="circle-check"></i><div><strong class="yn-alert__title">Título</strong>Texto</div></div>
    A cor fica no ícone, no fundo e no fio. O texto é tinta: parágrafo colorido cansa e lê pior. */
@@ -2619,6 +2673,10 @@ button.yn-chip {
 .yn-toast > .yn-btn { font-weight: var(--weight-semibold); }
 .yn-toast > .yn-btn:last-child { margin-inline-end: calc(var(--space-2) * -1); }
 .yn-toast > .yn-btn + .yn-btn { margin-inline-start: calc(var(--space-2) * -1); }
+@media (pointer: coarse) { /* no dedo, o botão tem 32px à vista e 44 de área: com 44 à vista, o aviso de uma linha ia a 60 */
+  .yn-toast > .yn-btn:not(.yn-btn--link) { position: relative; min-height: 32px; }
+  .yn-toast > .yn-btn:not(.yn-btn--link)::after { content: ""; position: absolute; inset: -7px 0; }
+}
 
 @media (max-width: 480px) {
   .yn-toast-region { right: var(--space-4); left: var(--space-4); max-width: none; }
@@ -2900,6 +2958,10 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   height: 20px;
   border: 1.75px solid var(--color-border-field);
   border-radius: 50%;
+  font-size: var(--text-xs); /* o número da etapa, quando ela ainda não tem ícone */
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
   color: var(--color-text-muted);
 }
 
@@ -3511,6 +3573,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 /* Balão: data-from="them" (cliente, padrão), "me" (equipe), "note" (nota interna, não vai para o cliente), "system".
    O lado e a cor não chegam ao leitor de tela: comece cada um com <span class="yn-sr-only">Cliente:</span> ou "Você:". */
 .yn-bubble {
+  display: flow-root; /* a hora flutua dentro dele */
   align-self: flex-start;
   max-width: min(75%, 520px);
   padding: var(--space-2) var(--space-3);
@@ -3522,6 +3585,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 }
 
 .yn-bubble p { margin: 0; }
+.yn-bubble > p:nth-last-child(2) { display: inline; } /* o texto antes da hora: ela entra no fim da última linha */
 
 .yn-bubble[data-from="me"] {
   align-self: flex-end;
@@ -3560,13 +3624,15 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   color: var(--color-text-muted);
 }
 
-/* Hora e situação: relógio (enviando), check (enviada), check-check (lida), circle-alert (falhou) */
+/* Hora e situação: relógio (enviando), check (enviada), check-check (lida), circle-alert (falhou).
+   Fica no fim da última linha quando cabe, como no WhatsApp; senão desce. Numa linha só dela, cabiam 10 mensagens onde cabem 14. */
 .yn-bubble__meta {
   display: flex;
+  float: inline-end;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-1);
-  margin-top: 2px;
+  margin: var(--space-1) 0 -1px var(--space-3);
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
@@ -4055,7 +4121,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
   font-size: var(--text-sm);
 }
 
-.yn-bars__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yn-bars__label { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; } /* no celular, "Assistente de IA" cortava no meio */
 .yn-bars__track { height: 8px; }
 
 .yn-bars__fill {
