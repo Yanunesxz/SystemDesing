@@ -35,7 +35,7 @@
     </div>
     <details class="yn-menu yn-menu--block">
       <summary class="yn-context"><span class="yn-context__mark">LJ</span><span class="yn-context__text"><span class="yn-context__label">Loja</span><span class="yn-context__name">Loja Curitiba</span></span><i data-lucide="chevrons-up-down"></i></summary>
-      <div class="yn-menu__list"><button type="button" aria-current="true"><i data-lucide="check"></i>Loja Curitiba</button><button type="button"><i data-lucide="store"></i>Loja Joinville</button></div>
+      <div class="yn-menu__list"><button type="button" aria-current="true"><i data-lucide="check"></i>Loja Curitiba</button><button type="button" data-avisar="Aqui a tela trocaria para a Loja Joinville."><i data-lucide="store"></i>Loja Joinville</button></div>
     </details>
     <nav class="yn-nav" aria-label="Menu principal">
       <a href="visao-geral.html" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
@@ -53,7 +53,7 @@
       <span class="yn-sidebar__user-text"><span class="yn-sidebar__user-name">Juliana R.</span><span class="yn-sidebar__user-role">Expedição</span></span>
       <details class="yn-menu">
         <summary class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" aria-label="Opções da conta"><i data-lucide="ellipsis-vertical"></i></summary>
-        <div class="yn-menu__list yn-menu__list--up"><a href="configuracoes.html" aria-current="page"><i data-lucide="settings"></i>Configurações</a><button type="button"><i data-lucide="log-out"></i>Sair</button></div>
+        <div class="yn-menu__list yn-menu__list--up"><a href="configuracoes.html" aria-current="page"><i data-lucide="settings"></i>Configurações</a><a href="entrar.html"><i data-lucide="log-out"></i>Sair</a></div>
       </details>
     </div>
   </aside>
@@ -220,7 +220,18 @@
       YNMovimento.salvar(e.submitter, function () { return new Promise(function (ok) { setTimeout(ok, 600); }); }, { salvando: "Salvando", salvo: "Salvo" })
         .then(function () { delete aviso.dataset.dirty; aviso.textContent = ""; });
     });
-    document.querySelector("[data-avisar]").addEventListener("click", function (e) { YNMovimento.avisar(e.currentTarget.dataset.avisar); });
+    /* Sair, fechar ou recarregar com alteração sem salvar: o navegador pergunta antes (regra 12) */
+    addEventListener("beforeunload", function (e) { if ("dirty" in aviso.dataset) { e.preventDefault(); e.returnValue = "sim"; } });
+
+    /* Avisos valem na hora: grava a cada toque. No sistema, na linha da pessoa; aqui, no aparelho */
+    var avisos = {};
+    try { avisos = JSON.parse(localStorage.getItem("avisos")) || {}; } catch (x) {}
+    document.querySelectorAll("#avisos input").forEach(function (c) {
+      var nome = c.getAttribute("aria-label");
+      if (nome in avisos) c.checked = avisos[nome];
+      c.addEventListener("change", function () { avisos[nome] = c.checked; try { localStorage.setItem("avisos", JSON.stringify(avisos)); } catch (x) {} });
+    });
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-avisar]"); if (b) YNMovimento.avisar(b.dataset.avisar); });
     document.querySelector("[data-sair]").addEventListener("click", function (e) { e.currentTarget.closest("div").remove(); YNMovimento.avisar("Você saiu do iPhone."); });
   });
 </script>

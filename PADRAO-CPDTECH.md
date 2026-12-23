@@ -570,7 +570,7 @@ A única tela fora da casca. **À esquerda o que está acontecendo, à direita o
 
 1. **O gerenciador de senhas funciona:** `autocomplete` certo (`username`, `current-password`, `new-password`, `one-time-code`) e nunca bloqueie colar (WCAG 2.2, 3.3.8).
 2. **Tamanho no lugar de símbolo:** pelo menos 10 caracteres, sem exigir maiúscula nem símbolo. Onde a senha protege sozinha dado sensível, 15.
-3. **Durante o envio** o botão diz "Entrando" (`aria-busy="true"`); o clique duplo não passa.
+3. **Durante o envio** o botão diz "Entrando" (`aria-busy="true"`); o clique duplo não passa. Senha aceita, ele continua assim até a tela nova aparecer. O erro sai quando a pessoa começa a corrigir. Recarregar fica no mesmo momento com o mesmo e-mail (`history.state`, nunca no endereço), e o Voltar volta um momento.
 4. **Decida pelo código do erro**, nunca pela frase em inglês, e trate usuário bloqueado como senha errada. Função pronta para o Supabase, limites e e-mail do "Esqueci a senha": seção "Login e sessão" de https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/06-seguranca-lgpd.md
 5. **Celular ou computador de uma pessoa só** pode guardar o e-mail, nunca a senha. Aparelho dividido (balcão, expedição) não guarda nem o nome.
 

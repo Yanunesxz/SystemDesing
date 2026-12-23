@@ -40,6 +40,7 @@
       <a href="#" aria-current="page" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
       <a href="menu-gaveta.html" title="Painel"><i data-lucide="layout-dashboard"></i>Painel</a>
       <a href="#" title="Funil"><i data-lucide="columns-3"></i>Funil</a>
+      <a href="pedidos.html" title="Pedidos"><i data-lucide="shopping-cart"></i>Pedidos</a>
       <a href="#" title="Tarefas"><i data-lucide="list-checks"></i>Tarefas <span class="yn-count" data-tone="danger">3</span></a>
       <p class="yn-nav__label">Cadastros</p>
       <a href="#" title="Clientes"><i data-lucide="users"></i>Clientes</a>
@@ -49,6 +50,7 @@
     <div class="yn-sidebar__user">
       <span class="yn-avatar">JR</span>
       <span class="yn-sidebar__user-text"><span class="yn-sidebar__user-name">Juliana R.</span><span class="yn-sidebar__user-role">Gerente comercial</span></span>
+      <details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" aria-label="Opções da conta"><i data-lucide="ellipsis-vertical"></i></summary><div class="yn-menu__list yn-menu__list--up"><a href="configuracoes.html"><i data-lucide="settings"></i>Configurações</a><a href="entrar.html"><i data-lucide="log-out"></i>Sair</a></div></details>
     </div>
   </aside>
   <div class="yn-scrim" aria-hidden="true"></div>
@@ -163,13 +165,15 @@
       if (e.key === "Escape" && shell.dataset.nav === "open") { setNav(false); openBtn.focus(); }
     });
 
-    /* Recolher (computador) */
-    collapseBtn.addEventListener("click", function () {
-      var on = shell.dataset.sidebar !== "collapsed";
+    /* Recolher (computador): a escolha fica guardada no navegador */
+    function setCollapsed(on) {
       if (on) shell.dataset.sidebar = "collapsed"; else delete shell.dataset.sidebar;
       collapseBtn.setAttribute("aria-expanded", String(!on));
       collapseBtn.setAttribute("aria-label", on ? "Abrir menu" : "Recolher menu");
-    });
+      try { localStorage.setItem("menu-recolhido", on ? "1" : ""); } catch (e) {}
+    }
+    try { if (localStorage.getItem("menu-recolhido")) setCollapsed(true); } catch (e) {}
+    collapseBtn.addEventListener("click", function () { setCollapsed(shell.dataset.sidebar !== "collapsed"); });
 
     /* Abas Hoje e Mês */
     var abas = document.querySelectorAll("[data-aba]");
@@ -177,8 +181,10 @@
       b.addEventListener("click", function () {
         abas.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
         document.querySelectorAll("[data-painel]").forEach(function (p) { p.hidden = p.dataset.painel !== b.dataset.aba; });
+        try { history.replaceState(null, "", "?aba=" + b.dataset.aba); } catch (x) {} /* recarregar não volta para Hoje */
       });
     });
+    if (new URLSearchParams(location.search).get("aba") === "mes") document.querySelector('[data-aba="mes"]').click();
 
     /* Atualizar: num sistema, busca os números de novo; aqui só troca a hora */
     document.getElementById("atualizar").addEventListener("click", function () {

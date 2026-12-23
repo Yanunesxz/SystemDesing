@@ -35,7 +35,7 @@
 
     <!-- Entrar. O e-mail digitado errado não se apaga; quem recebe o foco depois da recusa é a senha, já selecionada -->
     <div class="yn-login__intro" data-momento="entrar">
-      <h1 id="t-entrar">Entrar</h1>
+      <h1 id="t-entrar" tabindex="-1">Entrar</h1>
       <p data-motivo>Pedidos, clientes e estoque da Loja Curitiba.</p>
       <div class="yn-alert" data-tone="warning" role="status" data-sem-internet hidden><i data-lucide="wifi-off"></i><div>Sem internet. Confira o Wi-Fi ou os dados do celular.</div></div>
     </div>
@@ -61,7 +61,7 @@
 
     <!-- Primeiro acesso: a senha provisória só serve para chegar aqui. Um campo só, com "mostrar", no lugar de repetir -->
     <div class="yn-login__intro" data-momento="criar" hidden>
-      <h1 id="t-criar">Crie a sua senha</h1>
+      <h1 id="t-criar" tabindex="-1">Crie a sua senha</h1>
       <p>Juliana, este é o seu primeiro acesso. A senha é só sua: ninguém da equipe consegue ver.</p>
     </div>
     <form class="yn-login__form" data-momento="criar" aria-labelledby="t-criar" novalidate hidden>
@@ -82,7 +82,7 @@
 
     <!-- Esqueci a senha: a resposta é a mesma, exista ou não o e-mail -->
     <div class="yn-login__intro" data-momento="esqueci" hidden>
-      <h1 id="t-esqueci">Crie uma senha nova</h1>
+      <h1 id="t-esqueci" tabindex="-1">Crie uma senha nova</h1>
       <p>Diga o e-mail que você usa para entrar. Mandamos um link para criar outra.</p>
     </div>
     <form class="yn-login__form" data-momento="esqueci" aria-labelledby="t-esqueci" novalidate hidden>
@@ -106,7 +106,7 @@
 
     <!-- Segundo fator. Um campo só: dá para colar o código inteiro -->
     <div class="yn-login__intro" data-momento="codigo" hidden>
-      <h1 id="t-codigo">Confirme que é você</h1>
+      <h1 id="t-codigo" tabindex="-1">Confirme que é você</h1>
       <p>Digite o código de 6 números do aplicativo de códigos, no seu celular.</p>
     </div>
     <form class="yn-login__form" data-momento="codigo" aria-labelledby="t-codigo" novalidate hidden>
@@ -140,27 +140,31 @@
   }
 
   /* Troca de momento: o endereço acompanha, e o foco vai para o primeiro campo vazio */
-  function ir(m, digitado) {
+  function ir(m, digitado, nova) {
     clearInterval(relogio);
     document.querySelectorAll("[data-momento]").forEach(function (e) { e.hidden = e.dataset.momento !== m; });
     document.title = document.getElementById("t-" + m).textContent + " · CPDTech Sales";
     if (m === "esqueci" && digitado) form(m).email.value = digitado;
     if (m === "enviado") { document.querySelector("[data-email]").textContent = digitado || EXEMPLO; esperar(); }
-    history.replaceState(null, "", m === "entrar" ? location.pathname : "?estado=" + m);
+    /* O e-mail fica no histórico do navegador, nunca no endereço: recarregar não troca a pessoa e o Voltar volta um momento */
+    history[nova ? "pushState" : "replaceState"]({ m: m, email: digitado || "" }, "", m === "entrar" ? location.pathname : "?estado=" + m);
   }
   function focar(m) {
     var f = form(m), campo = f && [].find.call(f.elements, function (c) { return c.matches("input:not([hidden])") && !c.value; });
     (campo || document.getElementById("t-" + m)).focus({ preventScroll: true });
   }
   document.querySelectorAll("[data-ir]").forEach(function (b) {
-    b.addEventListener("click", function () { ir(b.dataset.ir, form("entrar").email.value.trim()); focar(b.dataset.ir); });
+    b.addEventListener("click", function () { ir(b.dataset.ir, form("entrar").email.value.trim(), b.dataset.ir === "esqueci"); focar(b.dataset.ir); });
   });
+  addEventListener("popstate", function (ev) { var s = ev.state || {}; ir(s.m || "entrar", s.email); focar(s.m || "entrar"); });
 
   /* Do clique à resposta: o botão diz o que está fazendo e o clique duplo não passa */
-  function enviar(f, fazendo, recusa) {
+  function enviar(f, fazendo, recusa, sai) {
     var b = f.querySelector('[type="submit"]'), nome = b.textContent;
     b.setAttribute("aria-busy", "true"); b.textContent = fazendo;
-    return servidor(recusa).then(function (r) { b.removeAttribute("aria-busy"); b.textContent = nome; return r; });
+    function volta() { b.removeAttribute("aria-busy"); b.textContent = nome; }
+    /* Aceito e vai trocar de tela: o botão continua "Entrando" até ela aparecer. Só volta se a pessoa apertar Voltar */
+    return servidor(recusa).then(function (r) { if (r || !sai) volta(); else addEventListener("pageshow", volta, { once: true }); return r; });
   }
   var REDE = "Sem internet. Confira a conexão e tente de novo.";
 
@@ -170,7 +174,7 @@
     if (f.querySelector("[aria-busy]")) return;
     var emailOk = erro(f.email, f.email.value.trim() ? "" : "Digite o e-mail."), senhaOk = erro(f.senha, f.senha.value ? "" : "Digite a senha.");
     if (!emailOk || !senhaOk) return (emailOk ? f.senha : f.email).focus();
-    enviar(f, "Entrando", f.senha.value === "errada").then(function (r) {
+    enviar(f, "Entrando", f.senha.value === "errada", true).then(function (r) {
       if (!r) return location.assign(estado === "sessao" ? "pedido.html?n=48213" : "pedidos.html");
       erro(f.senha, r === "rede" ? REDE : "E-mail ou senha não conferem."); /* nunca diz qual dos dois */
       f.senha.focus(); f.senha.select();
@@ -182,7 +186,7 @@
     var f = this, falta = 10 - f.senha.value.length;
     if (f.querySelector("[aria-busy]")) return;
     if (!erro(f.senha, falta > 0 ? "A senha precisa de pelo menos 10 caracteres." : "")) return f.senha.focus();
-    enviar(f, "Entrando").then(function (r) { if (!r) return location.assign(estado === "sessao" ? "pedido.html?n=48213" : "pedidos.html"); erro(f.senha, REDE); });
+    enviar(f, "Entrando", false, true).then(function (r) { if (!r) return location.assign(estado === "sessao" ? "pedido.html?n=48213" : "pedidos.html"); erro(f.senha, REDE); });
   });
   form("criar").senha.addEventListener("input", function () {
     var n = this.value.length, falta = 10 - n;
@@ -221,7 +225,7 @@
     var f = this, c = f.codigo.value.replace(/\D/g, "");
     if (f.querySelector("[aria-busy]")) return;
     if (!erro(f.codigo, c.length === 6 ? "" : "O código tem 6 números.")) return f.codigo.focus();
-    enviar(f, "Conferindo", c === "000000").then(function (r) {
+    enviar(f, "Conferindo", c === "000000", true).then(function (r) {
       if (!r) return location.assign(estado === "sessao" ? "pedido.html?n=48213" : "pedidos.html");
       erro(f.codigo, r === "rede" ? REDE : "Código errado ou vencido. Digite o que está na tela agora."); f.codigo.focus(); f.codigo.select();
     });
@@ -229,6 +233,11 @@
 
   /* Conexão: o aviso aparece e some sozinho */
   function rede() { document.querySelector("[data-sem-internet]").hidden = navigator.onLine && estado !== "sem-internet"; }
+  /* O erro sai quando a pessoa começa a corrigir (o da recusa é dos dois campos) e quando a internet volta */
+  document.querySelectorAll(".yn-field input").forEach(function (c) {
+    c.addEventListener("input", function () { erro(c, ""); if (c.id === "email") erro(form("entrar").senha, ""); });
+    addEventListener("online", function () { if (c.closest(".yn-field").querySelector(".yn-error").textContent === REDE) erro(c, ""); });
+  });
   addEventListener("online", function () { estado = ""; rede(); }); addEventListener("offline", rede); rede();
 
   /* Momentos que são o mesmo formulário com outro começo */
@@ -238,7 +247,7 @@
     form("entrar").email.value = EXEMPLO;
   }
   if (estado === "erro") { form("entrar").email.value = EXEMPLO; form("entrar").senha.value = "errada"; erro(form("entrar").senha, "E-mail ou senha não conferem."); }
-  if (/^(criar|esqueci|enviado|codigo)$/.test(estado)) ir(estado);
+  if (/^(criar|esqueci|enviado|codigo)$/.test(estado)) ir(estado, (history.state || {}).email);
   /* Com mouse e teclado, já começa no campo. No celular não: o teclado cobriria a tela antes de a pessoa ler */
   if (window === parent && matchMedia("(hover: hover)").matches) focar(/^(criar|esqueci|enviado|codigo)$/.test(estado) ? estado : "entrar");
   addEventListener("DOMContentLoaded", function () { window.lucide && lucide.createIcons(); });

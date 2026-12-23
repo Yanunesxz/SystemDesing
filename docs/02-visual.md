@@ -589,6 +589,9 @@ Regras:
 6. **O foco começa no primeiro campo vazio** só onde há teclado de verdade. No celular o teclado cobriria a tela antes de a pessoa ler.
 7. **Não entra:** foto ou ilustração ao lado, fundo cinza com cartão, "Bem-vindo de volta", ícone dentro do campo, "Lembrar de mim" que não faz nada, "Ambiente seguro" com cadeado, ano de copyright.
 8. **Campo a mais** (filial, loja, empresa) entra depois da senha, como um `select` que lembra a última escolha.
+9. **Senha aceita, o botão continua "Entrando"** até a tela nova aparecer. Voltar para "Entrar" enquanto ela carrega parece que falhou, e o segundo clique manda tudo de novo.
+10. **O erro sai quando a pessoa começa a corrigir,** e o "Sem internet", quando a conexão volta. Vermelho embaixo de campo já preenchido confunde.
+11. **Recarregar fica no mesmo momento, com o mesmo e-mail, e o Voltar do navegador volta um momento.** O e-mail vai no `history.state`, nunca no endereço.
 
 O que o servidor precisa fazer está em [06](06-seguranca-lgpd.md#login-e-sessão).
 

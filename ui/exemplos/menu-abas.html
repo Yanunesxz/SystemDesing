@@ -144,6 +144,11 @@
         </article>
       </div>
 
+      <div class="yn-empty yn-empty--start" data-nada hidden>
+        <p class="yn-empty__title">Nenhum produto com esse filtro</p>
+        <button class="yn-btn yn-btn--secondary" type="button" data-limpar>Limpar filtros</button>
+      </div>
+
       <!-- O pedido sempre à vista: quantos itens, quanto deu e o próximo passo, no alcance do polegar -->
       <div class="yn-form-footer">
         <p class="yn-form-footer__status" role="status" style="margin-block: 0"><span data-itens></span><strong data-total style="color: var(--color-text)"></strong></p>
@@ -181,7 +186,7 @@
     <a href="#"><i data-lucide="target"></i>Minhas metas</a>
     <a href="#"><i data-lucide="refresh-cw"></i>Sincronizar agora</a>
     <a href="configuracoes.html"><i data-lucide="settings"></i>Configurações</a>
-    <button type="button" data-close><i data-lucide="log-out"></i>Sair</button>
+    <a href="entrar.html"><i data-lucide="log-out"></i>Sair</a>
   </div>
 </dialog>
 
@@ -213,13 +218,17 @@
     /* Quantidade: − e + mudam o número, o − trava no zero e o total acompanha */
     var dinheiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
     var qtds = Array.from(document.querySelectorAll(".yn-qty"));
+    /* A faixa promete que o pedido fica guardado: vai para o aparelho a cada toque e volta ao recarregar */
+    function nome(q) { return q.querySelector("input").getAttribute("aria-label"); }
+    try { var tinha = JSON.parse(localStorage.getItem("pedido-aberto")) || {}; qtds.forEach(function (q) { if (nome(q) in tinha) q.querySelector("input").value = tinha[nome(q)]; }); } catch (e) {}
     function somar() {
-      var itens = 0, total = 0; /* em centavos */
+      var itens = 0, total = 0, guarda = {}; /* em centavos */
       qtds.forEach(function (q) {
         var n = Math.max(0, parseInt(q.querySelector("input").value, 10) || 0);
         q.querySelector("button").setAttribute("aria-disabled", String(n === 0)); /* desligado sem perder o foco do teclado */
-        itens += n; total += n * q.dataset.preco;
+        itens += n; total += n * q.dataset.preco; guarda[nome(q)] = n;
       });
+      try { localStorage.setItem("pedido-aberto", JSON.stringify(guarda)); } catch (e) {}
       document.querySelector("[data-itens]").textContent = itens === 1 ? "1 item" : itens + " itens";
       document.querySelector("[data-total]").textContent = dinheiro.format(total / 100);
     }
@@ -234,10 +243,22 @@
     });
     somar();
 
-    document.querySelectorAll("button.yn-chip").forEach(function (b) {
-      b.addEventListener("click", function () {
-        b.parentElement.querySelectorAll("button.yn-chip").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    /* Categoria e busca filtram juntas. O que saiu da vista continua no pedido */
+    var CATEGORIA = { 2031: "Básicas", 2032: "Básicas", 2047: "Promoção", 2060: "Lançamentos", 2071: "Lançamentos", 2085: "Oversized", 2086: "Oversized" };
+    var busca = document.querySelector('input[type="search"]'), chips = Array.from(document.querySelectorAll("button.yn-chip")), nada = document.querySelector("[data-nada]");
+    function plano(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function filtrar() {
+      var q = plano(busca.value.trim()), cat = chips.find(function (c) { return c.getAttribute("aria-pressed") === "true"; }).textContent, n = 0;
+      document.querySelectorAll(".yn-product").forEach(function (p) {
+        var ref = p.querySelector(".yn-product__meta").textContent.match(/\d{4}/)[0];
+        p.hidden = !((cat === "Todos" || CATEGORIA[ref] === cat) && plano(p.textContent).includes(q));
+        n += !p.hidden;
       });
-    });
+      nada.hidden = n > 0;
+    }
+    function categoria(b) { chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); }); filtrar(); }
+    chips.forEach(function (b) { b.addEventListener("click", function () { categoria(b); }); });
+    busca.addEventListener("input", filtrar);
+    document.querySelector("[data-limpar]").addEventListener("click", function () { busca.value = ""; categoria(chips[0]); busca.focus(); });
   });
 </script>

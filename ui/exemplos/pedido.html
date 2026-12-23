@@ -34,7 +34,7 @@
     </div>
     <details class="yn-menu yn-menu--block">
       <summary class="yn-context"><span class="yn-context__mark">LJ</span><span class="yn-context__text"><span class="yn-context__label">Loja</span><span class="yn-context__name">Loja Curitiba</span></span><i data-lucide="chevrons-up-down"></i></summary>
-      <div class="yn-menu__list"><button type="button" aria-current="true"><i data-lucide="check"></i>Loja Curitiba</button><button type="button"><i data-lucide="store"></i>Loja Joinville</button></div>
+      <div class="yn-menu__list"><button type="button" aria-current="true"><i data-lucide="check"></i>Loja Curitiba</button><button type="button" data-avisar="Aqui a tela trocaria para a Loja Joinville."><i data-lucide="store"></i>Loja Joinville</button></div>
     </details>
     <nav class="yn-nav" aria-label="Menu principal">
       <a href="visao-geral.html" title="Visão geral"><i data-lucide="layout-grid"></i>Visão geral</a>
@@ -52,7 +52,7 @@
       <span class="yn-sidebar__user-text"><span class="yn-sidebar__user-name">Juliana R.</span><span class="yn-sidebar__user-role">Expedição</span></span>
       <details class="yn-menu">
         <summary class="yn-btn yn-btn--ghost yn-btn--sm yn-btn--icon" aria-label="Opções da conta"><i data-lucide="ellipsis-vertical"></i></summary>
-        <div class="yn-menu__list yn-menu__list--up"><a href="configuracoes.html"><i data-lucide="settings"></i>Configurações</a><button type="button"><i data-lucide="log-out"></i>Sair</button></div>
+        <div class="yn-menu__list yn-menu__list--up"><a href="configuracoes.html"><i data-lucide="settings"></i>Configurações</a><a href="entrar.html"><i data-lucide="log-out"></i>Sair</a></div>
       </details>
     </div>
   </aside>
@@ -64,7 +64,7 @@
       <div><p class="yn-eyebrow" data-origem></p><h1 data-titulo></h1></div>
       <details class="yn-menu">
         <summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Mais ações do pedido"><i data-lucide="ellipsis"></i></summary>
-        <div class="yn-menu__list"><button type="button"><i data-lucide="file-text"></i>Ver a nota fiscal</button><button type="button"><i data-lucide="message-circle"></i>Falar com o comprador</button><hr><button class="yn-menu__item--danger" type="button" data-cancelar><i data-lucide="ban"></i>Cancelar pedido</button></div>
+        <div class="yn-menu__list"><button type="button" data-avisar="Aqui abriria o documento."><i data-lucide="file-text"></i>Ver a nota fiscal</button><button type="button" data-avisar="Aqui abriria a conversa."><i data-lucide="message-circle"></i>Falar com o comprador</button><hr><button class="yn-menu__item--danger" type="button" data-cancelar><i data-lucide="ban"></i>Cancelar pedido</button></div>
       </details>
       <button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-pref="tema" value="alternar" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="yn-only-light"></i><i data-lucide="sun" class="yn-only-dark"></i></button>
     </header>
@@ -119,6 +119,7 @@
 
 <script>
   addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-avisar]"); if (b) YNMovimento.avisar(b.dataset.avisar); });
     var shell = document.querySelector(".yn-shell");
     var openBtn = document.querySelector(".yn-nav-toggle");
     var collapseBtn = document.querySelector(".yn-sidebar__toggle");
@@ -165,7 +166,13 @@
       48196: ["Casa & Lar Comércio", "Loja virtual", "17/12 às 16:09", "Cascavel, PR", "cancelado", "", false, [["Jogo de toalhas, 5 peças", "TOA-JOG-BRA-5", 4, 64000]]]
     };
     var TAXA = { "Shopee": 20, "Mercado Livre": 16, "Loja virtual": 4, "WhatsApp": 0 }; /* % de exemplo */
-    var numero = new URLSearchParams(location.search).get("n"); if (!PEDIDOS[numero]) numero = "48209";
+    var numero = new URLSearchParams(location.search).get("n") || "48209";
+    if (!PEDIDOS[numero]) { /* número que não existe nunca mostra o pedido de outra pessoa */
+      document.querySelector("[data-titulo]").textContent = document.title = "Pedido não encontrado";
+      document.querySelector(".yn-topbar .yn-menu").hidden = true;
+      document.getElementById("conteudo").innerHTML = '<div class="yn-empty yn-empty--start"><p class="yn-empty__title">Este pedido não existe</p><p>Confira o número ou procure pelo nome do cliente.</p><a class="yn-btn yn-btn--secondary" href="pedidos.html">Ver os pedidos</a></div>';
+      return window.lucide && lucide.createIcons();
+    }
     var p = PEDIDOS[numero], etapa = p[4], total = p[7].reduce(function (t, i) { return t + i[3]; }, 0), novo = [];
     var dinheiro = function (c) { return (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
     var $ = function (s) { return document.querySelector(s); };
@@ -179,7 +186,7 @@
       pagar: ["Esperar o Pix", "Mandar o Pix de novo", "copy", ""],
       separar: ["Imprimir a etiqueta e separar", "Imprimir etiqueta", "printer", "Marcar como separado"],
       postar: ["Entregar na coleta", "Marcar como postado", "truck", "Imprimir etiqueta de novo"],
-      enviado: ["Chega " + p[5].toLowerCase(), "", "", "Abrir o rastreio"],
+      enviado: [p[4] === "enviado" ? "Chega " + p[5].toLowerCase() : "A caminho do comprador", "", "", "Abrir o rastreio"],
       entregue: ["Entregue. Não falta nada", "", "", "Ver a nota fiscal"],
       cancelado: ["Pedido cancelado", "", "", "Ver o estorno"]
     };
@@ -188,11 +195,12 @@
     function desenhar() {
       var x = PASSOS[etapa], bloco = $("[data-passo]"), fim = etapa === "entregue" || etapa === "cancelado";
       $("[data-passo-titulo]").textContent = x[0];
-      $("[data-passo-prazo]").textContent = etapa === "entregue" ? "Chegou " + p[5].toLowerCase() + "." : etapa === "cancelado" ? "O comprador desistiu antes do envio. O estorno saiu em 18/12." : etapa === "enviado" ? "Saiu para entrega e o comprador já foi avisado." : etapa === "postar" && p[4] === "separar" ? "A coleta passa hoje às 16:30." : p[5];
+      $("[data-passo-prazo]").textContent = etapa === "entregue" ? "Chegou " + p[5].toLowerCase() + "." : etapa === "cancelado" ? (p[4] === "cancelado" ? "O comprador desistiu antes do envio. O estorno saiu em 18/12." : p[4] === "pagar" ? "Cancelado antes do pagamento. O estoque voltou." : "O estorno já foi pedido e o estoque voltou.") : etapa === "enviado" ? "Saiu para entrega e o comprador já foi avisado." : etapa === "postar" && p[4] === "separar" ? "A coleta passa hoje às 16:30." : p[5];
       if (p[6] && etapa === "separar") bloco.dataset.state = "late"; else delete bloco.dataset.state;
       var a = $("[data-principal]"), b = $("[data-segundo]");
       a.hidden = !x[1]; a.replaceChildren(); if (x[1]) a.append(icone(x[2]), x[1]);
       b.hidden = !x[3]; b.textContent = x[3];
+      $("[data-cancelar]").hidden = $("[data-cancelar]").previousElementSibling.hidden = fim; /* entregue ou cancelado não se cancela */
       $("[data-etapas]").replaceChildren.apply($("[data-etapas]"), ETAPAS.map(function (e, i) {
         var agora = ORDEM.indexOf(etapa), feito = i < agora, li = no("li", "yn-step"), dot = no("span", "yn-step__dot"), corpo = no("div");
         li.dataset.state = etapa === "cancelado" ? "pending" : feito ? "done" : i === agora ? "current" : "pending";
@@ -201,11 +209,11 @@
         li.append(dot, corpo);
         return li;
       }));
-      $("[data-historico]").replaceChildren.apply($("[data-historico]"), novo.concat(etapa === "cancelado" ? [["ban", p[0], "cancelou a compra", "18/12"]] : p[4] === "pagar" ? [] : [["check", p[0], "pagou no " + (p[1] === "WhatsApp" ? "boleto" : "Pix"), p[2].split(" ")[0]]], [["shopping-cart", p[0], "comprou " + (p[1] === "WhatsApp" ? "pelo WhatsApp" : "na " + p[1]).replace("na Mercado", "no Mercado"), p[2].split(" ")[0]]]).map(function (h) {
+      $("[data-historico]").replaceChildren.apply($("[data-historico]"), novo.concat(p[4] === "cancelado" ? [["ban", p[0], "cancelou a compra", "18/12"]] : [], p[4] === "pagar" ? [] : [["check", p[0], "pagou no " + (p[1] === "WhatsApp" ? "boleto" : "Pix"), p[2].split(" ")[0]]], [["shopping-cart", p[0], "comprou " + (p[1] === "WhatsApp" ? "pelo WhatsApp" : "na " + p[1]).replace("na Mercado", "no Mercado"), p[2].split(" ")[0]]]).map(function (h) {
         var li = no("li", "yn-timeline__item"), ic = no("span", "yn-timeline__icon"), d = no("div"), t = no("p", "yn-timeline__head");
         ic.append(icone(h[0])); t.append(no("strong", "", h[1]), " " + h[2] + " ", no("time", "yn-timeline__time", h[3])); d.append(t); li.append(ic, d); return li;
       }));
-      ficha($("[data-pagamento]"), [["Itens", dinheiro(total)]].concat(TAXA[p[1]] ? [["Taxa " + (p[1] === "Loja virtual" ? "do gateway" : p[1] === "Shopee" ? "da Shopee" : "do Mercado Livre"), dinheiro(-Math.round(total * TAXA[p[1]] / 100))], ["Você recebe", dinheiro(total - Math.round(total * TAXA[p[1]] / 100))]] : [["Forma", "Boleto, 28 dias"]]));
+      ficha($("[data-pagamento]"), [["Itens", dinheiro(total)]].concat(etapa === "cancelado" ? [[p[4] === "pagar" ? "Não foi pago" : "Estornado", dinheiro(-total)], ["Você recebe", dinheiro(0)]] : TAXA[p[1]] ? [["Taxa " + (p[1] === "Loja virtual" ? "do gateway" : p[1] === "Shopee" ? "da Shopee" : "do Mercado Livre"), dinheiro(-Math.round(total * TAXA[p[1]] / 100))], ["Você recebe", dinheiro(total - Math.round(total * TAXA[p[1]] / 100))]] : [["Forma", "Boleto, 28 dias"]]));
       ficha($("[data-entrega]"), [["Cliente", p[0]], ["Cidade", p[3]], ["Rastreio", etapa === "enviado" || etapa === "entregue" ? "BR" + numero + "0091BR" : ""]]);
       if (window.lucide) lucide.createIcons();
     }
@@ -223,14 +231,16 @@
     /* ---------- Fazer e passar para o próximo ---------- */
     function servidor() { return new Promise(function (ok) { setTimeout(ok, 600); }); }
     function agora() { return "agora"; }
+    var voltas = []; /* avisos com Desfazer na tela: cancelar fecha todos, senão o Ctrl+Z traz o pedido de volta */
     function avancar(botao, para, verbo, aviso) {
       var antes = etapa, tinha = novo.slice();
       YNMovimento.salvar(botao, servidor, { salvando: "Salvando", salvo: "Feito" }).then(function () {
         setTimeout(function () { /* deixa ver o "Feito" e só então mostra o próximo passo */
           if (botao._ynVoltar) botao._ynVoltar(); /* solta a largura e o ✓ antes de trocar o rótulo */
+          if (etapa !== antes) return; /* cancelou enquanto gravava: vale o cancelamento */
           etapa = para; novo = [["check", "Juliana R.", verbo, agora()]].concat(novo);
           desenhar(); $("[data-passo-titulo]").focus({ preventScroll: true });
-          YNMovimento.avisar(aviso, { desfazer: function () { etapa = antes; novo = tinha; desenhar(); } });
+          voltas.push(YNMovimento.avisar(aviso, { desfazer: function () { etapa = antes; novo = tinha; desenhar(); } }));
         }, 500);
       }).catch(function () {});
     }
@@ -244,8 +254,8 @@
       else YNMovimento.avisar(etapa === "postar" ? "Etiqueta na fila da impressora." : "Aqui abriria o documento.");
     });
     $("[data-cancelar]").addEventListener("click", function () {
-      YNMovimento.perguntar({ titulo: "Cancelar o pedido " + numero + "?", texto: p[0] + " recebe o aviso e o estorno. Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true, executar: servidor, feito: "Pedido " + numero + " cancelado." })
-        .then(function (sim) { if (sim) { etapa = "cancelado"; desenhar(); } });
+      YNMovimento.perguntar({ titulo: "Cancelar o pedido " + numero + "?", texto: p[0] + (etapa === "pagar" ? " recebe o aviso e o estoque volta." : " recebe o aviso e o estorno.") + " Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true, executar: servidor, feito: "Pedido " + numero + " cancelado." })
+        .then(function (sim) { if (sim) { voltas.forEach(function (fecha) { fecha(); }); novo = [["ban", "Juliana R.", "cancelou o pedido", agora()]].concat(novo); etapa = "cancelado"; desenhar(); } });
     });
   });
 </script>
