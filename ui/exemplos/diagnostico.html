@@ -111,11 +111,11 @@
     function definirGaveta(aberta) {
       if (aberta) casca.dataset.nav = "open"; else delete casca.dataset.nav;
       abrirMenu.setAttribute("aria-expanded", String(aberta));
-      if (aberta) casca.querySelector(".yn-nav a").focus();
+      if (aberta) casca.querySelector(".yn-nav a").focus({ preventScroll: true });
     }
     abrirMenu.addEventListener("click", function () { definirGaveta(casca.dataset.nav !== "open"); });
     document.querySelector(".yn-scrim").addEventListener("click", function () { definirGaveta(false); });
-    addEventListener("keydown", function (e) { if (e.key === "Escape" && casca.dataset.nav === "open") { definirGaveta(false); abrirMenu.focus(); } });
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && casca.dataset.nav === "open") { definirGaveta(false); abrirMenu.focus({ preventScroll: true }); } });
     function definirRecolhido(sim) {
       if (sim) casca.dataset.sidebar = "collapsed"; else delete casca.dataset.sidebar;
       recolher.setAttribute("aria-expanded", String(!sim));

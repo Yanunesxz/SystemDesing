@@ -332,13 +332,13 @@
     function setNav(open) {
       if (open) shell.dataset.nav = "open"; else delete shell.dataset.nav;
       openBtn.setAttribute("aria-expanded", String(open));
-      if (open) shell.querySelector(".yn-nav a").focus();
+      if (open) shell.querySelector(".yn-nav a").focus({ preventScroll: true });
     }
     openBtn.addEventListener("click", function () { setNav(shell.dataset.nav !== "open"); });
     document.querySelector(".yn-scrim").addEventListener("click", function () { setNav(false); });
     document.querySelectorAll(".yn-nav a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
     addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && shell.dataset.nav === "open") { setNav(false); openBtn.focus(); }
+      if (e.key === "Escape" && shell.dataset.nav === "open") { setNav(false); openBtn.focus({ preventScroll: true }); }
     });
 
     /* Recolher (computador): a escolha fica guardada no navegador */

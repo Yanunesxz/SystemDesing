@@ -147,7 +147,7 @@
   .sc-comeco .sc-guia a { font-size: var(--text-sm); font-weight: var(--weight-semibold); text-decoration: none; color: var(--color-text); }
   @media (hover: hover) { .sc-comeco .sc-guia a:hover { text-decoration: underline; } }
   .sc-comeco .sc-guia > div { position: relative; }
-  .sc-comeco .sc-guia a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-sm); } /* a linha inteira é o link */
+  .sc-comeco .sc-guia a::after { content: ""; position: absolute; inset: 0 -8px; border-radius: var(--radius-sm); } /* a linha inteira é o link */
   .sc-comeco .sc-guia a:active::after { background: var(--color-pressed); }
   @media (max-width: 560px) {
     .sc-comeco .sc-guia > div { gap: 0; padding-right: 28px; }
@@ -162,7 +162,7 @@
   /* Peças usadas dentro dos exemplos */
   .sc-demo .yn-row { gap: var(--space-2) var(--space-3); }
   .sc-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-8); }
-  @media (max-width: 640px) { .sc-cols { grid-template-columns: minmax(0, 1fr); } }
+  @container (max-width: 640px) { .sc-cols { grid-template-columns: minmax(0, 1fr); } } /* pelo espaço, não pela tela: no iPad em pé o menu come 240px */
 
   .sc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--space-4); }
   @media (min-width: 900px) { .sc-swatches[data-swatches="status"] > :nth-child(5) { grid-column-start: 1; } } /* em cima a letra, embaixo o sinal, cada um no seu par */
@@ -202,6 +202,8 @@
   .sc-lista-regra li:last-child { border-bottom: 0; }
   .sc-lista-regra svg.lucide { margin-top: 3px; }
   .sc-foto-botao { display: inline-grid; place-items: start end; box-sizing: border-box; width: 160px; height: 120px; padding: var(--space-2); background: url("ui/exemplos/fotos/camiseta-tijolo.svg") center 30% / cover; border-radius: var(--radius-md); }
+  #mv-resumo { --yn-lines: 5; } /* o texto do exemplo: 5 linhas no celular, até 3 daqui para cima */
+  @media (min-width: 600px) { #mv-resumo { --yn-lines: 3; } }
 
   .sc-type { display: grid; }
   .sc-type-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
@@ -232,6 +234,7 @@
   .sc-frame { position: relative; display: grid; height: 540px; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); transform: translateZ(0); }
   .sc-frame .yn-shell { min-height: 0; height: 100%; }
   .sc-frame .yn-sidebar { height: 100%; }
+  .sc-demo :is(.yn-sidebar, .yn-inbox__list, .yn-thread__body) { overscroll-behavior: auto; } /* dentro do exemplo, o dedo e a roda em cima da peça continuam rolando a página */
   .sc-frame .yn-main { overflow-y: auto; }
   .sc-frame .yn-content { gap: var(--space-4); }
   @media (max-width: 768px) { /* aqui o menu aparece aberto: a gaveta do exemplo travava a rolagem da página inteira */
@@ -367,7 +370,7 @@
     <div class="sc-side-search">
       <div class="yn-input-wrap">
         <i data-lucide="search"></i>
-        <input class="yn-input" id="side-search" type="search" placeholder="Buscar" aria-label="Buscar na biblioteca" autocomplete="off">
+        <input class="yn-input" id="side-search" type="search" enterkeyhint="search" placeholder="Buscar" aria-label="Buscar na biblioteca" autocomplete="off">
         <kbd class="yn-kbd">Ctrl K</kbd>
       </div>
     </div>
@@ -473,7 +476,7 @@
         </div>
         <div class="yn-input-wrap sc-search">
           <i data-lucide="search"></i>
-          <input class="yn-input" id="lib-search" type="search" placeholder="Buscar peça" aria-label="Buscar peça" autocomplete="off">
+          <input class="yn-input" id="lib-search" type="search" enterkeyhint="search" placeholder="Buscar peça" aria-label="Buscar peça" autocomplete="off">
         </div>
       </div>
 
@@ -977,7 +980,7 @@
 
           <article class="sc-card">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Mais contexto, menos ruído</h3><p>Dica, menu de ações e perguntas frequentes.</p></div>
+              <div class="sc-card__titles"><h3>Mais contexto, menos ruído</h3><p><span data-toque="Menu">Dica, menu</span> de ações e perguntas frequentes.</p></div>
             </div>
             <div class="sc-demo">
               <div class="yn-head">
@@ -1735,7 +1738,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   </div>
                 </div>
               </div>
-              <p class="yn-hint">Mesmo no computador: abaixo de 900px a ficha empilha e abaixo de 640px a tabela vira lista. Dá também para arrastar o canto da área. A tela de trabalho usa a largura toda do monitor; formulário e texto usam <code>.yn-content--narrow</code>.</p>
+              <p class="yn-hint">Mesmo no computador: abaixo de 900px a ficha empilha e abaixo de 640px a tabela vira lista. <span data-toque="Abra no computador para ver a área mudar de largura.">Dá também para arrastar o canto da área.</span> A tela de trabalho usa a largura toda do monitor; formulário e texto usam <code>.yn-content--narrow</code>.</p>
             </div>
           </article>
 
@@ -2808,7 +2811,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 
                 // Chegou sozinho, com a pessoa lendo outra coisa: marca sem rolar
                 YNMovimento.mostrar("pedido-4822", { rolar: false });
-YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMovimento.mostrar("pedido-4822") });
+                YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMovimento.mostrar("pedido-4822") });
               </script>
             </textarea>
           </article>
@@ -2993,11 +2996,13 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
                 M.avisar("Pedido " + p.n + " criado." + (sim ? "" : " Ele não está em Enviados."), sim ? {} : { acao: "Ver", executar: function () { filtrar(""); M.mostrar("mv-" + p.n); } });
               });
             });
+            var sai;
             $("mv-chegar").addEventListener("click", function () {
               filtrar("");
               var p = criar(), leva = function () { M.mostrar("mv-" + p.n); };
               M.mostrar("mv-" + p.n, { rolar: false });
-              M.avisar("Chegou o pedido " + p.n + ".", { acao: "Ver", executar: leva });
+              if (sai) sai(); /* um aviso por vez: tocar muitas vezes não empilha */
+              sai = M.avisar("Chegou o pedido " + p.n + ".", { acao: "Ver", executar: leva });
             });
             pintar();
 
@@ -3683,6 +3688,7 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
                   </div>
                 </div>
                 <div>
+                  <div class="yn-table-wrap">
                   <table class="yn-table">
                     <thead><tr><th>Escreveu ou colou</th><th class="yn-num">Fica</th></tr></thead>
                     <tbody>
@@ -3694,6 +3700,7 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
                       <tr><td>12,345</td><td class="yn-num yn-muted">12.345,00 ou 12,34?</td></tr>
                     </tbody>
                   </table>
+                  </div>
                 </div>
               </div>
               <p class="yn-hint">O servidor recebe centavos inteiros, <code>5000000</code>, num campo escondido. Vazio vai vazio, nunca zero. O que não deu para ler segura o envio, com o recado embaixo do campo.</p>
@@ -4101,7 +4108,7 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
               </dl>
               <section class="yn-block" aria-labelledby="mv-ia-t">
                 <div class="yn-head"><h4 id="mv-ia-t">Resumo da conversa</h4><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" id="mv-resumir">Resumir</button></div>
-                <p class="yn-stream" id="mv-resumo" data-placeholder="Lendo a conversa" style="--yn-lines: 5"><span class="yn-muted">Clique em Resumir.</span></p>
+                <p class="yn-stream" id="mv-resumo" data-placeholder="Lendo a conversa"><span class="yn-muted">Clique em Resumir.</span></p>
               </section>
               <p class="yn-hint">O leitor de tela espera e ouve o texto inteiro no fim. O que a IA escreve entra como texto, nunca como HTML: uma tag que ela repetiu da mensagem do cliente aparece escrita, não vira tela.</p>
               <p class="yn-hint sc-mercado">A Vercel, dona do v0, publica a peça pronta em <a href="https://streamdown.ai/docs/animation" target="_blank" rel="noopener">Streamdown</a>: palavra por palavra, e para quando o texto acaba. O <a href="https://ai-sdk.dev/docs/reference/ai-sdk-core/smooth-stream" target="_blank" rel="noopener">AI SDK</a> dela também só solta palavra inteira.</p>
@@ -4188,10 +4195,10 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-9eZsWAZZNu1b6DtNeiVebu1++oqxanmmrbgSJTe0zZ7l0F0uV9/AVQdXPlrsGBY+" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xTDtTNM5jECyybV39HQplWfSKeJYAOKG9xxO6EARh8ECbEP9tInIlxX6HmFICP+S" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-dVliEw0v1O0maUIeA4ZXY5DcSscA2clLdGK/pNB/Rmf7VjDT0ex91UqMSss65Cg1" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/movimento.js"></script>
@@ -4493,7 +4500,8 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
     e.preventDefault();
     this.blur();
     document.querySelector("body > .yn-shell > .yn-scrim").click();
-    mirar(document.querySelector(".sc-section:not([hidden]) .sc-card:not([hidden])") || document.getElementById("no-results"));
+    requestAnimationFrame(function () { document.activeElement.blur(); }); /* fechou pelo teclado: sem isto o botão do menu fica com o anel de foco em volta */
+    if (this.value.trim()) mirar(document.querySelector(".sc-section:not([hidden]) .sc-card:not([hidden])") || document.getElementById("no-results"));
   });
   document.querySelectorAll("[data-filter]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -4634,13 +4642,13 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
     function setNav(open) {
       if (open) shell.dataset.nav = "open"; else delete shell.dataset.nav;
       if (openBtn) openBtn.setAttribute("aria-expanded", String(open));
-      if (open && links[0]) links[0].focus();
+      if (open && links[0]) links[0].focus({ preventScroll: true });
     }
     if (openBtn) openBtn.addEventListener("click", function () { setNav(shell.dataset.nav !== "open"); });
     if (scrim) scrim.addEventListener("click", function () { setNav(false); });
     links.forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && shell.dataset.nav === "open") { setNav(false); if (openBtn) openBtn.focus(); }
+      if (e.key === "Escape" && shell.dataset.nav === "open") { setNav(false); if (openBtn) openBtn.focus({ preventScroll: true }); }
     });
     if (collapseBtn) collapseBtn.addEventListener("click", function () {
       var on = shell.dataset.sidebar !== "collapsed";
@@ -4656,7 +4664,7 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
   });
 
   /* O que é de computador (mouse, teclado, soltar arquivo) troca de texto ou some em tela de toque */
-  if (matchMedia("(hover: none)").matches) document.querySelectorAll("[data-toque]").forEach(function (e) { if (e.dataset.toque) e.textContent = e.dataset.toque; else e.style.display = "none"; });
+  if (matchMedia("(hover: none)").matches) document.querySelectorAll("[data-toque]").forEach(function (e) { if (e.dataset.toque) e.textContent = e.dataset.toque; else e.remove(); });
 
   /* Item de menu sem ação diz o que faria: mudo, parece quebrado */
   document.addEventListener("click", function (e) {

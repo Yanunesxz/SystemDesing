@@ -161,6 +161,11 @@ jobs:
           sys.exit(ruim)
           PY
 
+      # A barra do topo é presa: foco comum no botão dela rola a página até onde a barra mora, no começo
+      - name: Foco do menu não rola a página
+        run: |
+          if grep -nE '(openBtn|abrirMenu|botao|gatilho\(menu\)|links\[0\]|\.yn-nav a"\))\??\.focus\(\)' index.html ui/movimento.js ui/exemplos/*.html PADRAO-CPDTECH.md docs/*.md; then echo "Use focus({ preventScroll: true })"; exit 1; fi
+
       # A vitrine traz os desenhos dos ícones dentro dela. Ícone usado e não incluído vira um botão em branco
       - name: Todo ícone da vitrine tem desenho
         run: |

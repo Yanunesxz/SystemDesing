@@ -101,6 +101,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Menu que não cabia na tela** (celular deitado, janela baixa) passava do fim, e ninguém chegava nas últimas opções. Agora vai para o lado com mais espaço e rola por dentro.
 - No celular, dois toques rápidos num menu ou filtro abriam a folha e já escolhiam o que apareceu embaixo do dedo.
 - Janela com `data-yn-guard` perguntava "Descartar o que você escreveu?" mesmo depois de tirar o atributo.
+- **No celular, fechar o menu jogava a página para o começo** (de 300 para 0px no Chrome, 50 a 60px no Safari): o foco voltava para o botão da barra presa, e o navegador rolava até onde ela mora. O menu "…" da barra do topo fazia o mesmo. Agora o foco volta com `preventScroll`.
 - No celular, abrir e fechar a conversa jogava o foco no começo da página. Agora vai para o Voltar e, na volta, para a conversa que estava aberta.
 - Clique duplo em Arquivar no menu "…" abria o menu da linha de baixo.
 - Conversa com o texto para leitor de tela em cada balão deixava mais de uma tela em branco no fim da página.
@@ -150,6 +151,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | `data-yn-expand` em lista de pedidos, clientes ou casos | A ficha em página, ou a [ficha ao lado](docs/extras/ficha-ao-lado.md) se o dono aprovar. O cartão que cresce é só para vitrine com foto |
 | Teste ou código que espera "Salvando" no mesmo instante do clique | O botão já está travado (`aria-busy="true"`); o texto muda depois de 300 ms |
 | Teste que lê ou clica no menu "…" fechado | Abra o menu antes: fechado, ele não ocupa mais lugar na página |
+| `.focus()` no botão do menu ou no primeiro item, na casca em React | `.focus({ preventScroll: true })`: sem isso a página pula para o começo ao fechar o menu no celular |
 | Peça própria que se clica, com `:hover` e sem `:active` | `:active { background: var(--color-pressed) }`, e o `:hover` com `:not(:active)` |
 
 3. Confira as telas em 375, 1280 e 1920px, claro e escuro, e rode o Diagnóstico. No iPhone com o app instalado, olhe o topo e o pé da tela.

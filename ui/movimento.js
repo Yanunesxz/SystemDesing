@@ -512,7 +512,7 @@
     menu._ynAberto = false;
     if (l && l.hidePopover && l.matches(":popover-open")) l.hidePopover();
     menu.open = false;
-    if (devolverFoco) gatilho(menu).focus();
+    if (devolverFoco) gatilho(menu).focus({ preventScroll: true }); /* na barra presa no topo, o foco comum rolava a página */
   }
 
   function cliqueNoMenu(ev) { /* captura: roda antes do clique do item */
@@ -1201,7 +1201,7 @@
         var fechou = m.inert && !aberta;
         if (m.inert !== aberta) m.inert = aberta;
         /* O sistema devolve o foco ao botão do menu na hora em que fecha, mas ali o botão ainda estava fora do Tab: devolve agora */
-        if (fechou && botao && (doc.activeElement === doc.body || perto(doc.activeElement, ".yn-sidebar"))) botao.focus();
+        if (fechou && botao && (doc.activeElement === doc.body || perto(doc.activeElement, ".yn-sidebar"))) botao.focus({ preventScroll: true }); /* sem isto a página pulava meia tela ao fechar o menu */
       });
     }
     if (global.MutationObserver) new MutationObserver(function (m) {

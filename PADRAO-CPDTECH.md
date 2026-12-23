@@ -243,10 +243,10 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-9eZsWAZZNu1b6DtNeiVebu1++oqxanmmrbgSJTe0zZ7l0F0uV9/AVQdXPlrsGBY+" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xTDtTNM5jECyybV39HQplWfSKeJYAOKG9xxO6EARh8ECbEP9tInIlxX6HmFICP+S" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-dVliEw0v1O0maUIeA4ZXY5DcSscA2clLdGK/pNB/Rmf7VjDT0ex91UqMSss65Cg1" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -421,13 +421,13 @@ const recolher = document.querySelector(".yn-sidebar__toggle");
 function definirGaveta(aberta) {
   if (aberta) casca.dataset.nav = "open"; else delete casca.dataset.nav;
   abrirMenu?.setAttribute("aria-expanded", String(aberta));
-  if (aberta) casca.querySelector(".yn-nav a")?.focus();
+  if (aberta) casca.querySelector(".yn-nav a")?.focus({ preventScroll: true });
 }
 abrirMenu?.addEventListener("click", () => definirGaveta(casca.dataset.nav !== "open"));
 document.querySelector(".yn-scrim")?.addEventListener("click", () => definirGaveta(false));
 casca.querySelectorAll(".yn-nav a").forEach(a => a.addEventListener("click", () => definirGaveta(false)));
 addEventListener("keydown", e => {
-  if (e.key === "Escape" && casca.dataset.nav === "open") { definirGaveta(false); abrirMenu.focus(); }
+  if (e.key === "Escape" && casca.dataset.nav === "open") { definirGaveta(false); abrirMenu.focus({ preventScroll: true }); }
 });
 
 /* Menu recolhido (computador): a escolha fica guardada */
@@ -448,7 +448,7 @@ addEventListener("DOMContentLoaded", () => window.lucide?.createIcons());
 
 | Modelo | Para quem | Como monta |
 |---|---|---|
-| **Gaveta** (padrão) | Quem trabalha no escritório: CRM, SAC, financeiro, produção | `.yn-shell` + botão `.yn-nav-toggle` na barra do topo + `.yn-scrim`. Aberta = `data-nav="open"` no `.yn-shell`. Fecha ao tocar fora, no Esc e ao escolher um item. Ao abrir, o foco vai para o primeiro item; ao fechar, volta para o botão. |
+| **Gaveta** (padrão) | Quem trabalha no escritório: CRM, SAC, financeiro, produção | `.yn-shell` + botão `.yn-nav-toggle` na barra do topo + `.yn-scrim`. Aberta = `data-nav="open"` no `.yn-shell`. Fecha ao tocar fora, no Esc e ao escolher um item. Ao abrir, o foco vai para o primeiro item; ao fechar, volta para o botão, os dois com `focus({ preventScroll: true })`: sem isso, fechar o menu joga a página para o começo. |
 | **Abas embaixo** | Quem trabalha na rua: representante, entregador, vistoria | `.yn-shell.yn-shell--tabs` + `<nav class="yn-tabbar">` com **3 a 5** destinos (ícone + nome curto). O resto vai em "Mais", que abre uma folha de baixo (`.yn-sheet`). Botão flutuante (`.yn-fab`) e avisos sobem acima das abas sozinhos. |
 
 No computador os dois são iguais: menu lateral fixo, que recolhe para só ícones (`data-sidebar="collapsed"`; cada link leva `title` com o nome). Telas completas para copiar: https://github.com/Yanunesxz/SystemDesing/tree/main/ui/exemplos (abertas na vitrine, seção **Telas completas**).

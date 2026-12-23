@@ -5373,6 +5373,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   .yn-shell--tabs .yn-content .yn-form-footer { padding-bottom: 10px; } /* a folga do pé do aparelho já está nas abas */
   .yn-shell--tabs .yn-content:has(> .yn-form-footer) { display: flex; flex-direction: column; } /* lista curta: a barra continua em cima das abas, não sobe para o meio */
   .yn-shell--tabs .yn-content > .yn-form-footer { margin-block-start: auto; }
+  .yn-shell--tabs .yn-content > .yn-segmented { align-self: start; } /* ali a tela é uma coluna só: sem isto o seletor esticaria na largura toda */
 
   /* O que está preso no topo e embaixo não cobre o campo com foco (WCAG 2.4.11) */
   html { scroll-padding-block: calc(var(--topbar-height) + var(--space-3)) 0; }
