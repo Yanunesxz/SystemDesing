@@ -131,7 +131,7 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 
 /* No topo de um card ele é o título: não pode ter a mesma letra do cabeçalho da tabela que vem embaixo */
 .yn-card:not(.yn-kpi) > .yn-eyebrow:first-child,
-.yn-card:not(.yn-kpi) > :is(header, .yn-row, .yn-head, div:not([class*="yn-"])):first-child > .yn-eyebrow:first-child { /* título com uma etiqueta ou um botão ao lado */
+.yn-card:not(.yn-kpi) > :is(header, .yn-row, .yn-head, div:not([class*="yn-"])):first-child > .yn-eyebrow:first-child:not(:has(+ :is(p, h2, h3, h4, strong, time, .yn-num, span:not([class*="yn-"])))) { /* título com uma etiqueta ou um botão ao lado; com o valor ao lado, é rótulo */
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   line-height: 20px;
@@ -895,7 +895,7 @@ button.yn-card--action {
 /* Tabela dentro de card: sem segunda moldura. Vai de borda a borda, entre dois riscos, com o texto na margem do card. */
 .yn-card > .yn-table-wrap { margin-inline: calc(var(--yn-card-pad) * -1); background: none; border-width: 1px 0; border-radius: 0; }
 .yn-card > .yn-table-wrap:first-child { margin-top: calc(var(--yn-card-pad) * -1); border-top: 0; border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0; }
-.yn-card > .yn-table-wrap:nth-last-child(1 of :not(dialog, template, script)) { /* janela fechada depois da tabela não conta */ margin-bottom: calc(var(--yn-card-pad) * -1); border-bottom: 0; border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); }
+.yn-card > .yn-table-wrap:nth-last-child(1 of :not(dialog, template, script, style, [hidden], [type="hidden"], [popover], .yn-sr-only)) { /* janela fechada depois da tabela não conta */ margin-bottom: calc(var(--yn-card-pad) * -1); border-bottom: 0; border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); }
 
 @container (min-width: 48.01rem) {
   .yn-card > .yn-table-wrap > .yn-table :is(th, td):first-child:not(.yn-table__check) { padding-inline-start: var(--yn-card-pad); }
@@ -1257,13 +1257,20 @@ button.yn-card--action {
     text-align: left;
   }
 
-  .yn-table--stack td :is(.yn-badge, .yn-deadline) { min-width: 0; white-space: normal; }
+  /* O nome do campo fica pendurado na margem: o comentário que não cabe ao lado do valor desce para baixo dele, e nenhum número parte no meio */
+  .yn-table--stack td[data-label]:not(:first-child) { row-gap: 0; padding-inline-start: calc(104px + var(--space-2)); }
+  .yn-table--stack td[data-label]:not(:first-child):has(> *) { flex-wrap: wrap; } /* só texto: ele mesmo quebra, ao lado do nome */
+  .yn-table--stack td[data-label]:not(:first-child) > * { max-width: 100%; overflow-wrap: break-word; }
+  .yn-table--stack td[data-label] > input.yn-input { flex: 1 1 5rem; } /* a unidade continua ao lado do campo */
+  .yn-table--stack td :is(.yn-badge, .yn-deadline) { white-space: normal; }
+  .yn-table--stack td .yn-deadline > svg { align-self: start; margin-block-start: calc((1lh - 14px) / 2); }
   .yn-table--stack td .yn-badge::before { align-self: start; margin-block-start: calc((1lh - 10px) / 2); } /* em duas linhas, o sinal fica na primeira */
 
   /* O valor encosta no nome do campo: com um em cada ponta, o olho atravessa a tela a cada linha */
   .yn-table--stack td::before {
     content: attr(data-label);
     flex: 0 0 104px;
+    margin-inline-start: calc(-104px - var(--space-2));
     font-size: var(--text-xs);
     font-weight: var(--weight-regular);
     color: var(--color-text-muted);
@@ -1666,6 +1673,7 @@ body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { color: var(--colo
 
 /* O texto do <select> começa na mesma margem do campo ao lado, e a seta é a do Lucide, não a do navegador */
 select.yn-input:not([multiple], [size]) {
+  overflow: clip; /* no Safari, o nome comprido escolhido alargava a página inteira */
   appearance: none;
   padding-inline-end: 34px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -2635,14 +2643,14 @@ button.yn-chip {
 .yn-accordion > summary::after { color: var(--color-text-muted); }
 
 .yn-accordion > :not(summary) {
-  max-width: 72ch;
   margin: 0 0 var(--space-3);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 
-/* 72 letras é medida de texto: a tabela dentro da sanfona perdia a última coluna */
-.yn-accordion > :is(.yn-table-wrap, .yn-data, .yn-cols, .yn-kpis, .yn-kanban, .yn-form-grid) { max-width: none; }
+/* 72 letras é medida de texto: tabela e formulário usam a largura toda */
+.yn-accordion > :is(p, blockquote, ul:not([class]), ol:not([class])),
+.yn-accordion > :not(summary) :is(p, blockquote) { max-width: 72ch; }
 
 /* ---------- Avisos e sobreposições ---------- */
 /* Aviso: <div class="yn-alert" data-tone="success" role="status"><i data-lucide="circle-check"></i><div><strong class="yn-alert__title">Título</strong>Texto</div></div>
@@ -3617,7 +3625,8 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 }
 
 .yn-bubble p { margin: 0; }
-.yn-bubble > p:nth-last-child(2) { display: inline; } /* o texto antes da hora: ela entra no fim da última linha */
+.yn-bubble > p:has(+ .yn-bubble__meta:last-child):not(.yn-bubble__author) { display: inline; } /* o texto antes da hora: ela entra no fim da última linha */
+.yn-bubble > :is(img, video, audio), .yn-bubble > a > img { display: block; } /* foto e vídeo soltos: a hora embaixo, não ao lado */
 
 .yn-bubble[data-from="me"] {
   align-self: flex-end;
@@ -3660,15 +3669,17 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
    Fica no fim da última linha quando cabe, como no WhatsApp; senão desce. Numa linha só dela, cabiam 10 mensagens onde cabem 14. */
 .yn-bubble__meta {
   display: flex;
-  float: inline-end;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-1);
-  margin: var(--space-1) 0 -1px var(--space-3);
+  margin-block-start: 2px;
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
+
+/* Só a hora que fecha o balão sobe para a última linha. "Não enviada. Tentar de novo" fica na linha dela, senão o balão alarga à toa. */
+.yn-bubble:not([data-state="failed"]) > .yn-bubble__meta:last-child { float: inline-end; margin: var(--space-1) 0 -1px var(--space-3); }
 
 .yn-bubble__meta svg { width: 14px; height: 14px; }
 .yn-bubble[data-from][data-state="failed"] {

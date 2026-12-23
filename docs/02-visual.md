@@ -46,7 +46,7 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-YRbnNOL4cPCdHjLCUpxWpHv+H8f7TRyiv05h32n7sVV7n6MHC+AgIQTfqbBx/APt" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-ZlKErH7bXOLb6Py1sWEF7Ud+W74z3/Igw1X4gjzlbpiWXSIZ9Bp99ESiO+aox/A9" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-aNysd46DhejFtR4tFr6qp1CPnPlwUANtHR0OiRHz8gmWOJvqEbxeIoyPEMYY2tOk" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
@@ -420,7 +420,7 @@ A tela que mais se usa: pedidos, clientes, casos, anúncios. Filtros, tabela e r
 | Classe | Vira | Quando |
 |---|---|---|
 | `--list` | Duas linhas de texto por item (64 a 70px): nome e valor em cima, apoio e status embaixo | Lista de trabalho, comprida. Marque os quatro cantos com `data-cell="title"`, `"value"`, `"meta"` e `"status"`; o que não tem `data-cell` some no celular. Prazo e status na mesma lista: em cada linha, `"status"` vai na célula que pede atenção |
-| `--stack` | Uma ficha por item, com rótulo (`data-label`) | Poucas linhas, em que todo campo importa |
+| `--stack` | Uma ficha por item, com rótulo (`data-label`). O comentário ao lado do valor desce para baixo dele quando não cabe | Poucas linhas, em que todo campo importa |
 | `.yn-table-wrap--pin` | Rola de lado com a primeira coluna parada | Comparar colunas: mês a mês, loja a loja |
 
 ## Estrutura de um sistema

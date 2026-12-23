@@ -110,6 +110,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   - etiqueta esticada por uma grade: o sinal descia para o meio e a palavra ficava em cima;
   - etapa com número no lugar do ícone: ele saía grande e fora do centro da bolinha;
   - no celular, o nome da lista ao lado da busca cortava ("Todos os proje…");
+  - no iPhone, escolher um nome comprido numa lista (`<select>`) fazia a página inteira andar de lado;
+  - na ficha do celular (`--stack`), o comentário ao lado do valor sumia na borda do cartão; agora desce para baixo do valor, e nenhum número parte no meio;
   - tabela dentro da sanfona: a caixa parava em 72 letras, e a última coluna sumia;
   - tabela que vira ficha no celular: apelido sem espaço, etiqueta ou prazo comprido alargava a ficha e o fim ficava cortado;
   - gráfico de barras no celular: nome comum ("Assistente de IA") cortava; agora vai para a segunda linha;
