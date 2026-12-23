@@ -45,15 +45,17 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Rd+baN790hEp62r0dtk92og7UoyRJ3Swt+95v02kj3+HffHdvK8uXJLlULJU+ReF" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-9HJtWy5UvcVkxuoCJMJZnUMA3/EAgjzPbDdGMWaDR40vjdnQS2xMBzfAmDfpC3vT" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xBmv5xFrjod4XM/lhV9UxrojqKsqwcjGtbP8lgUToPTsF6uVEEAmTnoMhW9Myb4f" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-iDXFA4WtQfIzTdzp2+TcGEnNmX02/8fQEsvxJ021yauSC/U7Z1bjzUq7Dnlkol1U" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
 O [`tema.js`](../templates/tema.js) aplica o que a pessoa escolheu em [Aparência](#aparência-o-que-a-pessoa-escolhe) antes de a tela aparecer: sem ele, a tela pisca no tema errado. Fica num arquivo porque a CSP bloqueia script escrito dentro do HTML. O `interactive-widget` faz o rodapé do formulário subir com o teclado do celular. O [`movimento.js`](#o-script-uimovimentojs) liga o que o CSS sozinho não faz: teclado nos menus, seleção em lote, pergunta antes de excluir, aviso com Desfazer e botão que trava enquanto grava.
 
-**Prefere não depender do CDN?** Copie `tokens.css`, `componentes.css` e `movimento.js` da tag para uma pasta com o número da versão no próprio site (ex.: `public/padrao/v0.10.0/`) e aponte os links para lá, com o mesmo `integrity`. O comando pronto está no fim do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md): ele cria junto o `.gitattributes` da pasta, sem o qual o Git do Windows troca o fim de linha da cópia e o navegador recusa os arquivos. Nunca edite a cópia. É o melhor caminho para sistema em produção: CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo.
+Os links apontam para a versão leve ([`ui/min/`](../ui/min/)): o mesmo código sem comentário, com metade do peso (46 KB no lugar de 94, já comprimido). Para ler, use os arquivos de [`ui/`](../ui/), que têm o HTML de cada peça no comentário.
+
+**Prefere não depender do CDN?** Copie `tokens.css`, `componentes.css` e `movimento.js` de `ui/min/` da tag para uma pasta com o número da versão no próprio site (ex.: `public/padrao/v0.10.0/`) e aponte os links para lá, com o mesmo `integrity`. O comando pronto está no fim do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md): ele cria junto o `.gitattributes` da pasta, sem o qual o Git do Windows troca o fim de linha da cópia e o navegador recusa os arquivos. Nunca edite a cópia. É o melhor caminho para sistema em produção: CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo.
 
 ### Tailwind 4 (stack padrão)
 

@@ -69,10 +69,12 @@ Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro 
 2. **O visual é importado, nunca reescrito.** Os arquivos vêm deste repositório, com versão fixa, pelo CDN ou por uma cópia da tag dentro do próprio site (recomendado em produção: o sistema não depende do CDN no ar):
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Rd+baN790hEp62r0dtk92og7UoyRJ3Swt+95v02kj3+HffHdvK8uXJLlULJU+ReF" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-9HJtWy5UvcVkxuoCJMJZnUMA3/EAgjzPbDdGMWaDR40vjdnQS2xMBzfAmDfpC3vT" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xBmv5xFrjod4XM/lhV9UxrojqKsqwcjGtbP8lgUToPTsF6uVEEAmTnoMhW9Myb4f" crossorigin="anonymous">
+   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-iDXFA4WtQfIzTdzp2+TcGEnNmX02/8fQEsvxJ021yauSC/U7Z1bjzUq7Dnlkol1U" crossorigin="anonymous" defer></script>
    ```
+
+   Os links são da versão leve ([`ui/min/`](ui/min/)), gerada dos arquivos de [`ui/`](ui/), que têm os comentários: metade do peso, o mesmo desenho.
 
    O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 

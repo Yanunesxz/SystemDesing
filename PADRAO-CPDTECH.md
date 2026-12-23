@@ -233,11 +233,11 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Rd+baN790hEp62r0dtk92og7UoyRJ3Swt+95v02kj3+HffHdvK8uXJLlULJU+ReF" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xBmv5xFrjod4XM/lhV9UxrojqKsqwcjGtbP8lgUToPTsF6uVEEAmTnoMhW9Myb4f" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-9HJtWy5UvcVkxuoCJMJZnUMA3/EAgjzPbDdGMWaDR40vjdnQS2xMBzfAmDfpC3vT" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-iDXFA4WtQfIzTdzp2+TcGEnNmX02/8fQEsvxJ021yauSC/U7Z1bjzUq7Dnlkol1U" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -258,6 +258,8 @@ try {
 } catch (e) {}
 ```
 
+> **Os links são da versão leve** (`ui/min/`): o mesmo código, sem comentário e com metade do peso. Para ler o código com os comentários, abra o arquivo de mesmo nome em `ui/` (endereços no **Anexo**).
+>
 > **Sistema em produção:** prefira uma cópia dos arquivos no próprio site, numa pasta com a versão (`public/padrao/v0.10.0/`), com o mesmo `integrity`. CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo. Como copiar: **Anexo**. Nunca edite a cópia.
 >
 > **Ficou no CDN e vai subir de versão?** O endereço da CSP no `vercel.json` também tem a versão. Trocou só os links, a tela abre sem estilo em produção (no computador não aparece).
@@ -1297,7 +1299,7 @@ Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-LKWyk/qzhKuYwmi/PZ7si250PlngliJI/1z2+ZjefYXZTxGRW+o2Zxn8JnPYW2/3" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-dxxjN3yEajld09BfotLOp5HiogdWcVQN8zkQ0ZV2UGZqNQUI9QHiitO17DlGuHuS" crossorigin="anonymous" defer></script>
 <script src="/diagnostico-tela.js" defer></script>
 ```
 
@@ -1358,7 +1360,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 
 Este documento não traz mais o CSS inteiro: eram mais da metade das letras, e as classes e a marcação de cada peça estão na seção 5. Faltou alguma? No `componentes.css`, o comentário de cada peça traz o HTML dela. Os arquivos da versão 0.10.0:
 
-| Arquivo | Endereço |
+| Arquivo | Endereço, com os comentários |
 |---|---|
 | `tokens.css` | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/tokens.css |
 | `componentes.css` | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/componentes.css |
@@ -1366,10 +1368,10 @@ Este documento não traz mais o CSS inteiro: eram mais da metade das letras, e a
 | `cor.js` (só com o extra "cada pessoa escolhe a cor") | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/cor.js |
 | `diagnostico.js` (aba Diagnóstico) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/diagnostico.js |
 
-Para servir do próprio site (recomendado em produção):
+Para servir do próprio site (recomendado em produção), copie os leves, que são os dos links da seção 5:
 
 ```bash
-(mkdir -p public/padrao/v0.10.0 && cd public/padrao && echo '* text=auto eol=lf' > .gitattributes && cd v0.10.0 && for f in tokens.css componentes.css movimento.js diagnostico.js; do curl -fsSLO "https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/$f" || exit 1; done)
+(mkdir -p public/padrao/v0.10.0 && cd public/padrao && echo '* text=auto eol=lf' > .gitattributes && cd v0.10.0 && for f in tokens.css componentes.css movimento.js diagnostico.js; do curl -fsSLO "https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/min/$f" || exit 1; done)
 ```
 
 - Troque o começo dos endereços da seção 5 por `/padrao/v0.10.0/` e mantenha o `integrity`: ele confere a cópia.

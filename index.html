@@ -2113,7 +2113,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
               <div class="sc-window"><iframe src="ui/exemplos/diagnostico.html" title="Exemplo: aba Diagnóstico" loading="lazy"></iframe></div>
               <p class="yn-hint">Escolha "Sistema interno" ou "Loja pública" e clique em Rodar diagnóstico: no sistema interno, 8 das 19 regras não se aplicam. <a href="ui/exemplos/diagnostico.html" target="_blank" rel="noopener">Abrir a tela inteira</a></p>
               <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico" aria-label="Diagnóstico"&gt;&lt;/section&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/diagnostico.js" integrity="sha384-LKWyk/qzhKuYwmi/PZ7si250PlngliJI/1z2+ZjefYXZTxGRW+o2Zxn8JnPYW2/3" crossorigin="anonymous" defer&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-dxxjN3yEajld09BfotLOp5HiogdWcVQN8zkQ0ZV2UGZqNQUI9QHiitO17DlGuHuS" crossorigin="anonymous" defer&gt;&lt;/script&gt;
 &lt;script src="/diagnostico-tela.js" defer&gt;&lt;/script&gt;
 
 // diagnostico-tela.js: num arquivo próprio, porque a CSP bloqueia script escrito dentro do HTML
@@ -2667,7 +2667,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
               <p class="yn-hint sc-mercado"><a href="https://slack.com/help/articles/205166337-Change-your-Slack-theme" target="_blank" rel="noopener">Slack</a>: cada pessoa monta as cores dela, e só ela vê.</p>
               <textarea data-code hidden>
 <!-- Em Configurações da conta > Aparência. Precisa do ui/cor.js, que só entra no projeto que usa este extra -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/cor.js" integrity="sha384-3YHYCVBAeXma9guWvQYaetNuybTHcBlVjSImKq2djVcG4xHc4tOkHXEFwTOt2oaW" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/cor.js" integrity="sha384-ayTjmNXFLRFQ+fYl8wY0mF1+72bU4shi/n0HcEchcRzyzU13ByfX83D+XdwB2YAt" crossorigin="anonymous" defer></script>
 
 <div class="yn-color">
   <div class="yn-swatches" role="radiogroup" aria-label="Cor do sistema">
@@ -2979,11 +2979,11 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Rd+baN790hEp62r0dtk92og7UoyRJ3Swt+95v02kj3+HffHdvK8uXJLlULJU+ReF" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-xBmv5xFrjod4XM/lhV9UxrojqKsqwcjGtbP8lgUToPTsF6uVEEAmTnoMhW9Myb4f" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-9HJtWy5UvcVkxuoCJMJZnUMA3/EAgjzPbDdGMWaDR40vjdnQS2xMBzfAmDfpC3vT" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-iDXFA4WtQfIzTdzp2+TcGEnNmX02/8fQEsvxJ021yauSC/U7Z1bjzUq7Dnlkol1U" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/movimento.js"></script>

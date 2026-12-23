@@ -1,5 +1,6 @@
 # Confere o que é fácil de esquecer ao mudar o padrão (ver CLAUDE.md):
 # - o integrity (SRI) de cada arquivo do padrão bate com o arquivo;
+# - a versão leve (ui/min) é a mesma de ui/, gerada de novo aqui;
 # - todo link do jsDelivr aponta para a versão atual, e todo arquivo citado por endereço existe;
 # - o bloco @theme do PADRAO-CPDTECH.md é idêntico ao de ui/tailwind.css;
 # - toda classe e todo token citado na documentação existe no CSS;
@@ -25,7 +26,7 @@ jobs:
       - name: integrity dos arquivos do padrão
         run: |
           erro=0
-          for f in tokens.css componentes.css diagnostico.js movimento.js cor.js; do
+          for f in min/tokens.css min/componentes.css min/diagnostico.js min/movimento.js min/cor.js; do
             certo="sha384-$(openssl dgst -sha384 -binary "ui/$f" | openssl base64 -A)"
             achados=$(grep -rhoE "ui/$f\" integrity=\"[^\"]+\"" --include='*.md' --include='*.html' --include='*.js' --exclude=CHANGELOG.md --exclude-dir=decisoes . | sed -E 's/.*integrity="([^"]+)"/\1/' | sort -u)
             if [ -z "$achados" ]; then echo "Nenhum integrity encontrado para ui/$f"; erro=1; fi
@@ -35,7 +36,15 @@ jobs:
           done
           sem=$(grep -rnoE '(src|href)="https://cdn\.jsdelivr\.net/gh/Yanunesxz/SystemDesing@[^"]+\.(css|js)"( [a-z]+="[^"]*")*' --include='*.md' --include='*.html' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -v ' integrity=' || true)
           if [ -n "$sem" ]; then echo "Link sem integrity:"; echo "$sem"; erro=1; fi
+          pesado=$(grep -rnoE '(src|href)="https://cdn\.jsdelivr\.net/gh/Yanunesxz/SystemDesing@[^"/]+/ui/[a-z]+\.(css|js)"' --include='*.md' --include='*.html' --include='*.js' --exclude=CHANGELOG.md --exclude-dir=decisoes . || true)
+          if [ -n "$pesado" ]; then echo "Link para o arquivo com comentários. O leve é o de ui/min/:"; echo "$pesado"; erro=1; fi
           exit $erro
+
+      - name: Versão leve (ui/min) igual à de ui
+        run: |
+          SAIDA="$(mktemp -d)"; export SAIDA
+          bash ui/min/gerar.sh
+          if ! diff -rq "$SAIDA" ui/min --exclude=gerar.sh; then echo "A versão leve está atrasada. Rode: bash ui/min/gerar.sh"; exit 1; fi
 
       - name: Links do jsDelivr na versão atual
         run: |
