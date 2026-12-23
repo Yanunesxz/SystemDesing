@@ -3480,13 +3480,13 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 
 /* A conversa cabe na tela: quem rola é a lista e as mensagens, e a caixa de escrever está sempre à vista. Ela fica com o que sobra
    da tela, então faixa de aviso, abas ou filtro em cima não empurram o campo para fora */
-.yn-content:has(> .yn-inbox) { display: flex; flex: 1 1 0; flex-direction: column; min-height: min(480px, 100dvh); padding-block-end: var(--yn-inbox-foot, var(--space-6)); }
+.yn-content:has(> .yn-inbox) { display: flex; flex: 1 0 auto; flex-direction: column; padding-block-end: var(--yn-inbox-foot, var(--space-6)); }
 .yn-content:has(> .yn-inbox) > .yn-segmented { align-self: start; }
-.yn-content > .yn-inbox { flex: 1 1 0; min-height: 0; }
+.yn-content > .yn-inbox { flex: 1 0 0px; min-height: min(320px, 100dvh - var(--topbar-height) - 2 * var(--space-4)); } /* com muita coisa em cima, ou o teclado aberto, ela não encolhe até sumir: aí a página rola */
 .yn-main:has(> .yn-content > .yn-inbox):has(> .yn-credit) { --yn-inbox-foot: var(--space-1); --yn-credit-pad: var(--space-1); } /* o crédito cabe na mesma tela sem tirar mensagem */
 
 @media (max-width: 768px) {
-  .yn-content:has(> .yn-inbox) { min-height: 0; padding-block-end: var(--yn-inbox-foot, var(--space-4)); }
+  .yn-content:has(> .yn-inbox) { padding-block-end: var(--yn-inbox-foot, var(--space-4)); }
 }
 
 .yn-inbox__list {
@@ -3627,6 +3627,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 .yn-bubble p { margin: 0; }
 .yn-bubble > p:has(+ .yn-bubble__meta:last-child):not(.yn-bubble__author) { display: inline; } /* o texto antes da hora: ela entra no fim da última linha */
 .yn-bubble > :is(img, video, audio), .yn-bubble > a > img { display: block; } /* foto e vídeo soltos: a hora embaixo, não ao lado */
+:where(.yn-bubble > :is(img, video), .yn-bubble > a > img) { max-width: 100%; height: auto; } /* foto sem tamanho saía do balão */
 
 .yn-bubble[data-from="me"] {
   align-self: flex-end;
@@ -5774,6 +5775,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   .yn-kpis > .yn-kpi:nth-child(odd) { padding-inline-start: 0; }
   .yn-kpis > .yn-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* Conversa e quadro têm a altura da tela: no papel, só sairia a primeira folha. Com a conversa aberta, a lista (outros clientes) não sai */
+  .yn-content.yn-content:has(> .yn-inbox) { display: block; }
   .yn-content.yn-content > :is(.yn-inbox, .yn-kanban) { height: auto; max-height: none; overflow: visible; }
   .yn-kanban.yn-kanban { grid-auto-columns: minmax(0, 1fr); }
   :is(.yn-thread, .yn-thread__body) { flex: none; overflow: visible; }

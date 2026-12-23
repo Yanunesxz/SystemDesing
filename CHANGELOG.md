@@ -121,7 +121,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   - `conferir-padrao.mjs`: contava o mesmo arquivo uma vez por regra. Ele e o `padrao.d.ts` reprovavam no ESLint recomendado.
 - **No celular, fechar o menu jogava a página para o começo** (de 300 para 0px no Chrome, 50 a 60px no Safari): o foco voltava para o botão da barra presa, e o navegador rolava até onde ela mora. O menu "…" da barra do topo fazia o mesmo. Agora o foco volta com `preventScroll`.
 - No celular, abrir e fechar a conversa jogava o foco no começo da página. Agora vai para o Voltar e, na volta, para a conversa que estava aberta.
-- **Conversa com faixa de aviso, abas ou filtro em cima: o campo de escrever saía da tela** (até 117px). A `.yn-inbox` direta no `.yn-content` agora ocupa o que sobra, e o crédito cabe junto.
+- **Conversa com faixa de aviso, abas ou filtro em cima: o campo de escrever saía da tela** (até 117px). A `.yn-inbox` direta no `.yn-content` agora ocupa o que sobra, e o crédito cabe junto. Com o teclado aberto ela não encolhe até sumir: a página rola.
 - Vazio alinhado à esquerda (`.yn-empty--start`) começava 16px depois da margem, fora da lista. No celular, a linha das abas parava 4px antes das bordas.
 - Clique duplo em Arquivar no menu "…" abria o menu da linha de baixo.
 - Conversa com o texto para leitor de tela em cada balão deixava mais de uma tela em branco no fim da página.
