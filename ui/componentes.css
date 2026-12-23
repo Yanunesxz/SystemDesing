@@ -587,7 +587,7 @@ button.yn-card--action {
    numa marca vermelha parecia "atrasado". Carregando: <span class="yn-kpi__icon yn-skeleton"></span>.
    <a class="yn-kpi" href="/atrasados"><span class="yn-kpi__icon" data-tone="danger"><i data-lucide="clock"></i></span><p class="yn-eyebrow">Atrasados</p>...</a> */
 .yn-kpi:has(> .yn-kpi__icon) { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--yn-kpi-gap, var(--space-3)); }
-.yn-kpi__icon ~ * { grid-column: var(--yn-kpi-text, 2); }
+.yn-kpi > .yn-kpi__icon ~ * { grid-column: var(--yn-kpi-text, 2); } /* com o pai na frente: solta, o navegador a testava na página toda, e a lista comprida travava a busca */
 .yn-kpi__icon ~ .yn-eyebrow { grid-column: 2; align-self: var(--yn-kpi-name, auto); }
 
 .yn-kpi__icon {
@@ -3482,7 +3482,14 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
    da tela, então faixa de aviso, abas ou filtro em cima não empurram o campo para fora */
 .yn-content:has(> .yn-inbox) { display: flex; flex: 1 0 auto; flex-direction: column; padding-block-end: var(--yn-inbox-foot, var(--space-6)); }
 .yn-content:has(> .yn-inbox) > .yn-segmented { align-self: start; }
-.yn-content > .yn-inbox { flex: 1 0 0px; min-height: min(320px, 100dvh - var(--topbar-height) - 2 * var(--space-4)); } /* com muita coisa em cima, ou o teclado aberto, ela não encolhe até sumir: aí a página rola */
+.yn-content > .yn-inbox { flex: 1 0 auto; min-height: min(320px, 100dvh - var(--topbar-height) - 2 * var(--space-4)); } /* com muita coisa em cima, ou o teclado aberto, ela não encolhe até sumir: aí a página rola */
+
+/* Quem pede altura é a conversa: topo, avisos dela, umas 5 linhas de mensagem e a caixa. A lista e a ficha ao lado ocupam o que ela der */
+@media screen {
+  .yn-content > .yn-inbox > :not(.yn-thread) { contain: size; }
+  .yn-content > .yn-inbox > .yn-thread > .yn-thread__body { flex-basis: 0px; min-height: 120px; }
+}
+
 .yn-main:has(> .yn-content > .yn-inbox):has(> .yn-credit) { --yn-inbox-foot: var(--space-1); --yn-credit-pad: var(--space-1); } /* o crédito cabe na mesma tela sem tirar mensagem */
 
 @media (max-width: 768px) {
@@ -3572,6 +3579,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   border-bottom: 1px solid var(--color-border);
 }
 
+.yn-thread > :is(.yn-thread__head, .yn-composer) { flex-shrink: 0; } /* só as mensagens encolhem: o topo não fica por cima do aviso */
 .yn-thread__title { flex: 1 1 96px; min-width: 0; }
 .yn-thread__title p { margin: 0; }
 .yn-thread__back { display: none; }
@@ -4862,12 +4870,16 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 }
 
 .yn-swap > :nth-child(2),
-:is(.yn-swap[data-on], [aria-pressed="true"] > .yn-swap, [data-state="done"] > .yn-swap) > :nth-child(1) {
+.yn-swap[data-on] > :nth-child(1),
+[aria-pressed="true"] > .yn-swap > :nth-child(1),
+[data-state="done"] > .yn-swap > :nth-child(1) {
   opacity: 0;
   transform: scale(0.5);
 }
 
-:is(.yn-swap[data-on], [aria-pressed="true"] > .yn-swap, [data-state="done"] > .yn-swap) > :nth-child(2) {
+.yn-swap[data-on] > :nth-child(2),
+[aria-pressed="true"] > .yn-swap > :nth-child(2),
+[data-state="done"] > .yn-swap > :nth-child(2) {
   opacity: 1;
   transform: none;
 }

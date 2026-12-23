@@ -5,6 +5,7 @@
 # - o bloco @theme do PADRAO-CPDTECH.md é idêntico ao de ui/tailwind.css;
 # - toda classe e todo token citado na documentação existe no CSS;
 # - nenhuma regra com :has() mira peça que se repete por linha (deixa a página lenta);
+# - nenhuma regra solta com "~ *" ou :nth-child() (faz a lista comprida recalcular inteira a cada letra da busca);
 # - todo ícone usado na vitrine tem o desenho dentro dela;
 # - regra de mouse que muda a tela não vale no toque;
 # - todo bloco do HTML fecha no lugar certo;
@@ -137,6 +138,34 @@ jobs:
                   p = partes(sel, " >+~\n")
                   if any(":has(" in x for x in p[:-1]) and repete.search(p[-1]):
                       print(f"ui/componentes.css:{css.count(chr(10), 0, m.end()) + 1}: {' '.join(sel.split())}"); erro = 1
+          sys.exit(erro)
+          PY
+
+      # ".yn-kpi__icon ~ *" solta é testada em todo elemento da página, e cada linha que entra ou sai de uma lista comprida
+      # recalcula as irmãs todas: a busca em 3 mil clientes foi de 125 para 555 ms por letra. Com o pai na frente, não.
+      - name: Nenhuma regra solta recalcula a lista inteira
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), open("ui/componentes.css", encoding="utf-8").read(), flags=re.S)
+          def corta(s, onde):  # só fora de parênteses: [(pedaço, o que vem depois)]
+              n, a, saida = 0, "", []
+              for c in re.sub(r"\s*([>+~])\s*", r"\1", " ".join(s.split())):
+                  n += (c in "([") - (c in ")]")
+                  if n == 0 and c in onde: saida.append((a.strip(), c)); a = ""
+                  else: a += c
+              return saida + [(a.strip(), "")]
+          def fora(x):
+              while "(" in x: x = re.sub(r"\([^()]*\)", "", x)
+              return x
+          erro = 0
+          for m in re.finditer(r"([^{};]+)\{", css):
+              for sel, _ in ([] if m[1].strip().startswith("@") else corta(m[1], ",")):
+                  k = corta(sel, " >+~")
+                  depende = ":nth-" in sel or any(c in ("~", "+") for _, c in k)
+                  presa = re.search(r"[.#\[]", fora(k[-1][0])) or any(c in (" ", ">") and re.search(r"[.#]", fora(x)) for x, c in k)
+                  if depende and not presa:
+                      print(f"ui/componentes.css:{css.count(chr(10), 0, m.end()) + 1}: {sel}"); erro = 1
           sys.exit(erro)
           PY
 

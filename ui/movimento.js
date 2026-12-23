@@ -532,7 +532,7 @@
     if (estavaAberto) fecharMenu(menu, false); else abrirMenu(menu, ev.detail === 0);
   }
 
-  var apertouEm = null, apertado = null, soFecha = false, fechouAgora = false, abriuAoApertar = null, abriuEm = 0;
+  var apertouEm = null, escrevia = false, apertado = null, soFecha = false, fechouAgora = false, abriuAoApertar = null, abriuEm = 0;
 
   /* O menu ou a folha que está por cima. iPhone com iOS 16 não conhece popover, e o seletor quebraria o script */
   function flutuando() {
@@ -548,6 +548,7 @@
   function apertou(ev) {
     var s = perto(ev.target, MENU + " > summary"), f = flutuando();
     apertouEm = ev.target; aperto++;
+    if (!perto(ev.target, "dialog, [role='dialog'], [popover]")) escrevia = naEscrita(ev.target); /* a janela ou o menu que a escrita abriu (prévia da foto, mensagens prontas) ainda é ela */
     apertado = s && s.parentNode.open ? s.parentNode : null;
     soFecha = fechouAgora = false;
     abriuAoApertar = null;
@@ -1473,8 +1474,12 @@
   /* ---------- 23. A conversa não puxa quem está lendo ---------- */
   /* <div class="yn-thread__body" role="log" tabindex="0" data-yn-follow>. Abre no fim. Chegou mensagem e a pessoa está no fim: acompanha.
      Está lendo lá em cima: fica onde está, e "2 novas" leva à primeira que ela não viu. Mensagem antiga que entra em cima não tira a
-     leitura do lugar. Mandou pela caixa de escrever: vai para o fim. */
+     leitura do lugar. Mandou pela caixa de escrever (mensagem, nota interna, arquivo que demora a subir): vai para o fim. */
   var conversas = [];
+  /* A caixa e o que vem depois das mensagens, no mesmo bloco: anexar, mensagens prontas, nota interna. Guardado ao apertar, porque o painel de anexar some antes de o arquivo chegar */
+  function naConversa(el, depois) { return conversas.some(function (c) { return c.parentNode && c.parentNode.contains(el) && (!depois || (!c.contains(el) && !!(c.compareDocumentPosition(el) & 4) && !perto(el, ".yn-thread__new"))); }); }
+  function naEscrita(el) { return !!perto(el, ".yn-composer") || naConversa(el, true); }
+  function largou(ev) { if (naConversa(ev.target)) escrevia = true; } /* arquivo solto em cima da conversa */
   function noFim(c) { return c.scrollHeight - c.scrollTop - c.clientHeight < 48; }
   function irAoFim(c) { c.scrollTop = c.scrollHeight; }
   function acompanhadas(area) { conversas.forEach(function (c) { if (area.contains(c) && c._ynLendo.fim) irAoFim(c); }); }
@@ -1503,7 +1508,7 @@
     b.setAttribute("aria-label", n + (n > 1 ? " novas mensagens" : " nova mensagem") + ". Ir para ela" + (n > 1 ? "s" : ""));
   }
   function acompanhar(c) {
-    var b = [].slice.call(c.querySelectorAll(".yn-bubble")), v = c._ynLendo, i, novas, ultima = b[b.length - 1];
+    var b = [].slice.call(c.querySelectorAll(".yn-bubble")), v = c._ynLendo, i, novas, ultima;
     if (!v) {
       v = c._ynLendo = { fim: true, novas: [], baloes: [] };
       conversas.push(c);
@@ -1514,7 +1519,8 @@
     if (i < 0) { v.fim = true; semNovas(v); } /* abriu, ou é outra conversa */
     else {
       novas = b.slice(b.indexOf(v.baloes[i]) + 1).filter(function (m) { return v.baloes.indexOf(m) < 0; });
-      if (novas.length && ultima.getAttribute("data-from") === "me" && (perto(apertouEm, ".yn-composer") || perto(doc.activeElement, ".yn-composer"))) { v.fim = true; semNovas(v); }
+      ultima = novas.filter(function (m) { return m.getAttribute("data-from") !== "system"; }).pop(); /* "Ana assumiu a conversa" pode vir depois da minha */
+      if (ultima && /^(me|note)$/.test(ultima.getAttribute("data-from")) && (escrevia || naEscrita(doc.activeElement))) { v.fim = true; semNovas(v); }
       if (!v.fim && b[0] !== v.baloes[0] && c.contains(v.baloes[0])) c.scrollTop = v.topo + c.scrollHeight - v.altura; /* entraram antigas em cima */
       if (!v.fim && novas.length) { v.novas = v.novas.concat(novas); contarNovas(c, v); }
     }
@@ -2059,6 +2065,7 @@
     global.addEventListener("mousedown", engolir, true);
     doc.addEventListener("click", barrar, true);
     doc.addEventListener("pointerdown", apertou, true);
+    doc.addEventListener("drop", largou, true);
     doc.addEventListener("pointerup", soltou, true);
     doc.addEventListener("click", anotarEndereco, true);
     doc.addEventListener("auxclick", anotarEndereco, true);
