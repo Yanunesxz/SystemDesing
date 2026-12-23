@@ -165,7 +165,7 @@
   @media (max-width: 640px) { .sc-cols { grid-template-columns: minmax(0, 1fr); } }
 
   .sc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--space-4); }
-  @media (min-width: 769px) { .sc-swatches[data-swatches="status"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } } /* em cima a letra, embaixo o sinal, cada um no seu par */
+  @media (min-width: 900px) { .sc-swatches[data-swatches="status"] > :nth-child(5) { grid-column-start: 1; } } /* em cima a letra, embaixo o sinal, cada um no seu par */
   .sc-swatch { display: grid; gap: 2px; padding: 0; background: none; border: 0; font: inherit; text-align: left; color: var(--color-text); cursor: pointer; }
   .sc-swatch__color { height: 56px; margin-bottom: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
   .sc-swatch:hover .sc-swatch__color { border-color: var(--color-border-field); }
@@ -642,7 +642,7 @@
                   <details class="yn-accordion">
                     <summary>Ver o código da cor</summary>
                     <div class="yn-stack yn-stack--sm">
-                      <pre class="sc-snippet" id="snippet" tabindex="0"></pre>
+                      <pre class="sc-snippet" id="snippet" tabindex="0" style="white-space: pre-wrap"></pre>
                       <button class="yn-btn yn-btn--secondary" id="copy-theme" type="button" style="justify-self: start"><i data-lucide="copy"></i>Copiar CSS</button>
                     </div>
                   </details>
@@ -1210,7 +1210,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card sc-card--wide" id="indicadores">
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Indicadores</h3><p>Abre com um risco em tinta, separa com risco fino e tem um número que manda. O dinheiro tem dois pesos, como a assinatura CPDTech. Cada número abre a lista dele; no celular vira lista.</p></div>
+              <div class="sc-card__titles"><h3>Indicadores</h3><p>Abre com um risco em tinta, separa com risco fino e tem um número que manda. O dinheiro tem dois pesos, como a assinatura CPDTech. Cada número abre a lista dele. No celular, um embaixo do outro.</p></div>
             </div>
             <div class="sc-demo">
               <div class="yn-kpis">
@@ -1237,7 +1237,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                     <div class="yn-field yn-field--sheet"><label class="yn-label" for="lista-ordem">Ordenar por</label><select class="yn-input" id="lista-ordem" data-ordenar><option data-coluna="0" data-sentido="ascending">Prazo de envio</option><option>Mais novos</option><option data-coluna="1" data-sentido="descending">Maior total</option></select></div>
                     <div class="yn-filters__footer"><button class="yn-btn yn-btn--secondary" type="button" data-limpar>Limpar</button><button class="yn-btn yn-btn--primary" type="button" popovertarget="lista-filtros" popovertargetaction="hide">Ver pedidos</button></div>
                   </form>
-                  <div class="yn-toolbar__end"><button class="yn-btn yn-btn--ghost yn-btn--icon yn-tooltip" type="button" data-tooltip="Baixar planilha" aria-label="Baixar planilha"><i data-lucide="download"></i></button></div>
+                  <div class="yn-toolbar__end"><button class="yn-btn yn-btn--ghost yn-btn--icon yn-tooltip" type="button" data-tooltip="Baixar planilha" aria-label="Baixar planilha" data-toast="Aqui baixaria a planilha."><i data-lucide="download"></i></button></div>
                 </div>
                 <div class="yn-table-wrap">
                   <div class="yn-bulk" role="group" aria-label="Ações dos pedidos selecionados" hidden>
@@ -1422,8 +1422,8 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
             <div class="sc-demo">
               <div class="yn-row" data-chips>
-                <span class="yn-filter" data-applied><button type="button">Canal <strong>Mercado Livre +1</strong></button><button type="button" aria-label="Tirar o filtro Canal" data-tirar="Canal"><i data-lucide="x"></i></button></span>
-                <span class="yn-filter" data-applied><button type="button">Período <strong>Dezembro</strong></button><button type="button" aria-label="Tirar o filtro Período" data-tirar="Período"><i data-lucide="x"></i></button></span>
+                <span class="yn-filter" data-applied><button type="button" data-toast="Aqui abriria a escolha do canal.">Canal <strong>Mercado Livre +1</strong></button><button type="button" aria-label="Tirar o filtro Canal" data-tirar="Canal"><i data-lucide="x"></i></button></span>
+                <span class="yn-filter" data-applied><button type="button" data-toast="Aqui abriria a escolha do período.">Período <strong>Dezembro</strong></button><button type="button" aria-label="Tirar o filtro Período" data-tirar="Período"><i data-lucide="x"></i></button></span>
                 <button class="yn-filter" type="button">Representante</button>
                 <button class="yn-btn yn-btn--link" type="button" data-clear-chips>Limpar</button>
               </div>
@@ -1511,10 +1511,10 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
             </div>
             <div class="sc-demo">
               <div class="sc-banners">
-                <div class="yn-banner" data-tone="info" role="status"><i data-lucide="flask-conical"></i><p>Modo demonstração: os dados são de exemplo e nada é gravado.</p><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button">Sair da demonstração</button></div>
+                <div class="yn-banner" data-tone="info" role="status"><i data-lucide="flask-conical"></i><p>Modo demonstração: os dados são de exemplo e nada é gravado.</p><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-toast="Aqui abriria o sistema de verdade.">Sair da demonstração</button></div>
                 <div class="yn-banner" data-tone="warning" role="status"><i data-lucide="wifi-off"></i><p>Sem internet. Os pedidos ficam guardados no aparelho e sobem quando a conexão voltar.</p></div>
                 <div class="yn-banner" data-tone="info" role="status"><i data-lucide="refresh-cw"></i><p>Tem uma versão nova do sistema.</p><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-toast="Aqui a página abriria na versão nova.">Atualizar agora</button></div>
-                <div class="yn-banner" data-tone="danger" role="status"><i data-lucide="plug-zap"></i><p>Integração com o ERP parada desde 09:12. Os pedidos novos estão na fila e nada se perdeu.</p><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button">Ver detalhes</button></div>
+                <div class="yn-banner" data-tone="danger" role="status"><i data-lucide="plug-zap"></i><p>Integração com o ERP parada desde 09:12. Os pedidos novos estão na fila e nada se perdeu.</p><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-toast="Aqui abriria a tela da integração.">Ver detalhes</button></div>
               </div>
             </div>
           </article>
@@ -1556,7 +1556,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
               </div>
               <p class="yn-hint">Campo sem valor mostra "—" sozinho: a ficha nunca fica com buraco.</p>
 
-              <dialog class="yn-modal" id="demo-motivo" aria-labelledby="demo-motivo-titulo">
+              <dialog class="yn-modal" id="demo-motivo" aria-labelledby="demo-motivo-titulo" data-yn-guard="Descartar o motivo?">
                 <form method="dialog" class="yn-stack yn-stack--sm" data-reason-form>
                   <div class="yn-dialog__header" style="margin-bottom: 0">
                     <h2 id="demo-motivo-titulo">Reprovar o desconto?</h2>
@@ -1564,7 +1564,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                   </div>
                   <div class="yn-field">
                     <label class="yn-label" for="motivo">Motivo (o representante vai ler)</label>
-                    <textarea class="yn-input" id="motivo" required minlength="10" placeholder="Ex.: margem abaixo do mínimo. Ofereça 8% e frete pago."></textarea>
+                    <textarea class="yn-input" id="motivo" required minlength="10" autofocus placeholder="Ex.: margem abaixo do mínimo. Ofereça 8% e frete pago."></textarea>
                     <span class="yn-hint">Pelo menos 10 letras.</span>
                   </div>
                   <div class="yn-dialog__footer" style="margin-top: 0">
@@ -2026,7 +2026,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                 <div><dt>Entra quando</dt><dd>Chega mais de uma foto por vez: devolução da loja virtual, conferência de entrega, conversa no WhatsApp.</dd></div>
                 <div><dt>Fica de fora quando</dt><dd>É um documento só e o nome dele importa: use a linha de arquivo, que mostra o nome inteiro.</dd></div>
               </dl>
-              <div class="sc-cols">
+              <div class="sc-cols" style="grid-template-columns: minmax(0, 1fr)">
                 <div class="yn-stack yn-stack--sm">
                   <p class="yn-label" id="demo-devolucao">Devolução do pedido 4821, da Shopee</p>
                   <ul class="yn-gallery" aria-labelledby="demo-devolucao" data-limit="6">
@@ -2370,8 +2370,8 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
                       <div><dt>E-mail financeiro</dt><dd></dd></div>
                     </dl>
                     <div class="yn-row">
-                      <button class="yn-btn yn-btn--secondary yn-btn--sm" type="button"><i data-lucide="phone"></i>Ligar</button>
-                      <button class="yn-btn yn-btn--secondary yn-btn--sm" type="button"><i data-lucide="message-circle"></i>WhatsApp</button>
+                      <button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-toast="Aqui ligaria para o cliente."><i data-lucide="phone"></i>Ligar</button>
+                      <button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-toast="Aqui abriria a conversa."><i data-lucide="message-circle"></i>WhatsApp</button>
                     </div>
                   </div>
                 </aside>
@@ -2768,7 +2768,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
             </div>
             <div class="sc-demo">
               <iframe class="sc-mov-quadro" src="ui/exemplos/pedidos.html?status=todos" name="exemplo-volta" title="Lista de pedidos de exemplo" loading="lazy"></iframe>
-              <p class="yn-hint">Role a lista, abra um pedido e volte pelo "Pedidos" que fica em cima do título, ou pelo Voltar do navegador. Funciona com páginas separadas e com roteador, mesmo que os pedidos cheguem depois da tela. Se a pessoa rolar antes, quem manda é ela.</p>
+              <p class="yn-hint">Role a lista, abra um pedido e volte pelo "Pedidos" pequeno, no alto dele, ou pelo Voltar do navegador. O "Pedidos" do menu começa de novo. Funciona com páginas separadas e com roteador, mesmo que os pedidos cheguem depois da tela. Se a pessoa rolar antes, quem manda é ela.</p>
               <p class="yn-hint sc-mercado">A <a href="https://developer.apple.com/documentation/uikit/uitableviewcontroller/clearsselectiononviewwillappear" target="_blank" rel="noopener">Apple</a>, em toda lista do iPhone: a linha fica marcada até você voltar. O <a href="https://baymard.com/blog/back-button-expectations" target="_blank" rel="noopener">Baymard</a> testou lojas com gente de verdade: quando o Voltar cai no topo da lista, a pessoa se perde e larga.</p>
             </div>
             <textarea data-code hidden readonly aria-hidden="true">
@@ -4188,7 +4188,7 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-0JW36D2wiiFZKgX49X3QOgl36CcBim8igfGn2Bl1SMI0JetIirMEUtnefyXQF39H" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-9eZsWAZZNu1b6DtNeiVebu1++oqxanmmrbgSJTe0zZ7l0F0uV9/AVQdXPlrsGBY+" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-dVliEw0v1O0maUIeA4ZXY5DcSscA2clLdGK/pNB/Rmf7VjDT0ex91UqMSss65Cg1" crossorigin="anonymous" defer></script>
@@ -4258,7 +4258,7 @@ YNMovimento.avisar("Chegou o pedido 4822.", { acao: "Ver", executar: () => YNMov
       var ficam = [], estilo = "";
       classes.split(/\s+/).forEach(function (c) { if (ARRANJO[c]) estilo = ARRANJO[c]; else if (c.indexOf("sc-") !== 0) ficam.push(c); });
       return (ficam.length ? ' class="' + ficam.join(" ") + '"' : "") + (estilo ? ' style="' + estilo + '"' : "");
-    }).replace(/ data-(?:demo-shell|demo|toast|toque|chips|clear-chips|tirar|segmented|pages|page-label|page|kanban|move|qty|grade|long-form|form-status|form-cancel|reason-form|largura|valor|area)(?:="[^"]*")?(?=[\s>])/g, "");
+    }).replace(/ data-(?:demo-shell|demo|toast|toque|chips|clear-chips|tirar|segmented|pages|page-label|page|kanban|move|qty|grade|long-form|form-status|form-cancel|reason-form|largura|valor|area)(?:="[^"]*")?(?=[\s>])/g, "").replace(/ href="#[a-z-]+"/g, ' href="/caminho"'); /* o endereço daqui não existe no sistema */
   }
 
   var codeId = 0;

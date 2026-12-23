@@ -1271,6 +1271,7 @@ html:has(.yn-data) { scroll-padding-block: calc(var(--row-height) + var(--space-
   .yn-content > .yn-tabs[hidden] + .yn-data { margin-block-start: calc(var(--space-4) * -1); border-block-start: 0; } /* lista vazia, sem abas: encosta na barra do topo sem risco dobrado */
   .yn-content > .yn-data > .yn-toolbar { padding-inline: var(--space-4); }
   .yn-content > .yn-data > .yn-data__foot { border-radius: 0; }
+  .yn-content > .yn-data > .yn-data__foot > .yn-btn:last-child:not(.yn-btn--ghost, .yn-btn--link) { margin-inline-end: var(--space-2); }
 }
 
 @container (max-width: 48rem) {
@@ -1281,6 +1282,7 @@ html:has(.yn-data) { scroll-padding-block: calc(var(--row-height) + var(--space-
   .yn-data > .yn-toolbar { padding-inline: var(--space-4); }
   .yn-data > .yn-toolbar > .yn-toolbar__end { display: none; } /* planilha e colunas são coisa de computador. Precisa no celular? Ponha fora do __end */
   .yn-data__foot { flex-wrap: nowrap; }
+  .yn-data__foot > .yn-btn:last-child:not(.yn-btn--ghost, .yn-btn--link) { margin-inline-end: var(--space-2); } /* "Mostrar mais" termina na linha do "Filtros" de cima */
 }
 
 /* Barra em cima da lista: busca, filtros e ações. Fora do .yn-data também serve. Quebra sozinha.
@@ -4097,6 +4099,7 @@ body:has(> .yn-fab) .yn-content { padding-bottom: calc(56px + var(--space-8)); }
 
 .yn-columns__col {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* data mais larga que a barra passa dela por igual, sem empurrar as outras colunas */
   grid-template-rows: calc(var(--yn-col-h) + var(--yn-col-top)) auto;
   gap: 6px;
   justify-items: center;
@@ -6278,7 +6281,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
    <progress class="yn-progress"> depois da foto. Não enviou: <li data-state="error"> e a miniatura é um botão com data-yn-retry. */
 .yn-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(5rem, 44%), 1fr)); /* em rem: com a letra do aparelho grande, a miniatura cresce junto */
+  grid-template-columns: repeat(auto-fill, minmax(min(6rem, 44%), 1fr)); /* em rem: com a letra do aparelho grande, a miniatura cresce junto */
   gap: var(--space-2);
   margin: 0;
   padding: 0;

@@ -105,7 +105,7 @@
           </div>
           <table class="yn-table yn-table--list yn-table--fixed">
             <!-- As que ficam sempre somam 766px, o que sobra num monitor de 1057px com o menu aberto. Mais que isso, a lista rola de lado e esconde o total -->
-            <colgroup><col style="width: 40px"><col style="width: 200px"><col style="width: 66px"><col data-col="extra" style="width: 180px"><col data-col="support" style="width: 104px"><col style="width: 184px"><col style="width: 132px"><col data-col="extra" style="width: 60px"><col style="width: 116px"><col style="width: 44px"></colgroup>
+            <colgroup><col style="width: 40px"><col style="width: 201px"><col style="width: 62px"><col data-col="extra" style="width: 166px"><col data-col="support" style="width: 104px"><col style="width: 184px"><col style="width: 132px"><col data-col="extra" style="width: 50px"><col style="width: 103px"><col style="width: 44px"></colgroup>
             <thead>
               <tr>
                 <th class="yn-table__check"><label><input type="checkbox" data-yn-all aria-label="Selecionar todos"></label></th>
@@ -319,7 +319,7 @@
       if (b) return YNMovimento.avisar(b.dataset.avisar);
       if (!a || a.hasAttribute("aria-current")) return;
       e.preventDefault(); /* link sem tela atrás: mudo, parece quebrado */
-      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || (a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
+      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || ((a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || {}).firstChild || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
     });
     if (window.lucide) lucide.createIcons();
 

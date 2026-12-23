@@ -236,7 +236,7 @@
       if (b) return YNMovimento.avisar(b.dataset.avisar);
       if (!a || a.hasAttribute("aria-current")) return;
       e.preventDefault(); /* link sem tela atrás: mudo, parece quebrado */
-      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || (a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
+      YNMovimento.avisar("Neste exemplo, \u201c" + (a.title || ((a.querySelector(".yn-eyebrow, .yn-links__text, .yn-ranking__name") || {}).firstChild || a).textContent).trim().replace(/\s+/g, " ") + "\u201d não abre.");
     });
     document.querySelector("[data-sair]").addEventListener("click", function (e) { e.currentTarget.closest("div").remove(); YNMovimento.avisar("Você saiu do iPhone."); });
   });
