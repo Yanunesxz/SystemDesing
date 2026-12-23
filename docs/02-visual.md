@@ -45,15 +45,15 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-1VUJwkkh1x3HpO3p5NttV11OaQdyrUgcEDwtufqAyxbuHTFcNByegp7896yxw2+V" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-TBH540uFzyAzTJtyn5REzsnxMhiaVBLMhL58+K8Bc0NKQUiGy3tzXhK4TJ681UIm" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-HhDftP583JnB1UixwFLMxVYuJk6vgaRLL3D0y9W1L3aUpncAcHKgeO+tYBqUeSUd" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-sKFKxL4Ahct3nS8hgcuckMk5FuDZF90v+GV1g4/rrE7IN9HpXnUSMWfD0y8YirD0" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
 O [`tema.js`](../templates/tema.js) aplica o que a pessoa escolheu em [Aparência](#aparência-o-que-a-pessoa-escolhe) antes de a tela aparecer: sem ele, a tela pisca no tema errado. Fica num arquivo porque a CSP bloqueia script escrito dentro do HTML. O `interactive-widget` faz o rodapé do formulário subir com o teclado do celular. O [`movimento.js`](#o-script-uimovimentojs) liga o que o CSS sozinho não faz: teclado nos menus, seleção em lote, pergunta antes de excluir, aviso com Desfazer e botão que trava enquanto grava.
 
-Os links apontam para a versão leve ([`ui/min/`](../ui/min/)): o mesmo código sem comentário, com metade do peso (46 KB no lugar de 94, já comprimido). Para ler, use os arquivos de [`ui/`](../ui/), que têm o HTML de cada peça no comentário.
+Os links apontam para a versão leve ([`ui/min/`](../ui/min/)): o mesmo código sem comentário, com metade do peso (59 KB no lugar de 126, já comprimido). Para ler, use os arquivos de [`ui/`](../ui/), que têm o HTML de cada peça no comentário.
 
 **Prefere não depender do CDN?** Copie `tokens.css`, `componentes.css` e `movimento.js` de `ui/min/` da tag para uma pasta com o número da versão no próprio site (ex.: `public/padrao/v0.10.0/`) e aponte os links para lá, com o mesmo `integrity`. O comando pronto está no fim do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md): ele cria junto o `.gitattributes` da pasta, sem o qual o Git do Windows troca o fim de linha da cópia e o navegador recusa os arquivos. Nunca edite a cópia. É o melhor caminho para sistema em produção: CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo.
 
@@ -320,7 +320,10 @@ Todos em [`ui/componentes.css`](../ui/componentes.css), com prefixo `yn-`. Cada 
 | | Vidro (extra) | `.yn-glass` (barra sua que flutua), dentro de `data-glass="on"`; ver [Vidro](extras/vidro.md) |
 | | Áreas | `.yn-content` (largura toda), `.yn-content--narrow` (formulário e texto), `.yn-container` (área que responde ao próprio espaço) |
 | | Mostrar em parte | `.yn-only-wide` (só no computador), `.yn-only-narrow` (só no celular), `.yn-only-light` e `.yn-only-dark` (só num tema), `.yn-sr-only` (só para o leitor de tela) |
-| | Movimento | `.yn-pop` (extra: pulso no que é raro), `.yn-swap` (troca de ícone), `.yn-reveal` (extra: imagem que se revela), `.yn-peek` (extra: ficha ao lado), `data-yn-expand` / `data-yn-collapse` (card que cresce até o detalhe), `data-yn-copy` (copiar), `data-motion="off"` (desliga); ver [Movimento](#movimento) |
+| | Fim de um fluxo | `.yn-done` > `.yn-done__head` (`.yn-done__title` e `.yn-done__value`), `.yn-done__text`, `.yn-dl`, `.yn-done__actions`; `data-state="partial"` quando ficou coisa para trás. Ver [O fim de um fluxo](#o-fim-de-um-fluxo) |
+| | Passos | `.yn-flow` > um `<section>` por passo, os outros com `hidden` |
+| | Resposta de IA (extra) | `.yn-stream` (`--yn-lines`, `data-placeholder`). Ver [resposta de IA](extras/resposta-de-ia.md) |
+| | Movimento | `.yn-opening` (a abertura), `.yn-pop` (extra: pulso no que é raro), `.yn-swap` (troca de ícone), `.yn-reveal` (extra: imagem que se revela), `.yn-peek` (extra: ficha ao lado), `data-yn-expand` / `data-yn-collapse` (card que cresce até o detalhe), `data-yn-copy` (copiar), `data-motion="off"` (desliga); ver [Movimento](#movimento) |
 | | Crédito | `.yn-credit` |
 
 ## Qual botão usar
@@ -682,13 +685,13 @@ Medido nas telas de exemplo, com o processador 4 vezes mais lento: 92 cliques, m
 
 ## Movimento
 
-O movimento serve para três coisas: **confirmar** que deu certo, **guiar o olho** quando a tela muda e **mostrar o que está na frente**. Fora isso, ele não existe. O motivo está em [decisoes/0013](../decisoes/0013-movimento-com-regra.md).
+O movimento serve para três coisas: **confirmar** que deu certo, **guiar o olho** quando a tela muda e **mostrar o que está na frente**. Fora isso, ele não existe. O motivo está em [decisoes/0013](../decisoes/0013-movimento-com-regra.md); o acabamento (de onde a janela sai, voltar para a lista, passos, fim de um fluxo), em [decisoes/0022](../decisoes/0022-acabamento-de-movimento.md).
 
 **A pergunta que decide:** *se eu tirar esta animação, a pessoa perde alguma informação?* Se não perde, tire.
 
 ### As três regras
 
-1. **Quanto mais se usa, menos se mexe.** Dezenas de vezes por dia (menu, busca, aba, filtro, tema, salvar): sem animação, ou até 120 ms. Algumas vezes por hora (janela, aviso): até 200 ms. Raro (venda ganha, meta batida): até 400 ms, que é teto, não meta. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
+1. **Quanto mais se usa, menos se mexe.** Dezenas de vezes por dia (menu, busca, aba, filtro, tema, salvar): sem animação, ou até 120 ms. Algumas vezes por hora (janela, aviso, passo): até 200 ms para entrar e 120 para sair. Raro (abertura do login, fim de um fluxo, meta batida): até 400 ms, que é teto, não meta. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
 2. **A animação nunca segura o clique.** A tela responde primeiro; o movimento acompanha. É a [regra da Apple](https://developer.apple.com/design/human-interface-guidelines/motion): ninguém espera uma animação acabar para poder fazer alguma coisa.
 3. **Quem pede menos movimento é atendido.** O padrão segue o "reduzir movimento" do aparelho e aceita `<html data-motion="off">` como preferência guardada da pessoa. Nos dois casos tudo abre na hora; só o "carregando" continua girando.
 
@@ -697,12 +700,14 @@ O movimento serve para três coisas: **confirmar** que deu certo, **guiar o olho
 | Token | Valor | Uso |
 |---|---|---|
 | `--duration-fast` | 120 ms | Cor, borda, toque do botão, ficha ao lado |
-| `--duration-normal` | 200 ms | Janela, aviso, troca de ícone, cartão que cresce |
-| `--duration-slow` | 400 ms | O teto: a foto que se revela e o pulso do que é raro |
+| `--duration-normal` | 200 ms | Janela, aviso, passo, foto e cartão que crescem, troca de ícone |
+| `--duration-slow` | 400 ms | O teto: a abertura, o fim de um fluxo, a foto que se revela e o pulso do que é raro |
 | `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | A curva padrão: sai rápido e pousa devagar |
+| `--ease-move` | `cubic-bezier(0.2, 0, 0, 1)` | O que já está na tela e anda de um ponto a outro: a foto que cresce |
+| `--ease-draw` | `cubic-bezier(0.5, 0.5, 0.2, 1)` | O risco que corre. Só da abertura (`.yn-opening`) e do fim (`.yn-done`) |
 | `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Passa um pouco do ponto e volta: só o pulso |
 
-Nunca escreva duração ou curva na mão. No Tailwind: `duration-120`, `duration-200`, `duration-400`, `ease-out` e `ease-spring`.
+Nunca escreva duração ou curva na mão. No Tailwind: `duration-120`, `duration-200`, `duration-400`, `ease-out`, `ease-move` e `ease-spring`.
 
 ### Os detalhes, e quem faz assim
 
@@ -719,6 +724,13 @@ Cada um está funcionando na [vitrine](https://systemdesing.vercel.app/#moviment
 | Botão grande e perto (lei de Fitts) | Alvo longe ou pequeno erra e cansa | `.yn-btn--block` logo abaixo do último campo, em formulário curto (login, pagamento); 44px no dedo | Apple |
 | Poucas opções (lei de Hick) | Quanto mais opção, mais a pessoa demora | No menu ficam as ações mais usadas, com ícone; o resto vai para "Mais opções" ou sai | Apple |
 | Resposta em até 200 ms | Passou disso, parece que travou | [Resposta na hora](#resposta-na-hora-o-clique-não-trava); `YNMovimento.naHora(...)` mostra o resultado antes de o servidor confirmar | Google |
+| A janela sai de onde a pessoa clicou | O olho já está ali. Ao fechar, a linha em que ela estava fica marcada por um instante | Nada a fazer: vale em `.yn-modal`, `.yn-drawer`, `.yn-sheet` e `YNMovimento.perguntar` | Ant Design, Apple, Atlassian |
+| [Voltou, está no mesmo lugar](#voltar-para-a-lista) | Ninguém procura de novo onde parou | `<a href="/pedidos" data-yn-back>` na ficha. Na lista, nada a fazer | Apple, em toda lista do iPhone. O Baymard testou o contrário e a pessoa se perde |
+| Mostrar o que acabou de ser criado | "Cadê o pedido que eu fiz?" | `YNMovimento.mostrar("pedido-4821")` | Atlassian |
+| [Um passo empurra o outro](#passos-numa-janela) | A pessoa sente se foi ou se voltou | `.yn-flow` | Google, Shopify, Microsoft |
+| A conversa entra por cima da lista, no celular | Diz qual está na frente e para onde o Voltar leva | Nada a fazer: `data-view="thread"` na `.yn-inbox` | O iPhone, e quem o imita (Flutter, Ionic) |
+| [O fim fica na tela](#o-fim-de-um-fluxo) | O que levou minutos para fazer não termina num aviso que some em 4 segundos | `.yn-done` | Governo britânico, Ant Design, Stripe, Shopify |
+| A abertura | A assinatura do padrão em movimento: o risco corre e o título sai de trás dele | `.yn-opening` no `.yn-login` e no primeiro `.yn-block` de uma proposta. Uma vez só; dentro da casca não faz nada | Apple (página do iPhone) e Deutsche Bahn (a linha da marca). Login de empresa grande costuma ficar parado: é escolha de marca, e sai tirando a classe |
 
 **Extra, só no projeto que pede** ([base e extras](00-processo-de-criacao.md#base-e-extras)):
 
@@ -728,6 +740,9 @@ Cada um está funcionando na [vitrine](https://systemdesing.vercel.app/#moviment
 | [Cartão que cresce](extras/movimento-de-vitrine.md) | Poucos cartões grandes, com foto; abre um, olha e volta | `data-yn-expand` no card | App de consumo e loja. Nenhuma das 13 ferramentas de trabalho que lemos fala dele na própria ajuda |
 | [Foto que se revela](extras/movimento-de-vitrine.md) | Foto de produto em página de venda | `.yn-reveal` no `<img>` | Site de propaganda |
 | Pulso na confirmação | O que acontece no máximo uma vez por dia: venda ganha, meta batida, mês fechado | `{ pulso: true }` no `salvar` ou `data-pulse` no botão | Atlassian (só no que é raro) |
+| [Resposta de IA que chega aos pedaços](extras/resposta-de-ia.md) | A tela mostra a IA escrevendo | `.yn-stream` + `YNMovimento.receber(p)` | Vercel (Streamdown e AI SDK) |
+| [Som](extras/som.md) | Os olhos estão em outro lugar: conferência com leitor de código, balcão esperando pedido | `ui/som.js` | Honeywell, Uber Eats, Goomer, Shopify |
+| [Foto que cresce da miniatura](extras/fotos-e-audio.md#ver-grande) | Já vem no extra de fotos. Visor seu: `YNMovimento.crescer` | `data-yn-view` | Apple, Microsoft, Ant Design |
 
 **Ficou de fora, e por quê:**
 
@@ -739,6 +754,60 @@ Cada um está funcionando na [vitrine](https://systemdesing.vercel.app/#moviment
 | Ondinha no toque (Android) | É a assinatura do Google. Dura 450 ms e não diz nada que escurecer na hora já não diga. O próprio Google já a marca como aposentada |
 | Bloco que sobe ao aparecer na tela; cartão que se mexe com o mouse em cima | É o que mais parece feito por IA, e não diz nada a quem usa. Está no guia da própria Anthropic |
 | Botão em pílula e canto de 20px | Moda de 2026: não muda leitura nem velocidade |
+| Rastro no que corre (motion blur) | O nosso movimento dura de 120 a 200 ms: o olho já junta sozinho. Nenhuma ferramenta de trabalho que abrimos mostra rastro |
+| Camadas em velocidades diferentes (parallax) | Depende de rolar a página, enjoa parte das pessoas e não diz nada sobre o pedido. Ficou só o que o iPhone faz na conversa do celular: a tela de trás anda menos |
+| Palavra com outra cena ou brilho correndo por dentro (track matte) | Repete sem parar e gasta o aparelho o tempo todo. Aqui a página parada gasta zero |
+| Imagem que pica (glitch) | Num sistema parece erro de verdade, e a pessoa liga para o suporte. Tela que pisca ainda põe em risco quem tem epilepsia ([WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)) |
+| Granulado de filme (grain) | Atrás de letra de 14px, disputa com o número que a pessoa precisa ler. A Microsoft, que usa, deixa só no menu que abre e fecha |
+| Brilho em volta (glow) | Quem usa a sério usa como sinal de que a IA está escrevendo, não como enfeite. Em botão e fundo é o que mais parece feito por IA |
+| Título que surge de trás do risco em tela de trabalho | A tela abre dezenas de vezes por dia: vira espera. Só no que é raro, pela `.yn-opening` |
+
+### Voltar para a lista
+
+A pessoa abre o pedido, olha e volta. A linha aparece na mesma altura da tela, marcada, com o filtro de antes. Vale com páginas separadas e com roteador, mesmo que os pedidos cheguem depois da tela. Se ela rolar, tocar ou digitar antes, o script desiste: quem manda é ela.
+
+```html
+<!-- Na ficha -->
+<nav class="yn-breadcrumb" aria-label="Você está em"><ol><li><a href="/pedidos" data-yn-back>Pedidos</a></li><li aria-current="page">4821</li></ol></nav>
+```
+
+- **A lista não muda nada** se é uma `.yn-table` com `.yn-table__main` ou um `.yn-kanban`. Em outra lista de links, ponha `data-yn-return` na caixa dela.
+- **React:** `<Link to={YNMovimento.voltarPara("/pedidos")} data-yn-back>`. O endereço já vem com o filtro, desde que ele esteja no endereço, como o padrão pede ([Lista de trabalho](#lista-de-trabalho)).
+- **Roteador que sobe a página para o topo** depois de trocar a tela não atrapalha: por 200 ms a linha volta para a altura dela.
+- O que fica guardado é só o endereço e a altura, na aba, até fechar.
+
+**Criou, moveu ou chegou?** `YNMovimento.mostrar("pedido-4821")` leva a lista até a linha e marca por 1,6 s. Devolve `false` se ela não apareceu, e quase sempre é o filtro que esconde: diga isso no aviso. O que chega sozinho leva `{ rolar: false }`: marca sem tirar a pessoa de onde ela está.
+
+### Passos numa janela
+
+```html
+<div class="yn-flow">
+  <section><h2>Escolha a planilha</h2>...</section>
+  <section hidden><h2>Confira as colunas</h2>...</section>
+  <section hidden><h2>Tudo pronto</h2>...</section>
+</div>
+```
+
+Mostre um e esconda os outros com `hidden` (em React, `hidden={passo !== 2}`). Avançar vem da direita, voltar vem da esquerda, e o foco vai para o título do passo novo. Na janela, a altura é a do passo maior: os botões não fogem do mouse. Passo que o React põe e tira da página diz o número: `<section key={passo} data-step={passo}>`. Os momentos do login (`.yn-login__box`) fazem igual, sozinhos. Só para telas em ordem: aba, menu e troca de página continuam secos.
+
+### O fim de um fluxo
+
+Pedido enviado, mês fechado, planilha importada, cliente cadastrado: o fim toma o lugar do formulário e fica. Diz o que aconteceu, o número, o que vem depois e o próximo passo.
+
+```html
+<section class="yn-done" aria-labelledby="fim-t">
+  <header class="yn-done__head"><h1 class="yn-done__title" id="fim-t">Pedido enviado</h1><p class="yn-done__value">R$ 3.455,20</p></header>
+  <p class="yn-done__text">A loja confere o estoque e confirma por WhatsApp ainda hoje.</p>
+  <dl class="yn-dl yn-dl--rows"><div><dt>Pedido</dt><dd>48214</dd></div></dl>
+  <div class="yn-done__actions"><button class="yn-btn yn-btn--primary">Novo pedido</button><button class="yn-btn yn-btn--secondary">Mandar o comprovante</button></div>
+</section>
+```
+
+- **Tire o formulário da tela** (`hidden`, ou no React `{enviado ? <Fim /> : <Formulario />}`): o foco vai sozinho para o título, e o leitor de tela diz que deu certo.
+- **Ficou coisa para trás?** `data-state="partial"`: o risco fica reto, sem o ✓, e o botão principal resolve o que faltou ("Pôr preço nos 12").
+- **Não deu certo não é fim.** A pessoa continua no formulário, com o motivo no `.yn-alert`.
+- **Não é para salvar um campo** nem para o que se faz vinte vezes por dia: ali é o "Salvo" no botão.
+- Serve na tela, numa coluna e dentro da janela. O `h1` vira `h2` na janela. O ✓ passa 12px acima do bloco: não ponha `overflow: hidden` colado nele.
 
 ### O script `ui/movimento.js`
 
@@ -750,7 +819,9 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 |---|---|
 | `<details class="yn-menu">` | Com o mouse, abre no aperto; setas, Home, End e Esc; um menu por vez; fecha ao clicar fora; abre por cima de tudo (a tabela não corta) e, no celular, sobe de baixo |
 | `aria-busy` ou `aria-disabled` num `.yn-btn` | O clique não passa, mas o foco fica. No dedo, o `data-tooltip` do botão desligado vira aviso com o motivo |
-| Clique duplo numa lista | A pessoa arquiva o pedido, a linha some e a de baixo sobe para o mesmo lugar. O segundo clique, no mesmo ponto e em menos de 350 ms, não vale para ela. O mesmo se o primeiro abriu a ficha e o segundo cairia num botão dela. O [governo britânico](https://design-system.service.gov.uk/components/button/) segura o segundo clique do botão por 1 segundo |
+| Janela, painel e folha abertos com `showModal()` | Saem do lado do clique. Ao fechar, somem na hora, a tela já responde, e só a luz volta em 120 ms. A linha de onde a janela saiu fica marcada |
+| `data-yn-back`, `.yn-flow`, `.yn-done` e `.yn-opening` | [Voltar para a lista](#voltar-para-a-lista), [passos](#passos-numa-janela), [fim de um fluxo](#o-fim-de-um-fluxo) e a abertura, que acontece uma vez só |
+| Clique duplo | O segundo clique, no mesmo ponto e em menos de 350 ms, não vale quando o primeiro mudou a tela: a linha arquivada saiu e a de baixo subiu, a janela abriu ou fechou, o passo avançou, o formulário virou o fim. Ninguém leu nada nesse tempo. O [governo britânico](https://design-system.service.gov.uk/components/button/) segura o segundo clique do botão por 1 segundo |
 | `data-yn-follow` no `.yn-thread__body` | A conversa abre no fim e acompanha. Quem está lendo lá em cima fica onde está e vê "2 novas", que leva à primeira que não viu; mensagem antiga que entra em cima não tira a leitura do lugar; mandou pela caixa de escrever, vai para o fim. É como WhatsApp e [Stream](https://getstream.io/chat/docs/sdk/react-native/ui-components/scroll-to-bottom-button/) fazem. Não escreva `scrollIntoView` a cada mensagem |
 | `aria-keyshortcuts="n"` ou `"/"` | O atalho escrito no botão ou no campo funciona, menos enquanto se digita. `<html data-shortcuts="off">` desliga |
 | `data-yn-select` numa lista, com `data-yn-row`, `data-yn-all` e `data-yn-clear` nas caixas | Marca várias linhas: Shift marca o intervalo, Esc limpa e a barra `.yn-bulk` aparece com a contagem |
@@ -776,7 +847,11 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 | `YNMovimento.salvar(botao, tarefa, { salvando, salvo, falhou, direto, pulso })` | O botão fica apertado e travado contra clique duplo na hora; passou de 300 ms, diz "Salvando"; terminou, ✓ e "Salvo". Largura e foco não mudam. A tarefa recebe `diz("Enviando 3 de 12")`, para contar o andamento no próprio botão. `direto: true` quando ela copia, abre outra aba ou escolhe arquivo (o navegador exige o próprio clique). `pulso: true` só no que é raro. Se der erro, o botão volta, o motivo sai num aviso e o erro segue para quem chamou; `falhou: false` cala o aviso, para a tela que já mostra o erro. `{ error }` do Supabase e `ok: false` do `fetch` contam como erro (em `perguntar` e `naHora` também), e o motivo sai em português: a mensagem que você escreveu no `raise exception` (com inicial maiúscula), sem permissão, registro repetido ou a frase com o código |
 | `await YNMovimento.perguntar({ titulo, texto, acao, perigo, motivos, executar, fazendo, feito, cancelar })` | Com `motivos`, pede o motivo de lista fechada antes de encerrar ("Outro" pede uma frase). No lugar do `confirm()`: janela do sistema, foco no botão de voltar quando é perigoso, botão que diz `fazendo` ("Excluindo"), aviso `feito` no fim e erro do servidor escrito na própria janela. Se a ação já é cancelar, o outro botão vira "Voltar" |
 | `YNMovimento.avisar(texto, { desfazer })` | Aviso rápido. Com `desfazer`, fica 10 s, para de contar com o mouse ou o foco em cima, aceita `Ctrl+Z` e, se a volta falhar, diz e oferece "Tentar de novo" |
+| `YNMovimento.mostrar("pedido-4821", { rolar })` | Depois de criar, mover ou receber: traz a linha (o `id`, ou a própria) para a vista e marca por um instante. Ela pode nascer depois: espera até 3 s. Devolve `false` se não apareceu. `{ rolar: false }` para o que chega sozinho |
+| `YNMovimento.voltarPara("/pedidos")` | O endereço da lista como a pessoa deixou, para o `<Link>` do React |
+| `YNMovimento.crescer(miniatura, foto)` e `.encolher(foto, miniatura)` | A mesma foto, da pequena à grande e de volta. Só para visor seu: o do extra de fotos já faz. Chame `crescer` depois de abrir e `encolher` antes de fechar |
 | `YNMovimento.preferir("cor", "petroleo")` | O mesmo que `data-yn-pref`, pelo código; `""` volta ao padrão |
+| `YNMovimento.receber(p)` | Extra: [resposta de IA que chega aos pedaços](extras/resposta-de-ia.md) |
 | `YNMovimento.sugerir(campo, { procurar, escolher, vazio })` | Busca com lista (`.yn-combobox`): espera parar de digitar, ignora resposta atrasada, marca o trecho achado e diz quantos achou. Devolve a função que desliga (o retorno do `useEffect`). Em React, a escolha fica no estado: `escolher: c => setPedido(p => ({ ...p, cliente: c }))`, e digitar de novo limpa a escolha |
 | `YNMovimento.anunciar(texto)` | Fala com o leitor de tela sem mexer na tela: "12 pedidos encontrados" |
 | `YNMovimento.confirmar(botao, "Salvo")` | Só o ✓ e a palavra |
@@ -824,6 +899,7 @@ YNMovimento.naHora({
 - Animar a entrada de cada linha de tabela ou de cada item de lista.
 - Segurar o clique para a animação aparecer: a animação nunca atrasa a tela.
 - Transição de página inteira.
+- `.yn-flow` em aba, menu ou telas sem ordem, e `.yn-done` no lugar do "Salvo" do botão.
 - `naHora` em pagamento, emissão de nota, envio de mensagem ou qualquer coisa que não dá para desfazer: nesses, o botão trava e espera o servidor.
 - Segurar para confirmar, deslizar para revelar, digitar o nome para liberar o botão: gesto escondido, que ninguém descobre sem alguém ensinar.
 - Card que sobe ou cresce no mouse. O mouse em cima acende a peça, nunca muda o lugar nem o tamanho dela.

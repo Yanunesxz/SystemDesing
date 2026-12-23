@@ -42,6 +42,8 @@ const EXTRAS = [
   [/\byn-audio\b|\bdata-yn-record\b/, /audio/],
   [/\bdata-yn-period\b|\byn-lines\b/, /periodo|linha no tempo/],
   [/(?<!data-)\byn-copy\b/, /copiar|mandar/],
+  [/\bYNSom\b|\bdata-yn-sound\b|\bdata-yn-pref=["'{\s]*som["']/, /\bsom\b|\bsons\b/],
+  [/\byn-stream\b|\bYNMovimento\.receber\b/, /resposta de ia|\bia aos pedacos\b/],
 ];
 
 const REGRAS = [
@@ -76,7 +78,7 @@ const args = process.argv.slice(2);
 const opc = new Set(args.filter(a => a.startsWith("--")));
 const pastas = args.filter(a => !a.startsWith("--"));
 const ARQUIVO = "padrao-divida.json";
-const PULA = /(?:^|[\\/])(?:node_modules|dist|build|coverage|\.next|\.git|padrao|fixtures?|__tests__|tests?)(?:[\\/]|$)|\.(?:test|spec|stories|d)\.[jt]sx?$|(?:^|[\\/])(?:(?:tokens|componentes)\.css|(?:movimento|cor|diagnostico)\.js)$/;
+const PULA = /(?:^|[\\/])(?:node_modules|dist|build|coverage|\.next|\.git|padrao|fixtures?|__tests__|tests?)(?:[\\/]|$)|\.(?:test|spec|stories|d)\.[jt]sx?$|(?:^|[\\/])(?:(?:tokens|componentes)\.css|(?:movimento|cor|campos|midia|painel|som|diagnostico)\.js)$/;
 const LE = new Set([".tsx", ".jsx", ".ts", ".js", ".css", ".html", ".vue", ".svelte"]);
 
 function arquivos(dir) {

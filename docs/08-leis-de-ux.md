@@ -100,7 +100,7 @@ Muitas já estão nos componentes `yn-*`: quem usa o padrão já segue sem pensa
 
 ### 10. Regra do pico-fim
 - **O que diz:** a pessoa julga a experiência pelo momento mais forte e pelo final, não pela média.
-- **Regra:** o momento de sucesso é caprichado, com confirmação clara e o próximo passo ("Pedido #4821 enviado. O faturamento já recebeu. Ver pedido"). O botão que concluiu a ação confirma ali mesmo, com ✓ e a palavra no passado (`data-state="done"`); o pulo fica para o que é raro, como a venda ganha. O fim de um fluxo nunca é tela vazia nem erro genérico. Na loja, a mensagem pós-venda e a de entrega no WhatsApp contam como fim.
+- **Regra:** o momento de sucesso é caprichado, com confirmação clara e o próximo passo ("Pedido #4821 enviado. O faturamento já recebeu. Ver pedido"). O botão que concluiu a ação confirma ali mesmo, com ✓ e a palavra no passado (`data-state="done"`); o pulo fica para o que é raro, como a venda ganha. O fim de um fluxo comprido fica na tela ([`.yn-done`](02-visual.md#o-fim-de-um-fluxo)): nunca é tela vazia, erro genérico nem só um aviso que some. Na loja, a mensagem pós-venda e a de entrega no WhatsApp contam como fim.
 - **Exemplo:** depois de pagar, a tela mostra o prazo de entrega e o link para acompanhar, não só "Obrigado".
 
 ### 11. Efeito Zeigarnik

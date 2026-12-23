@@ -313,7 +313,24 @@
   .sc-mov-opcoes { position: static; width: min(100%, 232px); }
   .sc-mov-login { display: grid; gap: var(--space-4); box-sizing: border-box; width: min(100%, 304px); }
   .sc-mov-carrinho { display: inline-flex; align-items: center; gap: var(--space-2); }
-
+  /* Exemplos do acabamento de movimento */
+  .sc-mov-quadro { display: block; box-sizing: border-box; width: 100%; height: 560px; background: var(--color-bg); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); }
+  .sc-mov-rola { max-height: 236px; overflow: auto; background: var(--color-surface-raised); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+  .sc-mov-cel { width: 100%; max-width: 375px; margin-inline: auto; }
+  .sc-mov-cel .yn-inbox { height: 360px; min-height: 0; }
+  .sc-mov-fim { box-sizing: border-box; min-height: 300px; padding: var(--space-6); background: var(--color-bg); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); }
+  .sc-mov-titulo { font-size: var(--text-xl); }
+  .sc-mov-titulo + p { margin: 2px 0 0; }
+  .sc-mov-som { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6) var(--space-12); align-items: start; }
+  .sc-mov-sons { display: grid; margin: 0; padding: 0; list-style: none; }
+  .sc-mov-sons li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .sc-mov-sons strong { display: block; font-weight: var(--weight-semibold); }
+  .sc-mov-sons small { display: block; font-size: var(--text-xs); color: var(--color-text-muted); }
+  .sc-mov-veredito { min-height: 2.5em; margin: 0; font-size: var(--text-xl); font-weight: var(--weight-bold); line-height: 1.25; letter-spacing: var(--tracking-tight); text-wrap: balance; }
+  .sc-mov-veredito[data-tone="success"] { color: var(--color-success); }
+  .sc-mov-veredito[data-tone="danger"] { color: var(--color-danger); }
+  @media (max-width: 640px) { .sc-mov-fim { min-height: 440px; padding: var(--space-5) var(--space-4); } }
+  /* fim: Exemplos do acabamento de movimento */
   /* Fundamentos: tokens de movimento */
   .sc-mov-tokens { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; column-gap: var(--space-4); }
   .sc-mov-token { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
@@ -2054,7 +2071,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
 
           <article class="sc-card sc-card--wide" id="ver-grande" data-extra>
             <div class="sc-card__head">
-              <div class="sc-card__titles"><h3>Ver grande <span class="yn-chip">Só quando pede</span></h3><p>A foto na tela inteira, com as outras do mesmo grupo a um toque. Quando fecha, a pessoa volta para a miniatura que estava vendo.</p></div>
+              <div class="sc-card__titles"><h3>Ver grande <span class="yn-chip">Só quando pede</span></h3><p>A foto cresce da miniatura até a tela inteira, com as outras do mesmo grupo a um toque. Quando fecha, volta para a miniatura que a pessoa estava vendo.</p></div>
               <code class="sc-classe">data-yn-view</code>
             </div>
             <div class="sc-demo">
@@ -2443,7 +2460,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
         <div class="sc-section-head">
           <div>
             <h2 id="mov-title">Movimento</h2>
-            <p>O que acontece quando a pessoa clica. Isto está em todo projeto; o que é só de vitrine ficou em <a href="#extras">Extras</a>. Cada um diz que empresa faz assim.</p>
+            <p>O que acontece quando a pessoa clica e quando a tela muda. Isto está em todo projeto; o que é só de vitrine ficou em <a href="#extras">Extras</a>. Cada um diz que empresa faz assim.</p>
           </div>
         </div>
         <div class="sc-grid">
@@ -2698,6 +2715,355 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
             </textarea>
           </article>
 
+          <!-- A tela muda e a pessoa não perde o fio -->
+          <article class="sc-card sc-card--wide" id="sai-do-clique">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>A janela sai de onde você clicou</h3><p>O olho já está ali. O que abre vem do lado do clique, o que fecha devolve a luz sem corte, e a linha em que você estava fica marcada por um instante.</p></div>
+              <code class="sc-classe">showModal()</code>
+            </div>
+            <div class="sc-demo">
+              <div class="yn-table-wrap"><table class="yn-table yn-table--list" id="mv-linhas">
+                <thead><tr><th scope="col">Cliente</th><th scope="col">Pedido</th><th scope="col">Entrega</th><th scope="col" class="yn-num">Total</th><th scope="col" class="yn-table__actions"><span class="yn-sr-only">Ações</span></th></tr></thead>
+                <tbody>
+                  <tr><td class="yn-table__main" data-cell="title"><a href="#sai-do-clique">Marina Duarte</a></td><td data-cell="meta">48213</td><td data-cell="meta">Hoje até 15:00</td><td class="yn-num" data-cell="value">R$&nbsp;189,90</td><td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48213"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48213"><button type="button" data-mv="remarcar"><i data-lucide="calendar"></i>Remarcar a entrega</button><button type="button" data-mv="entrega"><i data-lucide="truck"></i>Ver a entrega</button><hr><button class="yn-menu__item--danger" type="button" data-mv="cancelar"><i data-lucide="ban"></i>Cancelar pedido</button></div></details></td></tr>
+                  <tr><td class="yn-table__main" data-cell="title"><a href="#sai-do-clique">Mercado São Jorge</a></td><td data-cell="meta">48212</td><td data-cell="meta">Amanhã</td><td class="yn-num" data-cell="value">R$&nbsp;3.480,00</td><td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48212"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48212"><button type="button" data-mv="remarcar"><i data-lucide="calendar"></i>Remarcar a entrega</button><button type="button" data-mv="entrega"><i data-lucide="truck"></i>Ver a entrega</button><hr><button class="yn-menu__item--danger" type="button" data-mv="cancelar"><i data-lucide="ban"></i>Cancelar pedido</button></div></details></td></tr>
+                  <tr><td class="yn-table__main" data-cell="title"><a href="#sai-do-clique">Ana Paula R.</a></td><td data-cell="meta">48207</td><td data-cell="meta">Sexta, 25/12</td><td class="yn-num" data-cell="value">R$&nbsp;312,00</td><td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48207"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48207"><button type="button" data-mv="remarcar"><i data-lucide="calendar"></i>Remarcar a entrega</button><button type="button" data-mv="entrega"><i data-lucide="truck"></i>Ver a entrega</button><hr><button class="yn-menu__item--danger" type="button" data-mv="cancelar"><i data-lucide="ban"></i>Cancelar pedido</button></div></details></td></tr>
+                  <tr><td class="yn-table__main" data-cell="title"><a href="#sai-do-clique">Distribuidora Paraná</a></td><td data-cell="meta">48204</td><td data-cell="meta">Segunda, 28/12</td><td class="yn-num" data-cell="value">R$&nbsp;12.915,40</td><td class="yn-table__actions"><details class="yn-menu"><summary class="yn-btn yn-btn--ghost yn-btn--icon" aria-label="Ações do pedido 48204"><i data-lucide="ellipsis"></i></summary><div class="yn-menu__list" data-title="Pedido 48204"><button type="button" data-mv="remarcar"><i data-lucide="calendar"></i>Remarcar a entrega</button><button type="button" data-mv="entrega"><i data-lucide="truck"></i>Ver a entrega</button><hr><button class="yn-menu__item--danger" type="button" data-mv="cancelar"><i data-lucide="ban"></i>Cancelar pedido</button></div></details></td></tr>
+                </tbody>
+              </table></div>
+              <p class="yn-hint">Abra o "…" de uma linha e escolha. Abre em 200 ms, fecha em 120, e a tela já responde antes de a luz voltar. Clicou duas vezes rápido no Fechar? O segundo clique não pega o que apareceu embaixo.</p>
+              <p class="yn-hint sc-mercado">A <a href="https://raw.githubusercontent.com/ant-design/ant-design/master/components/modal/Modal.tsx" target="_blank" rel="noopener">Ant Design</a>, padrão de sistema de empresa na China, guarda o ponto do clique e abre a janela dali. Na versão nova do iPhone, a <a href="https://developer.apple.com/videos/play/wwdc2025/323/" target="_blank" rel="noopener">Apple</a> faz a pergunta sair do botão. A <a href="https://atlassian.design/foundations/motion" target="_blank" rel="noopener">Atlassian</a> fecha mais rápido do que abre.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Nada a fazer: vale para .yn-modal, .yn-drawer, .yn-sheet e YNMovimento.perguntar -->
+              <button class="yn-btn yn-btn--secondary" type="button" id="abre">Remarcar a entrega</button>
+              <dialog class="yn-modal" id="remarcar" aria-labelledby="t">...</dialog>
+
+              <script>abre.addEventListener("click", () => remarcar.showModal());</script>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="voltar-lugar">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Voltou, está no mesmo lugar</h3><p>Abriu o pedido, olhou e voltou: a linha aparece na mesma altura da tela, marcada, com o filtro de antes. Ninguém procura de novo onde parou.</p></div>
+              <code class="sc-classe">data-yn-back</code>
+            </div>
+            <div class="sc-demo">
+              <iframe class="sc-mov-quadro" src="ui/exemplos/pedidos.html" name="exemplo-volta" title="Lista de pedidos de exemplo" loading="lazy"></iframe>
+              <p class="yn-hint">Role a lista, abra um pedido e volte por "Pedidos" ou pelo Voltar do navegador. Funciona com páginas separadas e com roteador, mesmo que os pedidos cheguem depois da tela. Se a pessoa rolar antes, quem manda é ela.</p>
+              <p class="yn-hint sc-mercado">A <a href="https://developer.apple.com/documentation/uikit/uitableviewcontroller/clearsselectiononviewwillappear" target="_blank" rel="noopener">Apple</a>, em toda lista do iPhone: a linha fica marcada até você voltar. O <a href="https://baymard.com/blog/back-button-expectations" target="_blank" rel="noopener">Baymard</a> testou lojas com gente de verdade: quando o Voltar cai no topo da lista, a pessoa se perde e larga.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Na ficha, o caminho de volta. A lista não muda nada: vale na .yn-table com .yn-table__main e no .yn-kanban.
+                   Em outra lista de links, ponha data-yn-return na caixa dela -->
+              <nav class="yn-breadcrumb" aria-label="Você está em"><ol><li><a href="/pedidos" data-yn-back>Pedidos</a></li><li aria-current="page">4821</li></ol></nav>
+
+              <!-- React: o endereço já volta com o filtro -->
+              <Link to={YNMovimento.voltarPara("/pedidos")} data-yn-back>Pedidos</Link>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="achar-criado">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Cadê o que eu acabei de criar?</h3><p>A lista vai até ele e a linha acende. Nada dança, e quem está lendo não perde a linha. Serve também para o cartão que mudou de coluna e para o que chegou sozinho.</p></div>
+              <code class="sc-classe">YNMovimento.mostrar</code>
+            </div>
+            <div class="sc-demo">
+              <div class="yn-row"><button class="yn-btn yn-btn--secondary" type="button" id="mv-criar"><i data-lucide="plus"></i>Criar pedido</button><button class="yn-btn yn-btn--ghost" type="button" id="mv-chegar">Chegou um sozinho</button>
+                <div class="yn-segmented" role="group" aria-label="Filtro"><button type="button" aria-pressed="true" data-mv-filtro="">Todos</button><button type="button" aria-pressed="false" data-mv-filtro="enviado">Enviados</button></div></div>
+              <div class="sc-mov-rola" tabindex="0" role="group" aria-label="Pedidos de exemplo"><table class="yn-table yn-table--list">
+                <thead><tr><th scope="col">Cliente</th><th scope="col">Pedido</th><th scope="col">Status</th><th scope="col" class="yn-num">Total</th></tr></thead>
+                <tbody id="mv-criados"></tbody>
+              </table></div>
+              <p class="yn-hint">A lista está em ordem de nome, então o pedido novo cai no meio. Com o filtro em "Enviados" ele não aparece: a função avisa, e a tela diz por quê e leva até lá.</p>
+              <p class="yn-hint sc-mercado">A <a href="https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines" target="_blank" rel="noopener">Atlassian</a> acende o cartão que acabou de mudar de lugar no Jira e no Trello.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <tr id="pedido-4821">...</tr>
+
+              <script>
+                const pedido = await api.criar(dados);
+                recarregarLista();                                             // a linha pode nascer depois: ele espera até 3 s
+                const apareceu = await YNMovimento.mostrar("pedido-" + pedido.numero);
+                YNMovimento.avisar("Pedido " + pedido.numero + " criado." + (apareceu ? "" : " O filtro da lista esconde ele."));
+
+                // Chegou sozinho, com a pessoa lendo outra coisa: marca sem rolar
+                YNMovimento.mostrar("pedido-4822", { rolar: false });
+              </script>
+            </textarea>
+          </article>
+
+          <article class="sc-card" id="passos">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Um passo empurra o outro</h3><p>Avançar traz da direita, voltar traz da esquerda. A pessoa sente se foi ou se voltou.</p></div>
+              <code class="sc-classe">.yn-flow</code>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-mov-palco"><button class="yn-btn yn-btn--secondary" type="button" id="mv-importar"><i data-lucide="file-spreadsheet"></i>Importar clientes</button></div>
+              <p class="yn-hint">A janela não muda de altura e os botões não fogem do mouse. O foco vai para o título do passo novo, e clique duplo em Continuar anda um passo só.</p>
+              <p class="yn-hint sc-mercado"><a href="https://m3.material.io/styles/motion/transitions/transition-patterns" target="_blank" rel="noopener">Google</a>: o mesmo eixo para telas em ordem. A <a href="https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/design/motion/using-motion.mdx" target="_blank" rel="noopener">Shopify</a> usa um sentido para ir mais fundo e o contrário para voltar. <a href="https://learn.microsoft.com/en-us/windows/apps/design/motion/page-transitions" target="_blank" rel="noopener">Microsoft</a> também.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Mostre um e esconda os outros com hidden. Em React: hidden={passo !== 2} -->
+              <dialog class="yn-modal" aria-labelledby="p1">
+                <div class="yn-flow">
+                  <section><h2 id="p1">Escolha a planilha</h2>...</section>
+                  <section hidden><h2>Confira as colunas</h2>...</section>
+                  <section hidden><h2>Tudo pronto</h2>...</section>
+                </div>
+                <div class="yn-dialog__footer">...</div>
+              </dialog>
+
+              <!-- React que põe e tira o passo da página: diga o número -->
+              <section key={passo} data-step={passo}>...</section>
+            </textarea>
+          </article>
+
+          <article class="sc-card" id="conversa-celular">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>A conversa entra por cima da lista</h3><p>No celular é uma coisa por vez. O movimento diz qual está na frente e para onde o Voltar leva.</p></div>
+              <code class="sc-classe">data-view="thread"</code>
+            </div>
+            <div class="sc-demo">
+              <div class="sc-mov-cel yn-container"><div class="yn-inbox" id="mv-caixa">
+                <ul class="yn-inbox__list" aria-label="Conversas de exemplo">
+                  <li><a class="yn-inbox__item" href="#conversa-celular" data-unread><span class="yn-avatar">DP</span><span class="yn-inbox__name">Distribuidora Paraná</span><span class="yn-inbox__time">13:10</span><span class="yn-inbox__preview">Segue o comprovante</span><span class="yn-count" data-tone="danger">2</span></a></li>
+                  <li><a class="yn-inbox__item" href="#conversa-celular"><span class="yn-avatar">MS</span><span class="yn-inbox__name">Mercado São Jorge</span><span class="yn-inbox__time">11:32</span><span class="yn-inbox__preview">Vocês entregam sábado?</span></a></li>
+                  <li><a class="yn-inbox__item" href="#conversa-celular"><span class="yn-avatar">AP</span><span class="yn-inbox__name">Ana Paula R.</span><span class="yn-inbox__time">Ontem</span><span class="yn-inbox__preview">Pode trocar o tamanho?</span></a></li>
+                </ul>
+                <section class="yn-thread" aria-label="Conversa de exemplo">
+                  <div class="yn-thread__head"><button class="yn-btn yn-btn--ghost yn-btn--icon yn-thread__back" type="button" aria-label="Voltar para as conversas de exemplo"><i data-lucide="arrow-left"></i></button><span class="yn-avatar" data-mv-sigla></span><div class="yn-thread__title"><p class="yn-label" data-mv-quem></p><p class="yn-hint">WhatsApp</p></div></div>
+                  <div class="yn-thread__body" role="log" tabindex="0" aria-label="Mensagens de exemplo"><div class="yn-bubble"><p data-mv-fala></p><div class="yn-bubble__meta">09:41</div></div><div class="yn-bubble" data-from="me"><p>Bom dia! Já estou vendo aqui para você.</p><div class="yn-bubble__meta">09:47 <i data-lucide="check-check"></i></div></div></div>
+                </section>
+              </div></div>
+              <p class="yn-hint sc-mercado">O iPhone inteiro. Quem o imita faz a tela de trás andar um terço: <a href="https://raw.githubusercontent.com/flutter/flutter/master/packages/flutter/lib/src/cupertino/route.dart" target="_blank" rel="noopener">Flutter</a>, do Google, e <a href="https://raw.githubusercontent.com/ionic-team/ionic-framework/main/core/src/utils/transition/ios.transition.ts" target="_blank" rel="noopener">Ionic</a>.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- A mesma .yn-inbox. Abriu a conversa: data-view="thread". Voltou: tira. Em React: data-view={conversa ? "thread" : undefined} -->
+              <div class="yn-inbox" data-view="thread">
+                <ul class="yn-inbox__list">...</ul>
+                <section class="yn-thread">...</section>
+              </div>
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="fim-de-fluxo">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>O fim fica na tela</h3><p>O que levou minutos para fazer não termina num aviso que some em 4 segundos. O fim toma o lugar do formulário: o que aconteceu, o número, o que vem depois e o próximo passo.</p></div>
+              <code class="sc-classe">.yn-done</code>
+            </div>
+            <div class="sc-demo">
+              <div class="yn-segmented" role="group" aria-label="Exemplo de fim"><button type="button" aria-pressed="true" data-mv-cena="pedido">Pedido enviado</button><button type="button" aria-pressed="false" data-mv-cena="planilha">Ficou coisa para trás</button></div>
+              <div class="sc-mov-fim yn-container" id="mv-fim"></div>
+              <template id="mv-cena-pedido">
+                <form class="yn-stack"><div><h4 class="sc-mov-titulo">Novo pedido</h4><p class="yn-muted">Mercado São Jorge, 56 peças, boleto em 28 dias</p></div><div class="yn-row"><button class="yn-btn yn-btn--primary" type="submit">Enviar pedido</button></div></form>
+                <section class="yn-done" aria-labelledby="mv-fim-t" hidden>
+                  <header class="yn-done__head"><h4 class="yn-done__title" id="mv-fim-t">Pedido enviado</h4><p class="yn-done__value">R$&nbsp;3.455,20</p></header>
+                  <p class="yn-done__text">A loja confere o estoque e confirma por WhatsApp ainda hoje.</p>
+                  <dl class="yn-dl yn-dl--rows"><div><dt>Pedido</dt><dd>48214</dd></div><div><dt>Cliente</dt><dd>Mercado São Jorge</dd></div><div><dt>Peças</dt><dd>56</dd></div></dl>
+                  <div class="yn-done__actions"><button class="yn-btn yn-btn--primary" type="button" data-mv-de-novo>Novo pedido</button><button class="yn-btn yn-btn--secondary" type="button" data-toast="Aqui abre o WhatsApp com o comprovante.">Mandar o comprovante</button></div>
+                </section>
+              </template>
+              <template id="mv-cena-planilha">
+                <form class="yn-stack"><div><h4 class="sc-mov-titulo">Importar produtos</h4><p class="yn-muted">produtos-verao.xlsx, 1.252 linhas</p></div><div class="yn-row"><button class="yn-btn yn-btn--primary" type="submit">Importar os 1.252 produtos</button></div></form>
+                <section class="yn-done" data-state="partial" aria-labelledby="mv-fim-t" hidden>
+                  <header class="yn-done__head"><h4 class="yn-done__title" id="mv-fim-t">Planilha importada</h4><p class="yn-done__value">1.240 produtos entraram</p></header>
+                  <p class="yn-done__text">12 ficaram de fora porque estão sem preço. Nada se perdeu: eles esperam aqui.</p>
+                  <dl class="yn-dl yn-dl--rows"><div><dt>Entraram</dt><dd>1.240</dd></div><div><dt>Sem preço</dt><dd>12</dd></div></dl>
+                  <div class="yn-done__actions"><button class="yn-btn yn-btn--primary" type="button" data-mv-de-novo>Pôr preço nos 12</button><button class="yn-btn yn-btn--secondary" type="button" data-mv-de-novo>Ver os produtos</button></div>
+                </section>
+              </template>
+              <p class="yn-hint">O risco que abre os blocos corre e termina num ✓, de um traço só. Faltou alguma coisa? O risco fica reto, sem ✓, e o botão principal resolve o que faltou. Não deu certo não é fim: a pessoa continua no formulário, com o motivo.</p>
+              <p class="yn-hint sc-mercado">O <a href="https://design-system.service.gov.uk/patterns/confirmation-pages/" target="_blank" rel="noopener">governo britânico</a> manda fechar todo pedido com uma tela que diz o que aconteceu, o número, o que vem depois e o próximo passo. A <a href="https://ant.design/components/result" target="_blank" rel="noopener">Ant Design</a> tem uma peça só para isso, a <a href="https://docs.stripe.com/payments/checkout/custom-success-page" target="_blank" rel="noopener">Stripe</a> pede a tela de pedido confirmado e a da <a href="https://help.shopify.com/en/manual/fulfillment/setup/order-status-page" target="_blank" rel="noopener">Shopify</a> já convida a comprar de novo.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <form id="pedido">...</form>
+
+              <section class="yn-done" id="fim" aria-labelledby="fim-t" hidden>
+                <header class="yn-done__head"><h1 class="yn-done__title" id="fim-t">Pedido enviado</h1><p class="yn-done__value">R$ 3.455,20</p></header>
+                <p class="yn-done__text">A loja confere o estoque e confirma por WhatsApp ainda hoje.</p>
+                <dl class="yn-dl yn-dl--rows"><div><dt>Pedido</dt><dd>48214</dd></div></dl>
+                <div class="yn-done__actions"><button class="yn-btn yn-btn--primary" type="button">Novo pedido</button><button class="yn-btn yn-btn--secondary" type="button">Mandar o comprovante</button></div>
+              </section>
+
+              <script>
+                pedido.addEventListener("submit", ev => {
+                  ev.preventDefault();
+                  YNMovimento.salvar(ev.submitter, () => api.enviar(dados), { salvando: "Enviando", salvo: "Enviado" })
+                    .then(() => { pedido.hidden = true; fim.hidden = false; });   // o foco vai sozinho para o título
+                });
+              </script>
+
+              <!-- Terminou e ficou coisa para trás: o risco fica reto, sem o ✓ -->
+              <section class="yn-done" data-state="partial">...</section>
+
+              <!-- React -->
+              {enviado ? <Fim pedido={pedido} /> : <Formulario />}
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="abertura">
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>A abertura</h3><p>O risco corre e o título sai de trás dele. É a assinatura do padrão em movimento, e só no que é raro: entrar no sistema, terminar algo importante e a primeira tela de uma proposta.</p></div>
+              <code class="sc-classe">.yn-opening</code>
+            </div>
+            <div class="sc-demo">
+              <iframe class="sc-mov-quadro" src="ui/exemplos/entrar.html" name="exemplo-abertura" title="Login de exemplo" loading="lazy"></iframe>
+              <div class="yn-row"><button class="yn-btn yn-btn--secondary" type="button" id="mv-abrir">Ver de novo</button><button class="yn-btn yn-btn--ghost" type="button" id="mv-lento" aria-pressed="false">Câmera lenta</button></div>
+              <p class="yn-hint">Dura 400 ms e acontece uma vez só: ir em "Esqueci a senha" e voltar não repete. Só o título e o risco se mexem; o campo já está com o cursor no primeiro quadro. Nunca em tela de trabalho: dentro da casca do sistema a classe não faz nada.</p>
+              <p class="yn-hint sc-mercado">A <a href="https://www.apple.com/br/iphone/" target="_blank" rel="noopener">Apple</a> abre a página do iPhone com uma frase descendo de trás da barra do menu, uma vez só. A <a href="https://marketingportal.extranet.deutschebahn.com/marketingportal/Marke-und-Design/Basiselemente/Puls" target="_blank" rel="noopener">Deutsche Bahn</a> usa uma linha como assinatura da marca: ela começa o movimento e a letra segue. Login de empresa grande costuma ficar parado (GitHub, Notion, Vercel): aqui é escolha de marca, e sai tirando a classe.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- No login: uma classe a mais -->
+              <div class="yn-login yn-opening">...</div>
+
+              <!-- Na proposta ou apresentação: só o primeiro bloco da página, com título de uma linha -->
+              <section class="yn-block yn-opening"><h1>Um estoque só</h1><p>...</p></section>
+            </textarea>
+          </article>
+
+          <dialog class="yn-modal" id="mv-remarcar" aria-labelledby="mv-remarcar-t">
+            <div class="yn-dialog__header"><h2 id="mv-remarcar-t">Remarcar a entrega</h2><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-close aria-label="Fechar"><i data-lucide="x"></i></button></div>
+            <div class="yn-field"><label class="yn-label" for="mv-dia">Nova data</label><input class="yn-input" id="mv-dia" value="28/12/2026" autocomplete="off"></div>
+            <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" data-yn-close>Cancelar</button><button class="yn-btn yn-btn--primary" type="button" id="mv-remarcou">Remarcar</button></div>
+          </dialog>
+          <dialog class="yn-drawer" id="mv-entrega" aria-labelledby="mv-entrega-t">
+            <div class="yn-dialog__header"><h2 id="mv-entrega-t">Entrega</h2><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-close aria-label="Fechar"><i data-lucide="x"></i></button></div>
+            <dl class="yn-dl yn-dl--rows"><div><dt>Transportadora</dt><dd>Correios</dd></div><div><dt>Rastreio</dt><dd>BR123456789BR</dd></div><div><dt>Previsão</dt><dd>Quinta, 24/12</dd></div></dl>
+            <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" data-yn-close>Fechar</button></div>
+          </dialog>
+          <dialog class="yn-modal" id="mv-importacao" aria-labelledby="mv-p1">
+            <div class="yn-dialog__header"><p class="yn-eyebrow" id="mv-passo">Passo 1 de 3</p><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" data-yn-close aria-label="Fechar"><i data-lucide="x"></i></button></div>
+            <div class="yn-flow" id="mv-fluxo">
+              <section><h2 id="mv-p1">Escolha a planilha</h2><p class="yn-muted">Uma linha por cliente, com nome e telefone. Aceita .xlsx e .csv.</p><label class="yn-check"><input type="radio" name="mv-planilha" checked> clientes-dezembro.xlsx</label><label class="yn-check"><input type="radio" name="mv-planilha"> representantes-sul.csv</label></section>
+              <section hidden><h2>Confira as colunas</h2><p class="yn-muted">Lemos 214 clientes. É isto mesmo?</p><div class="yn-field"><label class="yn-label" for="mv-col1">Nome</label><select class="yn-input" id="mv-col1"><option>Coluna A, Razão social</option></select></div><div class="yn-field"><label class="yn-label" for="mv-col2">Telefone</label><select class="yn-input" id="mv-col2"><option>Coluna D, WhatsApp</option></select></div></section>
+              <section hidden><h2>Tudo pronto</h2><p class="yn-muted">214 clientes entram agora. Os 6 repetidos ficam de fora, e você recebe a lista deles.</p></section>
+            </div>
+            <div class="yn-dialog__footer"><button class="yn-btn yn-btn--secondary" type="button" id="mv-volta">Cancelar</button><button class="yn-btn yn-btn--primary" type="button" id="mv-vai">Continuar</button></div>
+          </dialog>
+          <script>
+          /* O que o sistema faria: estes exemplos só fingem o servidor */
+          document.addEventListener("DOMContentLoaded", function () {
+            "use strict";
+            var $ = function (i) { return document.getElementById(i); }, M = window.YNMovimento;
+            function cada(s, f) { [].forEach.call(document.querySelectorAll(s), f); }
+
+            /* A janela sai do clique */
+            $("mv-linhas").addEventListener("click", function (ev) {
+              var b = ev.target.closest("[data-mv]"), a = ev.target.closest("tbody a"), n = ev.target.closest("tbody tr");
+              if (a) { ev.preventDefault(); $("mv-entrega-t").textContent = "Entrega do pedido " + n.cells[1].textContent; $("mv-entrega").showModal(); }
+              else if (b && b.dataset.mv === "cancelar") M.perguntar({ titulo: "Cancelar o pedido " + n.cells[1].textContent + "?", texto: "O comprador recebe o aviso e o estorno. Isso não pode ser desfeito.", acao: "Cancelar pedido", perigo: true });
+              else if (b) $("mv-" + b.dataset.mv).showModal();
+            });
+            $("mv-remarcou").addEventListener("click", function () { $("mv-remarcar").close(); M.avisar("Entrega remarcada para 28/12."); });
+
+            /* Criou, achou */
+            var lista = ["Ana Paula R.", "Atacado Norte", "Bazar Aurora", "Beatriz Lopes", "Carla Nogueira", "Casa das Linhas", "Distribuidora Paraná", "João Vitor A.", "Marina Duarte", "Mercado São Jorge", "Padaria Estrela", "Papelaria Central", "Pedro Lima", "Rafael T.", "Tecidos Vitória"].map(function (n, i) { return { n: 48220 + i, nome: n, enviado: i % 4 === 1, v: 60 + i * 37 }; });
+            var novos = ["Livraria do Porto", "Empório Dona Lia", "Vidraçaria Lume", "Cantina da Serra"], numero = 48240, filtro = "";
+            function pintar() {
+              lista.sort(function (a, b) { return a.nome.localeCompare(b.nome); });
+              $("mv-criados").innerHTML = lista.filter(function (p) { return !filtro || p.enviado; }).map(function (p) { return '<tr id="mv-' + p.n + '"><td class="yn-table__main" data-cell="title">' + p.nome + '</td><td data-cell="meta">' + p.n + '</td><td data-cell="status"><span class="yn-badge" data-tone="' + (p.enviado ? "info" : "pending") + '">' + (p.enviado ? "Enviado" : "Para separar") + '</span></td><td class="yn-num" data-cell="value">R$\u00a0' + p.v + ",00</td></tr>"; }).join("");
+            }
+            function filtrar(v) { filtro = v; cada("[data-mv-filtro]", function (b) { b.setAttribute("aria-pressed", String(b.dataset.mvFiltro === v)); }); pintar(); }
+            function criar() { var p = { n: ++numero, nome: novos[numero % 4] + (numero > 48244 ? " " + (numero - 48240) : ""), v: 250 }; lista.push(p); pintar(); return p; }
+            cada("[data-mv-filtro]", function (b) { b.addEventListener("click", function () { filtrar(b.dataset.mvFiltro); }); });
+            $("mv-criar").addEventListener("click", function () {
+              var p = criar();
+              M.mostrar("mv-" + p.n, { espera: 300 }).then(function (sim) {
+                M.avisar("Pedido " + p.n + " criado." + (sim ? "" : " Ele não está em Enviados."), sim ? {} : { acao: "Ver", desfazer: function () { filtrar(""); M.mostrar("mv-" + p.n); } });
+              });
+            });
+            $("mv-chegar").addEventListener("click", function () { filtrar(""); M.mostrar("mv-" + criar().n, { rolar: false }); });
+            pintar();
+
+            /* Passos */
+            var passo = 0;
+            function ir(n) {
+              if (n < 0 || n > 2) { $("mv-importacao").close(); if (n > 2) M.avisar("214 clientes importados."); return; }
+              passo = n;
+              [].forEach.call($("mv-fluxo").children, function (s, i) { s.hidden = i !== n; });
+              $("mv-passo").textContent = "Passo " + (n + 1) + " de 3";
+              $("mv-volta").textContent = n ? "Voltar" : "Cancelar";
+              $("mv-vai").textContent = n === 2 ? "Importar 214 clientes" : "Continuar";
+            }
+            $("mv-importar").addEventListener("click", function () { ir(0); $("mv-importacao").showModal(); });
+            $("mv-vai").addEventListener("click", function () { ir(passo + 1); });
+            $("mv-volta").addEventListener("click", function () { ir(passo - 1); });
+
+            /* Conversa no celular */
+            var caixa = $("mv-caixa");
+            caixa.addEventListener("click", function (ev) {
+              var a = ev.target.closest(".yn-inbox__item");
+              if (ev.target.closest(".yn-thread__back")) { caixa.removeAttribute("data-view"); return; }
+              if (!a) return;
+              ev.preventDefault();
+              [].forEach.call(caixa.querySelectorAll(".yn-inbox__item"), function (o) { if (o === a) o.setAttribute("aria-current", "true"); else o.removeAttribute("aria-current"); });
+              caixa.querySelector("[data-mv-sigla]").textContent = a.querySelector(".yn-avatar").textContent;
+              caixa.querySelector("[data-mv-quem]").textContent = a.querySelector(".yn-inbox__name").textContent;
+              caixa.querySelector("[data-mv-fala]").textContent = a.querySelector(".yn-inbox__preview").textContent;
+              caixa.dataset.view = "thread";
+            });
+
+            /* O fim fica na tela */
+            function montar(cena) {
+              var palco = $("mv-fim"), c = $("mv-cena-" + cena).content.cloneNode(true), form = c.querySelector("form"), fim = c.querySelector(".yn-done");
+              form.addEventListener("submit", function (ev) {
+                ev.preventDefault();
+                M.salvar(form.querySelector("[type=submit]"), function (diz) {
+                  return new Promise(function (ok) { var i = 0; (function anda() { if (cena === "pedido" ? i++ : i++ >= 5) return ok(); if (cena !== "pedido") diz("Importando " + (i * 250).toLocaleString("pt-BR")); setTimeout(anda, cena === "pedido" ? 600 : 220); })(); });
+                }, cena === "pedido" ? { salvando: "Enviando", salvo: "Enviado" } : { salvando: "Importando", salvo: "Importada" }).then(function () { form.hidden = true; fim.hidden = false; });
+              });
+              [].forEach.call(c.querySelectorAll("[data-mv-de-novo]"), function (b) { b.addEventListener("click", function () { montar(cena); palco.querySelector("button").focus(); }); });
+              [].forEach.call(c.querySelectorAll("[data-toast]"), function (b) { b.addEventListener("click", function () { M.avisar(b.dataset.toast); }); });
+              palco.replaceChildren(c);
+            }
+            cada("[data-mv-cena]", function (b) { b.addEventListener("click", function () { cada("[data-mv-cena]", function (o) { o.setAttribute("aria-pressed", String(o === b)); }); montar(b.dataset.mvCena); }); });
+            montar("pedido");
+
+            /* A abertura: acontece uma vez só, então o exemplo põe a classe de volta */
+            function login() { var q = document.querySelector('[name="exemplo-abertura"]'); return q.contentDocument && q.contentDocument.querySelector(".yn-login"); }
+            $("mv-abrir").addEventListener("click", function () { var l = login(); if (!l) return; l.classList.remove("yn-opening"); void l.offsetWidth; l.classList.add("yn-opening"); });
+            $("mv-lento").addEventListener("click", function () {
+              var l = login(), sim = this.getAttribute("aria-pressed") !== "true";
+              this.setAttribute("aria-pressed", String(sim));
+              if (l) [["fast", 120], ["normal", 200], ["slow", 400]].forEach(function (d) { l.ownerDocument.documentElement.style.setProperty("--duration-" + d[0], d[1] * (sim ? 8 : 1) + "ms"); });
+              $("mv-abrir").click();
+            });
+
+            /* Resposta de IA: chega em pedaços de tamanho torto, como na rede de verdade */
+            var RESUMO = "O cliente recebeu 12 camisetas M no lugar de G e precisa da troca até sexta, quando abre a loja nova. Já mandou a foto da etiqueta e aceita pagar a diferença. Falta conferir se há 12 G em estoque e combinar a coleta das M.", TAM = [2, 7, 4, 11, 3, 6, 18, 5, 9, 14, 23, 8], PAUSA = [22, 35, 60, 25, 180, 20, 45, 260, 28, 50];
+            $("mv-resumir").addEventListener("click", function () {
+              var r = M.receber($("mv-resumo")), i = 0, k = 0;
+              (function manda() {
+                if (i >= RESUMO.length) return r.fim();
+                setTimeout(function () { var n = TAM[k % 12]; r.mais(RESUMO.slice(i, i + n)); i += n; k++; manda(); }, k ? PAUSA[k % 10] : 700);
+              })();
+            });
+
+            /* Som: a bancada da expedição */
+            var CODIGOS = { "7891000100103": ["Camiseta básica preta, M", 2, 0], "7891000200209": ["Boné aba curva, preto", 1, 0] };
+            function conta() { var l = 0; Object.keys(CODIGOS).forEach(function (c) { l += CODIGOS[c][2]; }); $("mv-conta").textContent = l + " de 3"; return l === 3; }
+            function diz(texto, tom) { $("mv-veredito").textContent = texto; $("mv-veredito").dataset.tone = tom; }
+            $("mv-leitura").addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var c = $("mv-codigo").value.trim(), i = CODIGOS[c];
+              $("mv-codigo").value = "";
+              if (!c) return;
+              if (i && i[2] < i[1]) { i[2]++; diz(conta() ? "Tudo certo. Pode fechar a caixa" : "Confere: " + i[0], "success"); YNSom.tocar("certo"); }
+              else { diz(i ? "Sobrou: " + i[0] + ". Este pedido leva só " + i[1] : "Não é deste pedido: " + (c === "7891000300305" ? "Caneca esmaltada, verde" : "código " + c), "danger"); YNSom.tocar("erro"); }
+            });
+            cada("[data-mv-ler]", function (b) {
+              b.addEventListener("click", function () { /* o leitor digita o código e aperta Enter */
+                var falta = Object.keys(CODIGOS).find(function (c) { return CODIGOS[c][2] < CODIGOS[c][1]; });
+                if (b.dataset.mvLer === "certo" && !falta) { Object.keys(CODIGOS).forEach(function (c) { CODIGOS[c][2] = 0; }); falta = Object.keys(CODIGOS)[0]; }
+                $("mv-codigo").value = b.dataset.mvLer === "certo" ? falta : "7891000300305";
+                $("mv-leitura").requestSubmit();
+              });
+            });
+          });
+          </script>
+          <!-- fim: A tela muda e a pessoa não perde o fio -->
+
           <article class="sc-card sc-card--wide" data-nocode id="ficou-de-fora">
             <div class="sc-card__head">
               <div class="sc-card__titles"><h3>Ficou de fora, e por quê</h3><p>Aparece em vídeo de tendência e em tela pronta. Não ajuda quem trabalha oito horas na tela.</p></div>
@@ -2711,6 +3077,14 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                   <tr><td class="yn-table__main">Anel e fundo verde no "Salvo"</td><td data-label="Por que não">Não achamos em nenhuma das 14 empresas que lemos. O botão branco virava um segundo bloco cheio na tela.</td></tr>
                   <tr><td class="yn-table__main">Bloco que sobe ao aparecer; cartão que se mexe com o mouse</td><td data-label="Por que não"><span>É o que mais parece feito por IA. <a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">A própria Anthropic avisa</a>.</span></td></tr>
                   <tr><td class="yn-table__main">Ondinha no toque</td><td data-label="Por que não">É a assinatura do Android. Dura 450 ms e não diz nada que escurecer na hora já não diga. O próprio Google já a marca como aposentada.</td></tr>
+                  <!-- Efeitos do cinema -->
+                  <tr><td class="yn-table__main">Rastro no que corre (motion blur)</td><td data-label="Por que não">O nosso movimento dura de 120 a 200 ms: o olho já junta sozinho. Nenhuma ferramenta de trabalho que abrimos mostra rastro.</td></tr>
+                  <tr><td class="yn-table__main">Camadas em velocidades diferentes (parallax)</td><td data-label="Por que não">Depende de rolar a página, enjoa parte das pessoas e não diz nada sobre o pedido. Ficou só o que o iPhone faz na conversa do celular: a tela de trás anda menos.</td></tr>
+                  <tr><td class="yn-table__main">Palavra com outra cena ou brilho correndo por dentro (track matte)</td><td data-label="Por que não">Repete sem parar e gasta o aparelho o tempo todo. Aqui a página parada gasta zero.</td></tr>
+                  <tr><td class="yn-table__main">Imagem que pica (glitch)</td><td data-label="Por que não"><span>Num sistema parece erro de verdade, e a pessoa liga para o suporte. E tela que pisca <a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html" target="_blank" rel="noopener">põe em risco quem tem epilepsia</a>.</span></td></tr>
+                  <tr><td class="yn-table__main">Granulado de filme (grain)</td><td data-label="Por que não"><span>Atrás de letra de 14px, disputa com o número que a pessoa precisa ler. A <a href="https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials" target="_blank" rel="noopener">Microsoft</a>, que usa, deixa só no menu que abre e fecha.</span></td></tr>
+                  <tr><td class="yn-table__main">Brilho em volta (glow)</td><td data-label="Por que não"><span>Quem usa a sério usa como sinal de que a IA está escrevendo, e avisa: <a href="https://atlassian.design/rovo-ui/generative-border" target="_blank" rel="noopener">não é enfeite</a>. Em botão e fundo é o que mais parece feito por IA.</span></td></tr>
+                  <!-- fim: Efeitos do cinema -->
                   <tr><td class="yn-table__main">Botão em pílula e canto de 20px</td><td data-label="Por que não">Moda de 2026. Não muda leitura nem velocidade.</td></tr>
                 </tbody>
               </table></div>
@@ -3254,6 +3628,11 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
             </textarea>
           </article>
 
+
+
+
+
+
           <!-- Dinheiro digitado e escolher vários (ui/campos.js) -->
           <article class="sc-card sc-card--wide" id="dinheiro">
             <div class="sc-card__head">
@@ -3688,6 +4067,83 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
           </script>
           <!-- fim: Período, linha no tempo, copiar e mandar (ui/painel.js) -->
 
+
+          <!-- Resposta de IA e som -->
+          <article class="sc-card sc-card--wide" id="resposta-ia" data-extra>
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Resposta de IA que chega aos pedaços</h3><p>Cada palavra aparece inteira, no lugar em que vai ficar: a linha não pula e o que está embaixo não desce.</p></div>
+              <code class="sc-classe">.yn-stream</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>A tela mostra a IA escrevendo: resumo da conversa do WhatsApp, sugestão de resposta, análise da campanha.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>O texto já chega pronto: aí ele aparece de uma vez. Fatiar texto pronto é teatro e faz a pessoa esperar.</dd></div>
+              </dl>
+              <section class="yn-block" aria-labelledby="mv-ia-t">
+                <div class="yn-head"><h4 id="mv-ia-t">Resumo da conversa</h4><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" id="mv-resumir">Resumir</button></div>
+                <p class="yn-stream" id="mv-resumo" data-placeholder="Lendo a conversa" style="--yn-lines: 4"><span class="yn-muted">Clique em Resumir.</span></p>
+              </section>
+              <p class="yn-hint">O leitor de tela espera e ouve o texto inteiro no fim. O que a IA escreve entra como texto, nunca como HTML: uma tag que ela repetiu da mensagem do cliente aparece escrita, não vira tela.</p>
+              <p class="yn-hint sc-mercado">A Vercel, dona do v0, publica a peça pronta em <a href="https://streamdown.ai/docs/animation" target="_blank" rel="noopener">Streamdown</a>: palavra por palavra, e para quando o texto acaba. O <a href="https://ai-sdk.dev/docs/reference/ai-sdk-core/smooth-stream" target="_blank" rel="noopener">AI SDK</a> dela também só solta palavra inteira.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <p class="yn-stream" id="resumo" data-placeholder="Lendo a conversa" style="--yn-lines: 4"></p>
+
+              <script>
+                const r = YNMovimento.receber(resumo);
+                try { for await (const pedaco of resposta) r.mais(pedaco); r.fim(); }
+                catch { r.fim("Não deu para resumir agora."); }
+              </script>
+
+              <!-- React: texto é tudo o que chegou até agora -->
+              useEffect(() => { r.current = YNMovimento.receber(p.current); }, [pedido]);
+              useEffect(() => { r.current.texto(texto); if (pronto) r.current.fim(); }, [texto, pronto]);
+            </textarea>
+          </article>
+
+          <article class="sc-card sc-card--wide" id="som" data-extra>
+            <div class="sc-card__head">
+              <div class="sc-card__titles"><h3>Som, para quando os olhos estão em outro lugar</h3><p>Quatro sons curtos, da mesma família, que o navegador calcula na hora. Nunca é o único sinal: o que ele diz está escrito na tela.</p></div>
+              <code class="sc-classe">ui/som.js</code>
+            </div>
+            <div class="sc-demo">
+              <dl class="sc-quando">
+                <div><dt>Entra quando</dt><dd>Alguém confere com leitor de código na expedição, ou espera pedido e mensagem com a tela ao lado.</dd></div>
+                <div><dt>Fica de fora quando</dt><dd>A pessoa trabalha olhando para a tela. Som em clique, em salvar e em erro de formulário irrita na décima vez.</dd></div>
+              </dl>
+              <div class="sc-mov-som">
+                <div class="yn-stack">
+                  <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="som"> Som e vibração</label>
+                  <ul class="sc-mov-sons">
+                    <li><span><strong>Certo</strong><small>Um toque de madeira, curto e agudo</small></span><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-yn-sound="certo" aria-label="Ouvir o som de certo">Ouvir</button></li>
+                    <li><span><strong>Erro</strong><small>Duas batidas surdas e iguais</small></span><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-yn-sound="erro" aria-label="Ouvir o som de erro">Ouvir</button></li>
+                    <li><span><strong>Aviso</strong><small>Campainha, duas notas que descem</small></span><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-yn-sound="aviso" aria-label="Ouvir o som de aviso">Ouvir</button></li>
+                    <li><span><strong>Venda</strong><small>O acorde sobe e brilha no fim</small></span><button class="yn-btn yn-btn--secondary yn-btn--sm" type="button" data-yn-sound="venda" aria-label="Ouvir o som de venda">Ouvir</button></li>
+                  </ul>
+                </div>
+                <div class="yn-stack">
+                  <div class="yn-block"><div class="yn-head"><h4>Conferir o pedido 48213</h4><span class="yn-muted" id="mv-conta">0 de 3</span></div></div>
+                  <form id="mv-leitura"><div class="yn-field"><label class="yn-label" for="mv-codigo">Código de barras</label><input class="yn-input" id="mv-codigo" autocomplete="off" inputmode="numeric" placeholder="Leia ou digite"></div></form>
+                  <p class="sc-mov-veredito" id="mv-veredito" role="status">Leia o primeiro item</p>
+                  <div class="yn-row"><button class="yn-btn yn-btn--secondary" type="button" data-mv-ler="certo">Ler o item certo</button><button class="yn-btn yn-btn--secondary" type="button" data-mv-ler="erro">Ler um de outro pedido</button></div>
+                </div>
+              </div>
+              <p class="yn-hint">Nasce desligado e a pessoa liga nas Configurações. "Ouvir" toca mesmo desligado. No Android vibra junto; no iPhone, a chave de silencioso cala. No máximo um a cada 400 ms, e o de erro passa na frente.</p>
+              <p class="yn-hint sc-mercado">Leitor de código da <a href="https://www.manualsdir.com/manuals/91621/honeywell-voyager-1200g.html?page=53" target="_blank" rel="noopener">Honeywell</a> sai de fábrica com um apito agudo para leitura boa e um ronco grave para erro. O painel do <a href="https://merchants.ubereats.com/ca/en/academy/orders/" target="_blank" rel="noopener">Uber Eats</a> e o da <a href="https://ajuda.goomer.com.br/goomergo/painel/pedidos/opcoes/alerta-sonoro" target="_blank" rel="noopener">Goomer</a> tocam quando entra pedido. A <a href="https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/design/sounds.mdx" target="_blank" rel="noopener">Shopify</a> pede som curto, sempre com outro sinal junto.</p>
+            </div>
+            <textarea data-code hidden readonly aria-hidden="true">
+              <!-- Em Configurações -->
+              <label class="yn-check"><input type="checkbox" role="switch" class="yn-switch" data-yn-pref="som"> Som e vibração</label>
+              <p class="yn-hint" data-yn-sound-wait>Toque na tela para ligar o som.</p>
+
+              <script>
+                YNSom.tocar(confere ? "certo" : "erro");       // ao ler o código, com o resultado escrito na tela
+                YNSom.tocar("aviso", { soAtras: true });       // mensagem nova: só com a aba atrás
+                YNSom.tocar("venda", { umaVez: true });        // venda nova: com três abas abertas, uma toca
+              </script>
+            </textarea>
+          </article>
+          <!-- fim: Resposta de IA e som -->
         </div>
       </section>
 
@@ -3711,11 +4167,11 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-1VUJwkkh1x3HpO3p5NttV11OaQdyrUgcEDwtufqAyxbuHTFcNByegp7896yxw2+V" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-HhDftP583JnB1UixwFLMxVYuJk6vgaRLL3D0y9W1L3aUpncAcHKgeO+tYBqUeSUd" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-TBH540uFzyAzTJtyn5REzsnxMhiaVBLMhL58+K8Bc0NKQUiGy3tzXhK4TJ681UIm" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-sKFKxL4Ahct3nS8hgcuckMk5FuDZF90v+GV1g4/rrE7IN9HpXnUSMWfD0y8YirD0" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/movimento.js"></script>
@@ -3723,6 +4179,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <script src="ui/campos.js"></script>
 <script src="ui/midia.js"></script>
 <script src="ui/painel.js"></script>
+<script src="ui/som.js"></script>
 <script>
 (function () {
   "use strict";

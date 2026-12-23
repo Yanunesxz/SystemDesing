@@ -123,6 +123,8 @@ O comprador vê o nome simples ("Pago", "Em separação", "Enviado"). Quem separ
 
 No Mercado Livre o status vem de dois lugares: o **pedido** (`/orders`) diz se pagou; o **envio** (`/shipments`) diz onde está o pacote.
 
+**Conferir para embalar:** quem confere com leitor de código olha para a caixa, não para a tela. Certo e errado aparecem escritos em letra grande e, no projeto com o extra, com [som](../extras/som.md). O pedido conferido termina em [`.yn-done`](../02-visual.md#o-fim-de-um-fluxo).
+
 ## Mensagens para o cliente da loja
 
 O tom segue a [voz da marca](../01-marca.md#voz-da-marca-cpdtech), adaptado ao consumidor final: "você", frases curtas, resolve primeiro e explica depois, no máximo 1 emoji e nenhum em mensagem de problema. Prazo de transportadora é "previsão", nunca promessa.

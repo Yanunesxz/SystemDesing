@@ -26,6 +26,6 @@ O dono do padrão pediu que ele trouxesse o que os próximos projetos vão usar.
 
 ## Consequências
 
-- O `componentes.css` leve cresce cerca de 7 KB, já comprimido. Os três scripts somam 35 KB, e só pesam onde são usados.
+- O `componentes.css` leve cresce cerca de 7 KB, já comprimido. Os três scripts somam 36 KB, e só pesam onde são usados.
 - Sistema que tem a sua versão pode trocar quando mexer na tela. O campo de dinheiro é a exceção: conta que erra valor se troca logo.
 - Peça nova com script entra num desses três arquivos, ou num novo se o assunto for outro, e na lista do `ui/min/gerar.sh` e do `conferir.yml`.

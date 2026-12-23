@@ -3,7 +3,7 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto em que alguém escreve valor na tela ou marca muitas opções de uma vez. Pede o `ui/campos.js`, carregado depois do `ui/movimento.js` e antes do seu `main.tsx`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/campos.js" integrity="sha384-pvtCn0Vob5ahtBiqhlh89U8OJ9yWwP5ykJ4R7A/BXmRqeUr0CK1P7kcFZLjGrw63" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/campos.js" integrity="sha384-d+ZsR7GH7gZ3DUlMBCxzuva3TQbqinVMJb9NWG6e2ISZUyP4qlb7E5NQ1t48a7Vk" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
 
 ## Dinheiro digitado

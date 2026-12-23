@@ -99,6 +99,8 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
     animation: none !important;
   }
 
+  *::backdrop { transition: none !important; animation: none !important; } /* sozinha: o Safari de antes do 15.4 não conhece e jogaria a lista fora */
+
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
@@ -829,11 +831,11 @@ button.yn-card--action {
 /* Estado da linha: o mesmo cinza em todo cliente. A cor da marca sumiria com marca clara e gritaria com marca forte.
    Marque a linha com aria-selected="true" (escolhida) ou aria-current="true" (aberta no painel ao lado).
    Nunca com tr:has(input:checked): recalcula a tabela inteira a cada caixa marcada. */
-.yn-table tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"]) > * { background: var(--yn-cell-selected); }
+.yn-table tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"], [data-here=""]) > * { background: var(--yn-cell-selected); }
 
 @media (hover: hover) {
   .yn-table tbody > tr:not(.yn-table__group):hover > * { background: var(--yn-cell-hover); }
-  .yn-table tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"]):hover > * { background: var(--yn-cell-both); }
+  .yn-table tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"], [data-here=""]):hover > * { background: var(--yn-cell-both); }
 }
 
 /* O nome que a pessoa procura: uma coluna por tabela, em negrito leve, e é o link da ficha.
@@ -1043,7 +1045,9 @@ button.yn-card--action {
 
   /* O estado da linha pinta o item inteiro, não cada pedaço */
   .yn-table--list { --yn-cell-hover: transparent; --yn-cell-selected: transparent; --yn-cell-both: transparent; }
-  .yn-table--list > tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"]) { background: var(--color-selected); }
+  .yn-table--list > tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"], [data-here=""]) { background: var(--color-selected); }
+  .yn-table--list > tbody > tr[data-here=""] { box-shadow: inset 2px 0 0 var(--color-brand-mark); }
+  .yn-table--list > tbody > tr[data-here] > td { box-shadow: none; }
 
   .yn-table--list > tbody > tr {
     position: relative;
@@ -1149,7 +1153,9 @@ button.yn-card--action {
   .yn-card > .yn-table-wrap > .yn-table--stack > tfoot > tr { padding-inline: var(--yn-card-pad); }
   .yn-table--stack.yn-table--stack > tfoot > tr > :is(th, td) { height: auto; padding: 0; border: 0; white-space: normal; text-align: start; }
   .yn-table--stack > tfoot > tr > :first-child { flex: 0 1 auto; min-width: 104px; }
-  .yn-table--stack tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"]) { background: var(--color-selected); }
+  .yn-table--stack tbody > tr:is([aria-selected="true"], [aria-current="true"], [data-state="selected"], [data-here=""]) { background: var(--color-selected); }
+  .yn-table--stack tbody > tr[data-here=""] { box-shadow: inset 2px 0 0 var(--color-brand-mark); }
+  .yn-table--stack tbody > tr[data-here] > td { box-shadow: none; }
 
   /* --stack: nome do campo à esquerda, valor à direita. A primeira célula é o título da ficha. */
   .yn-table--stack tbody > tr {
@@ -1341,7 +1347,7 @@ html:has(.yn-data) { scroll-padding-block: calc(var(--row-height) + var(--space-
   }
 
   .yn-filters:popover-open { display: grid; gap: var(--space-4); animation: yn-sheet-up var(--duration-normal) var(--ease-out); }
-  .yn-filters::backdrop { background: var(--color-scrim); }
+  .yn-filters::backdrop { background: var(--color-scrim); animation: yn-fade var(--duration-normal) var(--ease-out); }
 
   .yn-filters > .yn-dialog__header {
     position: sticky;
@@ -1811,7 +1817,7 @@ textarea.yn-input {
   background: var(--color-border-field);
   border-radius: var(--radius-full);
   cursor: pointer;
-  transition: background-color var(--duration-fast);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .yn-switch::before {
@@ -1823,7 +1829,7 @@ textarea.yn-input {
   height: 16px;
   background: var(--yn-white);
   border-radius: 50%;
-  transition: transform var(--duration-fast);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .yn-switch:checked { background: var(--color-brand-mark); }
@@ -2507,11 +2513,12 @@ button.yn-chip {
     background: var(--color-surface-overlay);
     border-width: 1px 0 0;
     border-radius: var(--radius-float) var(--radius-float) 0 0;
+    animation: yn-sheet-up var(--duration-fast) var(--ease-out);
   }
 
   .yn-menu__list:popover-open :is(button:where(:not(.yn-btn)), a) { min-height: 48px; padding-inline: var(--space-3); font-size: var(--text-base); }
   .yn-menu__list:popover-open > hr { margin-inline: calc(var(--space-2) * -1); }
-  .yn-menu__list:popover-open::backdrop { background: var(--color-scrim); }
+  .yn-menu__list:popover-open::backdrop { background: var(--color-scrim); animation: yn-fade var(--duration-fast) var(--ease-out); }
 
   .yn-menu__list[data-title]:popover-open::before {
     content: attr(data-title);
@@ -2701,10 +2708,10 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 .yn-modal::backdrop,
 .yn-drawer::backdrop {
   background: var(--color-scrim);
-  animation: yn-fade var(--duration-normal) ease-out;
+  animation: yn-fade var(--duration-normal) var(--ease-out);
 }
 
-.yn-modal[open] { animation: yn-rise var(--duration-normal) var(--ease-out); }
+.yn-modal[open] { animation: yn-open var(--duration-normal) var(--ease-out); } /* de onde a pessoa clicou: o script põe o ponto em transform-origin */
 .yn-drawer[open] { animation: yn-drawer-in var(--duration-normal) var(--ease-out); }
 
 .yn-dialog__header h2 { font-size: var(--text-lg); }
@@ -3587,7 +3594,15 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   .yn-inbox[data-view="thread"] .yn-inbox__list { display: none; }
   .yn-thread__back { display: inline-flex; }
   .yn-bubble { max-width: 88%; }
+
+  /* A conversa entra por cima da lista, que anda só um quarto: é o que diz qual está na frente. Voltar faz o contrário */
+  .yn-inbox[data-turn] > .yn-inbox__list { display: grid; grid-area: 1 / 1; min-height: 0; animation: yn-behind var(--duration-normal) var(--ease-out) both; }
+  .yn-inbox[data-turn] > .yn-thread { z-index: 1; display: flex; grid-area: 1 / 1; min-height: 0; background: var(--color-surface-raised); box-shadow: -1px 0 0 var(--color-border); animation: yn-drawer-in var(--duration-normal) var(--ease-out) both; }
+  .yn-inbox[data-turn="prev"] > .yn-inbox__list { animation: yn-forward var(--duration-normal) var(--ease-out) both; }
+  .yn-inbox[data-turn="prev"] > .yn-thread { animation: yn-away var(--duration-normal) var(--ease-out) both; }
 }
+@keyframes yn-behind { to { transform: translateX(-25%); } }
+@keyframes yn-forward { from { transform: translateX(-25%); } }
 
 /* ---------- Folha de baixo ---------- */
 /* <dialog class="yn-sheet"> com showModal(). No celular sobe de baixo; no computador vira janela.
@@ -3606,12 +3621,12 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   color: var(--color-text);
-  animation: yn-rise var(--duration-normal) var(--ease-out);
+  animation: yn-open var(--duration-normal) var(--ease-out);
 }
 
 .yn-sheet::backdrop {
   background: var(--color-scrim);
-  animation: yn-fade var(--duration-normal) ease-out;
+  animation: yn-fade var(--duration-normal) var(--ease-out);
 }
 
 @media (max-width: 768px) {
@@ -4758,7 +4773,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   animation: yn-grow var(--duration-normal) var(--ease-out);
 }
 
-:is(.yn-modal, .yn-drawer, .yn-sheet)[data-expanded] > * { animation: yn-fade var(--duration-fast) ease-out calc(var(--duration-fast) / 2) backwards; }
+:is(.yn-modal, .yn-drawer, .yn-sheet)[data-expanded] > * { animation: yn-fade var(--duration-fast) var(--ease-out) calc(var(--duration-fast) / 2) backwards; }
 
 /* A folha que encolhe de volta depois que a janela já fechou */
 [data-yn-sheet] {
@@ -4772,12 +4787,12 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   border-radius: var(--radius-lg);
   transform-origin: 0 0;
   pointer-events: none;
-  animation: yn-shrink var(--duration-normal) var(--ease-out) forwards, yn-fade var(--duration-normal) linear reverse forwards;
+  animation: yn-shrink var(--duration-fast) var(--ease-out) forwards, yn-leave var(--duration-fast) linear forwards;
 }
 
 [data-yn-sheet]::backdrop {
   background: var(--color-scrim);
-  animation: yn-fade var(--duration-normal) ease-in reverse forwards;
+  animation: yn-leave var(--duration-fast) var(--ease-out) forwards;
 }
 
 /* ---------- Animações ---------- */
@@ -5023,7 +5038,9 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 .yn-main {
   display: flex;
   flex-direction: column;
+  align-self: start; /* esticada pela grade, o Chrome refazia a lista inteira a cada toque no celular e no tablet */
   min-width: 0;
+  min-height: inherit; /* a da casca: a tela inteira */
   container-type: inline-size;
 }
 
@@ -5243,7 +5260,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     box-shadow: var(--shadow-md);
     visibility: hidden;
     transform: translateX(-100%);
-    transition: transform var(--duration-normal) var(--ease-out), visibility 0s linear var(--duration-normal);
+    transition: transform var(--duration-fast) var(--ease-out), visibility 0s linear var(--duration-fast);
   }
 
   /* Aberta: fica visível na hora (o foco já pode entrar); fechada: some só depois de deslizar */
@@ -5253,12 +5270,21 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     transition: transform var(--duration-normal) var(--ease-out), visibility 0s;
   }
 
-  .yn-shell[data-nav="open"] .yn-scrim {
+  .yn-shell .yn-scrim {
     position: fixed;
     inset: 0;
     z-index: 35;
     display: block;
     background: var(--color-scrim);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-fast) var(--ease-out), visibility 0s linear var(--duration-fast);
+  }
+
+  .yn-shell[data-nav="open"] .yn-scrim {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--duration-normal) var(--ease-out), visibility 0s;
   }
 
   body:has(.yn-shell[data-nav="open"]) { overflow: hidden; }
@@ -5353,6 +5379,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
     border-bottom: 1px solid var(--color-border);
   }
 
+  .yn-shell:not(:has(.yn-nav-toggle)):not(.yn-shell--tabs) .yn-main { align-self: stretch; min-height: 0; }
   .yn-shell:not(:has(.yn-nav-toggle)):not(.yn-shell--tabs) .yn-sidebar__brand { padding: 0; }
   .yn-shell:not(:has(.yn-nav-toggle)):not(.yn-shell--tabs) .yn-nav { flex-direction: row; overflow-x: auto; white-space: nowrap; }
 }
@@ -5553,7 +5580,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   .yn-btn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   :is(.yn-swatch > input, .yn-wheel, .yn-palette, .yn-tone), .yn-color__now::before { forced-color-adjust: none; }
   .yn-swatch:has(> input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
-  :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-tabbar [aria-current="page"], .yn-inbox__item[aria-current="true"], .yn-table tr:is([aria-selected="true"], [aria-current="true"]), .yn-choice:has(> input:checked), .yn-listbox [role="option"]:is([data-active], [aria-selected="true"])) { outline: 2px solid Highlight; outline-offset: -2px; }
+  :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-tabbar [aria-current="page"], .yn-inbox__item[aria-current="true"], .yn-table tr:is([aria-selected="true"], [aria-current="true"]), [data-here=""], .yn-choice:has(> input:checked), .yn-listbox [role="option"]:is([data-active], [aria-selected="true"])) { outline: 2px solid Highlight; outline-offset: -2px; }
   :is(.yn-nav a[aria-current="page"], .yn-chip[aria-pressed="true"], .yn-segmented button[aria-pressed="true"], .yn-pagination [aria-current="page"], .yn-tabbar [aria-current="page"], .yn-inbox__item[aria-current="true"]):focus-visible { outline: 4px double CanvasText; } /* escolhido e com foco não é igual a só escolhido */
   .yn-tab:is([aria-selected="true"], [aria-current="page"]) { border-bottom: 2px solid Highlight; }
   .yn-badge::before,
@@ -5669,7 +5696,7 @@ a.yn-kpi:active { background-color: var(--color-hover); transition-duration: 0s;
 
 /* No dedo, o toque dura menos que um piscar: quem mostra que valeu é a volta */
 @media (hover: none) {
-  :is(button.yn-chip, .yn-segmented button, .yn-pagination :is(a, button), .yn-nav a, .yn-context, .yn-inbox__item, .yn-tab, .yn-accordion > summary, .yn-qty button, .yn-fab, .yn-swatch, .yn-choice, .yn-table__sort, button.yn-filter, .yn-filter > button, .yn-dropzone, .yn-audit__item > summary) { transition: background-color var(--duration-fast); }
+  :is(button.yn-chip, .yn-segmented button, .yn-pagination :is(a, button), .yn-nav a, .yn-context, .yn-inbox__item, .yn-tab, .yn-accordion > summary, .yn-qty button, .yn-fab, .yn-swatch, .yn-choice, .yn-table__sort, button.yn-filter, .yn-filter > button, .yn-dropzone, .yn-audit__item > summary) { transition: background-color var(--duration-fast) var(--ease-out); }
 }
 /* ==================== ACABAMENTO ====================
    A matéria das peças, num lugar só e por último: os arquivos de cima dizem o tamanho e o lugar, este diz do que a peça é feita.
@@ -5682,7 +5709,7 @@ a.yn-kpi:active { background-color: var(--color-hover); transition-duration: 0s;
    de tudo o que está dentro da peça que tem variável própria, a cada clique */
 .yn-btn {
   background-origin: border-box;
-  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), box-shadow var(--duration-fast);
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .yn-btn--primary {
@@ -5801,7 +5828,7 @@ a.yn-kpi:active { background-color: var(--color-hover); transition-duration: 0s;
 .yn-btn--icon[data-state="done"] .lucide-check { stroke-width: 3; } /* no botão só de ícone o ✓ é da biblioteca: mesmo peso dos outros */
 
 /* Link: o risco acende na hora e apaga em 120 ms */
-.yn-btn--link { transition: text-decoration-color var(--duration-fast), opacity var(--duration-fast); }
+.yn-btn--link { transition: text-decoration-color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out); }
 @media (hover: hover) { .yn-btn--link:hover { transition-duration: 0s; } }
 
 /* Quem vira botão cheio fora do .yn-btn--primary usa o mesmo corpo: a primeira ação da seleção e o botão flutuante */
@@ -5840,7 +5867,7 @@ body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary:is(:active, [data-w
 /* Quem se preenche é um rebaixo. A lista de opções se aperta, então é peça, como o botão */
 .yn-input,
 .yn-affix,
-.yn-qty { box-shadow: var(--relief-well); transition: border-color var(--duration-fast), box-shadow var(--duration-fast), background-color var(--duration-fast); }
+.yn-qty { box-shadow: var(--relief-well); transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out); }
 select.yn-input:where(:not([multiple], [size], :disabled)) { background-color: var(--plate); box-shadow: var(--relief-plate); } /* :where(): o foco precisa vencer esta */
 .yn-affix > .yn-input,
 .yn-input:is(:disabled, [readonly]) { box-shadow: none; }
@@ -5886,7 +5913,7 @@ select.yn-input:where(:not([multiple], [size], :disabled)) { background-color: v
 .yn-switch:disabled:is(*, :checked)::before { background: color-mix(in srgb, var(--yn-white) 45%, var(--color-bg)); } /* no escuro a bolinha branca acendia justo a chave desligada */
 
 /* Escolha com explicação: a mesma peça do botão de contorno */
-.yn-choice { background: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast); }
+.yn-choice { background: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out); }
 .yn-choice:has(> input:checked) { border-color: var(--color-brand-mark); box-shadow: inset 0 0 0 var(--hairline) var(--color-brand-mark), var(--relief-plate); }
 .yn-choice:has(> input:disabled) { background: var(--color-fill); border-color: transparent; box-shadow: none; }
 @media (hover: hover) { .yn-choice:hover { transition-duration: 0s; } .yn-choice:hover:not(:has(> input:is(:checked, :disabled))) { border-color: var(--plate-line-hover); box-shadow: var(--relief-plate-hover); } }
@@ -5941,7 +5968,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
 
 /* ---------- Acabamento: Cartão, número, lista e o resto ---------- */
 /* Só o cartão que abre tem relevo: é o que o separa do cartão que só se lê */
-.yn-card--action { background: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast); }
+.yn-card--action { background: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out); }
 @media (hover: hover) { .yn-card--action:hover { border-color: var(--plate-line-hover); box-shadow: var(--relief-plate-hover); transition-duration: 0s; } }
 @supports not (-webkit-touch-callout: none) { /* no iPhone quem acusa o toque é o aparelho: ali, rolar a tela acenderia cada cartão */
   :is(.yn-card--action, .yn-choice:not(:has(> input:disabled))):active { background: color-mix(in srgb, var(--plate-press) 55%, var(--plate)); box-shadow: var(--relief-in); transition-duration: 0s; }
@@ -6288,7 +6315,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
   inset: 0;
   border: 1px solid var(--color-pressed);
   border-radius: inherit;
-  transition: background-color var(--duration-fast);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -6380,6 +6407,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
   right: var(--space-1);
   width: 24px;
   min-height: 24px;
+  z-index: 2; /* acima do "Tentar de novo" da miniatura que não enviou, que cobria um pedaço do toque dele */
   border-radius: var(--radius-sm);
   opacity: 0;
 }
@@ -6459,7 +6487,16 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
   --color-text-muted: var(--yn-gray-400);
   --color-text-disabled: var(--yn-gray-700);
   --color-focus: var(--yn-white);
-  --glass-ink-fill: var(--yn-gray-900);
+  --glass-ink-fill: var(--color-text); /* o aviso é o avesso da tela: claro com letra preta. Cinza-escuro, a letra dele, que é a cor do fundo, sumia */
+  /* A placa dos botões também: ela nasce no :root, na cor do tema da página, e no tema claro o "Tentar de novo" ficaria branco no branco */
+  --plate: color-mix(in srgb, var(--color-surface-raised), #fff 4%);
+  --plate-line: rgb(255 255 255 / 0.17);
+  --plate-line-hover: rgb(255 255 255 / 0.3);
+  --plate-press: color-mix(in srgb, #000 42%, var(--plate));
+  --relief-plate: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.22), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.5);
+  --relief-plate-hover: inset 0 var(--hairline) 0 rgb(255 255 255 / 0.42), 0 0 0 var(--hairline) rgb(0 0 0 / 0.6), 0 2px 5px rgb(0 0 0 / 0.6);
+  --relief-in: inset 0 2px 3px rgb(0 0 0 / 0.6), inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.2);
+  --focus-gap: 0 0 0 2px var(--color-bg);
   color-scheme: dark;
   position: fixed;
   inset: 0;
@@ -6481,7 +6518,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
 .yn-viewer[open] {
   display: grid;
   grid-template: "nome conta acoes" var(--topbar-height) "foto foto foto" minmax(0, 1fr) / minmax(0, 1fr) auto minmax(0, 1fr);
-  animation: yn-fade var(--duration-fast) ease-out;
+  animation: yn-fade var(--duration-fast) var(--ease-out);
 }
 
 .yn-viewer:focus { outline: 0; } /* o foco entra na janela; quem mostra o anel é o botão */
@@ -6496,7 +6533,7 @@ button.yn-chip[aria-pressed="true"]:is(:disabled, [aria-disabled="true"]) { back
   opacity: var(--yn-veil, 1);
 }
 
-.yn-viewer > * { position: relative; }
+.yn-viewer > :where(:not(.yn-toast-region)) { position: relative; } /* o aviso continua preso no pé da tela: na grade, ele empurraria a foto */
 
 .yn-viewer__name {
   grid-area: nome;
@@ -6594,7 +6631,7 @@ video.yn-viewer__media {
 
 /* Ampliada, a foto ocupa a tela: as setas saem do caminho (as do teclado passam a andar por dentro dela) */
 .yn-viewer[data-zoom] .yn-viewer__step { visibility: hidden; }
-.yn-viewer[data-closing] { opacity: 0; transition: opacity var(--duration-fast) linear; }
+.yn-viewer[data-closing] { opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
 
 /* No celular, trocar de foto fica embaixo, no polegar */
 @media (max-width: 768px) {
@@ -6727,7 +6764,7 @@ video.yn-viewer__media {
 /* Com mouse, o ponto só aparece quando serve: tocando, em cima da linha ou com o foco nela. Dez áudios parados não são dez bolinhas,
    e no desenho do som quem marca o lugar é a cor das barras */
 @media (hover: hover) and (pointer: fine) {
-  .yn-audio__dot { opacity: 0; transition: opacity var(--duration-fast); }
+  .yn-audio__dot { opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
   .yn-audio__line:hover > .yn-audio__dot,
   .yn-audio__line > input:focus-visible ~ .yn-audio__dot,
   .yn-audio__line[data-on]:not([data-wave]) > .yn-audio__dot { opacity: 1; transition-duration: 0s; }
@@ -6768,6 +6805,7 @@ video.yn-viewer__media {
 }
 
 .yn-audio > [data-yn-speed] { min-width: 3.3em; font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+@media (pointer: coarse) { .yn-audio > [data-yn-speed] { min-width: var(--touch-min); } }
 
 /* Não tocou: o porquê e a saída, no lugar dos controles */
 .yn-audio__fail { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); min-width: 0; }
@@ -6783,6 +6821,8 @@ video.yn-viewer__media {
 }
 
 .yn-audio__fail > .yn-btn { border-radius: var(--radius-sm); }
+.yn-audio__fail > .yn-audio__text { flex-basis: auto; } /* do tamanho da frase: "Não toca aqui" e o Baixar cabem numa linha no balão, e ele não cresce quando falha */
+.yn-audio[data-state="blocked"] > .yn-audio__text { flex-basis: 16rem; } /* sem espaço para o motivo e os botões lado a lado, ele fica com a linha inteira, e não numa coluna de cinco linhas */
 
 /* ---------- Gravar ---------- */
 /* Gravar um recado, ouvir e só então mandar: <div class="yn-audio" data-yn-record data-max="120"></div>
@@ -6809,11 +6849,13 @@ video.yn-viewer__media {
 .yn-composer > .yn-btn:not(.yn-btn--primary) { display: var(--yn-composer-rest, inline-flex); }
 .yn-composer > .yn-audio ~ .yn-btn { display: inline-flex; }
 .yn-composer > .yn-input { display: var(--yn-composer-rest, block); }
+.yn-composer > .yn-audio[data-state="opening"] > .yn-audio__text { flex-basis: auto; padding-inline: var(--space-1) 0; white-space: nowrap; } /* uma linha só, como gravando: a barra não cresce e encolhe a cada recado */
 
 @media (forced-colors: active) {
   .yn-audio__line::before { background: CanvasText; }
   .yn-audio__line::after,
   .yn-audio__dot::before { forced-color-adjust: none; background: Highlight; }
+  .yn-audio__dot { opacity: 1; } /* em alguns temas do Windows a cor do que já tocou quase não se separa da outra: o ponto diz onde está */
   .yn-audio__wave { stroke: CanvasText; }
   .yn-audio__wave + .yn-audio__wave { stroke: Highlight; }
   .yn-audio__live { background: CanvasText; }
@@ -6840,11 +6882,17 @@ video.yn-viewer__media {
   min-height: var(--control-md); /* a altura já existe antes de o script desenhar: nada pula */
 }
 
-.yn-period__now {
-  justify-content: flex-start;
-  min-width: min(18.5rem, 100vw - 8.5rem); /* do tamanho do nome mais comprido de mês: apertando a seta várias vezes, ela não foge do mouse */
-  max-width: none;
-}
+/* Num cartão estreito quem cede é o meio, e nunca as setas: com largura mínima fixa, a peça passava por cima do cartão do lado */
+.yn-period > .yn-btn-group,
+.yn-period > .yn-btn-group > .yn-menu { min-width: 0; }
+.yn-period > .yn-btn-group > .yn-btn { flex: none; }
+.yn-period__now { flex: 1 1 auto; justify-content: flex-start; min-width: 0; max-width: none; }
+
+/* A folga tem o tamanho do nome mais comprido de mês: apertando a seta várias vezes, ela não foge do mouse. Sem espaço, encolhe */
+.yn-period__room { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-width: 0; }
+.yn-period__room::before { content: ""; width: calc(18.5rem - 54px); max-width: 100%; height: 0; }
+.yn-period__room::before,
+.yn-period__text { grid-area: 1 / 1; }
 
 .yn-period__now > svg { color: var(--color-text-muted); }
 
@@ -6855,7 +6903,7 @@ video.yn-viewer__media {
 .yn-menu[open] > .yn-btn--secondary.yn-period__now { background: color-mix(in srgb, var(--color-text) 6%, var(--color-surface-raised)); } /* é largo: com o cinza dos outros botões, viraria um bloco */
 
 /* A seta que não anda continua dentro da moldura: só o desenho apaga. Cinza cheio, ela pareceria uma peça solta */
-.yn-period > .yn-btn-group.yn-btn-group > .yn-btn[aria-disabled="true"] { background: var(--color-surface-raised); border-color: var(--color-border-strong); color: var(--color-border-field); }
+.yn-period > .yn-btn-group.yn-btn-group > .yn-btn[aria-disabled="true"] { background: var(--plate); border-color: var(--plate-line); box-shadow: var(--relief-plate); color: var(--color-border-field); } /* a placa e o pé de sombra são os das vizinhas: sem eles, a peça terminava de um lado só */
 
 /* A dica das setas fica dentro da largura da peça: centrada na seta, a da direita sairia da tela e faria a página rolar de lado */
 .yn-period > .yn-btn-group > .yn-tooltip:first-child::after { left: 0; transform: none; }
@@ -6890,7 +6938,7 @@ video.yn-viewer__media {
   margin-inline-start: auto;
   background: var(--color-border-field);
   border-radius: var(--radius-full);
-  transition: background-color var(--duration-fast);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .yn-period__switch::before {
@@ -6902,7 +6950,7 @@ video.yn-viewer__media {
   height: 16px;
   background: var(--yn-white);
   border-radius: 50%;
-  transition: transform var(--duration-fast);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 [aria-checked="true"] > .yn-period__switch { background: var(--color-brand-mark); }
@@ -6924,6 +6972,7 @@ video.yn-viewer__media {
 
 @container (max-width: 34rem) {
   .yn-period { display: flex; width: 100%; }
+  .yn-head > * + .yn-period { margin-block-start: var(--space-2); } /* embaixo do título, no celular, com o respiro de um campo e o rótulo dele: colado, os dois brigavam */
   .yn-period > .yn-btn-group,
   .yn-period > .yn-btn-group > .yn-menu,
   .yn-period__now.yn-period__now { flex: 1; min-width: 0; }
@@ -6989,7 +7038,7 @@ video.yn-viewer__media {
 /* O risquinho que diz qual linha é qual: cheio, cinza ou tracejado, igual ao do gráfico. É borda, não fundo: sai no papel */
 .yn-lines__legend > li:not(.yn-lines__day)::before,
 .yn-lines__tip > p + p::before { content: ""; flex: none; width: 16px; border-top: 2px solid var(--yn-line); border-radius: 1px; }
-:is(.yn-lines__legend, .yn-lines__tip) > [data-line="3"]::before { border-top-style: dashed; border-radius: 0; }
+:is(.yn-lines__legend, .yn-lines__tip) > [data-line="3"][data-line]::before { border-top-style: dashed; border-radius: 0; } /* [data-line] repetido: sem ele, a regra de cima ganharia e a terceira linha teria o risco da primeira */
 .yn-lines__legend > li[data-line="goal"]:not(.yn-lines__day)::before { border-top: 1px dashed var(--color-text-muted); border-radius: 0; }
 
 /* A coluna dos números tem a largura do maior deles: nada é cortado, nem com a letra do navegador aumentada */
@@ -7089,7 +7138,10 @@ video.yn-viewer__media {
 /* Espaço estreito: a legenda vira uma lista, o número de cada dia aparece nela e a caixinha não cobre a linha */
 @container (max-width: 34rem) {
   .yn-lines__tip { display: none; }
-  .yn-lines__legend { display: grid; gap: var(--space-1); }
+  .yn-lines__legend { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .yn-lines__legend > li { position: relative; flex-wrap: wrap; gap: 0 var(--space-2); } /* com a letra do aparelho em 200%, o valor desce em vez de sair do cartão */
+  .yn-lines__legend > li:not(.yn-lines__day) { padding-inline-start: calc(16px + var(--space-2)); }
+  .yn-lines__legend > li:not(.yn-lines__day)::before { position: absolute; inset-inline-start: 0; top: calc(0.715em - 1px); }
   .yn-lines__legend strong { margin-inline-start: auto; }
 }
 
@@ -7164,6 +7216,18 @@ video.yn-viewer__media {
   .yn-parts__legend > li { grid-column: 1 / -1; grid-template-columns: subgrid; }
 }
 
+/* Letra grande em pouco espaço: o nome fica com a linha inteira e os números descem. Sem isto, em 200% ele quebraria letra por letra */
+@container (max-width: 15rem) {
+  .yn-parts__legend { grid-template-columns: 8px auto minmax(0, 1fr); }
+  .yn-parts__legend > li { grid-template-columns: 8px auto minmax(0, 1fr); }
+  .yn-parts__legend > li > :first-child { grid-column: 2 / -1; }
+  .yn-parts__legend > li > strong:nth-child(n) { grid-column: 2; text-align: start; }
+}
+
+@supports (grid-template-columns: subgrid) {
+  @container (max-width: 15rem) { .yn-parts__legend > li { grid-template-columns: subgrid; } }
+}
+
 /* Com espaço, a lista deita embaixo da barra: o nome em cima, a parte em destaque e o valor ao lado. Até quatro numa fila; cinco e
    seis, de três em três, e numa fila só quando cabem */
 @container (min-width: 34rem) {
@@ -7198,10 +7262,13 @@ video.yn-viewer__media {
 }
 
 .yn-copy > .yn-btn { justify-self: start; }
+.yn-copy > .yn-head > .yn-deadline { white-space: normal; }
 
 .yn-copy__line {
   display: flex;
+  flex-wrap: wrap; /* com a letra em 200%, o Copiar desce, em vez de espremer a senha em cinco linhas */
   align-items: center;
+  justify-content: flex-end;
   min-width: 0;
   min-height: var(--control-md);
   background: var(--color-surface-raised);
@@ -7209,14 +7276,14 @@ video.yn-viewer__media {
   border-radius: var(--radius-md);
 }
 
-.yn-copy__line > .yn-input { flex: 1; align-self: stretch; min-width: 0; min-height: calc(var(--control-md) - 2px); background: none; border: 0; text-overflow: ellipsis; }
+.yn-copy__line > .yn-input { flex: 1 1 4rem; align-self: stretch; min-width: 0; min-height: calc(var(--control-md) - 2px); background: none; border: 0; text-overflow: ellipsis; }
 .yn-copy__line > .yn-input:focus-visible { outline: 0; }
 .yn-copy__line:has(> .yn-input:focus-visible) { border-color: var(--color-focus); outline: 2px solid var(--color-focus); outline-offset: -1px; }
 .yn-copy__line > .yn-btn { flex: none; margin: max(3px, (var(--control-md) - 2px - var(--control-sm)) / 2); } /* no dedo o botão tem 44px: a caixa cresce para ele não encostar na borda */
 
 /* Letra de largura fixa e zero cortado: no telefone e no papel, 0 não vira O */
 .yn-copy__code {
-  flex: 1;
+  flex: 1 1 calc(6ch + 2 * var(--space-3)); /* um grupo de quatro com o traço nunca se parte */
   min-width: 0;
   padding: calc(var(--space-2) + 1px) var(--space-3) calc(var(--space-2) - 1px); /* só maiúscula e número, nada desce da linha: no meio exato, pareceria alto */
   font-family: var(--font-mono);
@@ -7252,6 +7319,7 @@ video.yn-viewer__media {
 
 /* ---------- Alto contraste e impressão das peças do painel ---------- */
 @media (forced-colors: active) {
+  .yn-period > .yn-btn-group.yn-btn-group > .yn-btn[aria-disabled="true"] { color: GrayText; } /* só o botão desligado de verdade o sistema apaga sozinho */
   .yn-period__list > button[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
   .yn-period__list > button[aria-current="true"]:focus-visible { outline: 4px double CanvasText; }
   .yn-period__switch { border: 1px solid ButtonText; }
@@ -7260,8 +7328,9 @@ video.yn-viewer__media {
   [aria-checked="true"] > .yn-period__switch::before { background: HighlightText; }
   .yn-lines__line { stroke: CanvasText; }
   .yn-lines__line[data-line="previous"] { stroke: GrayText; stroke-dasharray: 1 5; } /* sem a cor, o de antes vira pontilhado */
-  .yn-lines__line[data-line="2"] { stroke-dasharray: 12 4; }
-  :is(.yn-lines__legend, .yn-lines__tip) > [data-line="previous"]::before { border-top-style: dotted; }
+  .yn-lines__line[data-line="2"] { stroke-width: 4; } /* grossa, e não de traços compridos: num risquinho de 16px da legenda, traço comprido e traço curto são iguais */
+  :is(.yn-lines__legend, .yn-lines__tip) > [data-line="2"][data-line]::before { border-top-width: 4px; }
+  :is(.yn-lines__legend, .yn-lines__tip) > [data-line="previous"][data-line]::before { border-top-style: dotted; border-top-color: GrayText; }
   .yn-parts__bar { gap: 0; border-radius: 0; }
   .yn-parts__bar > *,
   .yn-parts__legend > li::before { box-sizing: border-box; background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
@@ -7276,4 +7345,284 @@ video.yn-viewer__media {
   .yn-lines :is(.yn-lines__cursor, .yn-lines__tip) { display: none; }
   .yn-parts__bar > *,
   .yn-parts__legend > li::before { print-color-adjust: exact; } /* o navegador não imprime fundo */
+}
+/* ---------- Continuidade ---------- */
+/* A tela muda e a pessoa não perde o fio (docs/02-visual.md, "Movimento"): o que abre sai de onde ela tocou, o que fecha devolve a
+   luz sem corte, e a linha de onde ela saiu fica marcada. Entra em 200 ms, sai em 120. Quem liga é o ui/movimento.js; sem ele, tudo
+   abre e fecha na hora. */
+@keyframes yn-open { from { opacity: 0; transform: scale(0.96); } 40% { opacity: 1; } } /* a letra fica firme antes: texto meio transparente em cima de texto não se lê */
+@keyframes yn-leave { to { opacity: 0; } }
+@keyframes yn-away { to { transform: translateX(100%); } }
+@keyframes yn-put-away { from { transform: none; } } /* daqui até onde a peça fica guardada, fora da tela */
+
+/* Fechou: a janela some na hora e a tela já responde. O que clareia é este véu, que não se clica. Ele mora na página e liga por
+   visibility: por display, o navegador refazia as medidas da página. No celular, o painel e a folha ainda saem por onde entraram,
+   numa placa vazia: o conteúdo já foi embora. */
+[data-yn-veil] {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  visibility: hidden;
+  background: var(--color-scrim);
+  pointer-events: none;
+}
+
+[data-yn-veil][data-on] { visibility: visible; animation: yn-leave var(--duration-fast) var(--ease-out) forwards; }
+
+[data-yn-veil]:is([data-on="side"], [data-on="down"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--yn-size);
+  background: var(--color-surface-overlay);
+  transform: translateX(100%);
+  animation: yn-put-away var(--duration-fast) var(--ease-out);
+}
+
+[data-yn-veil][data-on="down"]::before {
+  inset: auto 0 0;
+  width: auto;
+  height: var(--yn-size);
+  border-radius: var(--radius-float) var(--radius-float) 0 0;
+  transform: translateY(100%);
+}
+
+[data-yn-veil][data-on="photo"] { background: var(--yn-black); }
+
+.yn-toast[data-out] { pointer-events: none; animation: yn-leave var(--duration-fast) var(--ease-out) forwards; }
+
+/* É aqui: a linha de onde a pessoa saiu, ou a que ela acabou de criar. O véu da linha escolhida e o risco de 2px na cor do sistema, por
+   1,6 s, e clareia. Nada se mexe: a lista está sendo lida. Na tabela, quem põe o véu é a regra da linha escolhida. */
+[data-here] { scroll-margin-block: calc(var(--yn-sticky-top, 0px) + var(--row-height) + 8px) 72px; }
+[data-here=""]:not(tr) { background-color: color-mix(in srgb, var(--color-text) 8%, var(--color-surface-raised)); }
+[data-here=""]:not(tr), tr[data-here=""] > td:first-child, tr[data-here=""] > th:first-child { box-shadow: inset 2px 0 0 var(--color-brand-mark); }
+[data-here="out"], tr[data-here="out"] > td, tr[data-here="out"] > th { transition: background-color var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out); }
+
+/* Passos: <div class="yn-flow"><section>...</section><section hidden>...</section></div>. Avançar traz da direita, voltar leva para a
+   direita. O texto novo já nasce firme, só fora do lugar: clareando, a tela piscava em branco. */
+.yn-flow { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+.yn-flow > section,
+.yn-flow > div,
+.yn-flow > form,
+.yn-flow > fieldset { /* por extenso: com > *, o navegador testaria a regra em cada elemento da página */
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-inline: var(--yn-gutter, 0);
+}
+
+.yn-flow > * > p,
+.yn-flow > * > ul,
+.yn-flow > * > ol,
+.yn-flow > * > dl { margin-block: 0; }
+
+/* Recebe o foco pelo script, para o leitor de tela ler o passo novo */
+.yn-flow h1:focus,
+.yn-flow h2:focus,
+.yn-flow h3:focus { outline: 0; }
+
+/* Na página não há beira de onde sair: o passo anda a margem da tela, nunca mais, e não abre rolagem de lado */
+.yn-flow, .yn-login__box { --yn-step: var(--space-6); }
+@media (max-width: 768px) { .yn-flow, .yn-login__box { --yn-step: var(--space-4); } }
+:is(.yn-flow, .yn-login__box) > [data-enter] { animation: yn-step var(--duration-normal) var(--ease-out); }
+:is(.yn-flow, .yn-login__box) > [data-enter="prev"] { --yn-step: calc(var(--space-6) * -1); }
+@media (max-width: 768px) { :is(.yn-flow, .yn-login__box) > [data-enter="prev"] { --yn-step: calc(var(--space-4) * -1); } }
+@keyframes yn-step { from { transform: translateX(var(--yn-step)); } }
+
+/* Na janela, os passos escondidos seguram a altura do maior: Voltar e Continuar não fogem do mouse. E os passos vão de beira a beira */
+:is(.yn-modal, .yn-drawer, .yn-sheet) .yn-flow { --yn-gutter: var(--space-6); margin-inline: calc(var(--yn-gutter) * -1); }
+:is(.yn-modal, .yn-drawer, .yn-sheet) .yn-flow > [hidden] { display: grid !important; visibility: hidden; }
+@media (max-width: 768px) { .yn-sheet .yn-flow { --yn-gutter: var(--space-4); } }
+
+/* Aí o novo entra por cima do velho, que anda só um quarto; voltar descobre o de trás. A beira marcada separa as duas frases */
+@supports (overflow: clip) {
+  .yn-flow[data-push] { overflow-x: clip; isolation: isolate; }
+  .yn-flow[data-push] > [data-enter="next"] { animation-name: yn-drawer-in; }
+  .yn-flow[data-push] > [data-enter="prev"] { animation-name: yn-forward; }
+  .yn-flow[data-push] > [data-leave] { visibility: visible; animation: yn-behind var(--duration-normal) var(--ease-out) forwards; }
+  .yn-flow[data-push] > [data-leave="prev"] { animation-name: yn-away; }
+  .yn-flow[data-push] > [data-enter="next"],
+  .yn-flow[data-push] > [data-leave="prev"] { z-index: 1; background: var(--color-surface-overlay); box-shadow: -1px 0 0 var(--color-border-strong); }
+}
+
+/* A foto que cresce da miniatura e volta para ela: YNMovimento.crescer e encolher. Quem anda é uma cópia; a de verdade espera no lugar */
+[data-grow] { visibility: hidden; }
+
+[data-yn-photo] {
+  position: fixed;
+  z-index: 70;
+  inset: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  pointer-events: none;
+  animation: yn-enlarge var(--duration-normal) var(--ease-move), yn-uncrop var(--duration-normal) var(--ease-move);
+}
+[data-yn-photo="out"] { animation: yn-reduce var(--duration-fast) var(--ease-move) forwards, yn-crop var(--duration-fast) var(--ease-move) forwards; }
+[data-yn-photo]::backdrop { background: none; }
+/* Separadas: quem anda vai pelo compositor, liso mesmo com o sistema ocupado; o corte da miniatura abre junto */
+@keyframes yn-enlarge { from { transform: var(--yn-from); } }
+@keyframes yn-uncrop { from { clip-path: var(--yn-cut); } to { clip-path: inset(0); } }
+@keyframes yn-reduce { to { transform: var(--yn-from); } }
+@keyframes yn-crop { from { clip-path: inset(0); } to { clip-path: var(--yn-cut); } }
+
+
+/* ---------- Abertura: o risco corre e o título sai de trás dele ---------- */
+/* A assinatura do padrão em movimento. É o mesmo risco de 2px que abre cada bloco: aqui ele é desenhado da esquerda para a direita e o
+   título sai de trás dele. Só no que é raro: a tela de entrar, a primeira tela de uma proposta ou apresentação e o fim de um fluxo.
+   Nunca em tela de trabalho, aba, filtro ou lista: o que se vê vinte vezes por dia vira espera. Título curto, de uma linha: em três,
+   a última apareceria antes da primeira.
+   <div class="yn-login yn-opening">...</div>      <section class="yn-block yn-opening"><h1>Proposta</h1>...</section>
+   Só o título e o risco se mexem, por 400 ms, sem script. Texto, campo e botão já estão no lugar no primeiro quadro, com o foco e o
+   clique valendo. Sem movimento, impresso ou no leitor de tela, é o título de sempre. */
+.yn-login.yn-opening .yn-login__head { position: relative; border-block-end-color: transparent; }
+.yn-block.yn-opening { position: relative; border-block-start-color: transparent; }
+
+.yn-login.yn-opening .yn-login__head::after,
+.yn-block.yn-opening::before,
+.yn-done::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: 2px solid var(--color-text); /* borda, e não fundo: sai na impressora e no alto contraste do Windows */
+  transform-origin: 0 0;
+  animation: yn-rule var(--duration-slow) var(--ease-draw);
+}
+
+.yn-login.yn-opening .yn-login__head::after { inset-block-end: -2px; }
+.yn-block.yn-opening::before { inset-block-start: -2px; }
+
+/* A máscara é da caixa, parada, e o corte dela é o pé do risco. O título só anda (transform): recorte animado não vai para a placa de
+   vídeo no Safari nem no Firefox. --yn-gap é a distância entre o risco e o título */
+.yn-login.yn-opening { --yn-gap: var(--space-6); }
+.yn-block.yn-opening { --yn-gap: var(--space-4); }
+.yn-login.yn-opening .yn-login__intro,
+.yn-done__head { clip-path: inset(calc(var(--yn-gap) * -1) -100vmax -100vmax); }
+.yn-block.yn-opening { clip-path: inset(0 -100vmax -100vmax); }
+
+/* Sai 72 ms depois do risco, para a letra só aparecer onde ele já passou, e os dois chegam juntos. A curva é a da mão que risca: pega
+   velocidade e freia. Com a --ease-out a letra atravessava o risco em 25 ms, um quadro, e ninguém via de onde ela saiu: assim são 50 */
+.yn-login.yn-opening .yn-login__intro > h1,
+.yn-block.yn-opening > h1:first-child,
+.yn-block.yn-opening > h2:first-child,
+.yn-done__title {
+  animation: yn-unveil calc(var(--duration-slow) - var(--duration-fast) * 0.6) var(--ease-draw) calc(var(--duration-fast) * 0.6) backwards;
+}
+
+@media (max-width: 48rem) { .yn-login.yn-opening { --yn-gap: var(--space-5); } }
+
+/* Dentro da casca é tela de trabalho: ali a abertura não acontece, mesmo que alguém ponha a classe */
+.yn-shell .yn-block.yn-opening::before,
+.yn-shell .yn-block.yn-opening > h1,
+.yn-shell .yn-block.yn-opening > h2 { animation: none; }
+
+/* ---------- Fim de fluxo ---------- */
+/* Pedido enviado, mês fechado, cadastro pronto: o que a pessoa levou minutos para fazer não termina num aviso que some em 4 segundos.
+   Este bloco toma o lugar do formulário e fica: o que aconteceu, o número, o que vem depois e o próximo passo. O risco que abre o bloco
+   termina num ✓, de um traço só. Serve na tela, numa coluna e na janela.
+   <section class="yn-done" aria-labelledby="fim">
+     <header class="yn-done__head"><h1 class="yn-done__title" id="fim">Pedido enviado</h1><p class="yn-done__value">R$ 3.480,00</p></header>
+     <p class="yn-done__text">A loja confere o estoque e confirma por WhatsApp ainda hoje.</p>
+     <dl class="yn-dl yn-dl--rows"><div><dt>Pedido</dt><dd>48213</dd></div>...</dl>
+     <div class="yn-done__actions"><button class="yn-btn yn-btn--primary">Novo pedido</button><button class="yn-btn yn-btn--secondary">...</button></div>
+   </section>
+   data-state="partial": terminou e ficou coisa para trás (12 produtos sem preço). O risco fica reto, sem ✓, e o botão principal resolve
+   o que faltou. Não deu certo não é fim: a pessoa fica no formulário, com o .yn-alert.
+   O script põe o foco no título quando o botão que estava com ele sumiu junto com o formulário. */
+.yn-done {
+  --yn-gap: var(--space-5);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  width: 100%;
+  max-width: 45rem;
+  padding-block-start: calc(var(--yn-gap) + 2px);
+  scroll-margin-block: var(--space-8); /* o ✓ passa 12px acima do risco: rolando até aqui, ele não encosta na borda da tela */
+}
+
+.yn-done::before { inset-block-start: 0; }
+
+/* O risco freia na ponta em 280 ms e a caneta vira: desce, sobe, 120 ms. As medidas casam o canto do traço com a ponta do risco */
+.yn-done:not([data-state="partial"])::before { inset-inline-end: 17px; animation-duration: calc(var(--duration-slow) - var(--duration-fast)); }
+.yn-done:not([data-state="partial"])::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -16.3px;
+  inset-inline-end: 9.7px;
+  width: 8px;
+  height: 18px;
+  border: solid var(--color-text);
+  border-width: 0 2px 2px 0;
+  transform-origin: 0 100%;
+  transform: rotate(45deg);
+  animation: yn-tick var(--duration-fast) var(--ease-out) calc(var(--duration-slow) - var(--duration-fast)) backwards;
+}
+
+/* Uma frase em dois pesos: o que aconteceu, forte; quanto, leve. O número não se mexe: é ele que a pessoa confere */
+.yn-done__title,
+.yn-done__value { margin: 0; font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); text-wrap: balance; }
+.yn-done__title { font-weight: var(--weight-bold); }
+.yn-done__title:focus { outline: 0; } /* recebe o foco pelo script, para o leitor de tela ler o que aconteceu */
+.yn-done__value { font-weight: var(--weight-regular); }
+.yn-done__text { max-width: 52ch; margin: var(--space-3) 0 0; font-size: var(--text-sm); text-wrap: pretty; }
+.yn-done > .yn-dl { width: 100%; margin-block-start: var(--space-4); }
+.yn-done__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: var(--space-6); }
+
+/* Com espaço, os dados vão para o lado direito, ao pé do ✓. As nove linhas são para eles não esticarem o texto. Como eles ocupam a
+   coluna da direita inteira, o resto cai sozinho na da esquerda */
+@container (min-width: 40rem) {
+  .yn-done { grid-template-rows: repeat(8, auto) 1fr; column-gap: var(--space-8); }
+  .yn-done > .yn-dl { grid-area: 1 / 2 / span 9; align-self: start; width: 17.5rem; margin-block-start: 0; }
+}
+
+@container (max-width: 26rem) {
+  .yn-done__actions { width: 100%; }
+  .yn-done__actions > .yn-btn { flex: 1 1 auto; }
+}
+
+@keyframes yn-rule { from { transform: scaleX(0); } }
+@keyframes yn-unveil { from { transform: translateY(calc(-100% - var(--yn-gap) - 0.2em)); } } /* 0.2em: a perna do p e do g passa da caixa da letra */
+@keyframes yn-tick { /* o recorte abre no sentido da caneta: primeiro a perna curta, depois a comprida */
+  from { clip-path: inset(calc(100% - 2px) 100% 0 0); animation-timing-function: linear; }
+  30% { clip-path: inset(calc(100% - 2px) 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* ---------- Texto que chega aos pedaços (extra) ---------- */
+/* Só para resposta de IA que chega enquanto é escrita. Cada palavra aparece inteira, em 120 ms, no lugar em que vai ficar: nenhuma muda
+   de linha depois. Texto que já está pronto aparece de uma vez.
+   <p class="yn-stream" data-placeholder="Lendo a conversa" style="--yn-lines: 3"></p>     YNMovimento.receber(p)
+   --yn-lines guarda o lugar do texto, para o que vem embaixo não descer a cada linha. */
+.yn-stream {
+  min-height: calc(var(--yn-lines, 1) * var(--leading-normal) * 1em);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap; /* o parágrafo que a IA pulou continua pulado */
+  overflow-wrap: anywhere;
+  text-wrap: wrap; /* balance e pretty refazem as linhas a cada palavra que chega */
+}
+
+.yn-stream[aria-busy="true"]:empty::before { content: attr(data-placeholder); color: var(--color-text-muted); } /* pediu e ainda não veio nada */
+.yn-stream[aria-busy="true"] > span { animation: yn-fade var(--duration-fast) var(--ease-out) backwards; } /* só enquanto chega. O script tira o aria-busy no fim */
+
+/* Som (extra, ui/som.js): o navegador só deixa tocar depois do primeiro toque na página. O aviso aparece até lá e some sozinho */
+:root:not([data-sound="on"]) [data-yn-sound-wait],
+[data-sound-ready] [data-yn-sound-wait] { display: none !important; }
+
+/* Imprimiu no meio do movimento: sai o estado final */
+@media print {
+  .yn-opening *, .yn-opening *::before, .yn-opening *::after, .yn-opening::before,
+  .yn-done::before, .yn-done::after, .yn-done__title, .yn-stream > span { animation: none !important; }
 }

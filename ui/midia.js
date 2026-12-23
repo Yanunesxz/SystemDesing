@@ -79,6 +79,12 @@
       if (e.firstChild && e.firstChild.nodeType === 3) { if (e.firstChild.nodeValue !== texto) e.firstChild.nodeValue = texto; } else e.textContent = texto;
     }
 
+    /* Quem clica duas vezes em tudo: o primeiro clique troca o que está embaixo do mouse (a foto sai e vem a seguinte, o Parar vira
+       lixo, a foto abre grande), e o segundo cairia no que apareceu. No mesmo ponto e em menos de 350 ms ele não vale, como no movimento.js */
+    var trocou = null;
+    function anotarClique(ev) { trocou = ev.detail ? { x: ev.clientX, y: ev.clientY, em: ev.timeStamp } : null; } /* detail 0: veio do teclado */
+    function segundo(ev, ate) { return !!trocou && ev.timeStamp - trocou.em < (ate || 350) && Math.abs(ev.clientX - trocou.x) + Math.abs(ev.clientY - trocou.y) < 9; }
+
     /* ---------- Baixar ---------- */
     /* O "download" do link só vale no mesmo endereço. Arquivo guardado fora (Supabase) abriria na aba, por cima do sistema:
        aqui ele é buscado e salvo com o nome certo. <a href={url} download="nota.pdf" data-yn-download>Baixar</a> */
@@ -214,7 +220,8 @@
       V.depois = botao("ghost yn-btn--icon yn-viewer__step yn-viewer__step--next", "Próxima", desenho("direita"));
       [V.zoom, V.baixa, V.fecha].forEach(function (b) { acoes.appendChild(b); });
       [V.nome, V.conta, acoes, V.palco, V.antes, V.depois].forEach(function (e) { d.appendChild(e); });
-      V.fecha.addEventListener("click", function () { d.close(); });
+      V.fecha.addEventListener("click", fecharVisor);
+      d.addEventListener("cancel", function () { devolverFoto(); trocou = null; }); /* Esc e o Voltar do Android: o clique que vem depois é outro, não o segundo do mesmo */
       V.antes.addEventListener("click", function () { ir(-1); });
       V.depois.addEventListener("click", function () { ir(1); });
       V.zoom.addEventListener("click", function () { alternarZoom(0, 0); });
@@ -243,6 +250,7 @@
       V.d.showModal();
       focarVisor();
       mostrarFoto();
+      if (global.YNMovimento && YNMovimento.crescer) YNMovimento.crescer(el, V.q[V.i].e);
       var v = V.q[V.i] && V.q[V.i].video;
       if (v) v.play().catch(function () { /* o navegador pediu um toque a mais: os controles estão ali */ });
       global.addEventListener("resize", encaixar);
@@ -252,6 +260,14 @@
 
     /* Quem estava com o foco vai sumir: sem devolver para a janela, as setas parariam de funcionar */
     function focarVisor() { V.d.focus({ preventScroll: true }); }
+
+    /* A miniatura cresce até virar a foto, e na saída a foto volta para o lugar dela. Ampliada, em vídeo ou com a miniatura fora da
+       vista, só fecha */
+    function devolverFoto() {
+      var q = V.q[V.i], f = V.lista[V.i], M = global.YNMovimento;
+      return !!(M && M.encolher && q && f && !q.video && !q.falha && V.s < 1.01 && M.encolher(q.e, f.de));
+    }
+    function fecharVisor() { devolverFoto(); V.d.close(); }
 
     /* Voltar do navegador troca a tela por baixo: a foto não fica por cima da tela errada */
     function sairDaTela() { V.semVolta = true; if (V.d.open) V.d.close(); }
@@ -458,6 +474,15 @@
     function pontos() { return Object.keys(V.dedos).map(function (k) { return V.dedos[k]; }); }
     function pinca(p) { return [Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) || 1, (p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2]; }
 
+    /* Clicou na foto ou no preto? Enquanto ela cresce da miniatura, a de verdade está escondida e o clique passa por ela: vale o lugar dela */
+    function emCima(ev) {
+      var q = V.q[V.i] || {};
+      return !!perto(ev.target, ".yn-viewer__media") || [q.m, q.mini].some(function (m) {
+        var r = m && m.getBoundingClientRect();
+        return !!r && ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom;
+      });
+    }
+
     function desceu(ev) {
       if (ev.button || perto(ev.target, "video, button, a")) return;
       if (V.d.hasAttribute("data-move")) assentar();
@@ -465,7 +490,7 @@
       try { V.palco.setPointerCapture(ev.pointerId); } catch (e) { /* o dedo já saiu */ }
       var p = pontos();
       if (p.length === 2 && medidas()) { if (V.modo === "lado" || V.modo === "baixo") soltarFoto(0); V.modo = "pinca"; V.ini = pinca(p); V.s0 = V.s; }
-      else if (p.length === 1) { V.modo = null; V.p0 = p[0]; V.x0 = V.x; V.y0 = V.y; V.t0 = ev.timeStamp; V.rastro = [[ev.timeStamp, p[0][0], p[0][1]]]; V.naFoto = !!perto(ev.target, ".yn-viewer__media"); V.mouse = ev.pointerType === "mouse"; }
+      else if (p.length === 1) { V.modo = null; V.p0 = p[0]; V.x0 = V.x; V.y0 = V.y; V.t0 = ev.timeStamp; V.rastro = [[ev.timeStamp, p[0][0], p[0][1]]]; V.naFoto = emCima(ev); V.mouse = ev.pointerType === "mouse"; }
     }
 
     function moveu(ev) {
@@ -515,7 +540,8 @@
     }
 
     function tocou(ev, p) {
-      if (V.mouse) { if (V.naFoto || V.s > 1.01) alternarZoom(p[0], p[1]); else V.d.close(); return; } /* clique no preto fecha; toque no preto, não: é fácil demais encostar */
+      if (segundo(ev, 500)) return; /* quem abre tudo com clique duplo fecharia o que acabou de abrir */
+      if (V.mouse) { if (V.naFoto || V.s > 1.01) alternarZoom(p[0], p[1]); else fecharVisor(); return; } /* clique no preto fecha; toque no preto, não: é fácil demais encostar */
       if (V.toque && ev.timeStamp - V.toque[0] < 320 && Math.hypot(p[0] - V.toque[1], p[1] - V.toque[2]) < 36) { V.toque = null; alternarZoom(p[0], p[1], true); }
       else V.toque = [ev.timeStamp, p[0], p[1]];
     }
@@ -538,7 +564,7 @@
       if (V.trocou) { V.trocou = 0; mostrarFoto(); falar(rotuloDaFoto(), V.d); } else lugares(0);
     }
     function sairComFoto(dy) {
-      if (menosMovimento(V.d)) return V.d.close();
+      if (menosMovimento(V.d) || devolverFoto()) return V.d.close();
       V.d.setAttribute("data-closing", ""); V.d.setAttribute("data-move", "");
       lugares(0, dy * 1.6);
       V.saindo = setTimeout(function () { if (V.d.open) V.d.close(); }, 120);
@@ -867,7 +893,7 @@
 
     function aguardar(g, texto, antes) {
       var p = criar("p", "yn-audio__text");
-      p.textContent = texto;
+      p.textContent = g.curto ? texto.split(" ")[0] : texto; /* na barra da conversa cabe uma palavra: com a frase inteira ela descia de linha, e a barra crescia e encolhia a cada gravação */
       estado(g.c, "opening"); g.b.setAttribute("aria-disabled", "true"); /* desligado sem perder o foco */
       encher(g, antes.concat(criar("span", "yn-spinner"), p, g.b));
       falar(texto, g.c);
@@ -1141,7 +1167,8 @@
       if ((e = t.closest("[data-yn-speed]")) && perto(e, ".yn-audio")) return trocarRitmo();
       if ((e = t.closest("[data-yn-mic], [data-yn-cancel], [data-yn-discard], [data-yn-close-note]")) && perto(e, "[data-yn-record]")) {
         var g = gravadorDe(perto(e, "[data-yn-record]"));
-        if (!g) return;
+        if (!g || (segundo(ev) && g.estado !== "blocked")) return;
+        anotarClique(ev);
         if (e.hasAttribute("data-yn-discard")) return descartar(g);
         if (e.hasAttribute("data-yn-close-note")) return repouso(g);
         if (e.hasAttribute("data-yn-cancel")) { g.cancelou = true; return encerrar(g); }
@@ -1155,14 +1182,18 @@
           ev.preventDefault(); lista.setAttribute("data-open", ""); limitar(lista); return;
         }
       }
-      if ((e = t.closest("[data-yn-remove]"))) return tirar(e);
+      if ((e = t.closest("[data-yn-remove]"))) { if (!segundo(ev)) { anotarClique(ev); tirar(e); } return; }
       if ((e = t.closest("[data-yn-retry]"))) return tentar(e);
       if (ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; /* abrir em outra aba continua sendo do navegador */
       if ((e = t.closest("a[data-yn-download]"))) { if (deFora(e)) { ev.preventDefault(); baixar(e); } return; }
       if (!(e = t.closest("[data-yn-view]")) || !global.HTMLDialogElement) return;
       ev.preventDefault();
+      if (segundo(ev)) return;
+      anotarClique(ev);
       ver(e);
     });
+    /* Enter que ficou apertado (mão que treme, tecla presa) repete o clique: tiraria uma foto atrás da outra, ou gravaria e pararia */
+    doc.addEventListener("keydown", function (ev) { if (ev.repeat && ev.key === "Enter" && perto(ev.target, "[data-yn-remove], [data-yn-record] .yn-btn")) ev.preventDefault(); });
     doc.addEventListener("pointerdown", function (ev) { var l = !ev.button && ev.isPrimary && perto(ev.target, ".yn-audio__line"); if (l && audioDe(l)) arrastar(l, ev); });
     doc.addEventListener("keydown", teclaNaLinha);
     doc.addEventListener("input", function (ev) { var i = ev.target, a = i.type === "range" && perto(i, ".yn-audio__line") && audioDe(i); if (a) irNoAudio(a, +i.value); }); /* o gesto do VoiceOver e do TalkBack chega por aqui */

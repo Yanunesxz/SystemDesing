@@ -2,7 +2,7 @@
 import "react";
 
 type Tarefa = () => unknown;
-type Preferencia = "tema" | "cor" | "vidro" | "densidade";
+type Preferencia = "tema" | "cor" | "vidro" | "densidade" | "som";
 type Pergunta = { titulo: string; texto?: string; acao: string; perigo?: boolean; cancelar?: string; fazendo?: string; feito?: string };
 /** `motivo` é o código da lista (ou o texto, se a lista só tem textos); `nota`, a frase do "Outro". */
 type Motivo = { motivo: string; rotulo: string; nota: string };
@@ -21,6 +21,16 @@ declare global {
     preferir(nome: Preferencia, valor: string): void;
     preferencia(nome: Preferencia): string;
     anunciar(texto: string): void;
+    /** Leva a lista até a linha (o id, ou ela mesma) e marca por um instante. false: não apareceu em 3 s, quase sempre pelo filtro. */
+    mostrar(alvo: string | HTMLElement, o?: { rolar?: boolean; espera?: number }): Promise<boolean>;
+    /** O endereço da lista como a pessoa deixou, com o filtro. */
+    voltarPara(caminho: string): string;
+    /** Depois de abrir o seu visor de foto. */
+    crescer(miniatura: HTMLElement | null, foto: HTMLElement | null): void;
+    /** Antes de fechar. */
+    encolher(foto: HTMLElement | null, miniatura: HTMLElement | null): void;
+    /** Só no projeto com o extra "resposta de IA". */
+    receber(el: HTMLElement): { mais(pedaco: string): void; texto(tudoAteAgora: string): void; fim(texto?: string): string };
     pulsar(el: Element | null): void;
     trocar(el: Element | null, ligado?: boolean): void;
     copiar(botao: HTMLElement, texto: string): Promise<void>;
@@ -31,6 +41,8 @@ declare global {
     limparSelecao(area: Element): void;
     vigiar(aoDemorar?: (o: { tipo: string; alvo: Element | null; ms: number }) => void): unknown;
   };
+  /** Só no projeto com o extra "som" (ui/som.js). A promessa diz se tocou. */
+  var YNSom: { tocar(som: "certo" | "erro" | "aviso" | "venda", o?: { soAtras?: boolean; umaVez?: boolean }): Promise<boolean>; ligado(): boolean; pronto(): boolean };
   /** Só no projeto com o extra "cada pessoa escolhe a cor" (ui/cor.js). */
   var YNCor: { por(peca: Element, cor?: string, nome?: string): void; refletir(): void };
   interface YNPecas {

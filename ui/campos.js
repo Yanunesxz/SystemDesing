@@ -40,7 +40,7 @@
   /* O que dá para entender do texto:
      { vazio }   { c: centavos, menos }   { ou: [a, b] } serve para dois valores   { corte: c } passou de duas casas   { grande }   {} */
   function decifrarDinheiro(texto) {
-    if (typeof texto === "number") texto = String(texto).replace(".", ","); /* número da planilha ou do banco: o ponto dele é a nossa vírgula. Sem isto, 12.345 seria doze mil */
+    if (typeof texto === "number") texto = String(Number(texto.toPrecision(15))).replace(".", ","); /* número da planilha ou do banco: o ponto dele é a nossa vírgula. Sem isto, 12.345 seria doze mil. Célula com conta vem 1234.5600000000002: 15 algarismos é o que o Excel mostra */
     var t = String(texto == null ? "" : texto).toLowerCase().normalize("NFD")
       .replace(/[\u0300-\u036f\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "") /* acento e marca invisível que vem na cópia */
       .replace(/[\u2010-\u2015\u2212]/g, "-") /* o menos comprido da planilha */
@@ -114,19 +114,31 @@
 
     /* HTML que veio do servidor: o React compara a página com o desenho dele antes de assumir, e uma letra a mais vira erro de
        hidratação. O que já estava na página espera ele terminar (a raiz dele avisa, em isDehydrated); sem React, espera 60 ms.
-       O que aparece depois liga na hora */
+       Um <Suspense> acorda depois da raiz, quando o código dele chega: até lá o que está dentro não tem a marca do React e fica entre
+       <!--$--> e <!--/$-->. O que aparece depois liga na hora */
     var espera = doc.readyState === "complete" ? null : [];
+    function doReact(e, nome) { var k = Object.keys(e).filter(function (n) { return n.indexOf(nome) === 0; })[0]; return k && e[k]; }
+    function dormindo(e) {
+      for (var n = e.previousSibling, fechados = 0; n; n = n.previousSibling) if (n.nodeType === 8) { if (/^\/[$&]/.test(n.data)) fechados++; else if (/^[$&]/.test(n.data) && !fechados--) return true; }
+      return false;
+    }
     function reactVem(e) {
-      for (var k, r; e; e = e.parentNode) {
-        k = Object.keys(e).filter(function (n) { return n.indexOf("__reactContainer$") === 0; })[0];
-        r = k && e[k] && e[k].stateNode;
-        if (r) return !!(r.current && r.current.memoizedState && r.current.memoizedState.isDehydrated);
+      for (var r, dele = false, dorme = false; e; e = e.parentNode) {
+        dele = dele || !!doReact(e, "__reactFiber$");
+        if (!dele && dormindo(e)) dorme = true;
+        r = doReact(e, "__reactContainer$");
+        r = r && r.stateNode;
+        if (r) return dorme || !!(r.current && r.current.memoizedState && r.current.memoizedState.isDehydrated);
       }
       return false;
     }
     function quandoAssentar(e, f) { if (espera) espera.push([e, f]); else f(); }
     function liberar(fila, vez) {
-      var resto = fila.filter(function (x) { if (vez < 100 && reactVem(x[0])) return true; x[1](); return false; });
+      var resto = fila.filter(function (x) {
+        if (vez < 100 && reactVem(x[0])) return true;
+        try { x[1](); } catch (erro) { setTimeout(function () { throw erro; }, 0); } /* uma peça com defeito não leva as outras da tela junto */
+        return false;
+      });
       if (resto.length) setTimeout(function () { liberar(resto, vez + 1); }, 60);
     }
     function assentar(ms) { setTimeout(function () { var fila = espera || []; espera = null; liberar(fila, 0); }, ms); }
@@ -136,7 +148,8 @@
     }
 
     /* ---------- O campo de dinheiro ---------- */
-    var DINHEIRO = "[data-yn-money]", arrumando = false, olhoDeFora = null;
+    var DINHEIRO = "[data-yn-money]", arrumando = false, olhoDeFora = null, mandou = false;
+    function mandar() { mandou = true; setTimeout(function () { mandou = false; }, 0); } /* a pessoa apertou um botão ou Enter: vale só durante este toque */
     var SINAL = '<svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
 
     function limite(c, nome) { var v = atributo(c, nome); return v === "" || isNaN(v) ? null : Number(v); }
@@ -162,8 +175,9 @@
     /* Os centavos vão num campo escondido com o nome do atributo. Se o sistema já pôs um ao lado, é ele */
     function escondido(c) {
       var nome = atributo(c, "data-yn-money"), e = c._ynEscondido;
-      if (!nome) return null;
+      if (!nome || !c.parentNode) return null; /* o React já trocou este campo por outro */
       if (e && e.isConnected && (e.name === nome || e._ynMeu)) { e.name = nome; return e; }
+      if (c.name === nome) c.removeAttribute("name"); /* os dois com o mesmo nome: o formulário entregaria "50.000,00" no lugar dos centavos */
       e = [].find.call((perto(c, ".yn-field") || c.parentNode).querySelectorAll('input[type="hidden"]'), function (h) { return h.name === nome && !(h._ynDono && h._ynDono.isConnected); });
       if (!e) {
         e = doc.createElement("input");
@@ -177,12 +191,25 @@
       return (c._ynEscondido = e);
     }
 
+    /* O React tirou o campo e deixou a casa: o escondido iria sozinho no formulário, e o recado ficaria falando de um campo que não existe */
+    function largar(c) {
+      if (c._ynEscondido && c._ynEscondido._ynMeu) c._ynEscondido.remove();
+      if (c._ynNota) c._ynNota.remove();
+      if (c._ynMarca !== undefined) c.setCustomValidity("");
+      if (c._ynAcusado) c.removeAttribute("aria-invalid");
+      c._ynEscondido = c._ynNota = null; c._ynAcusado = false; c._ynMarca = undefined;
+    }
+
     /* A linha embaixo do campo: "Fica R$ 50.000,00" enquanto digita, ou o que está errado. É uma só, do script, posta antes da
        ajuda: o CSS troca uma pela outra, e ninguém mexe no que é do React. Sem nada a dizer ela fica vazia, não some: o Salvar
        subiria no meio do clique, e o clique se perderia */
     function nota(c, texto, erro) {
       var n = c._ynNota, casa = perto(c, ".yn-field"), caixa = c, tipo = !texto ? "nada" : erro ? "erro" : "fica";
-      if (!casa) { if (erro) falar(texto, c); c.title = erro ? texto : ""; return; }
+      if (!casa) { /* campo solto na tabela: o recado vai na dica, e a dica que era do sistema volta depois */
+        if (erro) { falar(texto, c); if (c._ynDica === undefined) c._ynDica = c.getAttribute("title"); c.title = texto; }
+        else if (c._ynDica !== undefined) { if (c._ynDica === null) c.removeAttribute("title"); else c.title = c._ynDica; c._ynDica = undefined; }
+        return;
+      }
       if (!n || !casa.contains(n)) {
         if (!texto) return;
         n = c._ynNota = doc.createElement("span");
@@ -259,6 +286,7 @@
       if (arrumando || !c.matches || !c.matches(DINHEIRO)) return;
       if (ev.inputType === "insertFromPaste" || c.value.indexOf(",") < 0) c._ynPronto = false; /* é outro número, não o arrumado */
       if (doc.activeElement !== c) { fechar(c); return; } /* escrito por código */
+      c._ynDeFora = false; /* o que veio de fora antes desta letra não passa por cima dela */
       reagrupar(c, ev.inputType === "deleteContentForward");
       a = atualizar(c);
       clearTimeout(c._ynEspera);
@@ -269,11 +297,12 @@
       if (a.cents != null) c._ynFala = setTimeout(function () { falar("Fica " + mostrarDinheiro(a.cents), c); }, 900);
     }
 
-    /* data-cents: o sistema diz o valor em centavos, no começo ou depois (React). Enquanto a pessoa escreve, ninguém mexe */
-    function deFora(c) {
+    /* data-cents: o sistema diz o valor em centavos, no começo ou depois (React). Enquanto a pessoa escreve, ninguém mexe. era: o
+       data-cents de antes. Se ele já não batia com o que está escrito, o sistema ainda não sabe do que a pessoa escreveu: vale o dela */
+    function deFora(c, era) {
       var v = atributo(c, "data-cents"), a = avaliar(c);
       if (a.cents === (v === "" ? null : Number(v))) { c._ynDeFora = false; return; }
-      if (doc.activeElement === c && !c._ynSaindo) { c._ynDeFora = true; return; }
+      if (doc.activeElement === c && !c._ynSaindo) { c._ynDeFora = era === undefined || a.cents === (era === null || era === "" || era === "true" ? null : Number(era)); return; }
       c.value = mostrarDinheiro(v, false);
       c._ynPronto = true;
       acusar(c, "");
@@ -288,6 +317,8 @@
       if (dinheiroLigado) return;
       dinheiroLigado = true;
       doc.addEventListener("input", digitou);
+      doc.addEventListener("click", function (ev) { if (perto(ev.target, 'button, a[href], [role="button"], [type="submit"], [type="image"]')) mandar(); }, true); /* o Enter no formulário também chega como clique no Salvar */
+      doc.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey || ev.target.tagName !== "TEXTAREA")) mandar(); }, true);
       doc.addEventListener("pointerdown", function (ev) { apertado = ev.pointerType === "mouse"; }, true); /* no dedo o clique vem inteiro, de uma vez */
       ["pointerup", "pointercancel"].forEach(function (t) { doc.addEventListener(t, function () { if (apertado) soltou(); }, true); });
       doc.addEventListener("focusout", function (ev) { var c = ev.target; if (c.matches && c.matches(DINHEIRO)) { c._ynSaindo = true; fechar(c); c._ynSaindo = false; } });
@@ -297,8 +328,8 @@
         if (!c.matches || !c.matches(DINHEIRO) || !c.validity.customError) return;
         ev.preventDefault();
         fechar(c);
-        primeiro = c.form && [].find.call(c.form.elements, function (e) { return e.willValidate && !e.validity.valid; });
-        if (primeiro === c) setTimeout(function () { c.focus(); }, 0);
+        primeiro = c.form ? [].find.call(c.form.elements, function (e) { return e.willValidate && !e.validity.valid; }) : c;
+        if (primeiro === c && mandou) setTimeout(function () { c.focus(); }, 0); /* só quando a pessoa mandou: checkValidity() a cada letra não pode levar o cursor embora */
       }, true);
       /* Formulário com novalidate não passa pelo navegador: aqui o que não dá para ler também não vai */
       doc.addEventListener("submit", function (ev) {
@@ -315,10 +346,19 @@
       }, true);
       doc.addEventListener("reset", function (ev) {
         var f = ev.target;
-        setTimeout(function () { dinheiros(f).forEach(function (c) { c._ynPronto = false; acusar(c, ""); fechar(c); acusar(c, ""); }); }, 0);
+        setTimeout(function () { dinheiros(f).forEach(function (c) {
+          c._ynPronto = c._ynDeFora = false;
+          if (!c.value) c.value = mostrarDinheiro(atributo(c, "data-cents"), false); /* o navegador só conhece o value do HTML. O <form action> do React 19 faz isto depois de salvar: o campo ficaria vazio, e o próximo Salvar apagaria o valor */
+          acusar(c, ""); fechar(c); acusar(c, "");
+        }); }, 0);
       }, true);
       global.addEventListener("pageshow", function () { cada(DINHEIRO, function (c) { if (c._ynMarca !== undefined && c !== doc.activeElement) fechar(c); }); }); /* voltou a esta página: o navegador devolve o texto, não os centavos */
-      if (global.MutationObserver) olhoDeFora = new MutationObserver(function (m) { m.forEach(function (x) { deFora(x.target); }); });
+      if (global.MutationObserver) olhoDeFora = new MutationObserver(function (m) { m.forEach(function (x) {
+        if (x.attributeName === "data-cents") return deFora(x.target, x.oldValue);
+        if (x.attributeName === "data-yn-money") { if (!x.target.matches(DINHEIRO)) largar(x.target); return; } /* o mesmo campo virou porcentagem */
+        if (x.attributeName) { if (x.target !== doc.activeElement) fechar(x.target); return; } /* o limite mudou: desconto até o total, e entrou mais um item no pedido */
+        [].forEach.call(x.removedNodes, function (n) { if (n.nodeType === 1) [n].concat([].slice.call(n.querySelectorAll(DINHEIRO))).forEach(function (c) { if (!c.isConnected) largar(c); }); });
+      }); });
     }
 
     aoSurgir(DINHEIRO, function (c) {
@@ -331,7 +371,10 @@
         var a = atualizar(c), janela = perto(c, "dialog[data-yn-guard]"), mexeu = janela && janela._ynMexeu;
         if (c !== doc.activeElement && a.cents != null && !a.erro) fechar(c);
         if (janela) janela._ynMexeu = mexeu; /* arrumar o que já veio escrito não é a pessoa mexer: fechar não pergunta nada */
-        if (olhoDeFora) olhoDeFora.observe(c, { attributes: true, attributeFilter: ["data-cents"] });
+        if (olhoDeFora) {
+          olhoDeFora.observe(c, { attributes: true, attributeOldValue: true, attributeFilter: ["data-cents", "data-yn-money", "data-min", "data-max", "data-negative"] });
+          if (c.parentNode) olhoDeFora.observe(perto(c, ".yn-field") || c.parentNode, { childList: true, subtree: true });
+        }
       });
     });
 

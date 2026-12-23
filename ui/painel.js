@@ -87,7 +87,7 @@
       if (q === "ano") return { nome: q, de: hoje.slice(0, 4) + "-01-01", ate: hoje, meses: 12 };
       if ((m = /^([1-9]\d{0,2})-dias$/.exec(q)) && +m[1] > 1) return { nome: q, de: emDia(emNumero(hoje) - m[1] + 1), ate: hoje, meses: 0 };
       m = q.split("/");
-      if (m.length !== 2 || !existe(m[0]) || !existe(m[1])) return null;
+      if (m.length !== 2 || !existe(m[0]) || !existe(m[1]) || m[0] < "1900" || m[1] < "1900") return null; /* o endereço é texto de fora: do ano 1000 até hoje, o período de antes cairia fora do calendário */
       m.sort(); /* escreveu ao contrário: a pessoa quis dizer a mesma coisa */
       if (m[0] > hoje) return null;
       if (m[1] > hoje) m[1] = hoje;
@@ -162,7 +162,8 @@
       var t = String(telefone == null ? "" : telefone).trim(), n = t.replace(/\D/g, ""), deFora = /^(\+|00)/.test(t);
       n = n.replace(/^0+/, "");
       if (!deFora && (n.length === 10 || n.length === 11)) n = "55" + n;
-      if (deFora ? n.length < 8 || n.length > 15 : !/^55\d{10,11}$/.test(n)) n = "";
+      if (/^55/.test(n)) n = n.replace(/^550+/, "55"); /* +55 (041) */
+      if (/^55/.test(n) || !deFora ? !/^55[1-9]{2}\d{8,9}$/.test(n) : n.length < 8 || n.length > 15) n = ""; /* com ou sem o +, número do Brasil tem DDD, e DDD não tem zero */
       /* metade de um emoji (texto cortado no meio dele) derrubaria o encodeURIComponent */
       var dito = String(texto == null ? "" : texto).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, function (c) { return c.length === 2 ? c : ""; });
       return "https://wa.me/" + n + (dito ? "?text=" + encodeURIComponent(dito) : "");
@@ -231,7 +232,7 @@
       icone("m15 18-6-6 6-6", e.volta);
       var menu = criar("details", "yn-menu yn-menu--block", grupo);
       e.agora = criar("summary", "yn-btn yn-btn--secondary yn-period__now", menu);
-      var texto = criar("span", "yn-period__text", e.agora);
+      var texto = criar("span", "yn-period__text", criar("span", "yn-period__room", e.agora)); /* a folga em volta guarda a largura do nome mais comprido */
       e.nome = criar("span", "yn-period__name", texto);
       e.longo = criar("span", "yn-period__dates yn-period__dates--long", texto);
       e.curto = criar("span", "yn-period__dates yn-period__dates--short", texto);
@@ -254,7 +255,7 @@
       acertarRelogio();
       olhoNaCasa.observe(casa, { attributes: true, attributeFilter: ["data-yn-period", "data-yn-options", "data-yn-compare"] });
       /* O endereço mandou outro período que não o do atributo: o sistema precisa saber. Depois de pintar, quando o useEffect já está ouvindo */
-      if (p.nome !== e.padrao && P.periodo(e.padrao, e.hoje)) global.requestAnimationFrame(function () { setTimeout(function () { avisar(casa); }, 0); });
+      if (p.nome !== e.padrao && P.periodo(e.padrao, e.hoje)) setTimeout(function () { avisar(casa); }, 100); /* no Safari o useEffect roda depois do quadro e do setTimeout 0 */
     }
 
     function montarLista(casa) {
@@ -301,7 +302,8 @@
       escrever(e.longo, aoLadoDoNome(p, h));
       escrever(e.curto, aoLadoDoNome(p, h, true));
       e.agora.setAttribute("aria-label", datas ? p.rotulo + ", " + aoLadoDoNome(p, h) : p.rotulo + ", " + p.datas); /* "1 a 23 dez" o leitor de tela lê "vinte e três dez" */
-      e.volta.setAttribute("data-tooltip", antes.rotulo);
+      e.volta.setAttribute("data-tooltip", antes ? antes.rotulo : "Não há mais para trás");
+      if (antes) e.volta.removeAttribute("aria-disabled"); else e.volta.setAttribute("aria-disabled", "true");
       e.vai.setAttribute("data-tooltip", depois ? depois.rotulo : porqueNaoVai(p, h));
       e.vai.setAttribute("aria-label", "Próximo período" + (depois ? "" : ": " + porqueNaoVai(p, h).toLowerCase())); /* a dica é desenho: o leitor de tela não lê */
       if (depois) e.vai.removeAttribute("aria-disabled"); else e.vai.setAttribute("aria-disabled", "true");
@@ -433,7 +435,7 @@
     }
 
     function conferirDatas(casa) {
-      var e = casa._ynPeriodo, p = lerDatas(e), falta = !e.de.value || !e.ate.value ? "Escolha o primeiro e o último dia." : "Esse período ainda não começou.";
+      var e = casa._ynPeriodo, p = lerDatas(e), falta = !e.de.value || !e.ate.value ? "Escolha o primeiro e o último dia." : e.de.value < "1900" || e.ate.value < "1900" ? "Escreva o ano com quatro números." : "Esse período ainda não começou.";
       escrever(e.conta, !p ? falta : (p.dias === 1 ? maiuscula(semana(p.de)) + ", " + p.datas : p.datas) + (e.compara && e.comparar ? ". Compara com " + p.antes.datas + "." : "."));
       escrever(e.ver, p ? "Ver " + (p.dias === 1 ? "1 dia" : p.dias + " dias") : "Ver período");
       if (p) e.ver.removeAttribute("aria-disabled"); else e.ver.setAttribute("aria-disabled", "true");
@@ -818,7 +820,8 @@
       if (de !== null) b.removeAttribute("data-yn-copy-from");
       b.setAttribute("data-yn-copy", "");
       setTimeout(function () {
-        if (de !== null) b.setAttribute("data-yn-copy-from", de);
+        if (de !== null && !b.hasAttribute("data-yn-copy-from")) b.setAttribute("data-yn-copy-from", de);
+        if (b.getAttribute("data-yn-copy") !== "") return; /* o React já escreveu outro texto neste clique: vale o dele */
         if (dito !== null) b.setAttribute("data-yn-copy", dito); else b.removeAttribute("data-yn-copy");
       }, 0);
       m.copiar(b, texto).catch(function () {
@@ -870,7 +873,7 @@
     /* Prazo: data-yn-hide="120" some da tela depois de 120 segundos (senha provisória); data-yn-until="2026-12-25T18:00:00-03:00" vence
        (link). Nos dois, o .yn-copy ganha data-state e mostra o .yn-copy__after, onde o sistema diz o que fazer agora.
        Um despertador só, para o prazo mais perto: ele olha a página em vez de guardar a peça, e a que saiu dela não fica na memória. */
-    var alarme, vence = 0;
+    var alarme, vence = 0, nascendo = false;
     function verPrazos() {
       clearTimeout(alarme);
       vence = 0;
@@ -934,12 +937,14 @@
         falar(depois.textContent.replace(/\s+/g, " ").trim());
         if (tinhaFoco) { alvo = depois.querySelector("button, a[href]"); if (!alvo) { alvo = depois; depois.tabIndex = -1; } alvo.focus({ preventScroll: true }); }
       }
-      c.dispatchEvent(new CustomEvent("yn-copy-end", { bubbles: true, detail: { motivo: apaga ? "sumiu" : "venceu" } }));
+      function contar() { c.dispatchEvent(new CustomEvent("yn-copy-end", { bubbles: true, detail: { motivo: apaga ? "sumiu" : "venceu" } })); }
+      if (nascendo) setTimeout(contar, 100); else contar(); /* já chegou vencido: o useEffect do sistema ainda não está ouvindo */
     }
 
     aoSurgir(".yn-copy:not(.yn-copy--inline), .yn-copy[data-yn-hide], .yn-copy[data-yn-until]", function (c) { /* o código dentro da ficha não tem prazo: mil linhas de rastreio não viram mil vigias */
       olhoNoPrazo.observe(c, { attributes: true, attributeFilter: ["data-yn-hide", "data-yn-until"], characterData: true, childList: true, subtree: true });
-      armar(c);
+      nascendo = true;
+      try { armar(c); } finally { nascendo = false; }
     });
   })();
 

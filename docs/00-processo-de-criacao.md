@@ -60,6 +60,8 @@ Responda por escrito:
 | Escolher vários | Marcar mais de uma numa lista de 7 ou mais: lojas, canais, representantes | Até 6 opções: caixas soltas. Só uma: busca com lista |
 | Fotos e arquivos (miniaturas e ver grande) | Alguém manda ou recebe mais de uma foto: devolução, entrega, conversa no WhatsApp | Só entra um documento por vez |
 | Áudio (ouvir e gravar) | O cliente manda áudio, ou a equipe na rua fala mais rápido do que digita | A informação precisa ser achada depois: áudio não aparece na busca |
+| Som (certo, erro, aviso, venda) | Os olhos estão em outro lugar: conferência com leitor de código, balcão esperando pedido | A pessoa trabalha olhando para a tela |
+| Resposta de IA que chega aos pedaços | A tela mostra a IA escrevendo | O texto já chega pronto |
 | Catálogo, quantidade e grade | Alguém monta pedido ou vende | O pedido chega pronto de outro sistema |
 | Ranking e régua de meta | Tem time de vendas com meta combinada | Não tem meta: ranking só expõe as pessoas |
 | Ficha ao lado da lista | Alguém confere um registro atrás do outro, no computador | A pessoa abre um e fica nele, ou a equipe usa mais o celular |

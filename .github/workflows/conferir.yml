@@ -26,7 +26,7 @@ jobs:
       - name: integrity dos arquivos do padrão
         run: |
           erro=0
-          for f in min/tokens.css min/componentes.css min/diagnostico.js min/movimento.js min/cor.js min/campos.js min/midia.js min/painel.js; do
+          for f in min/tokens.css min/componentes.css min/diagnostico.js min/movimento.js min/cor.js min/campos.js min/midia.js min/painel.js min/som.js; do
             certo="sha384-$(openssl dgst -sha384 -binary "ui/$f" | openssl base64 -A)"
             achados=$(grep -rhoE "ui/$f\" integrity=\"[^\"]+\"" --include='*.md' --include='*.html' --include='*.js' --exclude=CHANGELOG.md --exclude-dir=decisoes . | sed -E 's/.*integrity="([^"]+)"/\1/' | sort -u)
             if [ -z "$achados" ]; then echo "Nenhum integrity encontrado para ui/$f"; erro=1; fi
@@ -53,7 +53,7 @@ jobs:
           if [ "$m" != "$v" ]; then echo "ui/movimento.js está na v$m e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
           c=$(grep -oE 'versao: "[0-9]+\.[0-9]+\.[0-9]+"' ui/cor.js | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
           if [ "$c" != "$v" ]; then echo "ui/cor.js está na v$c e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
-          for f in campos midia painel; do
+          for f in campos midia painel som; do
             c=$(grep -oE 'versao: "[0-9]+\.[0-9]+\.[0-9]+"' "ui/$f.js" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
             if [ "$c" != "$v" ]; then echo "ui/$f.js está na v$c e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
           done
@@ -90,7 +90,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import glob, re, sys
-          css = "".join(open(f, encoding="utf-8").read() for f in ("ui/tokens.css", "ui/componentes.css", "ui/diagnostico.js", "ui/movimento.js", "ui/cor.js", "ui/campos.js", "ui/midia.js", "ui/painel.js"))
+          css = "".join(open(f, encoding="utf-8").read() for f in ("ui/tokens.css", "ui/componentes.css", "ui/diagnostico.js", "ui/movimento.js", "ui/cor.js", "ui/campos.js", "ui/midia.js", "ui/painel.js", "ui/som.js"))
           classes = set(re.findall(r"yn-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*", css))
           erro = 0
           for arq in ["PADRAO-CPDTECH.md", "README.md", *glob.glob("docs/**/*.md", recursive=True)]:

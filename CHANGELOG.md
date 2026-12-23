@@ -33,6 +33,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - `ui/tailwind.css`: raio `lg` com 8px e classes novas (`bg-overlay`, `bg-backdrop`, `bg-veil*`, `border-line-field`, `text-disabled`, `bg-primary-pressed`, `bg-mark-*`, `fill-chart*`). Troque o bloco `@theme` inteiro.
   - **Param de funcionar, sem erro no build:** `shadow` sozinho, `shadow-xs` e de `shadow-lg` a `shadow-2xl`, `drop-shadow-*`, `blur-*`, `backdrop-blur-*`, `tracking-*` (menos `tracking-tight`) e de `text-6xl` para cima. É de propósito: são os enfeites que a tela gerada mais usa. Procure por elas antes de subir.
 - Visão geral se abre em dois lados no monitor (`.yn-cols`), em vez de parar em 960px.
+- **Toque mais leve no celular e no tablet:** em lista comprida, cada toque num botão fazia o navegador refazer a lista inteira. Numa página de teste com 40 pedidos, o trabalho de cada toque caiu de 66 para 7 ms com o processador 4 vezes mais lento. Para isso o `.yn-main` deixou de ser esticado pela grade: se o seu sistema dá altura própria a ele, confira.
 
 ### Adicionado
 
@@ -53,9 +54,19 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - **Janela que não perde o que foi escrito:** `data-yn-guard` no `<dialog>` pergunta antes de descartar; `data-yn-close` no × e no Cancelar. Na lista, `data-yn-rest` marca o que falta da página, `data-yn-text` deixa copiar o número sem abrir a ficha, e o evento `yn-select-many` marca mil linhas em React de uma vez.
 - **`YNMovimento.perguntar`** (no lugar do `confirm()`), **`YNMovimento.avisar`** com Desfazer e **`YNMovimento.anunciar`** (leitor de tela).
 - **Encerrar com o motivo** ([docs/03](docs/03-dados.md)): `YNMovimento.perguntar` com `motivos` pede o motivo de lista fechada antes de cancelar, recusar, perder ou inativar. Até 6 ficam à vista, mais que isso vira lista, "Outro" pede uma frase, e o banco recebe o código.
-- **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 29.606 peças, com metade do peso: 46 KB no lugar de 94, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
+- **Versão leve dos arquivos** ([`ui/min/`](ui/min/)): os links do padrão passam a apontar para ela. Mesmo desenho, conferido em 29.606 peças, com metade do peso: 59 KB no lugar de 126, já comprimido. Os arquivos de `ui/` continuam, com os comentários.
 - **Conversa que não puxa quem está lendo:** `data-yn-follow` no `.yn-thread__body`. Abre no fim, acompanha, e quem está lá em cima fica onde está e vê "2 novas". Antes cada sistema rolava para o fim a cada mensagem.
-- **Clique duplo não pega o pedido de baixo:** a linha arquivada some, a de baixo sobe para o mesmo lugar e o segundo clique, em menos de 350 ms, não vale para ela. Funciona sozinho.
+- **Clique duplo não pega o que apareceu no lugar:** a linha arquivada some e a de baixo sobe, a janela abre ou fecha, o passo avança. O segundo clique, em menos de 350 ms, não vale. Funciona sozinho.
+- **Acabamento de movimento** ([decisão 0022](decisoes/0022-acabamento-de-movimento.md)): a tela muda e a pessoa não perde o fio.
+  - **A janela sai de onde a pessoa clicou,** fecha sem corte e deixa marcada a linha em que ela estava. Vale para a pergunta, o painel e a folha, sem mudar código.
+  - **Voltou da ficha, está no mesmo lugar da lista:** `data-yn-back` no link de volta. Mesma altura, mesmo filtro, linha marcada, com páginas separadas ou com roteador.
+  - **`YNMovimento.mostrar("pedido-4821")`:** leva a lista até o que acabou de ser criado, movido ou de chegar, e avisa quando o filtro esconde.
+  - **Passos numa janela** (`.yn-flow`): avançar vem da direita, voltar vem da esquerda, a altura não muda e o foco vai para o título. O login faz igual, e a conversa no celular entra por cima da lista.
+  - **O fim de um fluxo fica na tela** (`.yn-done`): o que aconteceu, o número, o que vem depois e o próximo passo, no lugar do formulário. O risco que abre os blocos termina num ✓.
+  - **A abertura** (`.yn-opening`): no login e na primeira tela de uma proposta, o risco corre e o título sai de trás dele, uma vez só.
+  - A gaveta e as folhas do celular entram e saem com a luz junto, e o aviso rápido clareia em vez de sumir num corte. Tokens novos: `--ease-move` e `--ease-draw`.
+- **Extra: som** ([docs/extras](docs/extras/som.md), `ui/som.js`): certo, erro, aviso e venda, para quem confere com leitor de código ou espera pedido sem olhar para a tela. Nasce desligado.
+- **Extra: resposta de IA que chega aos pedaços** ([docs/extras](docs/extras/resposta-de-ia.md)): `.yn-stream` e `YNMovimento.receber`. Palavra por palavra, sem a linha pular, e nunca como HTML.
 - **Extra: dinheiro digitado** ([docs/extras](docs/extras/campos.md), `ui/campos.js`): `data-yn-money` lê "50 mil", "1,5 mi", "R$ 1.250,5" e o que vem colado da planilha, diz na hora "Fica R$ 50.000,00" e guarda centavos. Na dúvida ("12,345") pergunta, e não apaga. As contas rodam no servidor também.
 - **Extra: escolher vários** (`.yn-pick`, no mesmo arquivo): de 5 a 2.000 opções, com busca sem acento, Shift que marca a faixa e a conta no pé. Serve no formulário e dentro do menu de filtro.
 - **Extra: fotos e arquivos** ([docs/extras](docs/extras/fotos-e-audio.md), `ui/midia.js`): miniaturas do mesmo tamanho, com o que está indo e o que não foi em cima da própria foto; ver grande na tela inteira, passando de uma para a outra; tirar com Desfazer.

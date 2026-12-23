@@ -74,6 +74,8 @@ Para confecção e produtos com variação:
 - Faixa de preço por tamanho (tamanho maior custa mais) é avisada na hora.
 - **Original × faturado:** depois do faturamento, a tela mostra a diferença peça por peça entre o que foi pedido e o que o ERP faturou.
 
+**Enviou, terminou:** o pedido enviado toma o lugar da grade ([`.yn-done`](../02-visual.md#o-fim-de-um-fluxo)), com o número, o total, o que vem depois e "Novo pedido". Sem internet, diz a verdade: "Pedido guardado. Sobe quando o sinal voltar."
+
 ## Carteira
 
 - **Situação do cliente calculada**, não digitada, a partir da última compra: `active`, `cooling` (esfriando), `cold` (esfriado), com **uma régua só**, configurável pelo admin (dias sem comprar).

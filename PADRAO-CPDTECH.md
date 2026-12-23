@@ -45,6 +45,8 @@ Pergunte só o que **não** estiver claro no pedido:
 | **Escolher vários** | Marcar mais de uma numa lista de 7 ou mais: lojas que recebem o aviso, canais da campanha, representantes do relatório | Até 6 opções: caixas soltas (`.yn-check`). Só uma: busca com lista (`.yn-combobox`) | Quantas opções são hoje, e quantas a pessoa marca de uma vez? | O mesmo arquivo |
 | **Fotos e arquivos** (miniaturas e ver grande) | Alguém manda ou recebe mais de uma foto: devolução, conferência de entrega, conversa no WhatsApp | Só entra um documento por vez: a linha de arquivo (`.yn-file`) resolve | Quantas fotos chegam juntas, e alguém precisa ampliar para decidir? | [fotos-e-audio.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/fotos-e-audio.md) |
 | **Áudio** (ouvir e gravar) | O cliente manda áudio, ou a equipe trabalha na rua e fala mais rápido do que digita | A informação precisa ser achada depois: áudio não aparece na busca | Quem manda áudio hoje, e quem escuta? | O mesmo arquivo |
+| **Som** (certo, erro, aviso, venda) | Os olhos estão em outro lugar: conferência com leitor de código na expedição, balcão esperando pedido, WhatsApp com a aba atrás | A pessoa trabalha olhando para a tela | Quem precisa saber sem olhar, e do quê? | [som.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/som.md) |
+| **Resposta de IA que chega aos pedaços** | A tela mostra a IA escrevendo: resumo da conversa, sugestão de resposta | O texto já chega pronto: aparece de uma vez | A resposta demora mais de 2 segundos para acabar? | [resposta-de-ia.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/resposta-de-ia.md) |
 | **Catálogo, quantidade e grade** | Alguém monta pedido ou vende | O pedido chega pronto de outro sistema | Quem digita o pedido? | `.yn-catalog`, `.yn-qty`, `.yn-grade` |
 | **Ranking e régua de meta** | Tem time de vendas com meta combinada | Não tem meta: ranking só expõe as pessoas | A meta já é combinada com cada um? | `.yn-ranking`, `.yn-meter` |
 | **Ficha ao lado da lista** | Alguém confere um registro atrás do outro, no computador: liberar pedido, cobrar, aprovar cadastro | A pessoa abre um e fica nele, a ficha é comprida, ou a equipe usa mais o celular | Quantos pedidos você abre um atrás do outro, só para conferir? | [ficha-ao-lado.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/ficha-ao-lado.md) |
@@ -239,11 +241,11 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-srTwip9bIUV1yMr0omKXagYuf+CFHeaHXnf+c1iRK3EJHnB0LH8lX8ET8opOvlOK" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-1VUJwkkh1x3HpO3p5NttV11OaQdyrUgcEDwtufqAyxbuHTFcNByegp7896yxw2+V" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-HhDftP583JnB1UixwFLMxVYuJk6vgaRLL3D0y9W1L3aUpncAcHKgeO+tYBqUeSUd" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-TBH540uFzyAzTJtyn5REzsnxMhiaVBLMhL58+K8Bc0NKQUiGy3tzXhK4TJ681UIm" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-sKFKxL4Ahct3nS8hgcuckMk5FuDZF90v+GV1g4/rrE7IN9HpXnUSMWfD0y8YirD0" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -278,7 +280,7 @@ try {
 - Tema claro e escuro funcionam sozinhos (seguem o aparelho). Para forçar: `<html data-theme="dark">` ou `"light"`.
 - Espaçamentos só da escala: 4, 8, 12, 16, 20, 24, 32, 48, 64px (`--space-1` a `--space-16`). 12px dentro do assunto, 24px entre blocos, 48px entre seções.
 - **Altura de botão, campo e linha só dos tokens:** `--control-md` (36px; 44px no dedo), `--control-sm` (28px) e `--row-height` (40px).
-- Duração e curva de animação só dos tokens: `--duration-fast` (120 ms), `--duration-normal` (200 ms), `--duration-slow` (400 ms, o teto, quase nunca), `--ease-out` e `--ease-spring` (ver "Movimento", abaixo).
+- Duração e curva de animação só dos tokens: `--duration-fast` (120 ms), `--duration-normal` (200 ms), `--duration-slow` (400 ms, o teto, quase nunca), `--ease-out`, `--ease-move`, `--ease-draw` e `--ease-spring` (ver "Movimento", abaixo).
 
 ### Estrutura de um sistema
 
@@ -814,6 +816,9 @@ Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "
 | Aviso na tela | `<div class="yn-alert" data-tone="success"><i data-lucide="circle-check"></i><div><strong class="yn-alert__title">Pedido salvo</strong>O faturamento já recebeu.</div></div>` |
 | Faixa no topo da tela | `<div class="yn-banner" data-tone="warning" role="status"><i data-lucide="wifi-off"></i><p>Sem internet...</p></div>`. Modo demonstração: `data-tone="info"`, ícone `flask-conical`, "Modo demonstração. Os dados são de exemplo." Sem `data-tone` ela sai em tinta cheia: só para ambiente de teste que parece o de verdade. A faixa rola com a página: quando a internet cair, avise também com `YNMovimento.avisar("Sem internet. O pedido fica guardado e sobe sozinho.")`, que aparece onde a pessoa estiver |
 | Janela / painel lateral / folha de baixo | `<dialog class="yn-modal">`, `<dialog class="yn-drawer">` ou `<dialog class="yn-sheet">` (sobe de baixo no celular), abertos com `showModal()`; dentro, `.yn-dialog__header` e `.yn-dialog__footer`; ações da folha em `.yn-sheet__actions`. Com campo: `data-yn-guard="Descartar o que você escreveu?"` no `<dialog>` (Esc pergunta antes), `data-yn-close` no × e no Cancelar, `autofocus` no primeiro campo. Em React o `autoFocus` não serve aqui (ele não vira atributo e o foco cai no ×): escreva `<input className="yn-input" ref={el => el?.setAttribute("autofocus", "")} />`. E mude o estado no `onClose`: é o evento que sai em todo jeito de fechar (Esc, ×, Descartar) |
+| Passos numa janela | `<div class="yn-flow"><section><h2>Escolha a planilha</h2>...</section><section hidden>...</section></div>`: mostre um e esconda os outros com `hidden` (React: `hidden={passo !== 2}`; se ele põe e tira, `key={passo} data-step={passo}`). Avançar vem da direita, voltar vem da esquerda, o foco vai para o título. Só para telas em ordem |
+| Fim de um fluxo | `<section class="yn-done" aria-labelledby="f"><header class="yn-done__head"><h1 class="yn-done__title" id="f">Pedido enviado</h1><p class="yn-done__value">R$ 3.455,20</p></header><p class="yn-done__text">O que vem depois.</p><dl class="yn-dl yn-dl--rows">...</dl><div class="yn-done__actions">botão principal e secundário</div></section>`, no lugar do formulário (que sai da tela). `data-state="partial"` quando ficou coisa para trás. Pedido enviado, planilha importada, mês fechado: nunca só um aviso que some |
+| Voltar da ficha para a lista | `<a href="/pedidos" data-yn-back>Pedidos</a>` no `.yn-breadcrumb` da ficha: volta com o filtro, na mesma altura, com a linha marcada. React: `<Link to={YNMovimento.voltarPara("/pedidos")} data-yn-back>`. Lista que não é `.yn-table` nem `.yn-kanban`: `data-yn-return` na caixa dela |
 | Sanfona | `<details class="yn-accordion"><summary>Pergunta</summary><p>Resposta</p></details>` |
 | Progresso / carregando | `<progress class="yn-progress" value="65" max="100"></progress>` · `<span class="yn-spinner"></span>` · `<div class="yn-skeleton"></div>` |
 | Estado vazio | `<div class="yn-empty"><span class="yn-empty__icon"><i data-lucide="inbox"></i></span><p class="yn-empty__title">Nenhum pedido ainda</p><p>Os pedidos do Mercado Livre entram aqui sozinhos.</p><button class="yn-btn yn-btn--secondary">Conectar uma loja</button></div>` |
@@ -879,16 +884,18 @@ Vale em todo sistema, com ou sem extra. **Os quatro prazos de um clique:**
 
 O movimento serve para **confirmar** que deu certo, **guiar o olho** quando a tela muda e **mostrar o que está na frente**. Fora isso, não existe. *Se eu tirar esta animação, a pessoa perde alguma informação?* Se não perde, tire.
 
-1. **Quanto mais se usa, menos se mexe.** Dezenas de vezes por dia (menu, busca, aba, filtro, tema, salvar): sem animação, ou até 120 ms. Algumas vezes por hora (janela, aviso): até 200 ms. Raro (venda ganha): até 400 ms, que é teto, não meta. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
+1. **Quanto mais se usa, menos se mexe.** Dezenas de vezes por dia (menu, busca, aba, filtro, tema, salvar): sem animação, ou até 120 ms. Algumas vezes por hora (janela, aviso, passo): até 200 ms para entrar e 120 para sair. Raro (abertura do login, fim de um fluxo): até 400 ms, que é teto, não meta. Tela usada o dia inteiro (quadro de produção, fila do SAC) desliga o resto com `data-motion="off"` na área.
 2. **A animação nunca segura o clique.** A tela responde primeiro.
 3. **Quem pede menos movimento é atendido.** O CSS já segue o "reduzir movimento" do aparelho; `<html data-motion="off">` desliga para quem escolheu isso no sistema. Só o "carregando" continua girando.
 
 | Token | Valor | Uso |
 |---|---|---|
 | `--duration-fast` | 120 ms | Cor, borda, toque do botão, ficha ao lado |
-| `--duration-normal` | 200 ms | Janela, aviso, troca de ícone, cartão que cresce |
-| `--duration-slow` | 400 ms | O teto: a foto que se revela e o pulso do que é raro |
+| `--duration-normal` | 200 ms | Janela, aviso, passo, foto e cartão que crescem, troca de ícone |
+| `--duration-slow` | 400 ms | O teto: a abertura, o fim de um fluxo, a foto que se revela e o pulso do que é raro |
 | `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | A curva padrão: sai rápido e pousa devagar |
+| `--ease-move` | `cubic-bezier(0.2, 0, 0, 1)` | O que já está na tela e anda de um ponto a outro |
+| `--ease-draw` | `cubic-bezier(0.5, 0.5, 0.2, 1)` | O risco que corre, só em `.yn-opening` e `.yn-done` |
 | `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Passa um pouco do ponto e volta: só o pulso |
 
 **Em todo projeto:**
@@ -901,18 +908,27 @@ O movimento serve para **confirmar** que deu certo, **guiar o olho** quando a te
 | O que se usa toda hora não anima | `.yn-menu`, `.yn-combobox` e `.yn-tabs` abrem secos: não acrescente animação neles |
 | Botão grande e perto | `.yn-btn--block` logo abaixo do último campo, em formulário curto; 44px de toque |
 | Poucas opções | No menu, as ações mais usadas, com ícone; o resto vai para "Mais opções" ou sai |
+| A janela sai de onde a pessoa clicou | Nada a fazer: abra com `showModal()`. Ao fechar, a linha de onde ela saiu fica marcada |
+| Voltou, está no mesmo lugar | `data-yn-back` no link de volta da ficha |
+| Cadê o que eu criei? | `YNMovimento.mostrar("pedido-4821")` depois de criar ou mover; o que chega sozinho, com `{ rolar: false }` |
+| Um passo empurra o outro | `.yn-flow`, só em telas com ordem |
+| O fim fica na tela | `.yn-done` no lugar do formulário |
+| A abertura | `<div class="yn-login yn-opening">`, e o primeiro `.yn-block` de uma proposta. Uma vez só; em tela de trabalho não faz nada |
 
-**Extra, só com o sinal da seção 0:** ficha ao lado da lista (`data-yn-peek`), cartão que cresce (`data-yn-expand`), foto que se revela (`.yn-reveal`) e pulso no que é raro (`{ pulso: true }`: venda ganha, mês fechado).
+**Extra, só com o sinal da seção 0:** ficha ao lado da lista (`data-yn-peek`), cartão que cresce (`data-yn-expand`), foto que se revela (`.yn-reveal`), foto que cresce da miniatura (no extra de fotos), resposta de IA aos pedaços (`.yn-stream`), som (`ui/som.js`) e pulso no que é raro (`{ pulso: true }`: venda ganha, mês fechado).
 
-**Nunca, nem se pedirem "mais animado":** bloco que sobe ao aparecer na tela, cartão que se mexe com o mouse em cima (é o que mais parece feito por IA), lista elástica (o aparelho já faz), desfoque na troca de ícone, anel ou fundo verde no "Salvo", botão em pílula. O motivo de cada um: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/02-visual.md
+**Nunca, nem se pedirem "mais animado":** bloco que sobe ao aparecer na tela, cartão que se mexe com o mouse em cima (é o que mais parece feito por IA), lista elástica (o aparelho já faz), desfoque na troca de ícone, anel ou fundo verde no "Salvo", botão em pílula, rastro (motion blur), parallax, brilho em volta ou correndo na letra, granulado, imagem que pica. O motivo de cada um: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/02-visual.md
 
-**O `movimento.js` liga sozinho** (também em conteúdo criado depois): setas e Esc nos `.yn-menu`, clique que não passa em botão com `aria-busy` ou `aria-disabled`, segundo clique que não pega a linha de baixo quando a de cima sai, conversa que não puxa quem está lendo (`data-yn-follow`), atalho escrito em `aria-keyshortcuts` (menos enquanto se digita; `<html data-shortcuts="off">` desliga), marcar várias linhas (`data-yn-select`), linha que abre a ficha, abas (`data-yn-tabs`), janela que pergunta antes de descartar (`data-yn-guard`), escolhas de Aparência (`data-yn-pref`), número selecionado ao entrar em `.yn-qty` e `.yn-grade`, foco que volta ao fechar a gaveta. **O resto é chamada:**
+**O `movimento.js` liga sozinho** (também em conteúdo criado depois): setas e Esc nos `.yn-menu`, clique que não passa em botão com `aria-busy` ou `aria-disabled`, segundo clique que não pega o que apareceu no lugar do primeiro (a linha de baixo, a janela que abriu, o passo seguinte), janela que sai do clique, conversa que não puxa quem está lendo (`data-yn-follow`), atalho escrito em `aria-keyshortcuts` (menos enquanto se digita; `<html data-shortcuts="off">` desliga), marcar várias linhas (`data-yn-select`), linha que abre a ficha, abas (`data-yn-tabs`), janela que pergunta antes de descartar (`data-yn-guard`), escolhas de Aparência (`data-yn-pref`), número selecionado ao entrar em `.yn-qty` e `.yn-grade`, foco que volta ao fechar a gaveta. **O resto é chamada:**
 
 | Função (`YNMovimento.`) | Para quê |
 |---|---|
 | `salvar(botao, tarefa, { salvando, salvo, falhou, direto, pulso })` | O botão fica apertado e travado contra clique duplo na hora; passou de 300 ms, diz "Salvando"; terminou, ✓ e "Salvo". Outro verbo: `{ salvando: "Enviando", salvo: "Enviado" }`. A tarefa recebe `diz("Enviando 3 de 12")`, para contar o andamento no botão. `direto: true` quando ela copia, abre outra aba ou escolhe arquivo (o navegador exige o próprio clique). Deu erro: o botão volta, o motivo sai num aviso e o erro segue para quem chamou; `falhou: false` cala o aviso quando a tela já mostra o erro no campo. Resposta do Supabase com `error` e do `fetch` com `ok: false` contam como erro, sem `throw` (em `perguntar` e `naHora` também). O motivo sai em português: a mensagem que você escreveu no `raise exception` (com inicial maiúscula), sem permissão, registro repetido ou a frase com o código |
 | `await perguntar({ titulo, texto, acao, perigo, motivos, executar, fazendo, feito, cancelar })` | No lugar do `confirm()`. Foco no botão de voltar quando é perigoso; a janela só fecha quando `executar` termina e mostra o erro do servidor se falhar. `fazendo` é o texto durante ("Excluindo"), `feito` é o aviso do fim ("Pedido 4821 excluído."). Se a ação já é cancelar, o outro botão vira "Voltar" |
 | `avisar(texto, { desfazer })` | Aviso rápido. Com Desfazer fica 10 s, `Ctrl+Z` também desfaz e, se a volta falhar, diz e oferece "Tentar de novo" |
+| `mostrar(id, { rolar })` | Depois de criar, mover ou receber: traz a linha para a vista e marca por 1,6 s. Ela pode nascer depois (espera até 3 s). Devolve `false` se não apareceu: quase sempre é o filtro, diga no aviso. O que chega sozinho: `{ rolar: false }` |
+| `voltarPara("/pedidos")` | O endereço da lista com o filtro de antes, para o `<Link>` do React |
+| `crescer(miniatura, foto)`, `encolher(foto, miniatura)` | A mesma foto, da pequena à grande e de volta, em visor seu. O do extra de fotos já faz |
 | `sugerir(campo, { procurar, escolher, vazio })` | Busca com lista (`.yn-combobox`): espera a pessoa parar de digitar, ignora resposta atrasada, marca o trecho achado e diz quantos achou. Devolve a função que desliga |
 | `anunciar(texto)` | Fala com o leitor de tela sem mexer na tela: "12 pedidos encontrados" |
 | `confirmar(botao, "Salvo")`, `pulsar(elemento)`, `trocar(elemento, true)` | Só a confirmação; pulso (extra: só no que acontece no máximo uma vez por dia); liga um `.yn-swap` |
@@ -1013,6 +1029,7 @@ Cada detalhe funcionando, com o código e quem faz assim: https://systemdesing.v
 
   --ease-*: initial;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.2, 0, 0, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --default-transition-duration: 120ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1060,7 +1077,7 @@ Use as tabelas da seção 3 e estas medidas:
 | Área de toque | 44px em tudo que se aperta |
 | Aparência | Claro e escuro obrigatórios: começa igual ao aparelho, com a escolha em Configurações, guardada. **No aplicativo nativo de iPhone, siga o tema do aparelho e não crie botão de tema** (pedido da Apple); em sistema web, inclusive instalado na tela inicial, o botão continua. Cor por pessoa, vidro e altura das linhas só se o extra foi ligado (seção 0) |
 | Foco do teclado | Contorno de 2px na cor do texto, afastado 2px |
-| Clique e movimento | A peça reage no aperto, a tela muda em até 200 ms, "Salvando" só depois de 300 ms, ✓ e "Salvo" no próprio botão. Animação de 120 ms (cor, toque) e 200 ms (janela, aviso); 400 ms é o teto. Curva que sai rápido e pousa devagar (`0.22, 1, 0.36, 1`). Menu, busca e abas abrem sem animação. Seguir o "reduzir movimento" do aparelho |
+| Clique e movimento | A peça reage no aperto, a tela muda em até 200 ms, "Salvando" só depois de 300 ms, ✓ e "Salvo" no próprio botão. Animação de 120 ms (cor, toque) e 200 ms (janela, aviso); 400 ms é o teto. Curva que sai rápido e pousa devagar (`0.22, 1, 0.36, 1`). Menu, busca e abas abrem sem animação. A janela cresce de 96% a 100% a partir do ponto do toque e sai em 120 ms; um passo empurra o outro na direção certa; voltar da ficha cai na mesma linha, marcada. Seguir o "reduzir movimento" do aparelho |
 
 ---
 
@@ -1124,7 +1141,7 @@ Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de
 | 7. Von Restorff (o diferente é lembrado) | Só uma coisa se destaca por tela: um botão cheio e um número que manda; nada piscando; janela aberta escurece o resto |
 | 8. Fitts, distância | Ações em sequência juntas; a ação principal logo abaixo do último campo e, no celular, no alcance do polegar (rodapé fixo, abas, botão flutuante); Excluir longe da ação principal |
 | 9. Posição serial | O mais usado primeiro no menu e o segundo mais importante por último; o que pede ação no topo da lista |
-| 10. Pico-fim | Sucesso caprichado: o botão confirma ali mesmo (`data-state="done"`: ✓ e "Salvo"), com mensagem clara e o próximo passo; o fim de um fluxo nunca é tela vazia nem erro genérico |
+| 10. Pico-fim | Sucesso caprichado: o botão confirma ali mesmo (`data-state="done"`: ✓ e "Salvo"), com mensagem clara e o próximo passo; o fim de um fluxo comprido fica na tela (`.yn-done`), nunca é tela vazia, erro genérico nem só um aviso que some |
 | 11. Zeigarnik (o incompleto gruda) | Rascunho salvo, "Alterações não salvas", progresso ("3 de 5"), carrinho lembrado, pendências com contador |
 | 12. Navalha de Occam | Campo, tela ou etapa sem motivo sai |
 | 13. Tesler (a complexidade muda de lado) | O sistema faz o trabalho chato: CEP preenche, frete e total calculados, valor padrão, importar em vez de digitar |
@@ -1358,6 +1375,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 - [ ] Sistema instalável no celular: manifesto, ícones e convite para instalar, testado em Android e iPhone de verdade.
 - [ ] Aba Diagnóstico no sistema, com o perfil certo, rodada sem nenhum "Falhou"; itens "Conferir" registrados no `ESTADO.md` com data.
 - [ ] Clique e movimento: toda peça reage no aperto, também no dedo; a tela muda em até 200 ms; menu, busca e abas abrem sem animação; nada pisca sozinho; salvar confirma no botão; a tela funciona com "reduzir movimento" ligado.
+- [ ] Voltar da ficha cai na mesma linha, com o filtro (`data-yn-back`); o que foi criado aparece na lista, marcado; pedido enviado, planilha importada e mês fechado terminam em `.yn-done`.
 - [ ] Valores alinhados à direita com números de largura fixa.
 - [ ] Textos no tom da seção 8.
 - [ ] Sistema de cliente: cor do cliente só nos lugares permitidos e rodapé "Criado por CPDTech" (uma linha pequena, cinza). Em produto CPDTech, a assinatura do menu é link para https://cpdtech.com.br; no crédito, o nome CPDTech também.
@@ -1387,6 +1405,7 @@ Este documento não traz mais o CSS inteiro: eram mais da metade das letras, e a
 | `campos.js` (só com dinheiro digitado ou escolher vários) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/campos.js |
 | `midia.js` (só com fotos, arquivos ou áudio) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/midia.js |
 | `painel.js` (só com período, linha no tempo ou copiar e mandar) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/painel.js |
+| `som.js` (só com som) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/som.js |
 | `diagnostico.js` (aba Diagnóstico) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/diagnostico.js |
 
 Para servir do próprio site (recomendado em produção), copie os leves, que são os dos links da seção 5:
@@ -1395,7 +1414,7 @@ Para servir do próprio site (recomendado em produção), copie os leves, que s�
 (mkdir -p public/padrao/v0.10.0 && cd public/padrao && echo '* text=auto eol=lf' > .gitattributes && cd v0.10.0 && for f in tokens.css componentes.css movimento.js diagnostico.js; do curl -fsSLO "https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/min/$f" || exit 1; done)
 ```
 
-- Extra com script (`cor.js`, `campos.js`, `midia.js`, `painel.js`): acrescente o nome na lista do `for`.
+- Extra com script (`cor.js`, `campos.js`, `midia.js`, `painel.js`, `som.js`): acrescente o nome na lista do `for`.
 - Troque o começo dos endereços da seção 5 por `/padrao/v0.10.0/` e mantenha o `integrity`: ele confere a cópia.
 - O comando cria também o `public/padrao/.gitattributes`, que vai para o Git junto com a cópia. Sem ele, o Git do Windows troca o fim de linha dos arquivos, o `integrity` não bate e a tela abre sem estilo nenhum. Copiou à mão? Crie esse arquivo com a linha `* text=auto eol=lf`. Nunca troque o `integrity` pelo valor que o navegador mostra no erro: em produção ele não vai bater.
 - Versão nova é pasta nova. Nunca edite os arquivos: o que é do sistema vai no CSS dele.

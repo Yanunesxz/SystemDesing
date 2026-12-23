@@ -3,7 +3,7 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto que tem número por data ou que manda link, senha e código para fora. Pede o `ui/painel.js`, carregado depois do `ui/movimento.js` e antes do seu `main.tsx`. As partes de um todo (`.yn-parts`) são só CSS: servem em qualquer projeto.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/painel.js" integrity="sha384-2Az4JXbbIxg4PbAdMugdatP9G+nFfNZtZrfHoLLue4OiA22iBWMZe9lp1IpRETsB" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/painel.js" integrity="sha384-Q8gAUDdg+zP1iHkYOBStiMB/+gRgagknj6PsYVOi/vzRhky02E6zrsZhCiL5u9kk" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
 
 ## Período

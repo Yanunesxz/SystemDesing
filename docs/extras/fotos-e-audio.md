@@ -3,7 +3,7 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto em que alguém manda ou recebe foto, arquivo e áudio. Pede o `ui/midia.js`, carregado depois do `ui/movimento.js` e antes do seu `main.tsx`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/midia.js" integrity="sha384-JUfhCkfxtk1zGbLp0t4BYRQdpVrz44+YCzGVb2x3ZJfgf0qU/kJVDFBPiOOrnP4j" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/midia.js" integrity="sha384-yVH4hXM9T9f57yZ89lyPz8r8TOhsrt5lbrZVd5dXMuRFVp74/O7hflJAIIbdwcWj" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
 
 ## Miniaturas
@@ -39,6 +39,7 @@ Todas do mesmo tamanho, quantas couberem na largura. O link abre a foto grande m
 | Tocar e pausar o vídeo | Espaço, ou os botões do vídeo | Os botões do vídeo |
 | Fechar | Esc, o x, ou clique no preto | Arrastar para baixo, ou o x |
 
+- **A foto cresce da miniatura e volta para ela ao fechar,** em 200 e 120 ms: a pessoa não perde em que foto estava. Sem lugar para voltar (a miniatura está atrás de "mais 3"), só fecha. Visor seu faz igual com `YNMovimento.crescer(miniatura, foto)` ao abrir e `YNMovimento.encolher(foto, miniatura)` antes de fechar.
 - A anterior e a próxima carregam antes. Com a economia de dados do celular ligada, só quando a pessoa vai até elas.
 - Ao fechar, o foco volta para a miniatura que estava sendo vista, e não para a primeira.
 - Fica por cima de janela aberta. Esc fecha uma coisa por vez.
