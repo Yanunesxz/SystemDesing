@@ -101,7 +101,7 @@ Todo sistema pode ser colocado na tela inicial do celular, com ícone próprio, 
 - **Manifesto** (`manifest.webmanifest`, gerado pelo `vite-plugin-pwa`):
   - `name` e `short_name` (até 12 letras, é o que aparece embaixo do ícone);
   - `start_url: "/"` e `display: "standalone"`;
-  - `theme_color` e `background_color` vindos dos tokens;
+  - `theme_color` e `background_color` vindos dos tokens. O `<meta name="theme-color">` quem acompanha na troca de tema é o `movimento.js`; tela com cor própria no alto (a janela só da conversa) põe `data-yn-keep` nele e pinta sozinha;
   - ícones de 192px e 512px, mais um `maskable`.
 - **iPhone:** `<link rel="apple-touch-icon">` de 180px. O ícone não tem transparência.
 - **O ícone abre a [Visão geral](02-visual.md#visão-geral-a-tela-do-gestor-no-celular) para o gestor.** A rota `/` decide: gestor no celular (ou no app instalado) vai para `/visao-geral`; os outros papéis, para a tela de trabalho deles.

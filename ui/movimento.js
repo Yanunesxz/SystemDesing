@@ -1238,15 +1238,15 @@
   }
 
   /* App instalado: a barra do relógio acompanha a tela, também ao abrir e quando o aparelho troca de tema. Lê a cor só
-     depois de a tela ter mudado: ler antes segura o clique. */
-  var pintando = false;
+     depois de a tela ter mudado: ler antes segura o clique. Tela com cor própria no alto (janela de conversa) põe data-yn-keep no <meta>. */
+  var pintando = false, BARRA = 'meta[name="theme-color"]:not([data-yn-keep])';
   function pintarTopo() {
-    if (pintando || !doc.querySelector('meta[name="theme-color"]')) return;
+    if (pintando || !doc.querySelector(BARRA)) return;
     pintando = true;
     global.requestAnimationFrame(function () { setTimeout(function () {
       pintando = false;
       var cor = doc.body && global.getComputedStyle(doc.body).backgroundColor;
-      if (cor) [].forEach.call(doc.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = cor; });
+      if (cor) [].forEach.call(doc.querySelectorAll(BARRA), function (m) { m.content = cor; });
     }, 0); });
   }
 
