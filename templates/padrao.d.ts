@@ -3,13 +3,17 @@ import "react";
 
 type Tarefa = () => unknown;
 type Preferencia = "tema" | "cor" | "vidro" | "densidade";
+type Pergunta = { titulo: string; texto?: string; acao: string; perigo?: boolean; cancelar?: string; fazendo?: string; feito?: string };
+/** `motivo` é o código da lista (ou o texto, se a lista só tem textos); `nota`, a frase do "Outro". */
+type Motivo = { motivo: string; rotulo: string; nota: string };
 
 declare global {
   var YNMovimento: {
     salvar(botao: HTMLElement | null, tarefa: (diz: (texto: string) => void) => unknown, textos?: { salvando?: string; salvo?: string; falhou?: string | false; direto?: boolean; pulso?: boolean; espera?: number; ms?: number }): Promise<unknown>;
     confirmar(botao: HTMLElement | null, texto?: string, ms?: number, pulso?: boolean): void;
-    /** Devolve true se a pessoa confirmou (e, com `executar`, se deu certo). */
-    perguntar(o: { titulo: string; texto?: string; acao: string; perigo?: boolean; cancelar?: string; fazendo?: string; feito?: string; executar?: Tarefa }): Promise<boolean>;
+    /** Devolve true se a pessoa confirmou (e, com `executar`, se deu certo). Com `motivos`, devolve o motivo no lugar do true. */
+    perguntar(o: Pergunta & { motivos: string[] | Record<string, string>; executar?: (r: Motivo, diz: (texto: string) => void) => unknown }): Promise<false | Motivo>;
+    perguntar(o: Pergunta & { executar?: Tarefa }): Promise<boolean>;
     avisar(texto: string, o?: { desfazer?: Tarefa; acao?: string; falha?: string; ms?: number }): () => void;
     naHora(o: { aplicar: Tarefa; enviar: Tarefa; desfazer: (erro?: unknown) => unknown; falhou?: string | false }): Promise<boolean>;
     /** Devolve a função que desliga: é o retorno do useEffect. */

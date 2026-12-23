@@ -468,6 +468,7 @@
         titulo: "Cancelar o pedido " + b.dataset.cancelar + "?",
         texto: l.cells[1].textContent + (l.dataset.filtro === "pagamento" ? " recebe o aviso e o estoque volta." : " recebe o aviso e o estorno.") + " Isso não pode ser desfeito.",
         acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true,
+        motivos: { desistiu: "O comprador desistiu", sem_estoque: "Sem estoque", endereco: "Endereço errado", outro: "Outro" }, /* o banco guarda o código; no sistema, executar recebe { motivo, nota } */
         executar: function () { return new Promise(function (ok) { setTimeout(ok, 700); }); }, feito: "Pedido " + b.dataset.cancelar + " cancelado."
       })) { delete s.dataset.tone; s.dataset.status = "cancelled"; s.textContent = "Cancelado"; l.dataset.filtro = ""; b.hidden = b.previousElementSibling.hidden = true;
         /* Cancelado não tem prazo. E no celular a linha mostra uma coisa só, o prazo ou o status: passa a ser o status */

@@ -209,11 +209,7 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
-  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
 }
-
-/* O ícone já tem folga em volta do desenho: com 16px dos dois lados, sobra botão */
-.yn-btn:where(:has(> svg)) { padding-inline: var(--space-3); }
 
 /* Resposta ao toque: afunda 1px na hora. O que abre menu não afunda: fica marcado. */
 .yn-btn:active { transition-duration: 0s; }
@@ -221,37 +217,16 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 /* A área do clique não desce junto: sem isto, apertar na borda de cima perdia o clique */
 .yn-btn:active:not(summary, [aria-haspopup], :disabled, [aria-disabled="true"], [aria-busy="true"])::before { content: ""; position: absolute; inset: -2px -1px -1px; }
 
-/* Principal: o único bloco cheio da tela, na cor do cliente */
-.yn-btn--primary {
-  background: var(--color-brand);
-  border-color: var(--color-brand-edge);
-  color: var(--color-brand-contrast);
-}
-
-.yn-btn--secondary {
-  background: var(--color-surface-raised);
-  border-color: var(--color-border-strong);
-  color: var(--color-text);
-}
-
-.yn-btn--ghost {
-  background: transparent;
-  color: var(--color-text);
-}
-
-.yn-btn--danger {
-  background: var(--color-surface-raised);
-  border-color: var(--color-border-strong);
-  color: var(--color-danger);
-}
+/* Principal: o único bloco cheio da tela, na cor do cliente. Do que cada um é feito: "Acabamento", no fim do arquivo */
+.yn-btn--primary { color: var(--color-brand-contrast); }
+.yn-btn--secondary { color: var(--color-text); }
+.yn-btn--ghost { background: transparent; color: var(--color-text); }
+.yn-btn--danger { color: var(--color-danger); }
 
 /* No rodapé de janela sem botão principal, o --danger fica cheio sozinho */
 .yn-btn--danger-solid,
 .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger {
   --yn-done: currentColor; /* em cima de cor cheia, o ✓ é da cor da letra */
-  background: var(--color-danger);
-  border-color: transparent;
-  color: var(--color-bg);
 }
 
 .yn-btn--link {
@@ -269,26 +244,9 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 
 /* Mouse em cima: só onde existe mouse. No toque, o :hover fica grudado depois que o dedo sai. */
 @media (hover: hover) {
-  .yn-btn--primary:hover { background: var(--color-brand-hover); border-color: transparent; }
-  :is(.yn-btn--secondary, .yn-btn--danger):hover {
-    background: color-mix(in srgb, var(--color-text) 5%, var(--color-surface-raised));
-    border-color: color-mix(in srgb, var(--color-text) 30%, var(--color-surface-raised));
-  }
-  .yn-btn--ghost:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
-  .yn-btn--danger-solid:hover,
-  .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger:hover { background: color-mix(in oklab, var(--color-danger) 86%, var(--color-text)); border-color: transparent; }
   .yn-btn--link:hover { text-decoration-color: currentColor; }
 }
 
-/* Apertado, ou com o menu dele aberto */
-.yn-btn--primary:is(:active, [data-wait], [aria-haspopup][aria-expanded="true"]),
-.yn-menu[open] > .yn-btn--primary { background: var(--color-brand-pressed); border-color: transparent; }
-:is(.yn-btn--secondary, .yn-btn--danger):is(:active, [data-wait], [aria-haspopup][aria-expanded="true"]),
-.yn-menu[open] > .yn-btn--secondary { background: color-mix(in srgb, var(--color-text) 12%, var(--color-surface-raised)); }
-.yn-btn--ghost:is(:active, [data-wait], [aria-haspopup][aria-expanded="true"]),
-.yn-menu[open] > .yn-btn--ghost { background: color-mix(in srgb, currentColor 14%, transparent); }
-:is(.yn-btn--danger-solid, .yn-dialog__footer:not(:has(> .yn-btn--primary)) > .yn-btn--danger):is(:active, [data-wait]) { background: color-mix(in oklab, var(--color-danger) 74%, var(--color-text)); border-color: transparent; }
-.yn-btn--link { transition: opacity var(--duration-fast); }
 .yn-btn--link:active { background: none; opacity: 0.6; transition-duration: 0s; } /* não tem caixa: quem acusa o aperto é a letra */
 
 /* Liga e desliga (só os meus, favorito, nota interna): <button class="yn-btn yn-btn--secondary" aria-pressed="true">
@@ -499,16 +457,9 @@ svg.lucide.yn-icon-24 { width: 24px; height: 24px; }
 
 /* Card que se abre: <article class="yn-card yn-card--action" role="button" tabindex="0" data-yn-expand="id-do-dialog">
    Clicar faz o próprio card crescer até virar o detalhe (ver Movimento, mais abaixo). */
-.yn-card--action {
-  cursor: pointer;
-  transition: border-color var(--duration-fast), background-color var(--duration-fast);
-}
+.yn-card--action { cursor: pointer; }
 
 .yn-card--action:active { background: color-mix(in srgb, var(--color-text) 5%, var(--color-surface-raised)); transition-duration: 0s; }
-
-@media (hover: hover) {
-  .yn-card--action:hover { border-color: var(--color-border-strong); }
-}
 
 button.yn-card--action {
   display: block;
@@ -1515,14 +1466,8 @@ button.yn-filter { cursor: pointer; }
 .yn-bulk__actions { display: flex; gap: var(--space-1); margin-inline-start: var(--space-2); }
 .yn-bulk__actions > .yn-btn--icon:last-child { margin-inline-start: auto; }
 .yn-bulk > .yn-btn--link { color: var(--color-text-muted); }
-.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])) { --yn-done: currentColor; background: var(--color-brand); color: var(--color-brand-contrast); }
-body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { background: var(--color-surface-raised); border-color: var(--color-border-strong); color: var(--color-text); }
-
-@media (hover: hover) {
-  .yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])):hover { background: var(--color-brand-hover); }
-}
-
-.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])):is(:active, [data-wait]) { background: var(--color-brand-pressed); }
+.yn-bulk__actions > .yn-btn--ghost:first-child:not(.yn-btn--icon, :disabled, [aria-disabled="true"]:not([aria-busy="true"])) { --yn-done: currentColor; color: var(--color-brand-contrast); }
+body:has(.yn-bulk:not([hidden])) .yn-topbar .yn-btn--primary { color: var(--color-text); }
 
 @container (max-width: 48rem) {
   .yn-table-wrap:has(> .yn-bulk:not([hidden])) { display: flex; flex-direction: column; overflow: visible; }
@@ -1655,11 +1600,6 @@ select.yn-input:not([multiple], [size]) {
   .yn-input:hover:not(:disabled, :focus-visible, [aria-invalid="true"]) { border-color: var(--color-text-muted); }
 }
 
-.yn-input:focus-visible {
-  outline-offset: -1px;
-  border-color: var(--color-focus);
-}
-
 .yn-hint {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -1672,7 +1612,6 @@ select.yn-input:not([multiple], [size]) {
 
 /* Senha ou endereço que o navegador guardou: ele pinta o campo de azul (Chrome) ou amarelo (Firefox). Aqui o campo não muda de cor */
 .yn-input:is(:autofill, :-webkit-autofill) {
-  box-shadow: inset 0 0 0 100vmax var(--color-surface-raised);
   filter: none;
   caret-color: var(--color-text);
   -webkit-text-fill-color: var(--color-text);
@@ -1788,7 +1727,6 @@ textarea.yn-input {
 .yn-affix > .yn-input { flex: 1; min-width: 0; min-height: calc(var(--control-md) - 2px); background: none; border: 0; font-variant-numeric: tabular-nums; }
 .yn-affix > span:first-child { padding-inline-end: var(--space-2); }
 .yn-affix > span + .yn-input { padding-inline-start: 0; }
-.yn-affix:has(> .yn-input:focus-visible) { border-color: var(--color-focus); outline: 2px solid var(--color-focus); outline-offset: -1px; }
 .yn-affix > .yn-input:focus-visible { outline: 0; }
 .yn-affix:has(> [aria-invalid="true"]) { border-color: var(--color-danger); }
 
@@ -1905,8 +1843,7 @@ textarea.yn-input {
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid;
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   cursor: pointer;
@@ -1915,14 +1852,9 @@ textarea.yn-input {
 .yn-choice > input { width: 16px; height: 16px; margin: 3px 0 0; }
 .yn-choice strong { display: block; font-weight: var(--weight-semibold); }
 .yn-choice strong + span { color: var(--color-text-muted); }
-.yn-choice:has(> input:checked) { border-color: var(--color-brand-mark); box-shadow: inset 0 0 0 1px var(--color-brand-mark); }
 .yn-choice:has(> input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .yn-choice > input:focus-visible { outline: 0; }
 .yn-choice:has(> input:disabled) { color: var(--color-text-muted); cursor: not-allowed; }
-
-@media (hover: hover) {
-  .yn-choice:hover:not(:has(> input:is(:checked, :disabled))) { border-color: var(--color-text-muted); }
-}
 
 /* A cor que a pessoa escolhe (extra: só no projeto que deixa), em Configurações da conta > Aparência. As prontas em cima; embaixo
    a cartela, com 19 cores em 9 tons (é só clicar), e a roda com todas (é só arrastar a bolinha: o ângulo é a cor, a distância do
@@ -2350,7 +2282,6 @@ button.yn-chip {
   gap: 6px;
   min-height: 40px;
   padding: 0 var(--space-1);
-  background: none;
   border: 0;
   font: inherit;
   font-size: var(--text-sm);
@@ -2365,7 +2296,7 @@ button.yn-chip {
   .yn-content > .yn-tabs { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-3); scroll-padding-inline: var(--space-3); }
 }
 
-.yn-tab:is([aria-selected="true"], [aria-current="page"]) { box-shadow: inset 0 -2px 0 var(--color-brand-mark); color: var(--color-text); }
+.yn-tab:is([aria-selected="true"], [aria-current="page"]) { color: var(--color-text); }
 
 @media (hover: hover) {
   .yn-tab:hover { color: var(--color-text); }
@@ -2406,11 +2337,7 @@ button.yn-chip {
   cursor: pointer;
 }
 
-.yn-segmented button[aria-pressed="true"] {
-  background: var(--color-surface-overlay);
-  box-shadow: 0 0 0 1px var(--color-border-strong);
-  color: var(--color-text);
-}
+.yn-segmented button[aria-pressed="true"] { color: var(--color-text); }
 
 @media (hover: hover) {
   .yn-segmented button:hover { color: var(--color-text); }
@@ -2611,16 +2538,7 @@ button.yn-chip {
 
 .yn-accordion > summary::-webkit-details-marker { display: none; }
 
-.yn-accordion > summary::after {
-  content: "+";
-  content: "+" / "";
-  font-size: var(--text-lg);
-  font-weight: var(--weight-regular);
-  line-height: 1;
-  color: var(--color-text-muted);
-}
-
-.yn-accordion[open] > summary::after { content: "−"; content: "−" / ""; }
+.yn-accordion > summary::after { color: var(--color-text-muted); }
 
 .yn-accordion > :not(summary) {
   max-width: 72ch;
@@ -2674,7 +2592,6 @@ button.yn-chip {
   padding: var(--space-2) var(--space-4);
   background: var(--glass-ink-fill);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-bg);
@@ -2836,6 +2753,7 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
 .yn-ask__title { font-size: var(--text-lg); overflow-wrap: anywhere; }
 .yn-ask__text { margin: var(--space-2) 0 0; font-size: var(--text-sm); text-wrap: pretty; color: var(--color-text-muted); }
 .yn-ask > .yn-error { margin: var(--space-3) 0 0; }
+.yn-ask__why { display: grid; gap: var(--space-3); margin-block-start: var(--space-4); } /* o motivo: opções à vista, ou uma lista */
 
 /* Barra de progresso: <progress class="yn-progress" value="65" max="100" aria-label="Importando a planilha">65%</progress> */
 .yn-progress {
@@ -2858,8 +2776,6 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   flex: none;
   width: 16px;
   height: 16px;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
   border-radius: 50%;
   animation: yn-spin 0.7s linear infinite;
 }
@@ -3984,12 +3900,6 @@ body:has(> .yn-fab) .yn-toast-region { --yn-lift: 68px; }
   cursor: pointer;
 }
 
-.yn-fab:active { background: var(--color-brand-pressed); }
-
-@media (hover: hover) {
-  .yn-fab:hover:not(:active) { background: var(--color-brand-hover); }
-}
-
 .yn-fab svg.lucide { width: 20px; height: 20px; }
 .yn-fab .yn-count { background: var(--color-brand-contrast); color: var(--color-brand); }
 
@@ -4665,16 +4575,7 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
   .yn-audit__item > summary:hover { background: var(--color-hover); }
 }
 
-.yn-audit__item > summary::after {
-  content: "+";
-  content: "+" / "";
-  font-size: var(--text-lg);
-  line-height: 1;
-  text-align: center;
-  color: var(--color-text-muted);
-}
-
-.yn-audit__item[open] > summary::after { content: "−"; content: "−" / ""; }
+.yn-audit__item > summary::after { color: var(--color-text-muted); }
 
 .yn-audit__icon { display: grid; place-items: center; color: var(--yn-audit-tone); }
 .yn-audit__icon svg.lucide { width: 20px; height: 20px; }
@@ -5053,7 +4954,6 @@ html:has(.yn-form-footer) { scroll-padding-bottom: calc(var(--control-md) + var(
 
 /* Onde a pessoa está: véu, peso e o ícone na cor do cliente */
 .yn-nav a[aria-current="page"] {
-  background: var(--color-selected);
   font-weight: var(--weight-semibold);
   color: var(--color-text);
 }

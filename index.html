@@ -968,6 +968,7 @@
               <div class="yn-row">
                 <button class="yn-btn yn-btn--secondary" type="button" data-demo="desfazer">Arquivar com Desfazer</button>
                 <button class="yn-btn yn-btn--secondary" type="button" data-demo="perguntar">Excluir, perguntando</button>
+                <button class="yn-btn yn-btn--secondary" type="button" data-demo="motivo">Cancelar, com o motivo</button>
                 <button class="yn-btn yn-btn--secondary" type="button" data-demo="modal">Janela com campo</button>
                 <button class="yn-btn yn-btn--secondary" type="button" data-demo="drawer">Painel lateral</button>
                 <button class="yn-btn yn-btn--secondary" type="button" data-demo="sheet">Folha de baixo</button>
@@ -1043,6 +1044,15 @@ const apagou = await YNMovimento.perguntar({
   fazendo: "Excluindo",
   feito: "Pedido 4821 excluído.",
   executar: () => api.excluirPedido(4821)
+});
+
+// Cancelar, recusar, perder, inativar: pede o motivo, de lista fechada. "Outro" pede uma frase. Até 6 ficam à vista; mais, vira lista.
+const fim = await YNMovimento.perguntar({
+  titulo: "Cancelar o pedido 4821?",
+  texto: "O comprador recebe o aviso e o estorno. Isso não pode ser desfeito.",
+  acao: "Cancelar pedido", cancelar: "Voltar", perigo: true,
+  motivos: { gave_up: "O comprador desistiu", out_of_stock: "Sem estoque", wrong_address: "Endereço errado", other: "Outro" },
+  executar: (r) => api.cancelarPedido(4821, r.motivo, r.nota)   // r.motivo é o código; r.nota, a frase do "Outro"
 });
 
 /* Janela com campo. No painel lateral, troque por .yn-drawer; na folha de baixo, por .yn-sheet.
@@ -2970,10 +2980,10 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-4vtWnM6v1WAY0ueqnUHzioc5snkLpHZewOTzMv7LxT16oOYe4fey1vGsSLjeCcwM" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Rd+baN790hEp62r0dtk92og7UoyRJ3Swt+95v02kj3+HffHdvK8uXJLlULJU+ReF" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-b6yM6s5vKnSFKF8pPrt10iK01n6/xIUd0hG7Ad8/v0OthQKCJL0+jgwbTj03voDG" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-9HJtWy5UvcVkxuoCJMJZnUMA3/EAgjzPbDdGMWaDR40vjdnQS2xMBzfAmDfpC3vT" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/movimento.js"></script>
@@ -3175,7 +3185,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
     corpo.addEventListener("click", function (e) {
       if (!e.target.closest("[data-cancelar]")) return;
       var l = e.target.closest("tr"), num = l.cells[2].textContent;
-      YNMovimento.perguntar({ titulo: "Cancelar o pedido " + num + "?", texto: "O estoque volta para a prateleira e o cliente recebe o aviso. Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", perigo: true }).then(function (sim) {
+      YNMovimento.perguntar({ titulo: "Cancelar o pedido " + num + "?", texto: "O estoque volta para a prateleira e o cliente recebe o aviso. Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", perigo: true, motivos: ["O comprador desistiu", "Sem estoque", "Endereço errado", "Outro"] }).then(function (sim) {
         if (!sim) return;
         var s = l.querySelector(".yn-badge"); delete s.dataset.tone; s.dataset.status = "cancelled"; s.textContent = "Cancelado";
         YNMovimento.avisar("Pedido " + num + " cancelado.");
@@ -3365,6 +3375,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
       var kind = b.dataset.demo;
       if (kind === "desfazer") toast("3 pedidos arquivados.", function () { toast("3 pedidos de volta na lista."); });
       else if (kind === "perguntar") YNMovimento.perguntar({ titulo: "Excluir o pedido 4821?", texto: "O estoque reservado volta para a prateleira. Isso não pode ser desfeito.", acao: "Excluir pedido", perigo: true, fazendo: "Excluindo", executar: function () { return espera(700); } }).then(function (sim) { if (sim) toast("Pedido 4821 excluído."); });
+      else if (kind === "motivo") YNMovimento.perguntar({ titulo: "Cancelar o pedido 4821?", texto: "O comprador recebe o aviso e o estorno. Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", perigo: true, fazendo: "Cancelando", motivos: ["O comprador desistiu", "Sem estoque", "Endereço errado", "Outro"], executar: function () { return espera(700); } }).then(function (r) { if (r) toast("Pedido 4821 cancelado: " + (r.nota || r.rotulo).toLowerCase() + "."); });
       else document.getElementById("demo-" + kind).showModal();
     });
   });

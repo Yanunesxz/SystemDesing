@@ -46,8 +46,8 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/tokens.css" integrity="sha384-WhvF2/oKZzGvxcagmD21TJU7769GkstsS4Cfd8sr2oxdZQDgN0RUZbcyLcGgT4Gm" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-4vtWnM6v1WAY0ueqnUHzioc5snkLpHZewOTzMv7LxT16oOYe4fey1vGsSLjeCcwM" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-b6yM6s5vKnSFKF8pPrt10iK01n6/xIUd0hG7Ad8/v0OthQKCJL0+jgwbTj03voDG" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/componentes.css" integrity="sha384-Rd+baN790hEp62r0dtk92og7UoyRJ3Swt+95v02kj3+HffHdvK8uXJLlULJU+ReF" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/movimento.js" integrity="sha384-9HJtWy5UvcVkxuoCJMJZnUMA3/EAgjzPbDdGMWaDR40vjdnQS2xMBzfAmDfpC3vT" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
@@ -328,7 +328,7 @@ O peso do botão diz a importância da ação.
 Regras:
 
 1. **Volta atrás? Faça na hora e ofereça Desfazer** (`YNMovimento.avisar`). Não pergunte: arquivar, mover card, separar pedido. Com o aviso na tela, `Ctrl+Z` também desfaz.
-2. **Não volta? Pergunte** (`YNMovimento.perguntar`), com o nome do item no título e o verbo no botão: "Excluir o pedido 4821?" e "Excluir pedido". Nunca "Sim" e "OK", e nunca o `confirm()` do navegador.
+2. **Não volta? Pergunte** (`YNMovimento.perguntar`), com o nome do item no título e o verbo no botão: "Excluir o pedido 4821?" e "Excluir pedido". Nunca "Sim" e "OK", e nunca o `confirm()` do navegador. Vai cancelar, recusar, perder ou inativar? Peça o motivo ali mesmo (`motivos`), de lista fechada: é ele que diz depois por que a venda se perde.
 3. **Ações de uma linha da lista:** a que fica à vista é a própria linha, que abre a ficha; as outras vão no "…". Excluir é sempre a última, depois do risco (`<hr>`).
 4. **Botão desligado diz o motivo:** `aria-disabled="true"` com `data-tooltip="Falta o CNPJ"`. Ele recebe foco, o clique não passa e, no celular, o motivo vira aviso. Sem motivo para dizer, esconda.
 5. **Demora:** até 1 s, girando no próprio botão; de 2 a 10 s, em lote, "Enviando 3 de 12"; mais que isso, faixa ou aviso que deixa a pessoa sair da tela.
@@ -751,7 +751,7 @@ O CSS dá a cara. O que depende de clique, teclado, rolagem ou carga de imagem v
 | Função | Para quê |
 |---|---|
 | `YNMovimento.salvar(botao, tarefa, { salvando, salvo, falhou, direto, pulso })` | O botão fica apertado e travado contra clique duplo na hora; passou de 300 ms, diz "Salvando"; terminou, ✓ e "Salvo". Largura e foco não mudam. A tarefa recebe `diz("Enviando 3 de 12")`, para contar o andamento no próprio botão. `direto: true` quando ela copia, abre outra aba ou escolhe arquivo (o navegador exige o próprio clique). `pulso: true` só no que é raro. Se der erro, o botão volta, o motivo sai num aviso e o erro segue para quem chamou; `falhou: false` cala o aviso, para a tela que já mostra o erro. `{ error }` do Supabase e `ok: false` do `fetch` contam como erro (em `perguntar` e `naHora` também), e o motivo sai em português: a mensagem que você escreveu no `raise exception` (com inicial maiúscula), sem permissão, registro repetido ou a frase com o código |
-| `await YNMovimento.perguntar({ titulo, texto, acao, perigo, executar, fazendo, feito, cancelar })` | No lugar do `confirm()`: janela do sistema, foco no botão de voltar quando é perigoso, botão que diz `fazendo` ("Excluindo"), aviso `feito` no fim e erro do servidor escrito na própria janela. Se a ação já é cancelar, o outro botão vira "Voltar" |
+| `await YNMovimento.perguntar({ titulo, texto, acao, perigo, motivos, executar, fazendo, feito, cancelar })` | Com `motivos`, pede o motivo de lista fechada antes de encerrar ("Outro" pede uma frase). No lugar do `confirm()`: janela do sistema, foco no botão de voltar quando é perigoso, botão que diz `fazendo` ("Excluindo"), aviso `feito` no fim e erro do servidor escrito na própria janela. Se a ação já é cancelar, o outro botão vira "Voltar" |
 | `YNMovimento.avisar(texto, { desfazer })` | Aviso rápido. Com `desfazer`, fica 10 s, para de contar com o mouse ou o foco em cima, aceita `Ctrl+Z` e, se a volta falhar, diz e oferece "Tentar de novo" |
 | `YNMovimento.preferir("cor", "petroleo")` | O mesmo que `data-yn-pref`, pelo código; `""` volta ao padrão |
 | `YNMovimento.sugerir(campo, { procurar, escolher, vazio })` | Busca com lista (`.yn-combobox`): espera parar de digitar, ignora resposta atrasada, marca o trecho achado e diz quantos achou. Devolve a função que desliga (o retorno do `useEffect`). Em React, a escolha fica no estado: `escolher: c => setPedido(p => ({ ...p, cliente: c }))`, e digitar de novo limpa a escolha |

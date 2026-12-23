@@ -253,8 +253,9 @@
       else YNMovimento.avisar(etapa === "postar" ? "Etiqueta na fila da impressora." : "Aqui abriria o documento.");
     });
     $("[data-cancelar]").addEventListener("click", function () {
-      YNMovimento.perguntar({ titulo: "Cancelar o pedido " + numero + "?", texto: p[0] + (etapa === "pagar" ? " recebe o aviso e o estoque volta." : " recebe o aviso e o estorno.") + " Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true, executar: servidor, feito: "Pedido " + numero + " cancelado." })
-        .then(function (sim) { if (sim) { voltas.forEach(function (fecha) { fecha(); }); novo = [["ban", "Juliana R.", "cancelou o pedido", agora()]].concat(novo); etapa = "cancelado"; desenhar(); } });
+      YNMovimento.perguntar({ titulo: "Cancelar o pedido " + numero + "?", texto: p[0] + (etapa === "pagar" ? " recebe o aviso e o estoque volta." : " recebe o aviso e o estorno.") + " Isso não pode ser desfeito.", acao: "Cancelar pedido", cancelar: "Voltar", fazendo: "Cancelando", perigo: true,
+        motivos: { desistiu: "O comprador desistiu", sem_estoque: "Sem estoque", endereco: "Endereço errado", outro: "Outro" }, executar: servidor, feito: "Pedido " + numero + " cancelado." })
+        .then(function (r) { if (r) { voltas.forEach(function (fecha) { fecha(); }); novo = [["ban", "Juliana R.", "cancelou: " + (r.nota || r.rotulo).toLowerCase(), agora()]].concat(novo); etapa = "cancelado"; desenhar(); } });
     });
   });
 </script>

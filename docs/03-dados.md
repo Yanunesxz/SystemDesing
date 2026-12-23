@@ -108,7 +108,7 @@ Exemplo completo: status de pedido em [dominios/ecommerce.md](dominios/ecommerce
 - **Status interno × status para o cliente:** o escritório vê todas as etapas (`pending_approval`, `sent_erp`...); o cliente e o representante veem uma versão simples (`sent`, `approved`, `delivered`, `rejected`). As duas listas ficam no domínio, com o mapeamento.
 - **Fato não é status:** faturado, entregue e pago são **carimbos** (`invoiced_at`, `delivered_at`, `paid_at`), independentes do status. Assim dá para desfazer um faturamento sem reescrever o histórico.
 - **Recusado não é cancelado:** cada desfecho tem o próprio código (`rejected` ≠ `cancelled` ≠ `lost`).
-- Encerrar com desfecho negativo (perder, cancelar, inativar) exige **motivo de lista fechada**. "Outro" exige nota.
+- Encerrar com desfecho negativo (perder, cancelar, inativar) exige **motivo de lista fechada**. "Outro" exige nota. Na tela, é o `YNMovimento.perguntar` com `motivos`; o banco guarda o código (`out_of_stock`), nunca o texto.
 
 ## Nunca inventar dado
 

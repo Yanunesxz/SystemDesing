@@ -47,7 +47,7 @@
  *   YNMovimento.salvar(botao, () => api.salvar(dados))   o botão fica apertado na hora; passou de 300 ms, diz "Salvando";
  *                                                        deu certo, "Salvo". A largura e o foco não mudam
  *   YNMovimento.confirmar(botao, "Salvo")                só a confirmação
- *   await YNMovimento.perguntar({ titulo, texto, acao, perigo, executar })   no lugar do confirm() do navegador
+ *   await YNMovimento.perguntar({ titulo, texto, acao, perigo, motivos, executar })   no lugar do confirm() do navegador
  *   YNMovimento.avisar("3 pedidos arquivados.", { desfazer: () => api.desarquivar(ids) })
  *   YNMovimento.sugerir(campo, { procurar: t => api.clientes(t), escolher: c => {} })   busca com lista (.yn-combobox):
  *                                                        setas, Enter e Esc; ignora resposta atrasada; devolve a função que desliga
@@ -574,6 +574,42 @@
   /* "Excluir pedido" vira "Excluindo" */
   function fazendo(acao) { var v = /^(\S+[aeio])r(?=\s|$)/i.exec(acao || ""); return v ? v[1] + "ndo" : "Enviando"; }
 
+  /* Encerrar pede motivo de lista fechada (docs/03). Até 6 ficam à vista; mais que isso, viram uma lista. "Outro" pede uma frase.
+     motivos: ["Sem estoque", "Outro"], ou { sem_estoque: "Sem estoque", outro: "Outro" } para o banco guardar o código */
+  function camposDoMotivo(motivos, id) {
+    var pares = Array.isArray(motivos) ? motivos.map(function (r) { return [r, r]; }) : Object.keys(motivos).map(function (k) { return [k, motivos[k]]; });
+    var soltos = pares.length <= 6, cx = doc.createElement("div"), campo, nota, erroM, erroN;
+    cx.className = "yn-ask__why";
+    cx.innerHTML = (soltos ? '<fieldset class="yn-fieldset"><legend>Motivo</legend></fieldset>' : '<div class="yn-field"><label class="yn-label">Motivo</label><select class="yn-input"><option value="">Escolha o motivo</option></select></div>') +
+      '<div class="yn-field" hidden><label class="yn-label">O que houve?</label><textarea class="yn-input" rows="2"></textarea></div>';
+    campo = cx.firstChild; nota = cx.lastChild.querySelector("textarea");
+    pares.forEach(function (par, i) {
+      var e = doc.createElement(soltos ? "label" : "option");
+      if (soltos) { e.className = "yn-check"; e.innerHTML = '<input type="radio" name="' + id + '-m" value="' + i + '"> '; e.append(par[1]); campo.append(e); } else { e.value = i; e.textContent = par[1]; campo.lastChild.append(e); }
+    });
+    function erro(depois, dono, n) { var e = doc.createElement("span"); e.className = "yn-error"; e.id = id + n; e.hidden = true; depois.append(e); dono.setAttribute("aria-describedby", e.id); return e; }
+    if (!soltos) { campo.firstChild.htmlFor = campo.lastChild.id = id + "-m"; }
+    nota.previousSibling.htmlFor = nota.id = id + "-n";
+    erroM = erro(campo, soltos ? campo : campo.querySelector("select"), "-em"); erroN = erro(cx.lastChild, nota, "-en");
+    function qual() { var v = soltos ? (campo.querySelector("input:checked") || {}).value : campo.querySelector("select").value; return v ? pares[v] : null; }
+    function outro(par) { return !!par && /^(outr[oa]s?|other)\b/i.test(par[0] + "") || !!par && /^outr[oa]s?\b/i.test(par[1]); }
+    function acusar(e, alvo, texto) { e.textContent = texto; e.hidden = !texto; alvo.toggleAttribute("aria-invalid", false); if (texto) { alvo.setAttribute("aria-invalid", "true"); alvo.focus(); } }
+    cx.addEventListener("change", function (ev) {
+      if (ev.target === nota) return;
+      var pede = outro(qual()), abriu = pede && cx.lastChild.hidden;
+      acusar(erroM, primeiro(), ""); cx.lastChild.hidden = !pede;
+      if (abriu && !soltos) nota.focus(); /* na lista a escolha acabou; nas opções a seta ainda pode estar andando */
+    });
+    nota.addEventListener("input", function () { if (nota.value.trim()) acusar(erroN, nota, ""); });
+    function primeiro() { return campo.querySelector("input, select"); }
+    return { cx: cx, primeiro: primeiro, ler: function () {
+      var par = qual(), texto = nota.value.trim();
+      if (!par) return acusar(erroM, primeiro(), "Escolha o motivo.");
+      if (outro(par) && !texto) return acusar(erroN, nota, "Conte em uma frase o que houve.");
+      return { motivo: par[0], rotulo: par[1], nota: outro(par) ? texto : "" };
+    } };
+  }
+
   function perguntar(o) {
     return new Promise(function (responder) {
       var id = "yn-pergunta-" + (++serie), d = doc.createElement("dialog"), feito = false;
@@ -588,6 +624,8 @@
       t.textContent = o.titulo; x.textContent = o.texto || ""; x.hidden = !o.texto;
       nao.textContent = o.cancelar || (/^cancelar\b/i.test(o.acao) ? "Voltar" : "Cancelar"); sim.textContent = o.acao || "Confirmar"; /* "Cancelar" e "Cancelar pedido" lado a lado confundem */
       sim.classList.add(o.perigo ? "yn-btn--danger-solid" : "yn-btn--primary");
+      var porque = o.motivos && camposDoMotivo(o.motivos, id);
+      if (porque) d.insertBefore(porque.cx, erro);
       function enviando() { return sim.getAttribute("aria-busy") === "true"; }
       function fechar(r) { if (feito) return; feito = true; d.close(); casaDosAvisos(); d.remove(); responder(r); }
       nao.addEventListener("click", function () { fechar(false); });
@@ -595,18 +633,23 @@
       /* O Chrome não deixa segurar o Esc repetido: se ainda está enviando, a janela volta */
       d.addEventListener("close", function () { if (!feito) { if (enviando()) d.showModal(); else fechar(false); } });
       sim.addEventListener("click", function () {
-        if (!o.executar) return fechar(true);
+        if (enviando()) return;
+        var r = porque ? porque.ler() : true;
+        if (!r) return;
+        if (!o.executar) return fechar(r);
         erro.hidden = true;
         nao.setAttribute("aria-disabled", "true");
-        salvar(sim, o.executar, { salvando: o.fazendo || fazendo(o.acao), falhou: false }).then(function () { fechar(true); if (o.feito) avisar(o.feito); }, function (e) {
+        if (porque) porque.cx.inert = true;
+        salvar(sim, porque ? function (diz) { return o.executar(r, diz); } : o.executar, { salvando: o.fazendo || fazendo(o.acao), falhou: false }).then(function () { fechar(r); if (o.feito) avisar(o.feito); }, function (e) {
           nao.removeAttribute("aria-disabled");
+          if (porque) porque.cx.inert = false;
           erro.textContent = motivo(e, "Não deu certo. Tente de novo.");
           erro.hidden = false;
         });
       });
       doc.body.appendChild(d);
       d.showModal();
-      (o.perigo ? nao : sim).focus(); /* no perigoso, Enter sem querer cancela */
+      (porque ? porque.primeiro() : o.perigo ? nao : sim).focus(); /* no perigoso, Enter sem querer cancela */
     });
   }
 
