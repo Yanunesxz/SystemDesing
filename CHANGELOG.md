@@ -111,8 +111,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
   - etapa com número no lugar do ícone: ele saía grande e fora do centro da bolinha;
   - no celular, o nome da lista ao lado da busca cortava ("Todos os proje…");
   - tabela dentro da sanfona: a caixa parava em 72 letras, e a última coluna sumia;
-  - tabela que vira ficha no celular: apelido comprido sem espaço alargava a ficha e o fim ficava cortado;
+  - tabela que vira ficha no celular: apelido sem espaço, etiqueta ou prazo comprido alargava a ficha e o fim ficava cortado;
   - gráfico de barras no celular: nome comum ("Assistente de IA") cortava; agora vai para a segunda linha;
+  - Tailwind: com o bloco `@theme` do padrão, `rounded` sem sufixo deixava de existir e o canto ficava quadrado, sem aviso;
+  - botão com palavra nas ações da linha ficava em cinza claro demais até o mouse chegar; agora só o ícone clareia;
   - Diagnóstico, regra 10: media a cor de texto que só o leitor de tela lê;
   - `conferir-padrao.mjs`: contava o mesmo arquivo uma vez por regra. Ele e o `padrao.d.ts` reprovavam no ESLint recomendado.
 - **No celular, fechar o menu jogava a página para o começo** (de 300 para 0px no Chrome, 50 a 60px no Safari): o foco voltava para o botão da barra presa, e o navegador rolava até onde ela mora. O menu "…" da barra do topo fazia o mesmo. Agora o foco volta com `preventScroll`.
@@ -154,6 +156,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 | Busca, filtro ou "Ver como" dentro da barra do topo | `yn-only-wide` nele e outro `yn-only-narrow` no começo do conteúdo: a barra fica com uma linha e gruda |
 | Grade de cartões `.yn-card.yn-kpi` | `.yn-kpis` com `.yn-kpi` dentro (sem `yn-card`), cada um com o `.yn-kpi__icon` na cor da situação. Mais de 4 números: uma faixa com título para cada assunto |
 | Paleta própria do sistema (papel bege, cinza quente) | Defina também `--color-border-field`, `--color-text-disabled` e `--color-*-mark` |
+| Chave `cor` do `localStorage` usada para outra coisa | Outro nome: o `tema.js` lê `cor` como a cor escolhida pela pessoa (`data-accent`) |
+| Ordenar pelo cabeçalho numa tabela que passou para `--list` | A ordem também nos Filtros: no celular a linha vira ficha, sem cabeçalho |
+| Frase comprida ao lado do título, na barra do topo | Frase curta: ali ela corta com reticências. O resto vai para o começo do conteúdo |
 | Função própria de trocar o tema | `data-yn-pref` |
 | `sha256-…` do script do tema na CSP | Nada: o script saiu de dentro da página. Tire da CSP, e do teste que o exige |
 | Lint e Prettier do sistema lendo a cópia do padrão | A pasta do padrão e o `public/tema.js` fora dos dois (`ignores` do ESLint e `.prettierignore`): são arquivos prontos, e formatar muda o `integrity` |

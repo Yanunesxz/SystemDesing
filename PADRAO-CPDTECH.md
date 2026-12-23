@@ -243,7 +243,7 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-vOsjSncjtGn264SdnRuU5UgkwV7jpCR5sauKqFhDMD/DFok3j/ZaFm2yaIBBAQNE" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-UAPs7W/8bhRITLzMR1b+K3D1a8c2FtoR6dg5uIuBq7m/NTI7Dpnapvu8JgJ2BcPU" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
@@ -865,7 +865,7 @@ Vale em todo sistema, com ou sem extra. **Os quatro prazos de um clique:**
 5. **Escureceu, travou:** `showModal()` só quando a pessoa não pode mexer no resto. Precisa olhar a lista para preencher? Não é gaveta: é a página, ou a ficha ao lado se o projeto tem esse extra. Fechou? Some na hora; quem anima é a abertura.
 6. **Nada gira escondido.** Tire o esqueleto e o "carregando" da página quando o dado chega; escondido com `opacity` ou fora da tela, ele continua gastando.
 7. **Janela, ficha e troca de página sem `startViewTransition`, sem `<ViewTransition>` do React e sem `viewTransition` no link:** o navegador fotografa a página inteira, segura a tela (medimos de 0,05 a 0,4 s) e perde o clique dado nesse meio. O `conferir-padrao.mjs` barra.
-8. **Página comprida desenha só o que está à vista:** `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada bloco repetido (card, dia, coluna), a partir de umas mil peças na tela. Em linha de tabela não ajuda: pagine de 50 em 50.
+8. **Página comprida desenha só o que está à vista:** `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada bloco repetido (card, dia, coluna), a partir de umas mil peças na tela. Em linha de tabela só ajuda onde ela vira ficha (`.yn-table--list` no celular), e corta o menu que abre dentro da linha: pagine de 50 em 50.
 9. **Leia tudo, depois escreva.** Medir e mudar elemento por elemento num laço refaz a conta da página a cada volta.
 10. **Arrastar mexe só na peça.** Arrastou, digitou, escolheu cor: a tela inteira muda quando a mão para ou solta.
 11. **Nada de espera de propósito.** Segurar a tela para a pessoa "ver" que salvou, ou fingir "digitando": siga para a próxima tela, que o `avisar` continua aparecendo nela.
@@ -999,6 +999,7 @@ Cada detalhe funcionando, com o código e quem faz assim: https://systemdesing.v
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --radius-*: initial;
+  --radius: 4px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;

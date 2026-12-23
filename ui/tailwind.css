@@ -25,7 +25,7 @@
  *      status     text-tone-success|info|warning|danger, bg-tone-*/10 (fundo suave) e bg-mark-* (sinal, ponto, barra)
  *      gráfico    fill-chart, fill-chart-previous, fill-chart-open, fill-chart-track, fill-chart-highlight (e stroke-, bg-)
  *      foco       outline-ring
- *  - Fonte Manrope e raios do padrão (rounded-sm 4px, rounded-md 6px, rounded-lg 8px, rounded-float 12px, rounded-full).
+ *  - Fonte Manrope e raios do padrão (rounded e rounded-sm 4px, rounded-md 6px, rounded-lg 8px, rounded-float 12px, rounded-full).
  *  - Sombra só shadow-sm e shadow-md, as do padrão, que mudam no escuro. Letra até text-5xl. tracking-tight nos títulos;
  *    tracking-wide deixa de existir (é o do texto espaçado). Desfoque também: barra que flutua usa a classe .yn-glass.
  *  - Movimento: ease-out, ease-move e ease-spring são as curvas do padrão (ease-in e ease-in-out deixam de
@@ -84,6 +84,7 @@
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --radius-*: initial;
+  --radius: 4px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;

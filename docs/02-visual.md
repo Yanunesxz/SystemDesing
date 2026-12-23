@@ -46,7 +46,7 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-vOsjSncjtGn264SdnRuU5UgkwV7jpCR5sauKqFhDMD/DFok3j/ZaFm2yaIBBAQNE" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-UAPs7W/8bhRITLzMR1b+K3D1a8c2FtoR6dg5uIuBq7m/NTI7Dpnapvu8JgJ2BcPU" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-McpFgEKCSYYy6lFdfFwSHMXcvFCYl6yoh7Jv5J9zfBXv7H6nMTeT6OELuHaO4wsf" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
@@ -80,7 +80,7 @@ Copie o bloco `@theme` de [`ui/tailwind.css`](../ui/tailwind.css) para o CSS pri
 | `bg-mark-success` (e `info`, `warning`, `danger`) | `--color-success-mark`... | Sinal, ponto e barra de status |
 | `fill-chart`, `fill-chart-previous`, `fill-chart-open`, `fill-chart-track`, `fill-chart-highlight` (e `stroke-`, `bg-`) | `--chart-*` | Gráfico feito em SVG |
 | `outline-ring` | `--color-focus` | Foco |
-| `rounded-sm` / `rounded-md` / `rounded-lg` / `rounded-float` | 4 / 6 / 8 / 12px | Contador e caixa / botão e campo / card e janela / só a barra que flutua. `rounded-xl` e maiores não existem |
+| `rounded-sm` (ou `rounded`) / `rounded-md` / `rounded-lg` / `rounded-float` | 4 / 6 / 8 / 12px | Contador e caixa / botão e campo / card e janela / só a barra que flutua. `rounded-xl` e maiores não existem |
 | `shadow-sm` / `shadow-md` | as do padrão | Só no que flutua. `shadow-lg`, `drop-shadow-*`, `blur-*` e `backdrop-blur-*` com nome não existem |
 
 O espaçamento do Tailwind já é de 4 em 4px (`p-4` = 16px), igual ao padrão. As classes `yn-*` de `componentes.css` continuam valendo e podem ser misturadas com as do Tailwind.
@@ -673,7 +673,7 @@ O padrão já faz os quatro: o primeiro no `componentes.css`, os outros no `YNMo
 | **Escureceu, travou** | Fundo escuro em algo que não trava faz a pessoa clicar fora sem precisar | `showModal()` só quando ela não pode mexer no resto. Ficha ao lado, menu e aviso não escurecem. Precisa olhar a lista para preencher? Não é gaveta: é a página, ou a ficha ao lado se o projeto tem esse extra |
 | **Nada gira escondido** | O navegador continua desenhando sem ninguém ver: 16 esqueletos fora da tela gastavam de 25% a 50% do processador | Tire do HTML quando o dado chega. Em React, renderize um ou outro |
 | **Janela, ficha e troca de página sem transição do navegador** (`startViewTransition`, `<ViewTransition>` do React, `viewTransition` no link) | O navegador fotografa a página inteira e segura a tela: medimos de 0,05 a 0,4 s, e o clique dado nesse meio se perde | `showModal()`, ou `data-yn-expand` no projeto que tem o extra. Página troca seca |
-| **Página comprida desenha só o que está à vista** | Trocar o tema ou abrir uma janela recalcula milhares de peças | `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada card, dia ou coluna, a partir de umas mil peças na tela; antes disso não muda nada. Em linha de tabela não ajuda: pagine de 50 em 50. No React, `useDeferredValue` na lista filtrada |
+| **Página comprida desenha só o que está à vista** | Trocar o tema ou abrir uma janela recalcula milhares de peças | `content-visibility: auto; contain-intrinsic-size: auto 400px` em cada card, dia ou coluna, a partir de umas mil peças na tela; antes disso não muda nada. Em linha de tabela só ajuda onde ela vira ficha (`.yn-table--list` no celular, com `contain-intrinsic-size: auto 2.5rem`: 4.000 linhas caíram de 16,7 para 1,1 s), e corta o menu que abre dentro da linha. O certo é paginar de 50 em 50. No React, `useDeferredValue` na lista filtrada |
 | **Leia tudo, depois escreva** | Medir e mudar peça por peça, num laço, refaz a conta a cada volta | Um laço que lê, outro que escreve |
 | **Arrastar mexe só na peça** | Arrastar, digitar e escolher cor ficam pesados | A tela inteira muda quando a mão para (80 a 150 ms) ou solta |
 | **Peça que se arrasta com o dedo barra o `touchmove`** | O Chrome do celular engole o toque dado até um segundo depois de um arrasto rápido: a pessoa troca de foto, toca em Fechar e nada acontece | `touchmove` com `passive: false` e `preventDefault()` enquanto o gesto é da peça, além do `touch-action`. As do padrão já são assim |
