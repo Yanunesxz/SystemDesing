@@ -12,7 +12,7 @@ A aba **Diagnóstico** confere parte disto sozinha (regra 18, em [07](07-diagnos
 4. Um token por sistema. Se um vazar, você revoga só ele.
 5. Nada de valor padrão para credencial no código (`password || "admin"`). Variável obrigatória faltando faz o servidor **não subir**.
 6. Nada de usuário e senha de exemplo no README ou em seed que vá para produção.
-7. Repositório público (como este): nem custo, nem margem, nem fornecedor, nem nome ou dado de cliente.
+7. Repositório público, ou lido por muita gente (como este): nem custo, nem margem, nem fornecedor, nem nome ou dado de cliente.
 8. Arquivo com dado do cliente (planilha de preços, backup, export) **nunca** entra no Git.
 9. **Variável com prefixo `VITE_` vai para o navegador**, e qualquer pessoa lê no código da página. Só entra nela o que é público de propósito: URL do Supabase, chave `anon`/`publishable`. Chave `service_role`/`sb_secret_`, da IA, do gateway, do ERP, do Mercado Livre ou da Meta: só em Edge Function ou API.
 10. O CI procura segredo em todo PR com o gitleaks ([`templates/ci.yml`](../templates/ci.yml)). No GitHub, ligue também *secret scanning* e *push protection* onde o plano permitir (Settings → Code security).

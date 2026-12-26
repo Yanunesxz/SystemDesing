@@ -45,9 +45,9 @@ Por que só uma cor? Porque é o suficiente para o sistema "ser do cliente" e im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
+<link rel="stylesheet" href="/padrao/v0.10.0/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
+<link rel="stylesheet" href="/padrao/v0.10.0/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
+<script src="/padrao/v0.10.0/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
 <link rel="stylesheet" href="/tema-cliente.css"> <!-- só em sistema de cliente, na pasta pública -->
 ```
 
@@ -55,7 +55,7 @@ O [`tema.js`](../templates/tema.js) aplica o que a pessoa escolheu em [Aparênci
 
 Os links apontam para a versão leve ([`ui/min/`](../ui/min/)): o mesmo código sem comentário, com metade do peso (62 KB no lugar de 134, já comprimido). Para ler, use os arquivos de [`ui/`](../ui/), que têm o HTML de cada peça no comentário.
 
-**Prefere não depender do CDN?** Copie `tokens.css`, `componentes.css` e `movimento.js` de `ui/min/` da tag para uma pasta com o número da versão no próprio site (ex.: `public/padrao/v0.10.0/`) e aponte os links para lá, com o mesmo `integrity`. O comando pronto está no fim do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md): ele cria junto o `.gitattributes` da pasta, sem o qual o Git do Windows troca o fim de linha da cópia e o navegador recusa os arquivos. Nunca edite a cópia. É o melhor caminho para sistema em produção: CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo.
+**Os arquivos moram no próprio site,** numa pasta com o número da versão (`public/padrao/v0.10.0/`), copiados de `ui/min/` da tag. Nunca edite a cópia. Este repositório é fechado: não existe link público deles. O comando pronto está no fim do [`PADRAO-CPDTECH.md`](../PADRAO-CPDTECH.md): ele cria junto o `.gitattributes` da pasta, sem o qual o Git do Windows troca o fim de linha da cópia e o navegador recusa os arquivos.
 
 ### Tailwind 4 (stack padrão)
 

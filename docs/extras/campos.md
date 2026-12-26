@@ -3,7 +3,7 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto em que alguém escreve valor na tela ou marca muitas opções de uma vez. Pede o `ui/campos.js`, carregado depois do `ui/movimento.js` e antes do seu `main.tsx`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/campos.js" integrity="sha384-tSokvdfCrGEJa7Vh+/pQONBu0BRVacVw8Neh5gr8SVZ2Kad6dA0ThKpuM5/wD6l6" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="/padrao/v0.10.0/campos.js" integrity="sha384-tSokvdfCrGEJa7Vh+/pQONBu0BRVacVw8Neh5gr8SVZ2Kad6dA0ThKpuM5/wD6l6" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
 
 **Em React, prefira a cópia dentro do projeto.** Copie o arquivo da tag, sem editar, para `src/padrao/campos.js` e ponha na primeira linha do `main.tsx`, no lugar do `<script>`:

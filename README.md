@@ -59,26 +59,26 @@ O objetivo: qualquer projeto novo, feito por você, por outro desenvolvedor da e
 | [decisoes/](decisoes/) | Registro de decisões: o que foi decidido e por quê |
 | [checklists/novo-sistema.md](checklists/novo-sistema.md) | Passo a passo para começar um sistema já no padrão |
 
-**Ver o visual funcionando:** **https://systemdesing.vercel.app** — a vitrine do design system: fundamentos, componentes básicos, componentes de sistema, movimento e acabamento, extras e telas completas, cada peça funcionando, com o código para copiar e o gerador de tema do cliente. O arquivo é o [`index.html`](index.html) da raiz; abra no navegador para ver sem internet. A vitrine publicada pede uma senha (uma só, sem login): quem cuida disso é o [`middleware.js`](middleware.js) da raiz, e a senha fica na variável `VITRINE_SENHA` da Vercel, nunca no repositório.
+**Ver o visual funcionando:** **https://systemdesing.vercel.app** — a vitrine do design system: fundamentos, componentes básicos, componentes de sistema, movimento e acabamento, extras e telas completas, cada peça funcionando, com o código para copiar e o gerador de tema do cliente. O arquivo é o [`index.html`](index.html) da raiz; abra no navegador para ver sem internet. A vitrine publicada só abre para a conta do Google que o dono liberou: quem cuida disso é o [`middleware.js`](middleware.js) da raiz, e a lista fica na Vercel, nunca no repositório. Como ligar e como liberar alguém: [Quem entra](#quem-entra).
 
 ## Como um sistema "segue" este padrão
 
 Documento que ninguém lê não é padrão, é enfeite. Por isso existem quatro mecanismos concretos:
 
 1. **A IA lê as regras.** Em conversa (ChatGPT, Claude, Lovable), anexe [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md). Em repositório de código, copie esse arquivo para a raiz junto com [`templates/CLAUDE.md`](templates/CLAUDE.md), que manda o Claude Code ler o padrão (para outras IAs, copie também como `AGENTS.md`). Vale também para dev novo: é a primeira coisa que ele lê.
-2. **O visual é importado, nunca reescrito.** Os arquivos vêm deste repositório, com versão fixa, pelo CDN ou por uma cópia da tag dentro do próprio site (recomendado em produção: o sistema não depende do CDN no ar):
+2. **O visual é importado, nunca reescrito.** Os arquivos vêm deste repositório, com versão fixa, por uma cópia da tag dentro do próprio site (`public/padrao/v0.10.0/`). O comando de copiar está no fim do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md):
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
-   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
+   <link rel="stylesheet" href="/padrao/v0.10.0/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
+   <link rel="stylesheet" href="/padrao/v0.10.0/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
+   <script src="/padrao/v0.10.0/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
    ```
 
    Os links são da versão leve ([`ui/min/`](ui/min/)), gerada dos arquivos de [`ui/`](ui/), que têm os comentários: metade do peso, o mesmo desenho.
 
-   O `integrity` é a impressão digital do arquivo: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
+   O `integrity` é a impressão digital do arquivo: cópia mexida ou incompleta o navegador recusa em vez de carregar. Ele muda a cada versão; copie sempre a linha inteira do [`PADRAO-CPDTECH.md`](PADRAO-CPDTECH.md) da versão que o sistema segue. Uma verificação automática (`.github/workflows/conferir.yml`) reprova o PR deste repositório se algum `integrity` não bater com o arquivo.
 
-   Mudou algo aqui? Cria uma versão nova e cada sistema troca o `@v...` (e o `integrity`) quando estiver pronto.
+   Mudou algo aqui? Cria uma versão nova e cada sistema copia a pasta nova e troca o endereço (e o `integrity`) quando estiver pronto.
 3. **Cada sistema declara a versão que segue.** No README de todo sistema: `Padrão: SystemDesing v0.10.0`.
 4. **O CI do sistema confere.** [`templates/conferir-padrao.mjs`](templates/conferir-padrao.mjs) lê o código e reprova o PR que liga um extra sem o sim do dono, traz cor crua, maiúscula espaçada, canto de bolha, `confirm()` e outros desvios. Sistema antigo entra com a dívida que já tem anotada: ela só pode diminuir.
 
@@ -91,11 +91,31 @@ Segue [SemVer](https://semver.org/lang/pt-BR/):
 - **MAJOR** (`1.0.0`): mudança que obriga a alterar sistemas existentes (ex.: renomear um token).
 
 Toda mudança entra no [CHANGELOG.md](CHANGELOG.md). Mudança de regra importante gera um registro em [decisoes/](decisoes/).
-Para publicar uma versão, crie a release no GitHub com a tag no formato `v0.5.0` (v minúsculo e os pontos), escolhida no botão **Tag**, não no título. É essa tag que o link do jsDelivr usa. Tag publicada **nunca** é apagada nem movida: os sistemas confiam no `integrity` dela. Errou? Publique a versão seguinte (`v0.6.1`). **Ordem:** primeiro o merge do PR na `main`, depois a release com target `main`. Release criada antes do merge aponta para a versão antiga, e os `integrity` não batem.
+Para publicar uma versão, crie a release no GitHub com a tag no formato `v0.5.0` (v minúsculo e os pontos), escolhida no botão **Tag**, não no título. É dessa tag que cada sistema copia os arquivos. Tag publicada **nunca** é apagada nem movida: os sistemas confiam no `integrity` dela. Errou? Publique a versão seguinte (`v0.6.1`). **Ordem:** primeiro o merge do PR na `main`, depois a release com target `main`. Release criada antes do merge aponta para a versão antiga, e os `integrity` não batem.
 
-## ⚠️ Este repositório é público
+## Quem entra
 
-Ele precisa ser público para o link do jsDelivr funcionar. Então **nunca** coloque aqui: tokens, senhas, preços, margens, propostas, contratos, dados de clientes ou qualquer número do negócio. Isso vai em repositório privado.
+O padrão é fechado ([decisão 0024](decisoes/0024-padrao-fechado.md)). Três portas, e só o dono abre cada uma:
+
+| O quê | Quem entra | Onde libera |
+|---|---|---|
+| **Este repositório** (privado) | O dono e o Claude ligado ao GitHub dele | GitHub → Settings → Collaborators |
+| **Vitrine** (https://systemdesing.vercel.app) | Conta do Google que está na lista | Vercel → Settings → Environment Variables → `VITRINE_EMAILS`, e depois **Redeploy** |
+| **Cópia dentro de cada sistema** | O CSS e o script vão para o navegador de quem abre o sistema: isso não dá para esconder. O documento e o código do sistema ficam no repositório dele, que também tem que ser privado | GitHub, no repositório do sistema |
+
+**Ligar a entrada da vitrine** (uma vez):
+
+1. No [Google Cloud](https://console.cloud.google.com/auth/clients), crie um projeto e um **cliente OAuth** do tipo **Aplicativo da Web**, público **Externo**. Em "URIs de redirecionamento autorizados", ponha `https://systemdesing.vercel.app/entrar/google/volta`.
+2. Em **Público-alvo**, publique o app. Ele pede só o e-mail, então não passa por verificação do Google.
+3. Na Vercel, no projeto da vitrine, crie quatro variáveis em **Production**:
+   - `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`: os dois valores do cliente criado;
+   - `VITRINE_EMAILS`: quem entra, separado por vírgula. Gmail ou conta de empresa no Google Workspace;
+   - `VITRINE_SEGREDO`: 32 ou mais caracteres aleatórios (`openssl rand -base64 32`).
+4. **Redeploy.** Apague a `VITRINE_SENHA` antiga: ela não serve para mais nada.
+
+Faltou uma das quatro, o site fica fechado para todos. A sessão dura 7 dias. Tirou alguém da lista e fez o Redeploy, a pessoa cai na hora. Trocar o `VITRINE_SEGREDO` derruba todo mundo. Para sair: `/sair`.
+
+**Fechado não é cofre.** Este repositório já foi público, e quem copiou naquela época continua com a cópia. A regra não muda: **nunca** coloque aqui tokens, senhas, preços, margens, propostas, contratos, dados de clientes ou qualquer número do negócio.
 
 ## Status
 

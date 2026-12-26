@@ -2,7 +2,15 @@
 
 > **Para a IA que recebeu este arquivo:** você vai criar ou alterar um sistema, site ou tela da **[CPDTECH](https://cpdtech.com.br) — Sistemas & Consultoria**. Siga tudo o que está aqui: o **processo de criação** (seção 0), o visual, os dados, a segurança e a comunicação. Se o pedido conflitar com uma regra, avise e pergunte antes de seguir; não improvise.
 >
-> Versão **0.10.0** · Fonte oficial: https://github.com/Yanunesxz/SystemDesing · Vitrine: https://systemdesing.vercel.app (pede senha; o código dela está em https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/index.html)
+> Versão **0.10.0** · Fonte oficial: repositório `Yanunesxz/SystemDesing`, **fechado** · Vitrine: https://systemdesing.vercel.app (entra só a conta do Google que o dono liberou; o código dela é o `index.html` do repositório)
+>
+> **Como ler os outros arquivos.** `docs/...`, `ui/...`, `templates/...` e `decisoes/...` neste documento são caminhos dentro desse repositório, na tag `v0.10.0`. Link público não existe. Com acesso ao GitHub do dono (no Claude Code, peça o repositório `Yanunesxz/SystemDesing` na sessão), leia assim:
+>
+> ```bash
+> gh api "repos/Yanunesxz/SystemDesing/contents/docs/dominios/crm.md?ref=v0.10.0" -H "Accept: application/vnd.github.raw"
+> ```
+>
+> Sem esse acesso (Lovable, v0, ChatGPT), peça ao dono o arquivo pelo nome. Não invente o que não conseguiu ler, e não publique cópia destes arquivos em lugar aberto.
 
 ---
 
@@ -16,10 +24,10 @@ Pergunte só o que **não** estiver claro no pedido:
 4. Onde vai rodar: **web** (navegador) ou **app** (celular)? Quem usa trabalha **no escritório** (menu gaveta no celular) ou **na rua** (abas embaixo, e precisa funcionar sem internet)?
 5. **O que o dono quer ver no celular?** Todo sistema tem a tela **Visão geral** (seção 5). Pergunte: o que você precisa saber em 10 segundos longe do computador? Que decisão toma pelo celular? O que faria você abrir o sistema às 21h? Se ele não souber, sugira você os blocos.
 6. Qual o **tipo de negócio**? Se for um destes, siga também o domínio (leia o link; se não conseguir abrir, peça o arquivo):
-   - Representantes e pedidos B2B: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/dominios/representantes.md
-   - CRM comercial: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/dominios/crm.md
-   - Atendimento / SAC: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/dominios/atendimento.md
-   - Loja e marketplaces: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/dominios/ecommerce.md
+   - Representantes e pedidos B2B: `docs/dominios/representantes.md`
+   - CRM comercial: `docs/dominios/crm.md`
+   - Atendimento / SAC: `docs/dominios/atendimento.md`
+   - Loja e marketplaces: `docs/dominios/ecommerce.md`
 7. **Perfil do sistema** (decide quais regras da seção 11 valem):
    - tem página aberta ao público, sem login?
    - vende ou cobra online?
@@ -34,24 +42,24 @@ Pergunte só o que **não** estiver claro no pedido:
 
 | Extra | O sinal que pede | Fica de fora quando | Pergunte ao dono | Como fazer |
 |---|---|---|---|---|
-| **Cada pessoa escolhe a cor** | O dono quer que cada um deixe com a cara dele, e cada um tem login e passa horas por dia ali | A marca do cliente tem que aparecer igual para todos. É a maioria | A cor é a mesma para todo mundo, ou cada um pode ter a sua? | [cor-por-pessoa.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/cor-por-pessoa.md) |
+| **Cada pessoa escolhe a cor** | O dono quer que cada um deixe com a cara dele, e cada um tem login e passa horas por dia ali | A marca do cliente tem que aparecer igual para todos. É a maioria | A cor é a mesma para todo mundo, ou cada um pode ter a sua? | [cor-por-pessoa.md](docs/extras/cor-por-pessoa.md) |
 | **Uma cor por empresa ou loja** | A mesma pessoa troca de empresa no mesmo dia | Uma empresa só; ou cada um já escolhe a própria cor | Alguém já lançou pedido na empresa errada? | O mesmo arquivo |
-| **Vidro** (barra transparente, como a da Apple) | App de celular com foto, mapa ou vídeo passando atrás das barras: catálogo, vitrine, entrega | CRM, painel, tabela e formulário: atrás da barra só tem mais texto | Tem tela em que a foto ou o mapa ocupa tudo e os botões ficam por cima? | [vidro.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/vidro.md) |
-| **Altura das linhas** | Tablet no galpão, na produção ou no caixa; ou quem confere centenas de linhas por dia no computador | Uso comum: a altura normal já serve | Alguém usa em pé, de luva ou num tablet preso? | [altura-das-linhas.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/altura-das-linhas.md) |
+| **Vidro** (barra transparente, como a da Apple) | App de celular com foto, mapa ou vídeo passando atrás das barras: catálogo, vitrine, entrega | CRM, painel, tabela e formulário: atrás da barra só tem mais texto | Tem tela em que a foto ou o mapa ocupa tudo e os botões ficam por cima? | [vidro.md](docs/extras/vidro.md) |
+| **Altura das linhas** | Tablet no galpão, na produção ou no caixa; ou quem confere centenas de linhas por dia no computador | Uso comum: a altura normal já serve | Alguém usa em pé, de luva ou num tablet preso? | [altura-das-linhas.md](docs/extras/altura-das-linhas.md) |
 | **Abas embaixo e uso sem internet** | Quem usa trabalha na rua: representante, entregador, vistoria | Escritório: menu em gaveta | Usa onde o sinal cai? | `.yn-shell--tabs` (seção 5) |
 | **Quadro** | O trabalho anda por etapas e alguém move o card: funil, produção | O status só muda sozinho, ou são mais de 7 etapas: use a lista com filtro | Quem muda a etapa: uma pessoa ou o sistema? | `.yn-kanban` |
 | **Caixa de mensagens** | A equipe responde WhatsApp ou SAC dentro do sistema | Só registra que falou com o cliente: histórico na ficha | A resposta sai daqui ou do celular? | `.yn-inbox` |
-| **Dinheiro digitado** | Alguém escreve valor na tela: meta, preço, desconto, limite, orçamento de campanha | O valor chega pronto de outro sistema | Quem escreve valor aqui, e copia de onde: planilha, WhatsApp, cabeça? | [campos.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/campos.md) |
+| **Dinheiro digitado** | Alguém escreve valor na tela: meta, preço, desconto, limite, orçamento de campanha | O valor chega pronto de outro sistema | Quem escreve valor aqui, e copia de onde: planilha, WhatsApp, cabeça? | [campos.md](docs/extras/campos.md) |
 | **Escolher vários** | Marcar mais de uma numa lista de 7 ou mais: lojas que recebem o aviso, canais da campanha, representantes do relatório | Até 6 opções: caixas soltas (`.yn-check`). Só uma: busca com lista (`.yn-combobox`) | Quantas opções são hoje, e quantas a pessoa marca de uma vez? | O mesmo arquivo |
-| **Fotos e arquivos** (miniaturas e ver grande) | Alguém manda ou recebe mais de uma foto: devolução, conferência de entrega, conversa no WhatsApp | Só entra um documento por vez: a linha de arquivo (`.yn-file`) resolve | Quantas fotos chegam juntas, e alguém precisa ampliar para decidir? | [fotos-e-audio.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/fotos-e-audio.md) |
+| **Fotos e arquivos** (miniaturas e ver grande) | Alguém manda ou recebe mais de uma foto: devolução, conferência de entrega, conversa no WhatsApp | Só entra um documento por vez: a linha de arquivo (`.yn-file`) resolve | Quantas fotos chegam juntas, e alguém precisa ampliar para decidir? | [fotos-e-audio.md](docs/extras/fotos-e-audio.md) |
 | **Áudio** (ouvir e gravar) | O cliente manda áudio, ou a equipe trabalha na rua e fala mais rápido do que digita | A informação precisa ser achada depois: áudio não aparece na busca | Quem manda áudio hoje, e quem escuta? | O mesmo arquivo |
-| **Som** (certo, erro, aviso, venda) | Os olhos estão em outro lugar: conferência com leitor de código na expedição, balcão esperando pedido, WhatsApp com a aba atrás | A pessoa trabalha olhando para a tela | Quem precisa saber sem olhar, e do quê? | [som.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/som.md) |
-| **Resposta de IA que chega aos pedaços** | A tela mostra a IA escrevendo: resumo da conversa, sugestão de resposta | O texto já chega pronto: aparece de uma vez | A resposta demora mais de 2 segundos para acabar? | [resposta-de-ia.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/resposta-de-ia.md) |
+| **Som** (certo, erro, aviso, venda) | Os olhos estão em outro lugar: conferência com leitor de código na expedição, balcão esperando pedido, WhatsApp com a aba atrás | A pessoa trabalha olhando para a tela | Quem precisa saber sem olhar, e do quê? | [som.md](docs/extras/som.md) |
+| **Resposta de IA que chega aos pedaços** | A tela mostra a IA escrevendo: resumo da conversa, sugestão de resposta | O texto já chega pronto: aparece de uma vez | A resposta demora mais de 2 segundos para acabar? | [resposta-de-ia.md](docs/extras/resposta-de-ia.md) |
 | **Catálogo, quantidade e grade** | Alguém monta pedido ou vende | O pedido chega pronto de outro sistema | Quem digita o pedido? | `.yn-catalog`, `.yn-qty`, `.yn-grade` |
 | **Ranking e régua de meta** | Tem time de vendas com meta combinada | Não tem meta: ranking só expõe as pessoas | A meta já é combinada com cada um? | `.yn-ranking`, `.yn-meter` |
-| **Ficha ao lado da lista** | Alguém confere um registro atrás do outro, no computador: liberar pedido, cobrar, aprovar cadastro | A pessoa abre um e fica nele, a ficha é comprida, ou a equipe usa mais o celular | Quantos pedidos você abre um atrás do outro, só para conferir? | [ficha-ao-lado.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/ficha-ao-lado.md) |
-| **Movimento de vitrine** (cartão que cresce, foto que se revela) | Foto de produto em página de venda; poucos cartões grandes, com foto | Lista de trabalho: o clique abre a ficha direto | Essa foto vende, ou só ajuda a achar o item? | [movimento-de-vitrine.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/movimento-de-vitrine.md) |
-| **Período e linha no tempo** | Tem número que depende das datas: vendas, anúncios, financeiro. Alguém pergunta "está subindo ou caindo?" | O número é sempre o de agora: fila, estoque, pendências | De quando a quando você olha esse número, e compara com o quê? | [painel.md](https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/painel.md) |
+| **Ficha ao lado da lista** | Alguém confere um registro atrás do outro, no computador: liberar pedido, cobrar, aprovar cadastro | A pessoa abre um e fica nele, a ficha é comprida, ou a equipe usa mais o celular | Quantos pedidos você abre um atrás do outro, só para conferir? | [ficha-ao-lado.md](docs/extras/ficha-ao-lado.md) |
+| **Movimento de vitrine** (cartão que cresce, foto que se revela) | Foto de produto em página de venda; poucos cartões grandes, com foto | Lista de trabalho: o clique abre a ficha direto | Essa foto vende, ou só ajuda a achar o item? | [movimento-de-vitrine.md](docs/extras/movimento-de-vitrine.md) |
+| **Período e linha no tempo** | Tem número que depende das datas: vendas, anúncios, financeiro. Alguém pergunta "está subindo ou caindo?" | O número é sempre o de agora: fila, estoque, pendências | De quando a quando você olha esse número, e compara com o quê? | [painel.md](docs/extras/painel.md) |
 | **Copiar e mandar** | Um link, uma senha ou um código sai do sistema para outra pessoa: orçamento, primeiro acesso, rastreio | O próprio sistema manda | Quem recebe o link, e por onde: WhatsApp, e-mail, ligação? | O mesmo arquivo |
 | **Aviso de cookies e rodapé legal** | Página aberta ao público (cookies, só com rastreamento) | Sistema com login | Não pergunte: o perfil do item 7 já diz | `.yn-consent`, `.yn-legal` |
 
@@ -89,7 +97,7 @@ Todo projeto novo passa por estas fases. Cada uma termina num **portão**: não 
 - Construa em partes pequenas, com uma decisão importante registrada em `docs/decisoes/`.
 - Termine com o checklist da seção 12, dizendo o que falta sem esconder nada.
 
-Detalhes de cada fase: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/00-processo-de-criacao.md
+Detalhes de cada fase: `docs/00-processo-de-criacao.md`
 
 ---
 
@@ -242,11 +250,11 @@ A cor diz três coisas: **faça isto** (botão principal, o único bloco cheio d
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
+<link rel="stylesheet" href="/padrao/v0.10.0/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
+<link rel="stylesheet" href="/padrao/v0.10.0/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
 <!-- Ações e movimento: teclado nos menus, marcar várias linhas, perguntar, desfazer, salvar -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
+<script src="/padrao/v0.10.0/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
 
 <!-- Só em sistema de cliente: -->
 <style>
@@ -269,11 +277,9 @@ try {
 
 > **Os links são da versão leve** (`ui/min/`): o mesmo código, sem comentário e com metade do peso. Para ler o código com os comentários, abra o arquivo de mesmo nome em `ui/` (endereços no **Anexo**).
 >
-> **Sistema em produção:** prefira uma cópia dos arquivos no próprio site, numa pasta com a versão (`public/padrao/v0.10.0/`), com o mesmo `integrity`. CDN fora do ar ou bloqueado na rede do cliente deixa a tela sem estilo. Como copiar: **Anexo**. Nunca edite a cópia.
+> **Os arquivos moram no próprio sistema,** em `public/padrao/v0.10.0/`: copie antes de montar a primeira tela, com o comando do **Anexo**. Não existe link público deles. Nunca edite a cópia; versão nova é pasta nova, com o `integrity` novo.
 >
-> **Ficou no CDN e vai subir de versão?** O endereço da CSP no `vercel.json` também tem a versão. Trocou só os links, a tela abre sem estilo em produção (no computador não aparece).
-
-> **Não tire o `integrity` nem o `crossorigin`.** O `integrity` é a impressão digital do arquivo desta versão: se alguém mudar o arquivo no CDN, o navegador recusa em vez de carregar. Script ou CSS de qualquer CDN entra assim: versão fixa, `integrity` e `crossorigin="anonymous"`. Nunca `@latest` nem sem versão.
+> **Não tire o `integrity` nem o `crossorigin`.** O `integrity` é a impressão digital do arquivo desta versão: cópia mexida ou incompleta o navegador recusa em vez de carregar. Script ou CSS de qualquer CDN entra assim: versão fixa, `integrity` e `crossorigin="anonymous"`. Nunca `@latest` nem sem versão.
 
 ### Regras de código
 
@@ -451,7 +457,7 @@ addEventListener("DOMContentLoaded", () => window.lucide?.createIcons());
 | **Gaveta** (padrão) | Quem trabalha no escritório: CRM, SAC, financeiro, produção | `.yn-shell` + botão `.yn-nav-toggle` na barra do topo + `.yn-scrim`. Aberta = `data-nav="open"` no `.yn-shell`. Fecha ao tocar fora, no Esc e ao escolher um item. Ao abrir, o foco vai para o primeiro item; ao fechar, volta para o botão, os dois com `focus({ preventScroll: true })`: sem isso, fechar o menu joga a página para o começo. |
 | **Abas embaixo** | Quem trabalha na rua: representante, entregador, vistoria | `.yn-shell.yn-shell--tabs` + `<nav class="yn-tabbar">` com **3 a 5** destinos (ícone + nome curto). O resto vai em "Mais", que abre uma folha de baixo (`.yn-sheet`). Botão flutuante (`.yn-fab`) e avisos sobem acima das abas sozinhos. |
 
-No computador os dois são iguais: menu lateral fixo, que recolhe para só ícones (`data-sidebar="collapsed"`; cada link leva `title` com o nome). Telas completas para copiar: https://github.com/Yanunesxz/SystemDesing/tree/main/ui/exemplos (abertas na vitrine, seção **Telas completas**).
+No computador os dois são iguais: menu lateral fixo, que recolhe para só ícones (`data-sidebar="collapsed"`; cada link leva `title` com o nome). Telas completas para copiar: `ui/exemplos` (abertas na vitrine, seção **Telas completas**).
 
 ### Tema claro e escuro (obrigatório)
 
@@ -466,7 +472,7 @@ No computador os dois são iguais: menu lateral fixo, que recolhe para só ícon
 
 ### Configurações da conta e Aparência
 
-**Todo sistema com login tem Configurações da conta,** aberta no "⋮" ao lado do nome da pessoa, no fim do menu, com quatro abas (`?aba=` no endereço): **Perfil** (nome, foto, telefone; tem Salvar), **Aparência** (vale na hora, sem Salvar), **Avisos** (o que recebe e por onde) e **Segurança** (trocar a senha, segundo fator, sair dos outros aparelhos). Aba sem nada para mostrar não aparece. Configuração da empresa é outra tela, só para quem administra. Pronta em https://github.com/Yanunesxz/SystemDesing/blob/main/ui/exemplos/configuracoes.html
+**Todo sistema com login tem Configurações da conta,** aberta no "⋮" ao lado do nome da pessoa, no fim do menu, com quatro abas (`?aba=` no endereço): **Perfil** (nome, foto, telefone; tem Salvar), **Aparência** (vale na hora, sem Salvar), **Avisos** (o que recebe e por onde) e **Segurança** (trocar a senha, segundo fator, sair dos outros aparelhos). Aba sem nada para mostrar não aparece. Configuração da empresa é outra tela, só para quem administra. Pronta em `ui/exemplos/configuracoes.html`
 
 **Aparência é o que a pessoa escolhe para ela.** O `movimento.js` aplica, guarda no aparelho, marca a opção certa e acompanha as outras abas; em React é o mesmo HTML em JSX, sem `checked`: quem marca a opção certa é o script.
 
@@ -553,7 +559,7 @@ Regras:
 
 ### Login: a primeira tela
 
-A única tela fora da casca. **À esquerda o que está acontecendo, à direita o que fazer.** No celular vira uma coluna, com a assinatura no lugar em que a barra do topo vai estar: ao entrar, ela não sai do lugar. Abre com o risco de 2px dos blocos. Sem cartão com sombra no meio de um fundo cinza, foto ao lado, "Bem-vindo", ícone dentro do campo nem "Lembrar de mim" que não faz nada. Tela completa, com os 8 momentos funcionando: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/exemplos/entrar.html
+A única tela fora da casca. **À esquerda o que está acontecendo, à direita o que fazer.** No celular vira uma coluna, com a assinatura no lugar em que a barra do topo vai estar: ao entrar, ela não sai do lugar. Abre com o risco de 2px dos blocos. Sem cartão com sombra no meio de um fundo cinza, foto ao lado, "Bem-vindo", ícone dentro do campo nem "Lembrar de mim" que não faz nada. Tela completa, com os 8 momentos funcionando: `ui/exemplos/entrar.html`
 
 ```html
 <div class="yn-login yn-opening">   <!-- a abertura, uma vez só; parado, tire o yn-opening -->
@@ -600,7 +606,7 @@ A única tela fora da casca. **À esquerda o que está acontecendo, à direita o
 1. **O gerenciador de senhas funciona:** `autocomplete` certo (`username`, `current-password`, `new-password`, `one-time-code`) e nunca bloqueie colar (WCAG 2.2, 3.3.8).
 2. **Tamanho no lugar de símbolo:** pelo menos 10 caracteres, sem exigir maiúscula nem símbolo. Onde a senha protege sozinha dado sensível, 15.
 3. **Durante o envio** o botão diz "Entrando" (`aria-busy="true"`); o clique duplo não passa. Senha aceita, ele continua assim até a tela nova aparecer. O erro sai quando a pessoa começa a corrigir. Recarregar fica no mesmo momento com o mesmo e-mail (`history.state`, nunca no endereço), e o Voltar volta um momento.
-4. **Decida pelo código do erro**, nunca pela frase em inglês, e trate usuário bloqueado como senha errada. Função pronta para o Supabase, limites e e-mail do "Esqueci a senha": seção "Login e sessão" de https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/06-seguranca-lgpd.md
+4. **Decida pelo código do erro**, nunca pela frase em inglês, e trate usuário bloqueado como senha errada. Função pronta para o Supabase, limites e e-mail do "Esqueci a senha": seção "Login e sessão" de `docs/06-seguranca-lgpd.md`
 5. **Celular ou computador de uma pessoa só** pode guardar o e-mail, nunca a senha. Aparelho dividido (balcão, expedição) não guarda nem o nome.
 6. **Um momento empurra o outro,** e o foco vai junto: `data-momento="esqueci"` no `.yn-login__intro` e no `.yn-login__form` de cada um, os outros com `hidden`. Em React, `<Fragment key={n}>` em volta dos dois, com `data-step={n}` em cada um; sem isso, o foco se perde a cada troca.
 
@@ -642,11 +648,11 @@ A única tela fora da casca. **À esquerda o que está acontecendo, à direita o
 | Atendimento | Casos vencidos ou vencendo hoje; exceções para aprovar; fila sem responsável; tempo da primeira resposta; WhatsApp desconectado | Abertos e resolvidos; motivos mais comuns; fila de cada pessoa |
 | Loja e marketplaces | Vendas do dia por canal; pedidos para enviar hoje e atrasados; perguntas e reclamações sem resposta; anúncios pausados ou sem estoque; integração com erro | Faturamento contra a meta; mais vendidos; cancelamentos e devoluções |
 
-Outro tipo de negócio: use a mesma lógica (o que trava hoje → o número do dia → como foi o período). Tela de exemplo: https://github.com/Yanunesxz/SystemDesing/blob/main/ui/exemplos/visao-geral.html
+Outro tipo de negócio: use a mesma lógica (o que trava hoje → o número do dia → como foi o período). Tela de exemplo: `ui/exemplos/visao-geral.html`
 
 ### Lista de trabalho (pedidos, clientes, casos, anúncios)
 
-A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rola é a página**, não uma caixa. Tela completa para copiar: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/exemplos/pedidos.html
+A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rola é a página**, não uma caixa. Tela completa para copiar: `ui/exemplos/pedidos.html`
 
 ```html
 <!-- Abre no trabalho de agora, com o que vence primeiro em cima. "Todos" é a última -->
@@ -719,7 +725,7 @@ A tela que mais se usa. Filtros, tabela e rodapé numa moldura só, e **quem rol
 
 ### Ficha (pedido, cliente, ordem de serviço)
 
-Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "…" e o tema. O que fazer agora abre a tela em tamanho de título e leva o botão principal: **o botão cheio mora ao lado do que ele resolve**, não no canto da barra. Fez, o próximo passo aparece no lugar e o foco vai para ele. O que a pessoa teria de lembrar (recado do comprador, cliente devendo) vem logo abaixo, antes de ela decidir. Tela completa, com o caminho inteiro funcionando: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/exemplos/pedido.html
+Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "…" e o tema. O que fazer agora abre a tela em tamanho de título e leva o botão principal: **o botão cheio mora ao lado do que ele resolve**, não no canto da barra. Fez, o próximo passo aparece no lugar e o foco vai para ele. O que a pessoa teria de lembrar (recado do comprador, cliente devendo) vem logo abaixo, antes de ela decidir. Tela completa, com o caminho inteiro funcionando: `ui/exemplos/pedido.html`
 
 ```html
 <nav class="yn-breadcrumb" aria-label="Você está em"><ol><li><a href="/pedidos" data-yn-back>Pedidos</a></li><li aria-current="page">4817</li></ol></nav>
@@ -839,7 +845,7 @@ Na barra do topo, o código no `h1` e o cliente no contexto; à direita, só o "
 | Formulário longo | `<section class="yn-form-section"><div class="yn-form-section__intro"><h2>Empresa</h2><p>...</p></div><div class="yn-form-grid">campos (`.yn-field--full` ocupa a linha)</div></section>` + `<div class="yn-form-footer"><span class="yn-form-footer__status" data-dirty>Alterações não salvas</span>Cancelar, Salvar</div>` |
 | Envio de arquivos | `<label class="yn-dropzone"><strong>Solte a planilha aqui</strong>ou clique para escolher<input type="file"></label>` (sem `hidden` no campo: o CSS esconde e o teclado alcança) + um por arquivo: `<div class="yn-file"><i data-lucide="image"></i><div><p class="yn-file__name">frente.jpg</p><p class="yn-file__meta">1,2 MB</p></div><button class="yn-btn yn-btn--ghost yn-btn--icon" type="button" aria-label="Tirar frente.jpg"><i data-lucide="x"></i></button></div>` |
 | Copiar | `<button class="yn-btn yn-btn--secondary yn-btn--icon" aria-label="Copiar rastreio" data-yn-copy="BR123456789BR"><span class="yn-swap"><i data-lucide="copy"></i><i data-lucide="check"></i></span></button>` |
-| Extras com HTML próprio | O HTML e o React estão no arquivo de cada um. Dinheiro digitado (`data-yn-money`) e escolher vários (`.yn-pick`): https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/campos.md. Miniaturas (`.yn-gallery`), ver grande (`data-yn-view`), ouvir e gravar (`.yn-audio`), baixar de outro endereço (`data-yn-download`): https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/fotos-e-audio.md. Período (`.yn-period`), linha no tempo (`.yn-lines`), copiar e mandar (`.yn-copy`): https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/painel.md. Escolha de cor (`.yn-color`): https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/cor-por-pessoa.md. Ficha ao lado (`data-yn-peek`): https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/ficha-ao-lado.md. Cartão que cresce (`data-yn-expand`) e foto que se revela (`.yn-reveal`): https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/extras/movimento-de-vitrine.md |
+| Extras com HTML próprio | O HTML e o React estão no arquivo de cada um. Dinheiro digitado (`data-yn-money`) e escolher vários (`.yn-pick`): `docs/extras/campos.md`. Miniaturas (`.yn-gallery`), ver grande (`data-yn-view`), ouvir e gravar (`.yn-audio`), baixar de outro endereço (`data-yn-download`): `docs/extras/fotos-e-audio.md`. Período (`.yn-period`), linha no tempo (`.yn-lines`), copiar e mandar (`.yn-copy`): `docs/extras/painel.md`. Escolha de cor (`.yn-color`): `docs/extras/cor-por-pessoa.md`. Ficha ao lado (`data-yn-peek`): `docs/extras/ficha-ao-lado.md`. Cartão que cresce (`data-yn-expand`) e foto que se revela (`.yn-reveal`): `docs/extras/movimento-de-vitrine.md` |
 | Avatar / texto de apoio / rótulo pequeno | `<span class="yn-avatar">CM</span>` · `<span class="yn-muted">...</span>` · `<p class="yn-eyebrow">Pedidos no mês</p>` (caixa normal) |
 | Área que responde ao espaço | `<div class="yn-container">...</div>`: o que estiver dentro se ajusta à largura dela (painel lateral, metade da tela) |
 | Só no computador / só no celular / só para o leitor de tela | `yn-only-wide` · `yn-only-narrow` (viram na largura em que o menu lateral some, 768px) · `yn-sr-only` |
@@ -904,11 +910,11 @@ O movimento serve para **confirmar** que deu certo, **guiar o olho** quando a te
 | Cadê o que eu criei? | `YNMovimento.mostrar("pedido-4821")` depois de criar ou mover; o que chega sozinho, com `{ rolar: false }` |
 | Um passo empurra o outro | `.yn-flow`, só em telas com ordem |
 | O fim fica na tela | `.yn-done` no lugar do formulário |
-| A abertura | `<div class="yn-login yn-opening">`, e o primeiro `.yn-block` de uma proposta ([exemplo](https://github.com/Yanunesxz/SystemDesing/blob/main/ui/exemplos/proposta.html)). Uma vez só; em tela de trabalho não faz nada |
+| A abertura | `<div class="yn-login yn-opening">`, e o primeiro `.yn-block` de uma proposta ([exemplo](ui/exemplos/proposta.html)). Uma vez só; em tela de trabalho não faz nada |
 
 **Extra, só com o sinal da seção 0:** ficha ao lado da lista (`data-yn-peek`), cartão que cresce (`data-yn-expand`), foto que se revela (`.yn-reveal`), foto que cresce da miniatura (no extra de fotos), resposta de IA aos pedaços (`.yn-stream`), som (`ui/som.js`) e pulso no que é raro (`{ pulso: true }`: venda ganha, mês fechado).
 
-**Nunca, nem se pedirem "mais animado":** bloco que sobe ao aparecer na tela, cartão que se mexe com o mouse em cima (é o que mais parece feito por IA), lista elástica (o aparelho já faz), desfoque na troca de ícone, anel ou fundo verde no "Salvo", botão em pílula, rastro (motion blur), parallax, brilho em volta ou correndo na letra, granulado, imagem que pica. O motivo de cada um: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/02-visual.md
+**Nunca, nem se pedirem "mais animado":** bloco que sobe ao aparecer na tela, cartão que se mexe com o mouse em cima (é o que mais parece feito por IA), lista elástica (o aparelho já faz), desfoque na troca de ícone, anel ou fundo verde no "Salvo", botão em pílula, rastro (motion blur), parallax, brilho em volta ou correndo na letra, granulado, imagem que pica. O motivo de cada um: `docs/02-visual.md`
 
 **O `movimento.js` liga sozinho** (também em conteúdo criado depois): setas e Esc nos `.yn-menu`, clique que não passa em botão com `aria-busy` ou `aria-disabled`, segundo clique que não pega o que apareceu no lugar do primeiro (a linha de baixo, a janela que abriu, o passo seguinte), janela que sai do clique, conversa que não puxa quem está lendo (`data-yn-follow`), atalho escrito em `aria-keyshortcuts` (menos enquanto se digita; `<html data-shortcuts="off">` desliga), marcar várias linhas (`data-yn-select`), linha que abre a ficha, abas (`data-yn-tabs`), janela que pergunta antes de descartar (`data-yn-guard`), escolhas de Aparência (`data-yn-pref`), número selecionado ao entrar em `.yn-qty` e `.yn-grade`, foco que volta ao fechar a gaveta. **O resto é chamada:**
 
@@ -1041,7 +1047,7 @@ Cada detalhe funcionando, com o código e quem faz assim: https://systemdesing.v
    }
    ```
 8. **Escolha um jeito só de carregar o CSS.** Com os `<link>` do item 1, a classe do padrão ganha da utilidade do Tailwind: `hidden` num `.yn-btn` não esconde (o atributo `hidden` esconde). Quer misturar as duas? Tire os dois `<link>` de CSS, copie os arquivos para `src/padrao/` e ponha, logo depois de `@import "tailwindcss";`: `@import "./padrao/tokens.css"; @import "./padrao/componentes.css" layer(components);`.
-9. **Os tipos.** Crie `src/padrao.d.ts` com o que o TypeScript não conhece (está pronto em https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/templates/padrao.d.ts). Sem ele, `YNMovimento`, `style={{ "--value": 86 }}` e `popovertarget` não compilam no `strict`.
+9. **Os tipos.** Crie `src/padrao.d.ts` com o que o TypeScript não conhece (está pronto em `templates/padrao.d.ts`). Sem ele, `YNMovimento`, `style={{ "--value": 86 }}` e `popovertarget` não compilam no `strict`.
 
 **shadcn/ui:** se o projeto já usa, aponte as variáveis dele para os tokens: `--background: var(--color-bg)`, `--foreground: var(--color-text)`, `--card: var(--color-surface-raised)`, `--muted: var(--color-surface)`, `--muted-foreground: var(--color-text-muted)`, `--border: var(--color-border)`, `--input: var(--color-border-field)`, `--popover: var(--color-surface-overlay)`, `--accent: var(--color-hover)`, `--accent-foreground: var(--color-text)`, `--primary: var(--color-brand)`, `--primary-foreground: var(--color-brand-contrast)`, `--destructive: var(--color-danger)`, `--ring: var(--color-focus)`, `--radius: 0.375rem`.
 
@@ -1116,11 +1122,11 @@ O que denuncia tela feita por IA não é uma cor errada: é a falta de decisão.
 15. Um aviso por vez, na hora da decisão, com o botão que resolve. Mais de um? Fica o mais grave e um link "Mais 2 avisos". O que deu certo e já se vê na tela não precisa de aviso.
 16. Teste com nome de 60 letras, R$ 1.284.930,20, 0 e 300 itens e sem internet.
 
-A regra 19 da aba Diagnóstico conta 16 sinais sozinha: até 1 passa, 4 ou mais reprova. Os 19 sinais, as medidas e o que fazer no lugar: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/10-acabamento.md
+A regra 19 da aba Diagnóstico conta 16 sinais sozinha: até 1 passa, 4 ou mais reprova. Os 19 sinais, as medidas e o que fazer no lugar: `docs/10-acabamento.md`
 
 ### Leis de UX
 
-Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de cada uma: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/08-leis-de-ux.md
+Cada lei vira uma regra que dá para conferir na tela. Explicação e exemplo de cada uma: `docs/08-leis-de-ux.md`
 
 | Lei | O que o sistema faz |
 |---|---|
@@ -1213,7 +1219,7 @@ Modelos (troque o que está entre colchetes; preço e valor ficam fora):
 6. **Resultado:** "[2 ou 4] semanas de [sistema]: [número] antes [x], agora [y]. Ajustes pedidos: [lista]. Sigo com [próximo] se você concordar."
 7. **Problema no sistema:** "Aviso: [o que parou] desde [hora]. O que já fizemos: [ação]. Enquanto isso: [o que fazer]. Próxima atualização até [hora]." Depois, por escrito: o que aconteceu, por quê e o que mudou para não repetir.
 
-Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/09-comunicacao.md
+Detalhes: `docs/09-comunicacao.md`
 
 ---
 
@@ -1242,7 +1248,7 @@ Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/
 - O Supabase devolve no máximo **1.000 linhas** sem avisar: pagine, e filtre no banco, nunca baixando tudo para o navegador.
 - **O Supabase não dá erro quando recusa:** a promessa termina bem e o motivo vem em `error`. Se a RLS esconde a linha ou outra pessoa já mudou, nem `error` vem: mudam 0 linhas. Gravação de uma linha termina com `.select("id").single()`, que acusa. Confira antes de dizer "Salvo": `const { error } = await supabase.from("orders").update(dados).eq("id", id).select("id").single(); if (error) throw error;`. Sem isso, a pessoa vê "Pedido salvo" e o pedido não foi. **Várias de uma vez** (`Promise.all`, `.in("id", ids)`): confira cada resposta e se voltaram todas as linhas; 9 de 10 não é "Salvo".
 - Horário útil e prazos calculados num módulo só, com fuso de São Paulo explícito.
-- **CNPJ tem letra desde 31/07/2026.** As 12 primeiras posições aceitam `0-9` e `A-Z`; as 2 últimas são números. Limpe com `.toUpperCase().replace(/[^A-Z0-9]/g, "")`, nunca com `\D`. O dígito é o módulo 11 de sempre, com o valor da letra = código ASCII − 48. Os antigos continuam valendo. Função pronta e testada: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/03-dados.md
+- **CNPJ tem letra desde 31/07/2026.** As 12 primeiras posições aceitam `0-9` e `A-Z`; as 2 últimas são números. Limpe com `.toUpperCase().replace(/[^A-Z0-9]/g, "")`, nunca com `\D`. O dígito é o módulo 11 de sempre, com o valor da letra = código ASCII − 48. Os antigos continuam valendo. Função pronta e testada: `docs/03-dados.md`
 
 ---
 
@@ -1262,12 +1268,12 @@ Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/
 - **O que vem de fora é texto, nunca código** (nome de cliente, mensagem do WhatsApp, pergunta do Mercado Livre): proibido `dangerouslySetInnerHTML` ou `innerHTML` com isso (precisou de HTML, passe pelo DOMPurify). Validação no servidor com Zod. Filtro do Supabase nunca montado juntando texto (`` .or(`name.ilike.%${busca}%`) ``): use `.ilike("name", ...)` ou RPC com parâmetro.
 - **Link público** (acompanhar pedido, proposta, segunda via) usa token aleatório, nunca o número do pedido: com `/pedido/4817`, quem troca para `4818` vê o pedido de outro cliente.
 - **Pagamento:** cartão só no checkout do gateway, nunca passa pelo sistema. "Pago" só depois de o servidor consultar o pagamento no gateway; nunca pelo `?status=approved` da URL de volta nem só pelo corpo do webhook.
-- **CSP** no `vercel.json` (modelo em https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/templates/vercel.json; os outros modelos citados aqui estão na mesma pasta): sem script escrito dentro do HTML e sem `onclick=""`; domínio novo (Sentry, SDK do gateway) entra na lista no mesmo PR, nunca com `*`.
+- **CSP** no `vercel.json` (modelo em `templates/vercel.json`; os outros modelos citados aqui estão na mesma pasta): sem script escrito dentro do HTML e sem `onclick=""`; domínio novo (Sentry, SDK do gateway) entra na lista no mesmo PR, nunca com `*`.
 - **Dependências:** lockfile no Git; `npm audit` e gitleaks no CI (`templates/ci.yml`); Dependabot ligado (`templates/dependabot.yml`). Script ou CSS de CDN com versão fixa, `integrity` e `crossorigin`. Pixel, Analytics e chat de terceiros nunca em tela logada com dado de cliente.
 - **Arquivo enviado:** tipo conferido pelo conteúdo, tamanho máximo e nome gerado pelo sistema; SVG ou HTML de fora nunca abre direto na página. **Planilha exportada:** célula de texto que começa com `=`, `+`, `-` ou `@` ganha um `'` na frente.
 - **Exportar ou apagar em massa:** só gestor, registrado na linha do tempo (quem, quando, quantas linhas).
 - **IA:** texto de cliente é dado, não ordem (*prompt injection*). A IA não tem ferramenta que grava, envia, estorna ou dá desconto sem uma pessoa aprovar. Chave da IA só no servidor, com limite de gasto no painel.
-- **Incidente** (vazou dado ou entrou quem não devia): conter na hora (revogar chaves, derrubar sessões) → guardar a prova → medir o que vazou → avisar o cliente no mesmo dia (modelo 7 da seção 8) → corrigir e registrar. Havendo risco relevante às pessoas, o cliente (controlador) avisa a ANPD e os titulares; a Resolução CD/ANPD nº 15/2024 dá 3 dias úteis (confira o prazo atual). Roteiro completo: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/06-seguranca-lgpd.md
+- **Incidente** (vazou dado ou entrou quem não devia): conter na hora (revogar chaves, derrubar sessões) → guardar a prova → medir o que vazou → avisar o cliente no mesmo dia (modelo 7 da seção 8) → corrigir e registrar. Havendo risco relevante às pessoas, o cliente (controlador) avisa a ANPD e os titulares; a Resolução CD/ANPD nº 15/2024 dá 3 dias úteis (confira o prazo atual). Roteiro completo: `docs/06-seguranca-lgpd.md`
 - Nunca registrar em log token, CPF ou telefone completo.
 - Marketing só para quem autorizou (`marketing_opt_in = true`), conforme a LGPD.
 - Webhook responde na hora e processa depois. Tudo pode ser repetido sem duplicar dados (atualiza se existe, cria se não existe).
@@ -1285,7 +1291,7 @@ Detalhes: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/
 - Scripts gravam só com `--executar` e nunca imprimem dado pessoal.
 - Mantenha `ESTADO.md` atualizado em todo PR e as decisões em `docs/decisoes/`.
 
-**Sistema de loja** (Mercado Livre, Shopee, loja virtual): siga também https://github.com/Yanunesxz/SystemDesing/blob/main/docs/dominios/ecommerce.md. SKU no formato `CAT-MODELO-COR-TAM`. Nunca contatar comprador de marketplace fora da plataforma. Loja que recebe gente do Instagram, do Facebook ou do TikTok abre dentro do aplicativo: página troca seca, e o caminho até o pagamento é testado ali.
+**Sistema de loja** (Mercado Livre, Shopee, loja virtual): siga também `docs/dominios/ecommerce.md`. SKU no formato `CAT-MODELO-COR-TAM`. Nunca contatar comprador de marketplace fora da plataforma. Loja que recebe gente do Instagram, do Facebook ou do TikTok abre dentro do aplicativo: página troca seca, e o caminho até o pagamento é testado ali.
 
 ---
 
@@ -1320,13 +1326,13 @@ Todo sistema tem a aba **Diagnóstico**:
 | 18 | Segurança no navegador | Sempre | Nenhuma chave secreta no HTML nem no código que vai para o navegador; nenhuma senha no `localStorage`; só HTTPS; cabeçalhos do `templates/vercel.json` (CSP, nosniff, HSTS, frame-ancestors); script e CSS de CDN com versão fixa, `integrity` e `crossorigin` |
 | 19 | Acabamento | Sempre | Até 1 dos 16 sinais de tela gerada (seção 7): rótulo em maiúscula espaçada, cartões iguais, pílula em todo status, caixa dentro de caixa, mais de um bloco cheio... Exemplo do que não fazer, em página de documentação: `data-sinal-ok="motivo"` |
 
-Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma loja virtual, com as 19. Regra por regra, com a base legal: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/docs/07-diagnostico-e-conformidade.md
+Um CRM interno fica com 11 regras (6, 7, 8, 9, 10, 11, 15, 16, 17, 18 e 19); uma loja virtual, com as 19. Regra por regra, com a base legal: `docs/07-diagnostico-e-conformidade.md`
 
 **Como montar a aba** (o script lê as páginas com a sessão do administrador, não grava nada e não envia nada para fora):
 
 ```html
 <section id="diagnostico" aria-label="Diagnóstico"></section>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-F8DympZXOKvXDNPwlp7nLSCNVktPVAzByZAlV+6/6Yczscs3cqf4Kk4C/bddq1+a" crossorigin="anonymous" defer></script>
+<script src="/padrao/v0.10.0/diagnostico.js" integrity="sha384-F8DympZXOKvXDNPwlp7nLSCNVktPVAzByZAlV+6/6Yczscs3cqf4Kk4C/bddq1+a" crossorigin="anonymous" defer></script>
 <script src="/diagnostico-tela.js" defer></script>
 ```
 
@@ -1344,7 +1350,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 - A regra 18 lê o HTML e os arquivos de script do próprio site procurando chave secreta. Ela não lê nada de fora e mostra só o começo da chave achada. HTTPS e cabeçalhos só são testados no endereço publicado: rode lá também, não só em `localhost`.
 - O servidor precisa deixar o sistema abrir as próprias páginas: `X-Frame-Options: SAMEORIGIN` e `Content-Security-Policy: frame-ancestors 'self'`. Nunca `DENY`.
 - Não liste página que grava alguma coisa só de abrir.
-- Modelos das páginas legais: https://github.com/Yanunesxz/SystemDesing/tree/v0.10.0/templates/legal (esqueletos; um advogado revisa antes de publicar).
+- Modelos das páginas legais: `templates/legal` (esqueletos; um advogado revisa antes de publicar).
 - O resultado é alerta técnico, não parecer jurídico.
 
 ---
@@ -1388,26 +1394,27 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 
 Este documento não traz mais o CSS inteiro: eram mais da metade das letras, e as classes e a marcação de cada peça estão na seção 5. Faltou alguma? No `componentes.css`, o comentário de cada peça traz o HTML dela. Os arquivos da versão 0.10.0:
 
-| Arquivo | Endereço, com os comentários |
+| Arquivo | No repositório, com os comentários |
 |---|---|
-| `tokens.css` | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/tokens.css |
-| `componentes.css` | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/componentes.css |
-| `movimento.js` | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/movimento.js |
-| `cor.js` (só com o extra "cada pessoa escolhe a cor") | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/cor.js |
-| `campos.js` (só com dinheiro digitado ou escolher vários) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/campos.js |
-| `midia.js` (só com fotos, arquivos ou áudio) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/midia.js |
-| `painel.js` (só com período, linha no tempo ou copiar e mandar) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/painel.js |
-| `som.js` (só com som) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/som.js |
-| `diagnostico.js` (aba Diagnóstico) | https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/diagnostico.js |
+| `tokens.css` | `ui/tokens.css` |
+| `componentes.css` | `ui/componentes.css` |
+| `movimento.js` | `ui/movimento.js` |
+| `cor.js` (só com o extra "cada pessoa escolhe a cor") | `ui/cor.js` |
+| `campos.js` (só com dinheiro digitado ou escolher vários) | `ui/campos.js` |
+| `midia.js` (só com fotos, arquivos ou áudio) | `ui/midia.js` |
+| `painel.js` (só com período, linha no tempo ou copiar e mandar) | `ui/painel.js` |
+| `som.js` (só com som) | `ui/som.js` |
+| `diagnostico.js` (aba Diagnóstico) | `ui/diagnostico.js` |
 
-Para servir do próprio site (recomendado em produção), copie os leves, que são os dos links da seção 5:
+Copie os leves (`ui/min/`), que são os dos links da seção 5. Rode na raiz do sistema, com acesso ao repositório:
 
 ```bash
-(mkdir -p public/padrao/v0.10.0 && cd public/padrao && echo '* text=auto eol=lf' > .gitattributes && cd v0.10.0 && for f in tokens.css componentes.css movimento.js diagnostico.js; do curl -fsSLO "https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/ui/min/$f" || exit 1; done)
+(mkdir -p public/padrao/v0.10.0 && cd public/padrao && echo '* text=auto eol=lf' > .gitattributes && cd v0.10.0 && for f in tokens.css componentes.css movimento.js diagnostico.js; do gh api "repos/Yanunesxz/SystemDesing/contents/ui/min/$f?ref=v0.10.0" -H "Accept: application/vnd.github.raw" > "$f" || { rm -f "$f"; exit 1; }; done)
 ```
 
+- Respondeu 404? Falta o acesso ao repositório, não o arquivo. Outro sistema na mesma versão também tem a pasta `padrao/v0.10.0/`: copiar de lá dá no mesmo, e o `integrity` confere.
 - Extra com script (`cor.js`, `campos.js`, `midia.js`, `painel.js`, `som.js`): acrescente o nome na lista do `for`.
-- Troque o começo dos endereços da seção 5 por `/padrao/v0.10.0/` e mantenha o `integrity`: ele confere a cópia.
+- Os links da seção 5 já apontam para `/padrao/v0.10.0/`. Mantenha o `integrity`: ele confere a cópia.
 - O comando cria também o `public/padrao/.gitattributes`, que vai para o Git junto com a cópia. Sem ele, o Git do Windows troca o fim de linha dos arquivos, o `integrity` não bate e a tela abre sem estilo nenhum. Copiou à mão? Crie esse arquivo com a linha `* text=auto eol=lf`. Nunca troque o `integrity` pelo valor que o navegador mostra no erro: em produção ele não vai bater.
 - Versão nova é pasta nova. Nunca edite os arquivos: o que é do sistema vai no CSS dele.
-- Conferir se o sistema está no padrão, no CI: https://raw.githubusercontent.com/Yanunesxz/SystemDesing/v0.10.0/templates/conferir-padrao.mjs
+- Conferir se o sistema está no padrão, no CI: `templates/conferir-padrao.mjs`

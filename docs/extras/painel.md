@@ -3,7 +3,7 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto que tem número por data ou que manda link, senha e código para fora. Pede o `ui/painel.js`, carregado depois do `ui/movimento.js` e antes do seu `main.tsx`. As partes de um todo (`.yn-parts`) são só CSS: servem em qualquer projeto.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/painel.js" integrity="sha384-GTqQ/wYRa+qn+WMQh3e0osNEMMkUt3yVEqIFwShtwLmB8GJfkmpfbQqzE59xvklY" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="/padrao/v0.10.0/painel.js" integrity="sha384-GTqQ/wYRa+qn+WMQh3e0osNEMMkUt3yVEqIFwShtwLmB8GJfkmpfbQqzE59xvklY" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
 
 **Em React, prefira a cópia dentro do projeto.** Copie o arquivo da tag, sem editar, para `src/padrao/painel.js` e ponha na primeira linha do `main.tsx`, no lugar do `<script>`:
