@@ -4,10 +4,11 @@
 >
 > Versão **0.10.0** · Fonte oficial: repositório `Yanunesxz/SystemDesing`, **fechado** · Vitrine: https://systemdesing.vercel.app (entra só a conta do Google que o dono liberou; o código dela é o `index.html` do repositório)
 >
-> **Como ler os outros arquivos.** `docs/...`, `ui/...`, `templates/...` e `decisoes/...` neste documento são caminhos dentro desse repositório, na tag `v0.10.0`. Link público não existe. Com acesso ao GitHub do dono (no Claude Code, peça o repositório `Yanunesxz/SystemDesing` na sessão), leia assim:
+> **Como ler os outros arquivos.** `docs/...`, `ui/...`, `templates/...` e `decisoes/...` neste documento são caminhos dentro desse repositório. Leia da `main`, que tem as instruções de hoje; da tag `v0.10.0` vêm só os arquivos de `ui/min/` (Anexo). Link público não existe. Com acesso ao GitHub do dono (no Claude Code, peça o repositório `Yanunesxz/SystemDesing` na sessão), leia assim:
 >
 > ```bash
-> gh api "repos/Yanunesxz/SystemDesing/contents/docs/dominios/crm.md?ref=v0.10.0" -H "Accept: application/vnd.github.raw"
+> gh api "repos/Yanunesxz/SystemDesing/contents/docs/dominios/crm.md?ref=main" -H "Accept: application/vnd.github.raw"
+> gh api "repos/Yanunesxz/SystemDesing/contents/ui/exemplos?ref=main" --jq ".[].path"   # pasta: lista os arquivos
 > ```
 >
 > Sem esse acesso (Lovable, v0, ChatGPT), peça ao dono o arquivo pelo nome. Não invente o que não conseguiu ler, e não publique cópia destes arquivos em lugar aberto.

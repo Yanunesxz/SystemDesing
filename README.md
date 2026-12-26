@@ -105,7 +105,7 @@ O padrão é fechado ([decisão 0024](decisoes/0024-padrao-fechado.md)). Três p
 
 **Ligar a entrada da vitrine** (uma vez):
 
-1. No [Google Cloud](https://console.cloud.google.com/auth/clients), crie um projeto e um **cliente OAuth** do tipo **Aplicativo da Web**, público **Externo**. Em "URIs de redirecionamento autorizados", ponha `https://systemdesing.vercel.app/entrar/google/volta`.
+1. No [Google Cloud](https://console.cloud.google.com/auth/clients), crie um projeto e um **cliente OAuth** do tipo **Aplicativo da Web**, público **Externo**. Em "URIs de redirecionamento autorizados", ponha `https://systemdesing.vercel.app/entrar/google/volta`. **Copie na hora o ID e o segredo do cliente:** o segredo não aparece de novo. Perdeu? Gere outro no mesmo cliente.
 2. Em **Público-alvo**, publique o app. Ele pede só o e-mail, então não passa por verificação do Google.
 3. Na Vercel, no projeto da vitrine, crie quatro variáveis em **Production**:
    - `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`: os dois valores do cliente criado;
@@ -113,7 +113,9 @@ O padrão é fechado ([decisão 0024](decisoes/0024-padrao-fechado.md)). Três p
    - `VITRINE_SEGREDO`: 32 ou mais caracteres aleatórios (`openssl rand -base64 32`).
 4. **Redeploy.** Apague a `VITRINE_SENHA` antiga: ela não serve para mais nada.
 
-Faltou uma das quatro, o site fica fechado para todos. A sessão dura 7 dias. Tirou alguém da lista e fez o Redeploy, a pessoa cai na hora. Trocar o `VITRINE_SEGREDO` derruba todo mundo. Para sair: `/sair`.
+Faltou uma das quatro, o site fica fechado para todos. A sessão dura 7 dias. Tirou alguém da lista, a pessoa cai assim que a publicação nova entrar no ar. Trocar o `VITRINE_SEGREDO` derruba todo mundo. Para sair: `/sair`.
+
+**Precisa fechar já e a Vercel recusou o Redeploy** (limite diário do plano grátis)? Settings → Deployment Protection → Vercel Authentication → **All Deployments**: vale na hora e só o dono entra. Depois do Redeploy, volte para Standard Protection.
 
 **Fechado não é cofre.** Este repositório já foi público, e quem copiou naquela época continua com a cópia. A regra não muda: **nunca** coloque aqui tokens, senhas, preços, margens, propostas, contratos, dados de clientes ou qualquer número do negócio.
 

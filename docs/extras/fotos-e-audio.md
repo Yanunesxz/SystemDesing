@@ -12,7 +12,7 @@
 import "./padrao/midia.js";
 ```
 
-Os componentes chamam o `YNPecas` na hora de desenhar: com o `<script>` do CDN, uma rede que bloqueia o endereço deixa a tela inteira em branco. O `ui/movimento.js` continua no `<head>`.
+Os componentes chamam o `YNPecas` na hora de desenhar: com o `<script>` no `<head>`, se o arquivo não carregar, a tela inteira fica em branco. O `ui/movimento.js` continua no `<head>`.
 
 ## Miniaturas
 

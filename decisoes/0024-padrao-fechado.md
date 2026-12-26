@@ -18,7 +18,7 @@ O dono decidiu: acesso só para o Claude dele e para quem ele liberar com a cont
 ## Alternativas consideradas
 
 - **Senha mais forte:** continua sendo de todo mundo. Não dá para tirar uma pessoa só, nem saber quem entrou.
-- **Proteção da própria Vercel:** no plano grátis não cobre o endereço de produção, e pede conta na Vercel, não do Google.
+- **Proteção da própria Vercel:** cobre a produção também no plano grátis, mas pede conta da Vercel, não do Google, e ali libera só uma pessoa de fora. Fica como trava de emergência (README, "Quem entra").
 - **Repositório público só com o CSS e o resto fechado:** duas versões para manter iguais, e a cópia dentro de cada sistema já resolve.
 - **Lista de liberados num banco:** mais uma peça para cuidar. São poucas pessoas; a variável resolve, ao preço de um Redeploy por mudança.
 

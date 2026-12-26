@@ -9,7 +9,7 @@
  *
  * Uso:
  *   <div id="diagnostico"></div>
- *   <script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js"
+ *   <script src="/padrao/v0.10.0/diagnostico.js"
  *           integrity="(o hash da versão, na seção 11 do PADRAO-CPDTECH.md)" crossorigin="anonymous"></script>
  *   <script>
  *     YNDiagnostico.montar(document.getElementById("diagnostico"), {

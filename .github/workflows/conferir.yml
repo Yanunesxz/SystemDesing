@@ -52,7 +52,7 @@ jobs:
       # O repositório é fechado: link público dele não abre para ninguém, e o CDN não entrega
       - name: Nenhum link público do padrão nos documentos
         run: |
-          publico=$(grep -rnoE '(cdn\.jsdelivr\.net/gh|raw\.githubusercontent\.com|github\.com)/Yanunesxz/SystemDesing[@/][^ )"`]*' --include='*.md' --include='*.html' --include='*.json' --exclude=CHANGELOG.md --exclude-dir=decisoes . || true)
+          publico=$(grep -rnioE '(([a-z]+\.)?jsdelivr\.net/gh|raw\.githubusercontent\.com|github\.com)/Yanunesxz/SystemDesing[@/][^ )"`]*' --include='*.md' --include='*.html' --include='*.json' --include='*.yml' --include='*.css' --include='*.ts' --include='*.mjs' --include='*.js' --exclude-dir=min --exclude-dir=.git --exclude=CHANGELOG.md --exclude-dir=decisoes . || true)
           if [ -n "$publico" ]; then echo "Troque pelo caminho dentro do repositório, ou por /padrao/vX/:"; echo "$publico"; exit 1; fi
 
       - name: A porta da vitrine só abre para quem está na lista
@@ -69,7 +69,7 @@ jobs:
             c=$(grep -oE 'versao: "[0-9]+\.[0-9]+\.[0-9]+"' "ui/$f.js" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
             if [ "$c" != "$v" ]; then echo "ui/$f.js está na v$c e ui/diagnostico.js na v$v: as duas têm que ser iguais."; exit 1; fi
           done
-          outras=$(grep -rnoE '(SystemDesing@|/padrao/|\?ref=)v[0-9]+\.[0-9]+\.[0-9]+' --include='*.md' --include='*.html' --include='*.js' --include='*.json' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -vE "[@/=]v$v\$" || true)
+          outras=$(grep -rnoE '(SystemDesing@|/padrao/|\?ref=)v[0-9]+\.[0-9]+\.[0-9]+' --include='*.md' --include='*.html' --include='*.js' --include='*.json' --include='*.yml' --include='*.css' --include='*.ts' --include='*.mjs' --exclude=CHANGELOG.md --exclude-dir=decisoes . | grep -vE "[@/=]v$v\$" || true)
           if [ -n "$outras" ]; then echo "Versão atual é v$v, mas estes endereços apontam para outra:"; echo "$outras"; exit 1; fi
 
       # A IA lê estes caminhos. Arquivo citado que não existe vira "não consegui abrir" no meio de um projeto
@@ -78,10 +78,13 @@ jobs:
           python3 - <<'PY'
           import glob, os, re, sys
           erro = 0
-          for arq in ["PADRAO-CPDTECH.md", "README.md", "templates/PROMPT-NOVO-PROJETO.md", "index.html"]:
+          for arq in ["PADRAO-CPDTECH.md", "README.md", "index.html", *glob.glob("templates/*.md"), *glob.glob("checklists/*.md"), *glob.glob("docs/**/*.md", recursive=True)]:
               for n, linha in enumerate(open(arq, encoding="utf-8"), 1):
-                  for c in re.findall(r"[`(\"]((?:docs|ui|templates|decisoes)/[A-Za-z0-9_./-]*[A-Za-z0-9_])[`)\"#?]", linha):
-                      if c.startswith("docs/decisoes"): continue  # pasta de cada sistema
+                  citados = re.findall(r"(?:[`(\"]|/contents/)((?:docs|ui|templates|decisoes)/[A-Za-z0-9_./-]*[A-Za-z0-9_/])[`)\"#?]", linha)
+                  citados = [c for c in citados if not re.match(r"docs/(decisoes|\d\d$)", c)]  # pasta de cada sistema, e "docs/07" dito de passagem
+                  citados += ["ui/min/" + c for c in re.findall(r"/padrao/v[0-9.]+/([a-z]+\.(?:css|js))", linha)]
+                  if arq.endswith(".md"): citados += [os.path.normpath(os.path.join(os.path.dirname(arq), c)) for c in re.findall(r"\]\((\.\.?/[^)#\s]+)", linha)]
+                  for c in citados:
                       if not os.path.exists(c): print(f"{arq}:{n}: {c} não existe"); erro = 1
           sys.exit(erro)
           PY

@@ -893,7 +893,7 @@ YNMovimento.naHora({
 - **Sem o script**, a tela abre e funciona: o menu é um `<details>`, a tabela é uma tabela, a imagem aparece. Teclado nos menus, seleção em lote, atalho, pergunta e aviso dependem dele.
 - **React:** o que é estado fica no estado (`data-state={salvo ? "done" : undefined}`, `aria-pressed`, `data-on`, `hidden`). Os atributos e as classes acima funcionam sem mais nada, menos `data-yn-tabs`, e `perguntar` e `avisar` podem ser chamadas de qualquer lugar. `salvar` troca o texto do botão por fora do React, então só serve em botão de rótulo fixo: `onClick={ev => { YNMovimento.salvar(ev.currentTarget, () => api.salvar(dados)).catch(() => {}); }}`. Rótulo com número ou que muda (`Separar {n} pedidos`) sai errado: ali, `aria-busy` e `data-state` vêm do estado. `stopPropagation()` num `onClick` do React desliga os `data-yn-*` que estão dentro, porque o script escuta no documento: tire-o ao migrar.
 - **Menu próprio do sistema** (Radix, Headless UI) não usa `<details class="yn-menu">`: os dois não brigam.
-- **CSP:** o `script-src` de [`templates/vercel.json`](../templates/vercel.json) já libera o endereço do padrão, **só nesta versão**. Trocou o link, troque a versão na CSP: com a antiga, a tela publicada abre sem estilo, e no computador isso não aparece.
+- **CSP:** o padrão vem do próprio site, e o `'self'` de [`templates/vercel.json`](../templates/vercel.json) já cobre. Subir de versão não mexe na CSP.
 
 ### O que não fazer
 

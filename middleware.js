@@ -8,8 +8,8 @@
  * - VITRINE_EMAILS: quem entra, separado por vírgula. É a lista inteira: quem não está nela fica fora.
  * - VITRINE_SEGREDO: 32 ou mais caracteres aleatórios, que assinam a sessão. Trocar derruba todo mundo.
  *
- * Tirou alguém de VITRINE_EMAILS? A lista é conferida a cada pedido, então a pessoa cai assim que o
- * site for publicado de novo (na Vercel, variável só vale depois do Redeploy).
+ * Tirou alguém de VITRINE_EMAILS? A lista é conferida a cada pedido: a pessoa cai assim que a publicação
+ * nova entrar no ar (na Vercel, variável só vale depois do Redeploy). Emergência sem Redeploy: README, "Quem entra".
  *
  * Só usa APIs da Web (crypto.subtle, fetch, Request, Response): não precisa de package.json.
  */
@@ -79,11 +79,14 @@ function lerCookie(request, nome) {
 }
 const cookie = (nome, valor, segundos) => `${nome}=${valor}; Path=/; Max-Age=${segundos}; HttpOnly; Secure; SameSite=Lax`;
 
-/* Só caminho do próprio site: nunca redireciona para fora. */
+/* Só caminho do próprio site: nunca redireciona para fora. Confere o texto que veio e, depois, o caminho
+   já resolvido como o navegador resolve: "/./sair" vira "/sair", "/.//x.com" vira "//x.com" e "/€" vira ASCII. */
 function destinoSeguro(para) {
   if (typeof para !== "string" || para.length > 500 || !/^\/(?!\/)[^\\\x00-\x1f]*$/.test(para)) return "/"; /* tab e quebra de linha somem no navegador: "/<tab>/x.com" vira "//x.com" */
-  if (/^\/(entrar|sair)([/?#]|$)/.test(para)) return "/";
-  return para;
+  const u = new URL(para, "https://aqui.invalid");
+  const certo = u.pathname + u.search + u.hash;
+  if (u.origin !== "https://aqui.invalid" || certo.length > 500 || certo.startsWith("//") || /^\/(entrar|sair)([/?#]|$)/.test(certo)) return "/";
+  return certo;
 }
 
 function esc(s) {
@@ -183,10 +186,12 @@ async function quemVoltou(url, c, guardado) {
 }
 
 async function volta(request, url, c) {
-  const limpar = [cookie(IDA, "", 0)];
   const guardado = await abrir(c.segredo, "ida", lerCookie(request, IDA));
+  /* Duas abas entrando juntas: a que perdeu a vez não apaga o cookie da outra, que ainda vai voltar. */
+  const deOutraAba = guardado && url.searchParams.get("state") !== guardado.estado;
+  const limpar = deOutraAba ? [] : [cookie(IDA, "", 0)];
   const deNovo = (texto) => tela(400, "Não deu para entrar", texto, { para: guardado ? guardado.para : "/", botao: "Tentar de novo", limpar });
-  if (!guardado || url.searchParams.get("state") !== guardado.estado) return deNovo("A entrada demorou demais ou começou em outra aba. Tente de novo.");
+  if (!guardado || deOutraAba) return deNovo("A entrada demorou demais ou começou em outra aba. Tente de novo.");
   if (url.searchParams.has("error") || !url.searchParams.get("code")) return deNovo("A entrada pelo Google foi cancelada.");
 
   let pessoa = null;

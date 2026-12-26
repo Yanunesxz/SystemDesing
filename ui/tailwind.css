@@ -5,7 +5,7 @@
  * Liga as classes do Tailwind 4 aos tokens do padrão.
  *
  * COMO USAR
- *  1. No <head>, carregue tokens.css e componentes.css pelo link do jsDelivr (ver docs/02-visual.md).
+ *  1. No <head>, carregue tokens.css e componentes.css da cópia em /padrao/v0.10.0/ (ver docs/02-visual.md).
  *  2. No CSS principal do projeto (ex.: src/index.css), logo depois de @import "tailwindcss";
  *     cole o bloco @theme abaixo. O Tailwind lê o @theme na hora do build: por isso ele é
  *     colado no projeto, não carregado por link.
