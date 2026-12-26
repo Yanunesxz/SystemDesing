@@ -12,7 +12,7 @@ A aba **Diagnóstico** confere parte disto sozinha (regra 18, em [07](07-diagnos
 4. Um token por sistema. Se um vazar, você revoga só ele.
 5. Nada de valor padrão para credencial no código (`password || "admin"`). Variável obrigatória faltando faz o servidor **não subir**.
 6. Nada de usuário e senha de exemplo no README ou em seed que vá para produção.
-7. Repositório público (como este): nem custo, nem margem, nem fornecedor, nem nome ou dado de cliente.
+7. Repositório público, ou lido por muita gente (como este): nem custo, nem margem, nem fornecedor, nem nome ou dado de cliente.
 8. Arquivo com dado do cliente (planilha de preços, backup, export) **nunca** entra no Git.
 9. **Variável com prefixo `VITE_` vai para o navegador**, e qualquer pessoa lê no código da página. Só entra nela o que é público de propósito: URL do Supabase, chave `anon`/`publishable`. Chave `service_role`/`sb_secret_`, da IA, do gateway, do ERP, do Mercado Livre ou da Meta: só em Edge Function ou API.
 10. O CI procura segredo em todo PR com o gitleaks ([`templates/ci.yml`](../templates/ci.yml)). No GitHub, ligue também *secret scanning* e *push protection* onde o plano permitir (Settings → Code security).
@@ -104,7 +104,7 @@ Link que abre **sem login** (acompanhar pedido, proposta, segunda via, catálogo
 
 - `vercel.json` com cabeçalhos de segurança (modelo em [`templates/vercel.json`](../templates/vercel.json)): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN` (outro site não abre o sistema dentro dele; o próprio sistema abre, para a aba Diagnóstico), `Permissions-Policy`, HSTS e **`Content-Security-Policy`**.
 - A **CSP** é a lista do que a página pode carregar. Script injetado ou vindo de site fora da lista não roda.
-  - O modelo libera só o próprio site, o Supabase, a Google Fonts e, no jsDelivr, os arquivos do padrão e o Lucide, na versão fixa. Com a cópia local do padrão ([02](02-visual.md#como-carregar-no-sistema)), tire da lista o endereço do padrão. O do Lucide só sai se os ícones vierem do pacote `lucide-react`: sem ele, a página publicada fica sem nenhum ícone.
+  - O modelo libera só o próprio site, o Supabase, a Google Fonts e, no jsDelivr, o Lucide, na versão fixa. O padrão vem do próprio site. O do Lucide só sai se os ícones vierem do pacote `lucide-react`: sem ele, a página publicada fica sem nenhum ícone.
   - `img-src` precisa de `data:`: a seta do `select` e o × da busca são imagens dentro do CSS.
   - `media-src` é o que deixa tocar áudio e vídeo guardados no Supabase e o que acabou de ser gravado (`blob:`).
   - Domínio novo (Sentry, SDK do gateway, Supabase com domínio próprio) entra na lista no mesmo PR que o usa, nunca com `*`.

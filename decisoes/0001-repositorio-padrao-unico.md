@@ -1,7 +1,7 @@
 # 0001 — Um repositório único de padrões
 
 - **Data:** 2026-10-01
-- **Status:** aceita
+- **Status:** aceita. O repositório público e o link do CDN mudaram na [0024](0024-padrao-fechado.md)
 
 ## Contexto
 

@@ -389,9 +389,9 @@
 
     <nav class="yn-nav" aria-label="Recursos">
       <p class="yn-nav__label">Recursos</p>
-      <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/PADRAO-CPDTECH.md" target="_blank" rel="noopener"><i data-lucide="file-code-2"></i>Documento para IA<i data-lucide="external-link" class="sc-ext"></i></a>
-      <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/docs/00-processo-de-criacao.md" target="_blank" rel="noopener"><i data-lucide="list-checks"></i>Processo de criação<i data-lucide="external-link" class="sc-ext"></i></a>
-      <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/ui/componentes.css" target="_blank" rel="noopener"><i data-lucide="code"></i>CSS dos componentes<i data-lucide="external-link" class="sc-ext"></i></a>
+      <a href="PADRAO-CPDTECH.md" target="_blank" rel="noopener"><i data-lucide="file-code-2"></i>Documento para IA<i data-lucide="external-link" class="sc-ext"></i></a>
+      <a href="docs/00-processo-de-criacao.md" target="_blank" rel="noopener"><i data-lucide="list-checks"></i>Processo de criação<i data-lucide="external-link" class="sc-ext"></i></a>
+      <a href="ui/componentes.css" target="_blank" rel="noopener"><i data-lucide="code"></i>CSS dos componentes<i data-lucide="external-link" class="sc-ext"></i></a>
       <a href="https://github.com/Yanunesxz/SystemDesing" target="_blank" rel="noopener"><i data-lucide="book-open"></i>Repositório<i data-lucide="external-link" class="sc-ext"></i></a>
     </nav>
 
@@ -417,7 +417,7 @@
         </div>
         <div class="sc-abertura__acoes">
           <button class="yn-btn yn-btn--secondary" type="button" id="copiar-head">Copiar para um projeto novo</button>
-          <a class="yn-btn yn-btn--primary" href="https://github.com/Yanunesxz/SystemDesing/blob/main/PADRAO-CPDTECH.md" target="_blank" rel="noopener">Documento para IA</a>
+          <a class="yn-btn yn-btn--primary" href="PADRAO-CPDTECH.md" target="_blank" rel="noopener">Documento para IA</a>
         </div>
       </section>
 
@@ -712,7 +712,7 @@
                 <li class="sc-law"><b>19</b><div><strong>Carga cognitiva</strong><span>Um assunto por tela, texto curto, valor padrão</span></div></li>
                 <li class="sc-law"><b>20</b><div><strong>Efeito gradiente de meta</strong><span>Mostrar quanto falta</span></div></li>
               </ol>
-              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>O que cada lei diz, um exemplo e as 8 perguntas para conferir uma tela: <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/docs/08-leis-de-ux.md" target="_blank" rel="noopener">docs/08-leis-de-ux.md</a>.</span></p>
+              <p class="yn-hint sc-hint-row"><i data-lucide="info"></i><span>O que cada lei diz, um exemplo e as 8 perguntas para conferir uma tela: <a href="docs/08-leis-de-ux.md" target="_blank" rel="noopener">docs/08-leis-de-ux.md</a>.</span></p>
             </div>
           </article>
           <article class="sc-card sc-card--wide" data-nocode id="movimento-tokens">
@@ -2449,7 +2449,7 @@ YNMovimento.sugerir(document.getElementById("cliente"), {
               <div class="sc-window"><iframe src="ui/exemplos/diagnostico.html" title="Exemplo: aba Diagnóstico" loading="lazy"></iframe></div>
               <p class="yn-hint">Escolha "Sistema interno" ou "Loja pública" e clique em Rodar diagnóstico: no sistema interno, 8 das 19 regras não se aplicam. <a href="ui/exemplos/diagnostico.html" target="_blank" rel="noopener">Abrir a tela inteira</a></p>
               <pre class="sc-snippet" tabindex="0">&lt;section id="diagnostico" aria-label="Diagnóstico"&gt;&lt;/section&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/diagnostico.js" integrity="sha384-F8DympZXOKvXDNPwlp7nLSCNVktPVAzByZAlV+6/6Yczscs3cqf4Kk4C/bddq1+a" crossorigin="anonymous" defer&gt;&lt;/script&gt;
+&lt;script src="/padrao/v0.10.0/diagnostico.js" integrity="sha384-F8DympZXOKvXDNPwlp7nLSCNVktPVAzByZAlV+6/6Yczscs3cqf4Kk4C/bddq1+a" crossorigin="anonymous" defer&gt;&lt;/script&gt;
 &lt;script src="/diagnostico-tela.js" defer&gt;&lt;/script&gt;
 
 // diagnostico-tela.js: num arquivo próprio, porque a CSP bloqueia script escrito dentro do HTML
@@ -3301,7 +3301,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
                   </tbody>
                 </table>
               </div>
-              <p class="yn-hint">Medidas, motivos e como conferir: <a href="https://github.com/Yanunesxz/SystemDesing/blob/main/docs/10-acabamento.md" target="_blank" rel="noopener">docs/10-acabamento.md</a>.</p>
+              <p class="yn-hint">Medidas, motivos e como conferir: <a href="docs/10-acabamento.md" target="_blank" rel="noopener">docs/10-acabamento.md</a>.</p>
             </div>
           </article>
         </div>
@@ -3370,7 +3370,7 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
               <p class="yn-hint sc-mercado"><a href="https://slack.com/help/articles/205166337-Change-your-Slack-theme" target="_blank" rel="noopener">Slack</a>: cada pessoa monta as cores dela, e só ela vê.</p>
               <textarea data-code hidden>
 <!-- Em Configurações da conta > Aparência. Precisa do ui/cor.js, que só entra no projeto que usa este extra -->
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/cor.js" integrity="sha384-RE3NTN0rgP6ljcdu9iBZYDnIXXEhf6vWgeYxlP2j2FxFrChHhUSdpxt5WZAiX1uW" crossorigin="anonymous" defer></script>
+<script src="/padrao/v0.10.0/cor.js" integrity="sha384-RE3NTN0rgP6ljcdu9iBZYDnIXXEhf6vWgeYxlP2j2FxFrChHhUSdpxt5WZAiX1uW" crossorigin="anonymous" defer></script>
 
 <div class="yn-color">
   <div class="yn-swatches" role="radiogroup" aria-label="Cor do sistema">
@@ -4195,11 +4195,12 @@ YNDiagnostico.montar(document.getElementById("diagnostico"), {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
+<!-- Antes, copie os arquivos para public/padrao/v0.10.0/ com o comando do Anexo do PADRAO-CPDTECH.md. Sem a pasta, a tela abre sem estilo -->
+<link rel="stylesheet" href="/padrao/v0.10.0/tokens.css" integrity="sha384-BrKwCkR7EqQ/hh4M0nejbnaMgHGiOgxAqKlAgPN8aiGIpK/r6zRJd2G/LLAwCUF8" crossorigin="anonymous">
+<link rel="stylesheet" href="/padrao/v0.10.0/componentes.css" integrity="sha384-qV9hzTzbyAbdwz6Yt2KjS+aQm99ga+24naZssi2z8Xd9ekg7ust1kn0C3zMqlLKz" crossorigin="anonymous">
 <!-- Os ícones: no seu arquivo .js, chame lucide.createIcons() depois de a página carregar. Em React, use o pacote lucide-react -->
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js" integrity="sha384-7mWwAGEOOlxvEBR+Mpy0eVhGL+9abGHkZtVoTs+dvrWkI5g00lyMaAxRIK+rqXGt" crossorigin="anonymous" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
+<script src="/padrao/v0.10.0/movimento.js" integrity="sha384-ZNi1zzPdTibb5lxZJRekc6FHUo/bLCHToXM/5tIAaDYhF4XUNXXh/+vifUbaoe7K" crossorigin="anonymous" defer></script>
 </textarea>
 
 <script src="ui/movimento.js"></script>
