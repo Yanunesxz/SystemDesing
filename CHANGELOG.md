@@ -3,6 +3,20 @@
 Todas as mudanças relevantes do padrão ficam registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## Acesso - 2026-12-26
+
+Os arquivos que os sistemas usam (`ui/min/`) são os mesmos: a versão continua a 0.10.0, e sistema nenhum precisa subir.
+
+### Mudado
+
+- **O padrão é fechado** ([decisão 0024](decisoes/0024-padrao-fechado.md)). O repositório deixa de ser público e o jsDelivr deixa de ser caminho: cada sistema serve a própria cópia, em `public/padrao/v0.10.0/`. Os links da seção 5 do `PADRAO-CPDTECH.md` já vêm assim, e o Anexo traz o comando que copia com acesso ao repositório.
+- **A vitrine só abre com a conta do Google de quem o dono liberou.** A senha única e o link com `?chave=` saíram. Como ligar e liberar: "Quem entra", no README.
+- `templates/vercel.json`: a CSP não libera mais o jsDelivr do padrão.
+
+### Adicionado
+
+- `conferir.yml` reprova link público do padrão nos documentos e testa a porta da vitrine com um Google de mentira.
+
 ## [0.10.0] - 2026-12-23
 
 ### Mudado

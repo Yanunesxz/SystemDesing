@@ -8,9 +8,9 @@
   Nada de senha, token ou dado de cliente aqui.
 -->
 
-Vamos criar um projeto novo no **padrão CPDTech**. O padrão completo está no `PADRAO-CPDTECH.md` anexo (se não veio, leia https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/PADRAO-CPDTECH.md).
+Vamos criar um projeto novo no **padrão CPDTech**. O padrão completo está no `PADRAO-CPDTECH.md` anexo (se não veio, leia no repositório fechado `Yanunesxz/SystemDesing`, ou me peça).
 
-**Siga o processo de criação da seção 0, fase por fase, e não pule portão.** Seção 0 do padrão, detalhes em https://raw.githubusercontent.com/Yanunesxz/SystemDesing/main/docs/00-processo-de-criacao.md
+**Siga o processo de criação da seção 0, fase por fase, e não pule portão.** Seção 0 do padrão, detalhes em `docs/00-processo-de-criacao.md`
 
 ## O que eu já sei
 

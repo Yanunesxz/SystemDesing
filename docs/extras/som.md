@@ -3,7 +3,7 @@
 **Desligado de fábrica** ([base e extras](../00-processo-de-criacao.md#base-e-extras)). Entra no projeto em que alguém precisa saber de alguma coisa sem olhar para a tela: conferindo pedido com leitor de código na expedição, esperando pedido no balcão, atendendo o WhatsApp com a aba atrás. Pede o `ui/som.js`, carregado depois do `ui/movimento.js`.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Yanunesxz/SystemDesing@v0.10.0/ui/min/som.js" integrity="sha384-safa+ydi2p270CIzoWjV1Yg3LE+lhXXExHe2rk73Q3gOul12ahP9o9u+z7e212st" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
+<script src="/padrao/v0.10.0/som.js" integrity="sha384-safa+ydi2p270CIzoWjV1Yg3LE+lhXXExHe2rk73Q3gOul12ahP9o9u+z7e212st" crossorigin="anonymous" defer></script> <!-- depois do movimento.js -->
 ```
 
 ## Os quatro sons
